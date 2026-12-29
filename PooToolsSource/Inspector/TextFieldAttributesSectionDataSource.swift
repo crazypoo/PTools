@@ -5,9 +5,6 @@
 //
 
 import UIKit
-#if SWIFT_PACKAGE
-import ptools
-#endif
 
 extension DefaultElementAttributesLibrary {
     final class TextFieldAttributesSectionDataSource: InspectorElementSectionDataSource {
@@ -98,7 +95,7 @@ extension DefaultElementAttributesLibrary {
                         textField.font = font
                     }
                 case .textAlignment:
-                    let allCases = NSTextAlignment.allCases.withImages
+                    let allCases = InspectorUIKitOptionCatalog.textAlignments.withImages
 
                     return .imageButtonGroup(
                         title: property.rawValue,
@@ -140,7 +137,7 @@ extension DefaultElementAttributesLibrary {
                     return .separator
 
                 case .borderStyle:
-                    let allCases = UITextField.BorderStyle.allCases.withImages
+                    let allCases = InspectorUIKitOptionCatalog.borderStyles.withImages
 
                     return .imageButtonGroup(
                         title: property.rawValue,
@@ -160,12 +157,12 @@ extension DefaultElementAttributesLibrary {
                 case .clearButton:
                     return .optionsList(
                         title: property.rawValue,
-                        options: UITextField.ViewMode.allCases.map(\.description),
-                        selectedIndex: { UITextField.ViewMode.allCases.firstIndex(of: textField.clearButtonMode) }
+                        options: InspectorUIKitOptionCatalog.textFieldViewModes.map(\.description),
+                        selectedIndex: { InspectorUIKitOptionCatalog.textFieldViewModes.firstIndex(of: textField.clearButtonMode) }
                     ) {
                         guard let newIndex = $0 else { return }
 
-                        let clearButtonMode = UITextField.ViewMode.allCases[newIndex]
+                        let clearButtonMode = InspectorUIKitOptionCatalog.textFieldViewModes[newIndex]
 
                         textField.clearButtonMode = clearButtonMode
                     }
@@ -202,114 +199,114 @@ extension DefaultElementAttributesLibrary {
                 case .textContentType:
                     return .optionsList(
                         title: property.rawValue,
-                        options: UITextContentType.allCases.map(\.description),
+                        options: InspectorUIKitOptionCatalog.textContentTypes.map(\.description),
                         selectedIndex: {
                             guard let textContentType = textField.textContentType else {
                                 return nil
                             }
 
-                            return UITextContentType.allCases.firstIndex(of: textContentType)
+                            return InspectorUIKitOptionCatalog.textContentTypes.firstIndex(of: textContentType)
                         }
                     ) {
                         guard let newIndex = $0 else { return }
 
-                        let textContentType = UITextContentType.allCases[newIndex]
+                        let textContentType = InspectorUIKitOptionCatalog.textContentTypes[newIndex]
 
                         textField.textContentType = textContentType
                     }
                 case .autocapitalizationType:
                     return .optionsList(
                         title: property.rawValue,
-                        options: UITextAutocapitalizationType.allCases.map(\.description),
-                        selectedIndex: { UITextAutocapitalizationType.allCases.firstIndex(of: textField.autocapitalizationType) }
+                        options: InspectorUIKitOptionCatalog.autocapitalizationTypes.map(\.description),
+                        selectedIndex: { InspectorUIKitOptionCatalog.autocapitalizationTypes.firstIndex(of: textField.autocapitalizationType) }
                     ) {
                         guard let newIndex = $0 else { return }
 
-                        let autocapitalizationType = UITextAutocapitalizationType.allCases[newIndex]
+                        let autocapitalizationType = InspectorUIKitOptionCatalog.autocapitalizationTypes[newIndex]
 
                         textField.autocapitalizationType = autocapitalizationType
                     }
                 case .autocorrectionType:
                     return .optionsList(
                         title: property.rawValue,
-                        options: UITextAutocorrectionType.allCases.map(\.description),
-                        selectedIndex: { UITextAutocorrectionType.allCases.firstIndex(of: textField.autocorrectionType) }
+                        options: InspectorUIKitOptionCatalog.autocorrectionTypes.map(\.description),
+                        selectedIndex: { InspectorUIKitOptionCatalog.autocorrectionTypes.firstIndex(of: textField.autocorrectionType) }
                     ) {
                         guard let newIndex = $0 else { return }
 
-                        let autocorrectionType = UITextAutocorrectionType.allCases[newIndex]
+                        let autocorrectionType = InspectorUIKitOptionCatalog.autocorrectionTypes[newIndex]
 
                         textField.autocorrectionType = autocorrectionType
                     }
                 case .smartDashesType:
                     return .optionsList(
                         title: property.rawValue,
-                        options: UITextSmartDashesType.allCases.map(\.description),
-                        selectedIndex: { UITextSmartDashesType.allCases.firstIndex(of: textField.smartDashesType) }
+                        options: InspectorUIKitOptionCatalog.smartDashesTypes.map(\.description),
+                        selectedIndex: { InspectorUIKitOptionCatalog.smartDashesTypes.firstIndex(of: textField.smartDashesType) }
                     ) {
                         guard let newIndex = $0 else { return }
 
-                        let smartDashesType = UITextSmartDashesType.allCases[newIndex]
+                        let smartDashesType = InspectorUIKitOptionCatalog.smartDashesTypes[newIndex]
 
                         textField.smartDashesType = smartDashesType
                     }
                 case .smartQuotesType:
                     return .optionsList(
                         title: property.rawValue,
-                        options: UITextSmartQuotesType.allCases.map(\.description),
-                        selectedIndex: { UITextSmartQuotesType.allCases.firstIndex(of: textField.smartQuotesType) }
+                        options: InspectorUIKitOptionCatalog.smartQuotesTypes.map(\.description),
+                        selectedIndex: { InspectorUIKitOptionCatalog.smartQuotesTypes.firstIndex(of: textField.smartQuotesType) }
                     ) {
                         guard let newIndex = $0 else { return }
 
-                        let smartQuotesType = UITextSmartQuotesType.allCases[newIndex]
+                        let smartQuotesType = InspectorUIKitOptionCatalog.smartQuotesTypes[newIndex]
 
                         textField.smartQuotesType = smartQuotesType
                     }
                 case .spellCheckingType:
                     return .optionsList(
                         title: property.rawValue,
-                        options: UITextSpellCheckingType.allCases.map(\.description),
-                        selectedIndex: { UITextSpellCheckingType.allCases.firstIndex(of: textField.spellCheckingType) }
+                        options: InspectorUIKitOptionCatalog.spellCheckingTypes.map(\.description),
+                        selectedIndex: { InspectorUIKitOptionCatalog.spellCheckingTypes.firstIndex(of: textField.spellCheckingType) }
                     ) {
                         guard let newIndex = $0 else { return }
 
-                        let spellCheckingType = UITextSpellCheckingType.allCases[newIndex]
+                        let spellCheckingType = InspectorUIKitOptionCatalog.spellCheckingTypes[newIndex]
 
                         textField.spellCheckingType = spellCheckingType
                     }
                 case .keyboardType:
                     return .optionsList(
                         title: property.rawValue,
-                        options: UIKeyboardType.allCases.map(\.description),
-                        selectedIndex: { UIKeyboardType.allCases.firstIndex(of: textField.keyboardType) }
+                        options: InspectorUIKitOptionCatalog.keyboardTypes.map(\.description),
+                        selectedIndex: { InspectorUIKitOptionCatalog.keyboardTypes.firstIndex(of: textField.keyboardType) }
                     ) {
                         guard let newIndex = $0 else { return }
 
-                        let keyboardType = UIKeyboardType.allCases[newIndex]
+                        let keyboardType = InspectorUIKitOptionCatalog.keyboardTypes[newIndex]
 
                         textField.keyboardType = keyboardType
                     }
                 case .keyboardAppearance:
                     return .optionsList(
                         title: property.rawValue,
-                        options: UIKeyboardAppearance.allCases.map(\.description),
-                        selectedIndex: { UIKeyboardAppearance.allCases.firstIndex(of: textField.keyboardAppearance) }
+                        options: InspectorUIKitOptionCatalog.keyboardAppearances.map(\.description),
+                        selectedIndex: { InspectorUIKitOptionCatalog.keyboardAppearances.firstIndex(of: textField.keyboardAppearance) }
                     ) {
                         guard let newIndex = $0 else { return }
 
-                        let keyboardAppearance = UIKeyboardAppearance.allCases[newIndex]
+                        let keyboardAppearance = InspectorUIKitOptionCatalog.keyboardAppearances[newIndex]
 
                         textField.keyboardAppearance = keyboardAppearance
                     }
                 case .returnKey:
                     return .optionsList(
                         title: property.rawValue,
-                        options: UIReturnKeyType.allCases.map(\.description),
-                        selectedIndex: { UIReturnKeyType.allCases.firstIndex(of: textField.returnKeyType) }
+                        options: InspectorUIKitOptionCatalog.returnKeyTypes.map(\.description),
+                        selectedIndex: { InspectorUIKitOptionCatalog.returnKeyTypes.firstIndex(of: textField.returnKeyType) }
                     ) {
                         guard let newIndex = $0 else { return }
 
-                        let returnKeyType = UIReturnKeyType.allCases[newIndex]
+                        let returnKeyType = InspectorUIKitOptionCatalog.returnKeyTypes[newIndex]
 
                         textField.returnKeyType = returnKeyType
                     }

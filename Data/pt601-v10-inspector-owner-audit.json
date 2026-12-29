@@ -1,0 +1,3086 @@
+{
+  "schema": "PT601-V10-Inspector-Semantic-Owner-Audit/1",
+  "plan": "PT601-V10-011,PT601-V10-024",
+  "sourceTree": "working-tree",
+  "version": "6.0.1",
+  "historicalAudit": {
+    "path": "Data/pt601-v9-ownership-audit.json",
+    "rowCount": 315,
+    "historicalInspectorSwiftFileCount": 303,
+    "historicalPublicExtensionCount": 84,
+    "historicalRetroactiveCount": 41,
+    "auditDigest": "a795302a48c93cc1f6f7c7ffd2e59d9c7bc50c21d74670bcbf2377eb15de28b7"
+  },
+  "current": {
+    "inspectorSwiftFileCount": 306,
+    "internalizedFrameworkFileCount": 23,
+    "currentRetroactiveCount": 0,
+    "currentUmbrellaImportCount": 0,
+    "currentPublicExtensionCount": 39
+  },
+  "semanticStatus": "VERIFIED",
+  "externalStatus": "PENDING_JAX",
+  "rows": [
+    {
+      "path": "PooToolsSource/Inspector/AccessoryControl.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/Actionable.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/ActivityIndicatorViewAttributesSectionDataSource.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/AdaptiveModalPresenter.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/AdaptivePresentationControllerDelegate.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/Animation.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/ApplicationAttributesSectionDataSource.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/ApplicationShortcutItemSectionDataSource.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/Array+InspectorEX.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/AsyncOperationProtocol.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/BaseCardView.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/BaseControl.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/BaseFormControl.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/BaseView.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/BinaryFloatingPoint+InspectorEX.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/BundleInfo.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/ButtonAttributesSectionDataSource.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/ButtonSizeSectionDataSource.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/CACornerMask+InspectorEX.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/CALayer+InspectorEX.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "INTERNALIZE_FRAMEWORK_EXTENSION",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector-only UIKit/MapKit convenience surface; no active source call site exists outside PooToolsSource/Inspector."
+    },
+    {
+      "path": "PooToolsSource/Inspector/CGSize+InspectorEX.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/CellViewModel.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/CharacterSet+InspectorEX.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/ColorPickerPresenter.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/ColorPreviewControl.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/Command.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 1,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/CommandGroupsViewModel.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/CommandsGroup.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 1,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/ContentLayoutPrioritySizeSectionDataSource.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/ContextMenuPresenter.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/ControlAttributesSectionDataSource.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/Coordinator.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 12,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/CoordinatorProtocol.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 5,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/Create.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/CustomImageConvertible.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/CustomStringConvertible.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/DataReloadingProtocol.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/DatePickerAttributesSectionDataSource.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/DefaultElementAttributesLibrary.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/DefaultElementIdentityLibrary.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/DefaultElementSizeLibrary.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/DefaultFormPanelDataSource.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/DeviceShakeModifier.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 1,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/DirectionalEdgeInsetsControl.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/Dismissable.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/DismissableNavigationController.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/DismissablePresentationProtocol.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/DismissableViewController.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/DocumentPickerPresenter.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/DraggableViewProtocol.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/EdgeInsetsControl.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/ElementCatalogIconProviderDefault.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/ElementChildrenPanelAction.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/ElementChildrenPanelTableViewCodeCell.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/ElementChildrenPanelViewCode.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/ElementChildrenPanelViewController+UITableViewDataSource.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/ElementChildrenPanelViewController+UITableViewDelegate.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/ElementChildrenPanelViewController.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/ElementChildrenPanelViewModel.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/ElementInspectorAppearance.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/ElementInspectorAppearanceProviding.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/ElementInspectorConfiguration.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/ElementInspectorCoordinator+ElementInspectorFormPanelDelegate.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/ElementInspectorCoordinator+ElementInspectorNavigationControllerDismissDelegate.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/ElementInspectorCoordinator+ElementInspectorViewControllerDelegate.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/ElementInspectorCoordinator+OperationQueueManagerProtocol.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/ElementInspectorCoordinator.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/ElementInspectorFormPanelDataSource.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/ElementInspectorFormPanelViewController+InspectorElementSectionViewControllerDelegate.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/ElementInspectorFormPanelViewController.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/ElementInspectorNavigationController.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/ElementInspectorPanel.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/ElementInspectorPanelListState.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/ElementInspectorPanelSelectionMode.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/ElementInspectorPanelViewController.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/ElementInspectorPanelViewControllerProtocol.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/ElementInspectorSlidingPanelAnimator.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/ElementInspectorViewCode+Content.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/ElementInspectorViewCode.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/ElementInspectorViewController.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/ElementInspectorViewModel.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/ElementNameView.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/ElementPanelType.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 1,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/ExpirableProtocol.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/ExpirableStore.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/FontReference.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/HashableValue.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/HierarchyIdentitySectionDataSource.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/HierarchyInspectorActionTableViewCell.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/HierarchyInspectorReferenceSummaryTableViewCell.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/HierarchyInspectorSearchView.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/HierarchyInspectorTableViewCell.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/HierarchyInspectorTableViewHeaderView.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/HierarchyInspectorViewCode.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/HierarchyInspectorViewModel.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/HighlightViewSectionDataSource.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/Icon.Glyph.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/Icon.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/IconButton.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/IconKit.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/ImagePreviewControl.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/ImageViewAttributesSectionDataSource.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/IndexPath+InspectorEX.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/Inspector.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 1,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/InspectorAppearance.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/InspectorAppearanceProviding.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/InspectorColorStyle.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/InspectorCommand.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/InspectorConfiguration+KeyCommandSettings.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 1,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/InspectorConfiguration.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/InspectorControlMenu.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/InspectorCustomizationProviding.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/InspectorElementItemSeparatorStyle.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/InspectorElementKeyCommandSectionView.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/InspectorElementLayoutConstraintSectionView.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/InspectorElementLibraryProtocol.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/InspectorElementProperty+InspectorEX.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 5,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/InspectorElementProperty.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 3,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/InspectorElementSection.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 1,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/InspectorElementSectionDataSource.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 1,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/InspectorElementSectionFormView.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/InspectorElementSectionState.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/InspectorElementSectionView.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/InspectorElementSectionViewController.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/InspectorHighlightView.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/InspectorModifier.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 1,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/InspectorProvider.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 2,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/InspectorUI.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/InspectorUIKitOptionCatalog.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/InspectorViewController+UITableViewDataSource.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/InspectorViewController+UITableViewDelegate.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/InspectorViewController+UITableViewKeyCommandsDelegate.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/InspectorViewController.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/InspectorViewCoordinator.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/InternalViewProtocol.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/KeyCommandPresentable.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/KeyCommandsSectionDataSource.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/KeyboardAnimatable.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 1,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/KeyboardAnimation.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/KeyboardNotificationName.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/LabelAttributesSectionDataSource.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/LabelSizeSectionDataSource.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/LayerAttributesSectionDataSource.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/LayerCommandProtocol.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/LayerView.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/LayerViewComponent.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/LayerViewProtocol.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/LayoutConstraintElement.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/LayoutConstraintSizeSectionDataSource.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/LengthMeasurementView+ArrowView.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/LengthMeasurementView.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/LiveViewHierarchyElementThumbnailView.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/LoaderView.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/MKMapView+InspectorEX.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/MainThreadAsyncOperation.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/MainThreadOperation.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/Manager+ElementInspectorCoordinatorDelegate.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/Manager+InspectorViewCoordinatorDelegate.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/Manager+KeyCommandPresentable.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/Manager+ViewHierarchyActionableProtocol.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/Manager+ViewHierarchyLayerManagerProtocol.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/Manager.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/MapViewAttributesSectionDataSource.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/MenuContentProtocol.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/NSAttributeString+InspectorEX.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "INTERNALIZE_FRAMEWORK_EXTENSION",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector-only UIKit/MapKit convenience surface; no active source call site exists outside PooToolsSource/Inspector."
+    },
+    {
+      "path": "PooToolsSource/Inspector/NSDirectionalEdgeInsets+InspectorEX.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "INTERNALIZE_FRAMEWORK_EXTENSION",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector-only UIKit/MapKit convenience surface; no active source call site exists outside PooToolsSource/Inspector."
+    },
+    {
+      "path": "PooToolsSource/Inspector/NSLayoutConstraint+InspectorEX.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/NSObject+InspectorEX.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/NSRegularExpression+InspectorEX.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/NSTextAlignment+InspectorEX.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/NavigationBarAppearanceAttributesSectionDataSource.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/NavigationBarAttributesSectionDataSource.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/NavigationControllerAttributesSectionDataSource.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/NavigationItemAttributesSectionDataSource.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/NonInspectableView.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/NoteControl.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/Notification+InspectorEX.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "INTERNALIZE_FRAMEWORK_EXTENSION",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector-only UIKit/MapKit convenience surface; no active source call site exists outside PooToolsSource/Inspector."
+    },
+    {
+      "path": "PooToolsSource/Inspector/Notification.Name+InspectorEX.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "INTERNALIZE_FRAMEWORK_EXTENSION",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector-only UIKit/MapKit convenience surface; no active source call site exists outside PooToolsSource/Inspector."
+    },
+    {
+      "path": "PooToolsSource/Inspector/NumberFormatter+InspectorEX.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "INTERNALIZE_FRAMEWORK_EXTENSION",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector-only UIKit/MapKit convenience surface; no active source call site exists outside PooToolsSource/Inspector."
+    },
+    {
+      "path": "PooToolsSource/Inspector/OffsetControl.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/OperationQueueManagerProtocol.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/OptionListControl.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/PTDebugInspectorHighlight.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/PTInspectorLogger.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/PTInspectorTaskTypes.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/PointControl.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/PreviewIdentitySectionDataSource.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/RectControl.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/RootViewControllerProtocol.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/RuntimeAttributesIdentitySectionDataSource.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/ScrollViewAttributesSectionDataSource.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/ScrollViewSizeSectionDataSource.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/ScrollingStackView.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/SectionHeader.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/SegmentedControl.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/SegmentedControlAttributesSectionDataSource.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/SegmentedControlSizeSectionDataSource.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/SeparatorView.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/SizeControl.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/SizeInspectorView.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/SliderAttributesSectionDataSource.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/SnapshotStore.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/SnapshotViewModel.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/StackViewAttributesSectionDataSource.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/Startable.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/StepperControl.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/StepperPairControl.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/String+InspectorEX.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/SwitchAttributesSectionDataSource.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/TabBarAttributesSectionDataSource.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/TabBarItemAttributesSectionDataSource.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/TableViewAttributesSectionDataSource.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/TableViewSizeSectionDataSource.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/TextElement.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/TextFieldAttributesSectionDataSource.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/TextFieldControl.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/TextViewAttributesSectionDataSource.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/TextViewControl.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/Texts.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/ThumbnailBackgroundStyle.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/ToggleControl.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/ToogleCollapseButton.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/UIAction+InspectorEX.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/UIActivityIndicatorView+InspectorEX.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/UIBarStyle+InspectorEX.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/UIBlurEffect+InspectorEX.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/UIButton+InspectorEX.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/UIColor+InspectorEX.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/UIColorPickerViewController+InspectorEX.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "INTERNALIZE_FRAMEWORK_EXTENSION",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector-only UIKit/MapKit convenience surface; no active source call site exists outside PooToolsSource/Inspector."
+    },
+    {
+      "path": "PooToolsSource/Inspector/UIContextMenuConfiguration+InspectorEX.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/UIControl+InspectorEX.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/UIDataDetectorTypes+InspectorEX.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/UIDatePicker+InspectorEX.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/UIDatePickerStyle+InspectorEX.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/UIDocumentPickerViewController+InspectorEX.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "INTERNALIZE_FRAMEWORK_EXTENSION",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector-only UIKit/MapKit convenience surface; no active source call site exists outside PooToolsSource/Inspector."
+    },
+    {
+      "path": "PooToolsSource/Inspector/UIEdgeInsets+InspectorEX.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "INTERNALIZE_FRAMEWORK_EXTENSION",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector-only UIKit/MapKit convenience surface; no active source call site exists outside PooToolsSource/Inspector."
+    },
+    {
+      "path": "PooToolsSource/Inspector/UIFont+InspectorEX.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "INTERNALIZE_FRAMEWORK_EXTENSION",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector-only UIKit/MapKit convenience surface; no active source call site exists outside PooToolsSource/Inspector."
+    },
+    {
+      "path": "PooToolsSource/Inspector/UIImage+InspectorEX.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "INTERNALIZE_FRAMEWORK_EXTENSION",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector-only UIKit/MapKit convenience surface; no active source call site exists outside PooToolsSource/Inspector."
+    },
+    {
+      "path": "PooToolsSource/Inspector/UIImageView+InspectorEX.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "INTERNALIZE_FRAMEWORK_EXTENSION",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector-only UIKit/MapKit convenience surface; no active source call site exists outside PooToolsSource/Inspector."
+    },
+    {
+      "path": "PooToolsSource/Inspector/UIKeyCommandTableView.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/UIKeyboardAppearance+InspectorEX.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/UIKeyboardType+InspectorEX.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/UILabel+InspectorEX.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "INTERNALIZE_FRAMEWORK_EXTENSION",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector-only UIKit/MapKit convenience surface; no active source call site exists outside PooToolsSource/Inspector."
+    },
+    {
+      "path": "PooToolsSource/Inspector/UILayoutPriority+InspectorEX.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/UIMenu+InspectorEX.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/UIMenuElement+InspectorEX.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/UIModalPresentationStyle+InspectorEX.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/UIModalTransitionStyle+InspectorEX.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/UINavigationController+InspectorEX.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "INTERNALIZE_FRAMEWORK_EXTENSION",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector-only UIKit/MapKit convenience surface; no active source call site exists outside PooToolsSource/Inspector."
+    },
+    {
+      "path": "PooToolsSource/Inspector/UIPopoverPresentationController+InspectorEX.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "INTERNALIZE_FRAMEWORK_EXTENSION",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector-only UIKit/MapKit convenience surface; no active source call site exists outside PooToolsSource/Inspector."
+    },
+    {
+      "path": "PooToolsSource/Inspector/UIReturnKeyType+InspectorEX.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/UIScrollView+InspectorEX.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "INTERNALIZE_FRAMEWORK_EXTENSION",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector-only UIKit/MapKit convenience surface; no active source call site exists outside PooToolsSource/Inspector."
+    },
+    {
+      "path": "PooToolsSource/Inspector/UISemanticContentAttribute+InspectorEX.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/UIStackView+InspectorEX.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "INTERNALIZE_FRAMEWORK_EXTENSION",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector-only UIKit/MapKit convenience surface; no active source call site exists outside PooToolsSource/Inspector."
+    },
+    {
+      "path": "PooToolsSource/Inspector/UIStepper+InspectorEX.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "INTERNALIZE_FRAMEWORK_EXTENSION",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector-only UIKit/MapKit convenience surface; no active source call site exists outside PooToolsSource/Inspector."
+    },
+    {
+      "path": "PooToolsSource/Inspector/UISwitch+InspectorEX.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/UITableView+InspectorEX.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "INTERNALIZE_FRAMEWORK_EXTENSION",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector-only UIKit/MapKit convenience surface; no active source call site exists outside PooToolsSource/Inspector."
+    },
+    {
+      "path": "PooToolsSource/Inspector/UITextAutocapitalizationType+InspectorEX.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/UITextAutocorrectionType+InspectorEX.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/UITextContentType+InspectorEX.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/UITextField+InspectorEX.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "INTERNALIZE_FRAMEWORK_EXTENSION",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector-only UIKit/MapKit convenience surface; no active source call site exists outside PooToolsSource/Inspector."
+    },
+    {
+      "path": "PooToolsSource/Inspector/UITextSmartDashesType+InspectorEX.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/UITextSmartQuotesType+InspectorEX.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/UITextSpellCheckingType+InspectorEX.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/UITextView+InspectorEX.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "INTERNALIZE_FRAMEWORK_EXTENSION",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector-only UIKit/MapKit convenience surface; no active source call site exists outside PooToolsSource/Inspector."
+    },
+    {
+      "path": "PooToolsSource/Inspector/UIView+InspectorEX.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "INTERNALIZE_FRAMEWORK_EXTENSION",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector-only UIKit/MapKit convenience surface; no active source call site exists outside PooToolsSource/Inspector."
+    },
+    {
+      "path": "PooToolsSource/Inspector/UIViewController+InspectorEX.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "INTERNALIZE_FRAMEWORK_EXTENSION",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector-only UIKit/MapKit convenience surface; no active source call site exists outside PooToolsSource/Inspector."
+    },
+    {
+      "path": "PooToolsSource/Inspector/UIViewControllerTransitionPresenter.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/UIWindow+InspectorEX.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/UTTTypeOption.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/ViewAttributesSectionDataSource.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/ViewControllerAttributesSectionDataSource.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/ViewFrameSizeSectionDataSource.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/ViewHierarchy.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/ViewHierarchyActionableProtocol.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/ViewHierarchyColorSchemeDefault.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/ViewHierarchyControllerProtocol.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/ViewHierarchyCoordinator+AsyncOperationProtocol.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/ViewHierarchyCoordinator+LayerCommandProtocol.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/ViewHierarchyCoordinator+LayerConstructorProtocol.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/ViewHierarchyCoordinator+LayerViewDelegate.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/ViewHierarchyCoordinator.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/ViewHierarchyCoordinatorFactory.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/ViewHierarchyElement.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/ViewHierarchyElementAction.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/ViewHierarchyElementCatalog.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/ViewHierarchyElementController.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/ViewHierarchyElementDescriptionView.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/ViewHierarchyElementReference.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/ViewHierarchyElementRepresentable.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/ViewHierarchyElementThumbnailView.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/ViewHierarchyInformation.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/ViewHierarchyInterfaceStyle.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/ViewHierarchyIssue.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/ViewHierarchyLayer+InspectorEX.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/ViewHierarchyLayer.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 2,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/ViewHierarchyLayerAction.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/ViewHierarchyLayerConstructorProtocol.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/ViewHierarchyLayerManagerProtocol.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/ViewHierarchyRepresentable.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/ViewHierarchyRoot.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/ViewHierarchySnapshot.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/ViewHierarchyThumbnailViewController.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/WeekObject.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/WindowAttributesSectionDataSource.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    },
+    {
+      "path": "PooToolsSource/Inspector/WireframeView.swift",
+      "owner": "PToolsDebugInspectorUI",
+      "decision": "RETAIN_INSPECTOR_OWNER",
+      "semanticStatus": "VERIFIED",
+      "retroactiveSignalCount": 0,
+      "umbrellaImportCount": 0,
+      "publicExtensionCount": 0,
+      "rationale": "Inspector implementation or explicit Inspector/SwiftUI opt-in owner; no duplicate LegacyUI owner remains."
+    }
+  ],
+  "auditDigest": "4727f36750101c5b50defaff8288e1d2eb77a5e732960cd643deb25f08128bac"
+}

@@ -5,9 +5,6 @@
 //
 
 import UIKit
-#if SWIFT_PACKAGE
-import ptools
-#endif
 
 extension DefaultElementAttributesLibrary {
     final class ControlAttributesSectionDataSource: InspectorElementSectionDataSource {
@@ -38,7 +35,7 @@ extension DefaultElementAttributesLibrary {
             return Property.allCases.compactMap { property in
                 switch property {
                 case .contentHorizontalAlignment:
-                    let allCases = UIControl.ContentHorizontalAlignment.allCases.withImages
+                    let allCases = InspectorUIKitOptionCatalog.contentHorizontalAlignments.withImages
 
                     return .imageButtonGroup(
                         title: property.rawValue,
@@ -52,7 +49,7 @@ extension DefaultElementAttributesLibrary {
                         control.contentHorizontalAlignment = contentHorizontalAlignment
                     }
                 case .contentVerticalAlignment:
-                    let knownCases = UIControl.ContentVerticalAlignment.allCases.filter { $0.image?.withRenderingMode(.alwaysTemplate) != nil }
+                    let knownCases = InspectorUIKitOptionCatalog.contentVerticalAlignments.filter { $0.image?.withRenderingMode(.alwaysTemplate) != nil }
 
                     return .imageButtonGroup(
                         title: property.rawValue,
@@ -61,7 +58,7 @@ extension DefaultElementAttributesLibrary {
                     ) {
                         guard let newIndex = $0 else { return }
 
-                        let contentVerticalAlignment = UIControl.ContentVerticalAlignment.allCases[newIndex]
+                        let contentVerticalAlignment = InspectorUIKitOptionCatalog.contentVerticalAlignments[newIndex]
 
                         control.contentVerticalAlignment = contentVerticalAlignment
                     }

@@ -64,7 +64,7 @@ TASKS = [
     ("PT6-P1-043", "PooToolsAll aggregate policy", "p1_boundaries", "static", ["docs/PT6/PT6_P1_DEBUG_RELEASE_POLICY.md"]),
     ("PT6-P1-044", "Debug-only CocoaPods", "p1_contract", "device", ["Podfile"]),
     ("PT6-P1-045", "Explicit connectivity opt-in", "architecture_closure", "device", ["Package.swift"]),
-    ("PT6-P1-046", "Debug redaction", "p1_boundaries", "unit", ["PooToolsSource/Debug/PTInstruments.swift", "PooToolsSource/DebugNetwork/PTNetworkRedactor.swift"]),
+    ("PT6-P1-046", "Debug redaction", "p1_boundaries", "unit", ["PooToolsSource/PToolsDebugRuntime/PTInstruments.swift", "PooToolsSource/DebugNetwork/PTNetworkRedactor.swift"]),
     ("PT6-P1-047", "Archive release gate", "p1_contract", "device", ["Scripts/CI/run_pt6_p1_gates.py"]),
     ("PT6-P1-048", "Production observability boundary", "p1_boundaries", "static", ["docs/PT6/PT6_P1_DEBUG_RELEASE_POLICY.md"]),
     ("PT6-P1-049", "Debug regression suites", "architecture_closure", "unit", ["Package.swift"]),

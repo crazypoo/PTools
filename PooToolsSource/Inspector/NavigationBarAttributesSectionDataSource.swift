@@ -5,9 +5,6 @@
 //
 
 import UIKit
-#if SWIFT_PACKAGE
-import ptools
-#endif
 
 extension DefaultElementAttributesLibrary {
     final class NavigationBarAttributesSectionDataSource: InspectorElementSectionDataSource {
@@ -51,12 +48,12 @@ extension DefaultElementAttributesLibrary {
                 case .style:
                     return .optionsList(
                         title: property.rawValue,
-                        options: UIBarStyle.allCases.map(\.description),
-                        selectedIndex: { UIBarStyle.allCases.firstIndex(of: navigationBar.barStyle) },
+                        options: InspectorUIKitOptionCatalog.barStyles.map(\.description),
+                        selectedIndex: { InspectorUIKitOptionCatalog.barStyles.firstIndex(of: navigationBar.barStyle) },
                         handler: { newIndex in
                             guard let index = newIndex else { return }
 
-                            let newStyle = UIBarStyle.allCases[index]
+                            let newStyle = InspectorUIKitOptionCatalog.barStyles[index]
                             navigationBar.barStyle = newStyle
                         }
                     )

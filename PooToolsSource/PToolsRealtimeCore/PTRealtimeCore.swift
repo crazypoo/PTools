@@ -82,6 +82,7 @@ public enum PTRealtimeError: Error, Sendable, Equatable {
     case disconnected
     case parseFailed
     case retryLimitReached
+    case streamOverflow
     case invalidResponse(statusCode: Int, contentType: String?)
     case heartbeatTimeout
     case invalidSubscription

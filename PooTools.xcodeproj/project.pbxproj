@@ -3479,7 +3479,7 @@
 				9495B5EEFB3E9DF60BD7DEDE /* PToolsConfiguration */,
 				9701EF15282E53790767A7EB /* PToolsDatabase */,
 				00CFAFCDF7D3E0E7E7742CDD /* PToolsDatabaseCore */,
-				8C5EA6046DD00CE68FFAD0FC /* PToolsDebugInspectorLegacyUI */,
+				8C5EA6046DD00CE68FFAD0FC /* PToolsDebugInspectorUI */,
 				3B6784C46335AA331D1A7ADC /* PToolsDebugNetworkCore */,
 				5988E2DD6A46C8F0A5667133 /* PToolsDebugStudioBridge */,
 				59F67D60F163D3BDB865E0B3 /* PToolsFontCatalogCore */,
@@ -4317,10 +4317,10 @@
 			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "PTools" */;
 			productName = PooToolsCodeView;
 		};
-		8C5EA6046DD00CE68FFAD0FC /* PToolsDebugInspectorLegacyUI */ = {
+		8C5EA6046DD00CE68FFAD0FC /* PToolsDebugInspectorUI */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "PTools" */;
-			productName = PToolsDebugInspectorLegacyUI;
+			productName = PToolsDebugInspectorUI;
 		};
 		8CB553D3EB903ACE83EE86A4 /* PToolsMapCore */ = {
 			isa = XCSwiftPackageProductDependency;

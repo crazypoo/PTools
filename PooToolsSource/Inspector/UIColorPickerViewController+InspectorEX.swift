@@ -7,11 +7,8 @@
 //
 
 import UIKit
-#if SWIFT_PACKAGE
-import ptools
-#endif
 
-public extension UIColorPickerViewController {
+extension UIColorPickerViewController {
     convenience init(_ options: Option...) {
         self.init(options)
     }
@@ -22,7 +19,7 @@ public extension UIColorPickerViewController {
     }
 }
 
-public extension UIColorPickerViewController {
+extension UIColorPickerViewController {
     
     func apply(colorPickerOptions: Option...) {
         apply(colorPickerOptions: colorPickerOptions)
@@ -62,15 +59,15 @@ public extension UIColorPickerViewController {
         
         // MARK: - Convenience
         
-        public static func viewOptions(_ options: UIView.Option...) -> Self {
+        static func viewOptions(_ options: UIView.Option...) -> Self {
             .viewControllerOptions(.viewOptions(options))
         }
         
-        public static func viewControllerOptions(_ options: UIViewController.Option...) -> Self {
+        static func viewControllerOptions(_ options: UIViewController.Option...) -> Self {
             .viewControllerOptions(options)
         }
         
-        public static func popoverPresentationControllerOptions(_ options: UIPopoverPresentationController.Option...) -> Self {
+        static func popoverPresentationControllerOptions(_ options: UIPopoverPresentationController.Option...) -> Self {
             .viewControllerOptions(.popoverPresentationControllerOptions(options))
         }
     }

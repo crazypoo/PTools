@@ -8,7 +8,7 @@
 
 import UIKit
 
-public extension UITextView {
+extension UITextView {
     convenience init(_ options: Option...) {
         self.init(options)
     }
@@ -19,7 +19,7 @@ public extension UITextView {
     }
 }
 
-public extension UITextView {
+extension UITextView {
     /// Applies the appeareance options to the text view instance.
     /// - Parameter textViewOptions: The text view appearance options.
     func apply(textViewOptions: Option...) {
@@ -112,62 +112,62 @@ public extension UITextView {
         // MARK: - Convenience
         
         /// A Boolean value that determines whether scrolling is enabled.
-        public static func isScrollEnabled(_ isScrollEnabled: Bool) -> Self {
+        static func isScrollEnabled(_ isScrollEnabled: Bool) -> Self {
             .scrollViewOptions(.isScrollEnabled(isScrollEnabled))
         }
         
         /// The text view’s background color.
-        public static func backgroundColor(_ color: UIColor?) -> Self {
+        static func backgroundColor(_ color: UIColor?) -> Self {
             .viewOptions(.backgroundColor(color))
         }
         
         /// The text view’s tint color.
-        public static func tintColor(_ color: UIColor) -> Self {
+        static func tintColor(_ color: UIColor) -> Self {
             .viewOptions(.tintColor(color))
         }
         
         /// The custom distance that the content view is inset from the safe area or scroll view edges.
-        public static func contentInset(_ contentInset: UIEdgeInsets) -> Self {
+        static func contentInset(_ contentInset: UIEdgeInsets) -> Self {
             .scrollViewOptions(.contentInset(contentInset))
         }
         
         /// The custom distance that the content view is inset from the safe area or scroll view edges.
-        public static func contentInset(top: CGFloat = .zero, left: CGFloat = .zero, bottom: CGFloat = .zero, right: CGFloat = .zero) -> Self {
+        static func contentInset(top: CGFloat = .zero, left: CGFloat = .zero, bottom: CGFloat = .zero, right: CGFloat = .zero) -> Self {
             .contentInset(UIEdgeInsets(top: top, left: left, bottom: bottom, right: right))
         }
         
         /// The custom distance that the content view is inset from the safe area or scroll view edges.
-        public static func contentInset<T: RawRepresentable>(top: T? = nil, left: T? = nil, bottom: T? = nil, right: T? = nil) -> Self where T.RawValue == CGFloat {
+        static func contentInset<T: RawRepresentable>(top: T? = nil, left: T? = nil, bottom: T? = nil, right: T? = nil) -> Self where T.RawValue == CGFloat {
             .contentInset(UIEdgeInsets(top: top, left: left, bottom: bottom, right: right))
         }
         
         /// Constants that describe the preferred styles for fonts.
-        public static func textStyle(_ style: UIFont.TextStyle, traits: UIFontDescriptor.SymbolicTraits = []) -> Self {
+        static func textStyle(_ style: UIFont.TextStyle, traits: UIFontDescriptor.SymbolicTraits = []) -> Self {
             .font(UIFont.preferredFont(forTextStyle: style, with: traits))
         }
         
         /// The options of the scroll view.
-        public static func scrollViewOptions(_ scrollViewOptions: UIScrollView.Option...) -> Self {
+        static func scrollViewOptions(_ scrollViewOptions: UIScrollView.Option...) -> Self {
             .scrollViewOptions(scrollViewOptions)
         }
         
         /// The base appearance options of the text view.
-        public static func viewOptions(_ options: UIView.Option...) -> Self {
+        static func viewOptions(_ options: UIView.Option...) -> Self {
             .viewOptions(options)
         }
         
         /// Describes the text view layer's appearance.
-        public static func layerOptions(_ options: CALayer.Option...) -> Self {
+        static func layerOptions(_ options: CALayer.Option...) -> Self {
             .viewOptions(.layerOptions(options))
         }
         
         /// The priority with which a view resists being made smaller than its intrinsic width or height.
-        public static func compressionResistance(_ priority: UILayoutPriority, for axis: NSLayoutConstraint.Axis) -> Self {
+        static func compressionResistance(_ priority: UILayoutPriority, for axis: NSLayoutConstraint.Axis) -> Self {
             .viewOptions(.layoutCompression(.compressionResistance(priority, for: axis)))
         }
         
         /// The priority with which a view resists being made larger than its intrinsic width or height.
-        public static func huggingPriority(_ priority: UILayoutPriority, for axis: NSLayoutConstraint.Axis) -> Self {
+        static func huggingPriority(_ priority: UILayoutPriority, for axis: NSLayoutConstraint.Axis) -> Self {
             .viewOptions(.layoutCompression(.huggingPriority(priority, for: axis)))
         }
     }

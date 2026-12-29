@@ -7,13 +7,10 @@
 //
 
 import UIKit
-#if SWIFT_PACKAGE
-import ptools
-#endif
 
-public typealias AttributedString_Inspector = NSAttributedString
+typealias AttributedString_Inspector = NSAttributedString
 
-public extension NSAttributedString {
+extension NSAttributedString {
     /// Creates an attributed string with the specified string and attributes.
     /// - Parameters:
     ///   - string: The string for the new attributed string.
@@ -31,7 +28,7 @@ public extension NSAttributedString {
     }
 }
 
-public extension NSAttributedString {
+extension NSAttributedString {
     
     typealias Options = [Option]
     
@@ -48,7 +45,7 @@ public extension NSAttributedString {
         /// The color of the background behind the text.
         case backgroundColor(UIColor)
         
-        public enum LigatureStyle: Int, RawRepresentable {
+        enum LigatureStyle: Int, RawRepresentable {
             case none = 0
             case allLigatures = 1
         }
@@ -104,7 +101,7 @@ public extension NSAttributedString {
         /// The writing direction of the text.
         case writingDirection([NSWritingDirection])
         
-        public enum GlyphForm: Int, RawRepresentable {
+        enum GlyphForm: Int, RawRepresentable {
             case horizontal = 0
             case vertical = 1
         }
@@ -115,16 +112,16 @@ public extension NSAttributedString {
         // MARK: - Convenience
         
         /// Constants that describe the preferred styles for fonts.
-        public static func textStyle(_ style: UIFont.TextStyle, traits: UIFontDescriptor.SymbolicTraits = []) -> Self {
+        static func textStyle(_ style: UIFont.TextStyle, traits: UIFontDescriptor.SymbolicTraits = []) -> Self {
             .font(UIFont.preferredFont(forTextStyle: style, with: traits))
         }
         
     }
 }
 
-public typealias AttributesDictionary = [NSAttributedString.Key : Any]
+typealias AttributesDictionary = [NSAttributedString.Key : Any]
 
-public extension AttributesDictionary {
+extension AttributesDictionary {
     
     static func options(_ options: NSAttributedString.Option...) -> AttributesDictionary {
         self.options(options)

@@ -1,0 +1,378 @@
+{
+  "schema": "PT601-V10-V9-Closure-Evidence/1",
+  "plan": "PT601-V10-063",
+  "sourceLedger": "Data/pt601-v9-task-ledger.json",
+  "routing": "Data/pt601-v10-v9-continuation-routing.json",
+  "v9LedgerUnchanged": true,
+  "rowCount": 19,
+  "sourceClosedCount": 19,
+  "externalStatus": "PENDING_JAX",
+  "rows": [
+    {
+      "sourceTask": "PT601-V9-003",
+      "sourceHistoricalStatus": "IN_PROGRESS",
+      "successors": [
+        {
+          "id": "PT601-V10-010",
+          "sourceStatus": "CODE_DONE",
+          "staticStatus": "PASS",
+          "evidencePaths": [
+            "Package.swift",
+            "Scripts/CI/validate_pt601_spm_graph.py"
+          ]
+        }
+      ],
+      "closureStatus": "SOURCE_CLOSED_STATIC_PASS",
+      "externalStatus": "PENDING_JAX",
+      "evidenceRule": "V9 ledger is immutable; closure is evidenced by current V10 successor source/static status and cited paths."
+    },
+    {
+      "sourceTask": "PT601-V9-004",
+      "sourceHistoricalStatus": "IN_PROGRESS",
+      "successors": [
+        {
+          "id": "PT601-V10-012",
+          "sourceStatus": "CODE_DONE",
+          "staticStatus": "PASS",
+          "evidencePaths": [
+            "PooToolsSource/Inspector/Inspector.swift",
+            "PooToolsSource/Inspector/UIImage+InspectorEX.swift"
+          ]
+        },
+        {
+          "id": "PT601-V10-025",
+          "sourceStatus": "CODE_DONE",
+          "staticStatus": "PASS",
+          "evidencePaths": [
+            "PooTools/PTDemoCatalog.swift",
+            "Tests/PToolsDebugInspectorCoreTests/"
+          ]
+        }
+      ],
+      "closureStatus": "SOURCE_CLOSED_STATIC_PASS",
+      "externalStatus": "PENDING_JAX",
+      "evidenceRule": "V9 ledger is immutable; closure is evidenced by current V10 successor source/static status and cited paths."
+    },
+    {
+      "sourceTask": "PT601-V9-006",
+      "sourceHistoricalStatus": "IN_PROGRESS",
+      "successors": [
+        {
+          "id": "PT601-V10-011",
+          "sourceStatus": "CODE_DONE",
+          "staticStatus": "PASS",
+          "evidencePaths": [
+            "Data/pt601-v10-inspector-owner-audit.json"
+          ]
+        },
+        {
+          "id": "PT601-V10-024",
+          "sourceStatus": "CODE_DONE",
+          "staticStatus": "PASS",
+          "evidencePaths": [
+            "Data/pt601-v10-inspector-owner-audit.json"
+          ]
+        }
+      ],
+      "closureStatus": "SOURCE_CLOSED_STATIC_PASS",
+      "externalStatus": "PENDING_JAX",
+      "evidenceRule": "V9 ledger is immutable; closure is evidenced by current V10 successor source/static status and cited paths."
+    },
+    {
+      "sourceTask": "PT601-V9-008",
+      "sourceHistoricalStatus": "IN_PROGRESS",
+      "successors": [
+        {
+          "id": "PT601-V10-012",
+          "sourceStatus": "CODE_DONE",
+          "staticStatus": "PASS",
+          "evidencePaths": [
+            "PooToolsSource/Inspector/Inspector.swift",
+            "PooToolsSource/Inspector/UIImage+InspectorEX.swift"
+          ]
+        }
+      ],
+      "closureStatus": "SOURCE_CLOSED_STATIC_PASS",
+      "externalStatus": "PENDING_JAX",
+      "evidenceRule": "V9 ledger is immutable; closure is evidenced by current V10 successor source/static status and cited paths."
+    },
+    {
+      "sourceTask": "PT601-V9-009",
+      "sourceHistoricalStatus": "IN_PROGRESS",
+      "successors": [
+        {
+          "id": "PT601-V10-057",
+          "sourceStatus": "NO_CHANGE_VERIFIED",
+          "staticStatus": "PASS",
+          "evidencePaths": [
+            "Data/pt601-v9-behavior-crosswalk.json",
+            "Scripts/CI/validate_pt601_v9_behavior_crosswalk.py"
+          ]
+        }
+      ],
+      "closureStatus": "SOURCE_CLOSED_STATIC_PASS",
+      "externalStatus": "PENDING_JAX",
+      "evidenceRule": "V9 ledger is immutable; closure is evidenced by current V10 successor source/static status and cited paths."
+    },
+    {
+      "sourceTask": "PT601-V9-014",
+      "sourceHistoricalStatus": "IN_PROGRESS",
+      "successors": [
+        {
+          "id": "PT601-V10-021",
+          "sourceStatus": "NO_CHANGE_VERIFIED",
+          "staticStatus": "PASS",
+          "evidencePaths": [
+            "PooToolsSource/Inspector/Inspector.swift"
+          ]
+        }
+      ],
+      "closureStatus": "SOURCE_CLOSED_STATIC_PASS",
+      "externalStatus": "PENDING_JAX",
+      "evidenceRule": "V9 ledger is immutable; closure is evidenced by current V10 successor source/static status and cited paths."
+    },
+    {
+      "sourceTask": "PT601-V9-017",
+      "sourceHistoricalStatus": "IN_PROGRESS",
+      "successors": [
+        {
+          "id": "PT601-V10-020",
+          "sourceStatus": "CODE_DONE",
+          "staticStatus": "PASS",
+          "evidencePaths": [
+            "PooToolsSource/PToolsDebugInspectorRuntime/PTDebugInspectorRuntime.swift"
+          ]
+        }
+      ],
+      "closureStatus": "SOURCE_CLOSED_STATIC_PASS",
+      "externalStatus": "PENDING_JAX",
+      "evidenceRule": "V9 ledger is immutable; closure is evidenced by current V10 successor source/static status and cited paths."
+    },
+    {
+      "sourceTask": "PT601-V9-023",
+      "sourceHistoricalStatus": "IN_PROGRESS",
+      "successors": [
+        {
+          "id": "PT601-V10-022",
+          "sourceStatus": "CODE_DONE",
+          "staticStatus": "PASS",
+          "evidencePaths": [
+            "PooToolsSource/Inspector/PTDebugInspectorHighlight.swift"
+          ]
+        }
+      ],
+      "closureStatus": "SOURCE_CLOSED_STATIC_PASS",
+      "externalStatus": "PENDING_JAX",
+      "evidenceRule": "V9 ledger is immutable; closure is evidenced by current V10 successor source/static status and cited paths."
+    },
+    {
+      "sourceTask": "PT601-V9-025",
+      "sourceHistoricalStatus": "IN_PROGRESS",
+      "successors": [
+        {
+          "id": "PT601-V10-020",
+          "sourceStatus": "CODE_DONE",
+          "staticStatus": "PASS",
+          "evidencePaths": [
+            "PooToolsSource/PToolsDebugInspectorRuntime/PTDebugInspectorRuntime.swift"
+          ]
+        },
+        {
+          "id": "PT601-V10-021",
+          "sourceStatus": "NO_CHANGE_VERIFIED",
+          "staticStatus": "PASS",
+          "evidencePaths": [
+            "PooToolsSource/Inspector/Inspector.swift"
+          ]
+        }
+      ],
+      "closureStatus": "SOURCE_CLOSED_STATIC_PASS",
+      "externalStatus": "PENDING_JAX",
+      "evidenceRule": "V9 ledger is immutable; closure is evidenced by current V10 successor source/static status and cited paths."
+    },
+    {
+      "sourceTask": "PT601-V9-026",
+      "sourceHistoricalStatus": "IN_PROGRESS",
+      "successors": [
+        {
+          "id": "PT601-V10-013",
+          "sourceStatus": "NO_CHANGE_VERIFIED",
+          "staticStatus": "PASS",
+          "evidencePaths": [
+            "PooToolsSource/Inspector/BaseFormControl.swift"
+          ]
+        },
+        {
+          "id": "PT601-V10-016",
+          "sourceStatus": "CODE_DONE",
+          "staticStatus": "PASS",
+          "evidencePaths": [
+            "PooToolsSource/PToolsDebugInspectorRuntime/PTDebugInspectorRuntime.swift"
+          ]
+        }
+      ],
+      "closureStatus": "SOURCE_CLOSED_STATIC_PASS",
+      "externalStatus": "PENDING_JAX",
+      "evidenceRule": "V9 ledger is immutable; closure is evidenced by current V10 successor source/static status and cited paths."
+    },
+    {
+      "sourceTask": "PT601-V9-041",
+      "sourceHistoricalStatus": "IN_PROGRESS",
+      "successors": [
+        {
+          "id": "PT601-V10-020",
+          "sourceStatus": "CODE_DONE",
+          "staticStatus": "PASS",
+          "evidencePaths": [
+            "PooToolsSource/PToolsDebugInspectorRuntime/PTDebugInspectorRuntime.swift"
+          ]
+        }
+      ],
+      "closureStatus": "SOURCE_CLOSED_STATIC_PASS",
+      "externalStatus": "PENDING_JAX",
+      "evidenceRule": "V9 ledger is immutable; closure is evidenced by current V10 successor source/static status and cited paths."
+    },
+    {
+      "sourceTask": "PT601-V9-064",
+      "sourceHistoricalStatus": "IN_PROGRESS",
+      "successors": [
+        {
+          "id": "PT601-V10-024",
+          "sourceStatus": "CODE_DONE",
+          "staticStatus": "PASS",
+          "evidencePaths": [
+            "Data/pt601-v10-inspector-owner-audit.json"
+          ]
+        }
+      ],
+      "closureStatus": "SOURCE_CLOSED_STATIC_PASS",
+      "externalStatus": "PENDING_JAX",
+      "evidenceRule": "V9 ledger is immutable; closure is evidenced by current V10 successor source/static status and cited paths."
+    },
+    {
+      "sourceTask": "PT601-V9-065",
+      "sourceHistoricalStatus": "IN_PROGRESS",
+      "successors": [
+        {
+          "id": "PT601-V10-024",
+          "sourceStatus": "CODE_DONE",
+          "staticStatus": "PASS",
+          "evidencePaths": [
+            "Data/pt601-v10-inspector-owner-audit.json"
+          ]
+        }
+      ],
+      "closureStatus": "SOURCE_CLOSED_STATIC_PASS",
+      "externalStatus": "PENDING_JAX",
+      "evidenceRule": "V9 ledger is immutable; closure is evidenced by current V10 successor source/static status and cited paths."
+    },
+    {
+      "sourceTask": "PT601-V9-066",
+      "sourceHistoricalStatus": "IN_PROGRESS",
+      "successors": [
+        {
+          "id": "PT601-V10-023",
+          "sourceStatus": "CODE_DONE",
+          "staticStatus": "PASS",
+          "evidencePaths": [
+            "Package.swift",
+            "Tests/SPMConsumerHost/SPMConsumerHost.xcodeproj/project.pbxproj"
+          ]
+        }
+      ],
+      "closureStatus": "SOURCE_CLOSED_STATIC_PASS",
+      "externalStatus": "PENDING_JAX",
+      "evidenceRule": "V9 ledger is immutable; closure is evidenced by current V10 successor source/static status and cited paths."
+    },
+    {
+      "sourceTask": "PT601-V9-067",
+      "sourceHistoricalStatus": "IN_PROGRESS",
+      "successors": [
+        {
+          "id": "PT601-V10-023",
+          "sourceStatus": "CODE_DONE",
+          "staticStatus": "PASS",
+          "evidencePaths": [
+            "Package.swift",
+            "Tests/SPMConsumerHost/SPMConsumerHost.xcodeproj/project.pbxproj"
+          ]
+        }
+      ],
+      "closureStatus": "SOURCE_CLOSED_STATIC_PASS",
+      "externalStatus": "PENDING_JAX",
+      "evidenceRule": "V9 ledger is immutable; closure is evidenced by current V10 successor source/static status and cited paths."
+    },
+    {
+      "sourceTask": "PT601-V9-072",
+      "sourceHistoricalStatus": "IN_PROGRESS",
+      "successors": [
+        {
+          "id": "PT601-V10-025",
+          "sourceStatus": "CODE_DONE",
+          "staticStatus": "PASS",
+          "evidencePaths": [
+            "PooTools/PTDemoCatalog.swift",
+            "Tests/PToolsDebugInspectorCoreTests/"
+          ]
+        }
+      ],
+      "closureStatus": "SOURCE_CLOSED_STATIC_PASS",
+      "externalStatus": "PENDING_JAX",
+      "evidenceRule": "V9 ledger is immutable; closure is evidenced by current V10 successor source/static status and cited paths."
+    },
+    {
+      "sourceTask": "PT601-V9-083",
+      "sourceHistoricalStatus": "IN_PROGRESS",
+      "successors": [
+        {
+          "id": "PT601-V10-057",
+          "sourceStatus": "NO_CHANGE_VERIFIED",
+          "staticStatus": "PASS",
+          "evidencePaths": [
+            "Data/pt601-v9-behavior-crosswalk.json",
+            "Scripts/CI/validate_pt601_v9_behavior_crosswalk.py"
+          ]
+        }
+      ],
+      "closureStatus": "SOURCE_CLOSED_STATIC_PASS",
+      "externalStatus": "PENDING_JAX",
+      "evidenceRule": "V9 ledger is immutable; closure is evidenced by current V10 successor source/static status and cited paths."
+    },
+    {
+      "sourceTask": "PT601-V9-085",
+      "sourceHistoricalStatus": "IN_PROGRESS",
+      "successors": [
+        {
+          "id": "PT601-V10-062",
+          "sourceStatus": "CODE_DONE",
+          "staticStatus": "PASS",
+          "evidencePaths": [
+            "Tests/SPMConsumerHost/",
+            "Scripts/CI/validate_pt601_spm_graph.py"
+          ]
+        }
+      ],
+      "closureStatus": "SOURCE_CLOSED_STATIC_PASS",
+      "externalStatus": "PENDING_JAX",
+      "evidenceRule": "V9 ledger is immutable; closure is evidenced by current V10 successor source/static status and cited paths."
+    },
+    {
+      "sourceTask": "PT601-V9-086",
+      "sourceHistoricalStatus": "IN_PROGRESS",
+      "successors": [
+        {
+          "id": "PT601-V10-064",
+          "sourceStatus": "CODE_DONE",
+          "staticStatus": "PASS",
+          "evidencePaths": [
+            "docs/PT601/PT601_V10_IMPLEMENTATION_STATUS.md"
+          ]
+        }
+      ],
+      "closureStatus": "SOURCE_CLOSED_STATIC_PASS",
+      "externalStatus": "PENDING_JAX",
+      "evidenceRule": "V9 ledger is immutable; closure is evidenced by current V10 successor source/static status and cited paths."
+    }
+  ],
+  "evidenceDigest": "ebc1991aeeaff2b8edb1d5df56912a1880acd8d01283c557e701594650b51d9b"
+}

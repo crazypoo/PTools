@@ -12,7 +12,17 @@ public enum PTFontCatalog {
     public static let allFonts: [PTFont] = PTFontCatalogGenerated.allFonts
 
     private static let postScriptIndex: [String: PTFont] = {
-        Dictionary(uniqueKeysWithValues: allFonts.map { ($0.postScriptName, $0) })
+        var result: [String: PTFont] = [:]
+        result.reserveCapacity(allFonts.count)
+        for font in allFonts {
+            // Generated metadata is a release asset, not a user preference list.
+            // Reject a duplicate identity loudly instead of silently selecting the
+            // first/last font and producing a non-deterministic catalog.
+            precondition(result[font.postScriptName] == nil,
+                         "Duplicate PTFont postScriptName: \(font.postScriptName)")
+            result[font.postScriptName] = font
+        }
+        return result
     }()
 
     private static let familyIndex: [String: [PTFont]] = {

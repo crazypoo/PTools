@@ -8,15 +8,6 @@
 
 import UIKit
 
-extension UIActivityIndicatorView.Style: @retroactive CaseIterable {
-    public typealias AllCases = [UIActivityIndicatorView.Style]
-
-    public static let allCases: [UIActivityIndicatorView.Style] = [
-        .large,
-        .medium
-    ]
-}
-
 extension UIActivityIndicatorView.Style: CustomStringConvertible {
     public var description: String {
         switch self {

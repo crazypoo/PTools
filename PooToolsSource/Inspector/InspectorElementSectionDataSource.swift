@@ -5,9 +5,6 @@
 //
 
 import UIKit
-#if SWIFT_PACKAGE
-import ptools
-#endif
 
 /// An object that provides the information necessary to represent an Element Inspector section.
 public protocol InspectorElementSectionDataSource: AnyObject {

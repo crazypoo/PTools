@@ -6,9 +6,6 @@
 
 import GameController
 import UIKit
-#if SWIFT_PACKAGE
-import ptools
-#endif
 
 protocol InspectorViewControllerDelegate: AnyObject {
     func inspectorViewController(_ viewController: InspectorViewController, didSelect command: InspectorCommand?)
@@ -84,14 +81,14 @@ final class InspectorViewController: UIViewController, InternalViewProtocol, Key
             switch key?.keyCode {
             case .keyboardUpArrow:
                 defer {
-                    PTGCDManager.shared.runOnMain {
+                    Task { @MainActor in
                         self.setFirstResponderAndSelectPreviousRow()
                     }
                 }
                 return false
             case .keyboardTab, .keyboardDownArrow:
                 defer {
-                    PTGCDManager.shared.runOnMain {
+                    Task { @MainActor in
                         self.setFirstResponderAndSelectFirstRow()
                     }
                 }
@@ -202,7 +199,7 @@ final class InspectorViewController: UIViewController, InternalViewProtocol, Key
         else {
             return
         }
-        PTGCDManager.shared.runOnMain {
+        Task { @MainActor in
             self.viewCode.tableViewContentSize = contentSize
         }
     }

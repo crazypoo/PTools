@@ -8,7 +8,7 @@
 
 import UIKit
 
-public extension UITextField {
+extension UITextField {
     convenience init(_ options: Option...) {
         self.init(options)
     }
@@ -19,7 +19,7 @@ public extension UITextField {
     }
 }
 
-public extension UITextField {
+extension UITextField {
     
     func apply(textFieldOptions: Options) {
         textFieldOptions.forEach { option in
@@ -189,51 +189,40 @@ public extension UITextField {
         // MARK: - Convenience
         
         /// Constants that describe the preferred styles for fonts.
-        public static func textStyle(_ style: UIFont.TextStyle, traits: UIFontDescriptor.SymbolicTraits = []) -> Self {
+        static func textStyle(_ style: UIFont.TextStyle, traits: UIFontDescriptor.SymbolicTraits = []) -> Self {
             .font(UIFont.preferredFont(forTextStyle: style, with: traits))
         }
         
         /// The base appearance options of the text view.
-        public static func viewOptions(_ options: UIView.Option...) -> Self {
+        static func viewOptions(_ options: UIView.Option...) -> Self {
             .viewOptions(options)
         }
         
         /// The text view’s background color.
-        public static func backgroundColor(_ color: UIColor?) -> Self {
+        static func backgroundColor(_ color: UIColor?) -> Self {
             .viewOptions(.backgroundColor(color))
         }
         
         /// The text view’s tint color.
-        public static func tintColor(_ color: UIColor) -> Self {
+        static func tintColor(_ color: UIColor) -> Self {
             .viewOptions(.tintColor(color))
         }
         
         /// Describes the text view layer's appearance.
-        public static func layerOptions(_ options: CALayer.Option...) -> Self {
+        static func layerOptions(_ options: CALayer.Option...) -> Self {
             .viewOptions(.layerOptions(options))
         }
         
         /// The priority with which a view resists being made smaller than its intrinsic width or height.
-        public static func compressionResistance(_ priority: UILayoutPriority, for axis: NSLayoutConstraint.Axis) -> Self {
+        static func compressionResistance(_ priority: UILayoutPriority, for axis: NSLayoutConstraint.Axis) -> Self {
             .viewOptions(.layoutCompression(.compressionResistance(priority, for: axis)))
         }
         
         /// The priority with which a view resists being made larger than its intrinsic width or height.
-        public static func huggingPriority(_ priority: UILayoutPriority, for axis: NSLayoutConstraint.Axis) -> Self {
+        static func huggingPriority(_ priority: UILayoutPriority, for axis: NSLayoutConstraint.Axis) -> Self {
             .viewOptions(.layoutCompression(.huggingPriority(priority, for: axis)))
         }
     }
-}
-
-extension UITextField.BorderStyle: @retroactive CaseIterable {
-    public typealias AllCases = [UITextField.BorderStyle]
-
-    public static let allCases: [UITextField.BorderStyle] = [
-        .none,
-        .line,
-        .bezel,
-        .roundedRect
-    ]
 }
 
 extension UITextField.BorderStyle: @MainActor CustomImageConvertible {
@@ -255,17 +244,6 @@ extension UITextField.BorderStyle: @MainActor CustomImageConvertible {
             return nil
         }
     }
-}
-
-extension UITextField.ViewMode: @retroactive CaseIterable {
-    public typealias AllCases = [UITextField.ViewMode]
-
-    public static let allCases: [UITextField.ViewMode] = [
-        .never,
-        .whileEditing,
-        .unlessEditing,
-        .always
-    ]
 }
 
 extension UITextField.ViewMode: CustomStringConvertible {

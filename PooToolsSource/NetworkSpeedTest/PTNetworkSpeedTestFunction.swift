@@ -88,7 +88,7 @@ public actor PTNetworkSpeedTester {
 
     public func start(configuration: PTNetworkSpeedTestConfiguration) -> AsyncThrowingStream<PTNetworkSpeedSnapshot, Error> {
         runningTask?.cancel()
-        return AsyncThrowingStream { continuation in
+        return AsyncThrowingStream(bufferingPolicy: .bufferingNewest(1)) { continuation in
             let task = Task { [weak self] in
                 do {
                     try await self?.run(configuration: configuration, continuation: continuation)

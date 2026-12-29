@@ -93,6 +93,8 @@ CANONICAL_ROOTS = (
     "report/pt601-v7",
     "Data/pt601-v8-",
     "report/pt601-v8",
+    "Data/pt601-v9-",
+    "Data/pt601-v10-",
 )
 
 

@@ -478,6 +478,10 @@ public enum PTDatabaseChange: Sendable, Equatable {
     case executed(sql: String)
     case migrated(toVersion: Int)
     case restored
+    /// The subscriber must close/reopen its observation and query the current
+    /// database state. This is emitted before an observation is terminated when
+    /// its bounded event queue can no longer preserve transaction order.
+    case resyncRequired
 }
 
 public enum PTDatabaseError: Error, Sendable, Equatable {

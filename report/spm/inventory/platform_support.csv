@@ -40,7 +40,6 @@ PToolsDebugConsoleCore,PToolsDebugConsoleCore,"{""library"": [""automatic""]}",i
 PToolsDebugConsoleUI,PToolsDebugConsoleUI,"{""library"": [""automatic""]}",ios;macos;tvos;watchos;visionos,yes
 PToolsDebugCore,PToolsDebugCore,"{""library"": [""automatic""]}",ios;macos;tvos;watchos;visionos,yes
 PToolsDebugInspectorCore,PToolsDebugInspectorCore,"{""library"": [""automatic""]}",ios;macos;tvos;watchos;visionos,yes
-PToolsDebugInspectorLegacyUI,PToolsDebugInspectorLegacyUI,"{""library"": [""automatic""]}",ios;macos;tvos;watchos;visionos,yes
 PToolsDebugInspectorUI,PToolsDebugInspectorUI,"{""library"": [""automatic""]}",ios;macos;tvos;watchos;visionos,yes
 PToolsDebugInventoryCore,PToolsDebugInventoryCore,"{""library"": [""automatic""]}",ios;macos;tvos;watchos;visionos,yes
 PToolsDebugMetricsCore,PToolsDebugMetricsCore,"{""library"": [""automatic""]}",ios;macos;tvos;watchos;visionos,yes
@@ -56,6 +55,7 @@ PToolsFontCatalogCore,PToolsFontCatalogCore,"{""library"": [""automatic""]}",ios
 PToolsForm,PToolsForm,"{""library"": [""automatic""]}",ios;macos;tvos;watchos;visionos,yes
 PToolsHTTPFilePortal,PToolsHTTPFilePortal,"{""library"": [""automatic""]}",ios;macos;tvos;watchos;visionos,yes
 PToolsHTTPServer,PToolsHTTPServer,"{""library"": [""automatic""]}",ios;macos;tvos;watchos;visionos,yes
+PToolsInspectorFontRuntime,PToolsInspectorFontRuntime,"{""library"": [""automatic""]}",ios;macos;tvos;watchos;visionos,yes
 PToolsLogging,PToolsLogging,"{""library"": [""automatic""]}",ios;macos;tvos;watchos;visionos,yes
 PToolsMap,PToolsMap,"{""library"": [""automatic""]}",ios;macos;tvos;watchos;visionos,yes
 PToolsMapCore,PToolsMapCore,"{""library"": [""automatic""]}",ios;macos;tvos;watchos;visionos,yes

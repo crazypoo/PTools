@@ -7,7 +7,7 @@
 import UIKit
 import SnapKit
 #if SWIFT_PACKAGE
-import ptools
+import PToolsUIFoundation
 #endif
 
 extension InspectorHighlightView: DraggableViewProtocol {
@@ -261,7 +261,7 @@ final class InspectorHighlightView: LayerView {
 //        }
 
         perform(pendingTransition) { _ in
-            PTGCDManager.shared.runOnMain {
+            Task { @MainActor in
                 self.pendingTransition = .none
             }
         }

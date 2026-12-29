@@ -21,7 +21,7 @@ public extension UIColor {
     /// Español: Devuelve un color más oscuro mediante una resta RGB limitada.
     /// 中文：通过有界 RGB 减法返回更深的颜色。
     func darken(by amount: CGFloat = 0.2) -> UIColor {
-        let clampedAmount = min(max(amount, 0), 1)
+        let clampedAmount = amount.isFinite ? min(max(amount, 0), 1) : 0
         var red: CGFloat = 0
         var green: CGFloat = 0
         var blue: CGFloat = 0
@@ -156,11 +156,12 @@ public extension UIColor {
         }
         
         // 亮度计算
+        let safeThreshold = threshold.isFinite ? min(max(threshold, 0), 1) : 0.8
         let luminance = 0.299 * r + 0.587 * g + 0.114 * b
         
-        if luminance >= threshold {
+        if luminance >= safeThreshold {
             return .light
-        } else if luminance <= (1 - threshold) {
+        } else if luminance <= (1 - safeThreshold) {
             return .dark
         } else {
             return .normal

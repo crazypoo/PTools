@@ -5,9 +5,6 @@
 //
 
 import UIKit
-#if SWIFT_PACKAGE
-import ptools
-#endif
 
 extension DefaultElementAttributesLibrary {
     final class ActivityIndicatorViewAttributesSectionDataSource: InspectorElementSectionDataSource {
@@ -37,9 +34,9 @@ extension DefaultElementAttributesLibrary {
             return Property.allCases.compactMap { property in
                 switch property {
                 case .style:
-                    return .optionsList(title: property.rawValue, options: UIActivityIndicatorView.Style.allCases.map(\.description), selectedIndex: { UIActivityIndicatorView.Style.allCases.firstIndex(of: activityIndicatorView.style) }) {
+                    return .optionsList(title: property.rawValue, options: InspectorUIKitOptionCatalog.activityIndicatorStyles.map(\.description), selectedIndex: { InspectorUIKitOptionCatalog.activityIndicatorStyles.firstIndex(of: activityIndicatorView.style) }) {
                         guard let newIndex = $0 else { return }
-                        let style = UIActivityIndicatorView.Style.allCases[newIndex]
+                        let style = InspectorUIKitOptionCatalog.activityIndicatorStyles[newIndex]
                         activityIndicatorView.style = style
                     }
                 case .color:

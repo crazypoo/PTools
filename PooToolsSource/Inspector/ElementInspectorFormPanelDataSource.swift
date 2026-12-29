@@ -5,9 +5,6 @@
 //
 
 import Foundation
-#if SWIFT_PACKAGE
-import ptools
-#endif
 
 protocol ElementInspectorFormPanelDataSource {
     var numberOfSections: Int { get }

@@ -41,7 +41,7 @@ LEGACY_UNPACKAGED = {
     ROOT / "PooToolsSource/Speech/PTSpeech.swift",
 }
 KNOWN_SHARED_SOURCES = {
-    ROOT / "PooToolsSource/Debug/PTDebugInventory.swift",
+    ROOT / "PooToolsSource/PToolsDebugRuntime/PTDebugInventory.swift",
     ROOT / "PooToolsSource/DebugNetwork/PTNetworkCaptureModels.swift",
     ROOT / "PooToolsSource/DebugNetwork/PTNetworkCaptureStore.swift",
     ROOT / "PooToolsSource/DebugNetwork/PTNetworkRedactor.swift",

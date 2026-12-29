@@ -6,7 +6,6 @@
 
 import UIKit
 #if SWIFT_PACKAGE
-import ptools
 import PToolsDebugInspectorCore
 #endif
 

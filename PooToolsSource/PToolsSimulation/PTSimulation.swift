@@ -41,7 +41,7 @@ public actor PTSimulationRuntime {
         stop()
         activeScenario = scenario
         let id = UUID()
-        let pair = AsyncStream<PTSimulationEvent>.makeStream()
+        let pair = AsyncStream<PTSimulationEvent>.makeStream(bufferingPolicy: .bufferingOldest(256))
         replayID = id
         replayContinuation = pair.continuation
         pair.continuation.onTermination = { @Sendable [weak self] _ in
@@ -129,7 +129,7 @@ public actor PTMockConnectivityProvider: PTSimulationConnectivityProviding, PTCo
 
     public func snapshots() async -> AsyncStream<PTConnectivitySnapshot> {
         let id = UUID()
-        let pair = AsyncStream<PTConnectivitySnapshot>.makeStream()
+        let pair = AsyncStream<PTConnectivitySnapshot>.makeStream(bufferingPolicy: .bufferingNewest(1))
         pair.continuation.yield(snapshot)
         streamContinuations[id] = pair.continuation
         pair.continuation.onTermination = { @Sendable [weak self] _ in

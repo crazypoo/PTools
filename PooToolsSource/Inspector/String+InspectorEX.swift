@@ -8,16 +8,23 @@
 
 import UIKit
 
+extension Optional where Wrapped: Collection {
+    /// Returns `true` when the optional collection is absent or empty.
+    var isNilOrEmpty: Bool {
+        self?.isEmpty ?? true
+    }
+}
+
 extension String {
     static let newLine = "\n"
     static let singleSpace = " "
 
     public static let systemFontFamilyName = "System Font"
 
-//    var trimmed: String? {
-//        let trimmedString = trimmingCharacters(in: .whitespacesAndNewlines)
-//        return trimmedString.isEmpty ? .none : trimmedString
-//    }
+    /// Trims whitespace and newline characters from both ends of the string.
+    var trimmed: String {
+        trimmingCharacters(in: .whitespacesAndNewlines)
+    }
 
     func string(prepending: String? = .none, appending: String? = .none, separator: String? = .singleSpace) -> String {
         [prepending,

@@ -8,17 +8,6 @@
 
 import UIKit
 
-extension UILayoutPriority: @retroactive CaseIterable {
-    public typealias AllCases = [UILayoutPriority]
-
-    public static let allCases: [UILayoutPriority] = [
-        .fittingSizeLevel,
-        .defaultLow,
-        .defaultHigh,
-        .required
-    ]
-}
-
 extension UILayoutPriority: CustomStringConvertible {
     public var name: String {
         switch self {

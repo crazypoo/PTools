@@ -5,9 +5,6 @@
 //
 
 import UIKit
-#if SWIFT_PACKAGE
-import ptools
-#endif
 
 protocol ToggleControlDelegate: AnyObject {
     func toggleControl(_ toggleControl: ToggleControl, didChangeValueTo isOn: Bool)

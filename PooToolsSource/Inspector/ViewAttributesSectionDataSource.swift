@@ -6,7 +6,7 @@
 
 import UIKit
 #if SWIFT_PACKAGE
-import ptools
+import PToolsDebugInspectorRuntime
 #endif
 
 extension DefaultElementAttributesLibrary {
@@ -56,23 +56,23 @@ extension DefaultElementAttributesLibrary {
                 case .contentMode:
                     return .optionsList(
                         title: property.rawValue,
-                        options: UIView.ContentMode.allCases.map(\.description),
-                        selectedIndex: { UIView.ContentMode.allCases.firstIndex(of: view.contentMode) }
+                        options: InspectorUIKitOptionCatalog.contentModes.map(\.description),
+                        selectedIndex: { InspectorUIKitOptionCatalog.contentModes.firstIndex(of: view.contentMode) }
                     ) {
                         guard let newIndex = $0 else { return }
 
-                        let contentMode = UIView.ContentMode.allCases[newIndex]
+                        let contentMode = InspectorUIKitOptionCatalog.contentModes[newIndex]
                         view.contentMode = contentMode
                     }
                 case .semanticContentAttribute:
                     return .optionsList(
                         title: property.rawValue,
-                        options: UISemanticContentAttribute.allCases.map(\.description),
-                        selectedIndex: { UISemanticContentAttribute.allCases.firstIndex(of: view.semanticContentAttribute) }
+                        options: InspectorUIKitOptionCatalog.semanticContentAttributes.map(\.description),
+                        selectedIndex: { InspectorUIKitOptionCatalog.semanticContentAttributes.firstIndex(of: view.semanticContentAttribute) }
                     ) {
                         guard let newIndex = $0 else { return }
 
-                        let semanticContentAttribute = UISemanticContentAttribute.allCases[newIndex]
+                        let semanticContentAttribute = InspectorUIKitOptionCatalog.semanticContentAttributes[newIndex]
                         view.semanticContentAttribute = semanticContentAttribute
                     }
                 case .tag:
@@ -141,7 +141,15 @@ extension DefaultElementAttributesLibrary {
                         range: { 0...1 },
                         stepValue: { 0.05 }
                     ) { alpha in
+                        #if SWIFT_PACKAGE
+                        if !PTDebugInspectorRuntime.shared.applyLocalMutation(to: view,
+                                                                              property: .alpha,
+                                                                              value: String(describing: alpha)) {
+                            view.alpha = alpha
+                        }
+                        #else
                         view.alpha = alpha
+                        #endif
                     }
                 case .backgroundColor:
                     return .colorPicker(
@@ -172,7 +180,15 @@ extension DefaultElementAttributesLibrary {
                         title: property.rawValue,
                         isOn: { view.isHidden }
                     ) { isHidden in
+                        #if SWIFT_PACKAGE
+                        if !PTDebugInspectorRuntime.shared.applyLocalMutation(to: view,
+                                                                              property: .isHidden,
+                                                                              value: String(isHidden)) {
+                            view.isHidden = isHidden
+                        }
+                        #else
                         view.isHidden = isHidden
+                        #endif
                     }
                 case .clearsContextBeforeDrawing:
                     return .switch(

@@ -89,7 +89,7 @@ public final class PTNetWorkStatus: @unchecked Sendable {
     }
     
     public var statusStream: AsyncStream<NetworkStatus> {
-        AsyncStream { continuation in
+        AsyncStream(bufferingPolicy: .bufferingNewest(1)) { continuation in
             let task = Task { [weak self] in
                 let stream = await PTConnectivityMonitor.shared.snapshots()
                 for await snapshot in stream {

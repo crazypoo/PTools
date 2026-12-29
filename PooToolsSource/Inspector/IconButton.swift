@@ -5,10 +5,6 @@
 //
 
 import UIKit
-#if SWIFT_PACKAGE
-import ptools
-#endif
-
 final class IconButton: BaseControl {
     typealias Action = PTInspectorActionTask
 

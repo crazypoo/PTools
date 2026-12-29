@@ -5,9 +5,6 @@
 //
 
 import UIKit
-#if SWIFT_PACKAGE
-import ptools
-#endif
 
 extension DefaultElementAttributesLibrary {
     final class TableViewAttributesSectionDataSource: InspectorElementSectionDataSource {
@@ -41,19 +38,19 @@ extension DefaultElementAttributesLibrary {
                 case .style:
                     return .optionsList(
                         title: property.rawValue,
-                        options: UITableView.Style.allCases.map(\.description),
-                        selectedIndex: { UITableView.Style.allCases.firstIndex(of: tableView.style) },
+                        options: InspectorUIKitOptionCatalog.tableStyles.map(\.description),
+                        selectedIndex: { InspectorUIKitOptionCatalog.tableStyles.firstIndex(of: tableView.style) },
                         handler: nil
                     )
                 case .separatorStyle:
                     return .optionsList(
                         title: property.rawValue,
-                        options: UITableViewCell.SeparatorStyle.allCases.map(\.description),
-                        selectedIndex: { UITableViewCell.SeparatorStyle.allCases.firstIndex(of: tableView.separatorStyle) },
+                        options: InspectorUIKitOptionCatalog.tableSeparatorStyles.map(\.description),
+                        selectedIndex: { InspectorUIKitOptionCatalog.tableSeparatorStyles.firstIndex(of: tableView.separatorStyle) },
                         handler: {
                             guard let newIndex = $0 else { return }
 
-                            let style = UITableViewCell.SeparatorStyle.allCases[newIndex]
+                            let style = InspectorUIKitOptionCatalog.tableSeparatorStyles[newIndex]
                             tableView.separatorStyle = style
                         }
                     )
@@ -143,14 +140,6 @@ extension DefaultElementAttributesLibrary {
     }
 }
 
-extension UITableViewCell.SeparatorStyle: @retroactive CaseIterable {
-    public typealias AllCases = [UITableViewCell.SeparatorStyle]
-
-    public static var allCases: [UITableViewCell.SeparatorStyle] {
-        [.none, .singleLine]
-    }
-}
-
 extension UITableViewCell.SeparatorStyle: CustomStringConvertible {
     var description: String {
         switch self {
@@ -164,12 +153,6 @@ extension UITableViewCell.SeparatorStyle: CustomStringConvertible {
             return "Unknown"
         }
     }
-}
-
-extension UITableView.Style: @retroactive CaseIterable {
-    public typealias AllCases = [UITableView.Style]
-
-    public static let allCases: [UITableView.Style] = [.plain, .grouped, .insetGrouped]
 }
 
 extension UITableView.Style: CustomStringConvertible {

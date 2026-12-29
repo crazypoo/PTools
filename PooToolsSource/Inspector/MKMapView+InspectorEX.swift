@@ -7,22 +7,6 @@
 //
 
 import MapKit
-#if SWIFT_PACKAGE
-import ptools
-#endif
-
-extension MKMapType: @retroactive CaseIterable {
-    public typealias AllCases = [MKMapType]
-
-    public static let allCases: [MKMapType] = [
-        .standard,
-        .satellite,
-        .hybrid,
-        .satelliteFlyover,
-        .hybridFlyover,
-        .mutedStandard
-    ]
-}
 
 extension MKMapType: CustomStringConvertible {
     public var description: String {

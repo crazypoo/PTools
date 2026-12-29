@@ -5,10 +5,6 @@
 //
 
 import UIKit
-#if SWIFT_PACKAGE
-import ptools
-#endif
-
 enum HierarchyInspectorCellViewModel {
     case action(HierarchyInspectorActionTableViewCellViewModelProtocol)
     case element(HierarchyInspectorReferenceSummaryCellViewModelProtocol)

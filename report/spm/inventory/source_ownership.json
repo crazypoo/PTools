@@ -397,6 +397,12 @@
     "PooToolsSource/Base/PTTabBarMediaContent.swift": [
       "ptools"
     ],
+    "PooToolsSource/Base/PTTabBarPresentation.swift": [
+      "ptools"
+    ],
+    "PooToolsSource/Base/PTTabBarPresentationRenderer.swift": [
+      "ptools"
+    ],
     "PooToolsSource/Base/PTTabBarSelectionCoordinator.swift": [
       "ptools"
     ],
@@ -659,6 +665,9 @@
       "ptools"
     ],
     "PooToolsSource/Category/PTControlMenuCoordinator.swift": [
+      "ptools"
+    ],
+    "PooToolsSource/Category/PTGIFMetadata.swift": [
       "ptools"
     ],
     "PooToolsSource/Category/PTJson+PTEX.swift": [
@@ -1039,11 +1048,8 @@
     "PooToolsSource/Debug/PTDebugHookRegistry.swift": [
       "PooToolsDEBUG"
     ],
-    "PooToolsSource/Debug/PTDebugInspectorLegacyExports.swift": [
+    "PooToolsSource/Debug/PTDebugRuntimeExports.swift": [
       "PooToolsDEBUG"
-    ],
-    "PooToolsSource/Debug/PTDebugInventory.swift": [
-      "PToolsDebugStorageCore"
     ],
     "PooToolsSource/Debug/PTDebugShareManager.swift": [
       "PooToolsDEBUG"
@@ -1055,9 +1061,6 @@
       "PooToolsDEBUG"
     ],
     "PooToolsSource/Debug/PTDevFunction.swift": [
-      "PooToolsDEBUG"
-    ],
-    "PooToolsSource/Debug/PTInstruments.swift": [
       "PooToolsDEBUG"
     ],
     "PooToolsSource/Debug/PTInstrumentsUI.swift": [
@@ -1267,6 +1270,9 @@
     "PooToolsSource/DebugRuler/PTViewRulerPlugin.swift": [
       "PooToolsDEBUG"
     ],
+    "PooToolsSource/DebugStudioBridge/PTDebugInspectorWireMapper.swift": [
+      "PToolsDebugStudioBridge"
+    ],
     "PooToolsSource/DebugStudioBridge/PTStudioBonjourDiscovery.swift": [
       "PToolsDebugStudioBridge"
     ],
@@ -1358,10 +1364,10 @@
       "PToolsFontCatalogCore"
     ],
     "PooToolsSource/Font/PTFontDescriptor.swift": [
-      "ptools"
+      "PToolsInspectorFontRuntime"
     ],
     "PooToolsSource/Font/PTFontRuntime.swift": [
-      "ptools"
+      "PToolsInspectorFontRuntime"
     ],
     "PooToolsSource/Foundation/PTCopying.swift": [
       "ptools"
@@ -1499,919 +1505,922 @@
       "PooToolsInput"
     ],
     "PooToolsSource/Inspector/AccessoryControl.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/Actionable.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/ActivityIndicatorViewAttributesSectionDataSource.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/AdaptiveModalPresenter.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/AdaptivePresentationControllerDelegate.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/Animation.swift": [
-      "PToolsDebugInspectorLegacyUI"
-    ],
-    "PooToolsSource/Inspector/AnyHashable+InspectorEX.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/ApplicationAttributesSectionDataSource.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/ApplicationShortcutItemSectionDataSource.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/Array+InspectorEX.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/AsyncOperationProtocol.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/BaseCardView.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/BaseControl.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/BaseFormControl.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/BaseView.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/BinaryFloatingPoint+InspectorEX.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/BundleInfo.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/ButtonAttributesSectionDataSource.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/ButtonSizeSectionDataSource.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/CACornerMask+InspectorEX.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/CALayer+InspectorEX.swift": [
-      "PToolsDebugInspectorLegacyUI"
-    ],
-    "PooToolsSource/Inspector/CGRect+InspectorEX.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/CGSize+InspectorEX.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/CellViewModel.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/CharacterSet+InspectorEX.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/ColorPickerPresenter.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/ColorPreviewControl.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/Command.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/CommandGroupsViewModel.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/CommandsGroup.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/ContentLayoutPrioritySizeSectionDataSource.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/ContextMenuPresenter.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/ControlAttributesSectionDataSource.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/Coordinator.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/CoordinatorProtocol.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/Create.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/CustomImageConvertible.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/CustomStringConvertible.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/DataReloadingProtocol.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/DatePickerAttributesSectionDataSource.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/DefaultElementAttributesLibrary.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/DefaultElementIdentityLibrary.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/DefaultElementSizeLibrary.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/DefaultFormPanelDataSource.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/DeviceShakeModifier.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/DirectionalEdgeInsetsControl.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/Dismissable.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/DismissableNavigationController.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/DismissablePresentationProtocol.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/DismissableViewController.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/DocumentPickerPresenter.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/DraggableViewProtocol.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/EdgeInsetsControl.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/ElementCatalogIconProviderDefault.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/ElementChildrenPanelAction.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/ElementChildrenPanelTableViewCodeCell.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/ElementChildrenPanelViewCode.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/ElementChildrenPanelViewController+UITableViewDataSource.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/ElementChildrenPanelViewController+UITableViewDelegate.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/ElementChildrenPanelViewController.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/ElementChildrenPanelViewModel.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/ElementInspectorAppearance.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/ElementInspectorAppearanceProviding.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/ElementInspectorConfiguration.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/ElementInspectorCoordinator+ElementInspectorFormPanelDelegate.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/ElementInspectorCoordinator+ElementInspectorNavigationControllerDismissDelegate.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/ElementInspectorCoordinator+ElementInspectorViewControllerDelegate.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/ElementInspectorCoordinator+OperationQueueManagerProtocol.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/ElementInspectorCoordinator.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/ElementInspectorFormPanelDataSource.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/ElementInspectorFormPanelViewController+InspectorElementSectionViewControllerDelegate.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/ElementInspectorFormPanelViewController.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/ElementInspectorNavigationController.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/ElementInspectorPanel.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/ElementInspectorPanelListState.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/ElementInspectorPanelSelectionMode.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/ElementInspectorPanelViewController.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/ElementInspectorPanelViewControllerProtocol.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/ElementInspectorSlidingPanelAnimator.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/ElementInspectorViewCode+Content.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/ElementInspectorViewCode.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/ElementInspectorViewController.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/ElementInspectorViewModel.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/ElementNameView.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/ElementPanelType.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/ExpirableProtocol.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/ExpirableStore.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/FontReference.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/HashableValue.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/HierarchyIdentitySectionDataSource.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/HierarchyInspectorActionTableViewCell.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/HierarchyInspectorReferenceSummaryTableViewCell.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/HierarchyInspectorSearchView.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/HierarchyInspectorTableViewCell.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/HierarchyInspectorTableViewHeaderView.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/HierarchyInspectorViewCode.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/HierarchyInspectorViewModel.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/HighlightViewSectionDataSource.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/Icon.Glyph.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/Icon.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/IconButton.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/IconKit.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/ImagePreviewControl.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/ImageViewAttributesSectionDataSource.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/IndexPath+InspectorEX.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/Inspector.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/InspectorAppearance.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/InspectorAppearanceProviding.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/InspectorColorStyle.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/InspectorCommand.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/InspectorConfiguration+KeyCommandSettings.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/InspectorConfiguration.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
+    ],
+    "PooToolsSource/Inspector/InspectorControlMenu.swift": [
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/InspectorCustomizationProviding.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/InspectorElementItemSeparatorStyle.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/InspectorElementKeyCommandSectionView.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/InspectorElementLayoutConstraintSectionView.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/InspectorElementLibraryProtocol.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/InspectorElementProperty+InspectorEX.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/InspectorElementProperty.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/InspectorElementSection.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/InspectorElementSectionDataSource.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/InspectorElementSectionFormView.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/InspectorElementSectionState.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/InspectorElementSectionView.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/InspectorElementSectionViewController.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/InspectorHighlightView.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/InspectorModifier.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/InspectorProvider.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/InspectorUI.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
+    ],
+    "PooToolsSource/Inspector/InspectorUIKitOptionCatalog.swift": [
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/InspectorViewController+UITableViewDataSource.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/InspectorViewController+UITableViewDelegate.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/InspectorViewController+UITableViewKeyCommandsDelegate.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/InspectorViewController.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/InspectorViewCoordinator.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/InternalViewProtocol.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/KeyCommandPresentable.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/KeyCommandsSectionDataSource.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/KeyboardAnimatable.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/KeyboardAnimation.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/KeyboardNotificationName.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/LabelAttributesSectionDataSource.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/LabelSizeSectionDataSource.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/LayerAttributesSectionDataSource.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/LayerCommandProtocol.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/LayerView.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/LayerViewComponent.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/LayerViewProtocol.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/LayoutConstraintElement.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/LayoutConstraintSizeSectionDataSource.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/LengthMeasurementView+ArrowView.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/LengthMeasurementView.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/LiveViewHierarchyElementThumbnailView.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/LoaderView.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/MKMapView+InspectorEX.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/MainThreadAsyncOperation.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/MainThreadOperation.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/Manager+ElementInspectorCoordinatorDelegate.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/Manager+InspectorViewCoordinatorDelegate.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/Manager+KeyCommandPresentable.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/Manager+ViewHierarchyActionableProtocol.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/Manager+ViewHierarchyLayerManagerProtocol.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/Manager.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/MapViewAttributesSectionDataSource.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/MenuContentProtocol.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/NSAttributeString+InspectorEX.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/NSDirectionalEdgeInsets+InspectorEX.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/NSLayoutConstraint+InspectorEX.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/NSObject+InspectorEX.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/NSRegularExpression+InspectorEX.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/NSTextAlignment+InspectorEX.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/NavigationBarAppearanceAttributesSectionDataSource.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/NavigationBarAttributesSectionDataSource.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/NavigationControllerAttributesSectionDataSource.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/NavigationItemAttributesSectionDataSource.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/NonInspectableView.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/NoteControl.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/Notification+InspectorEX.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/Notification.Name+InspectorEX.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/NumberFormatter+InspectorEX.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/OffsetControl.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/OperationQueueManagerProtocol.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/OptionListControl.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
-    "PooToolsSource/Inspector/Optional+InspectorEX.swift": [
-      "PToolsDebugInspectorLegacyUI"
+    "PooToolsSource/Inspector/PTDebugInspectorHighlight.swift": [
+      "PToolsDebugInspectorUI"
+    ],
+    "PooToolsSource/Inspector/PTInspectorLogger.swift": [
+      "PToolsDebugInspectorUI"
+    ],
+    "PooToolsSource/Inspector/PTInspectorTaskTypes.swift": [
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/PointControl.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/PreviewIdentitySectionDataSource.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/RectControl.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/RootViewControllerProtocol.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/RuntimeAttributesIdentitySectionDataSource.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/ScrollViewAttributesSectionDataSource.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/ScrollViewSizeSectionDataSource.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/ScrollingStackView.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/SectionHeader.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/SegmentedControl.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/SegmentedControlAttributesSectionDataSource.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/SegmentedControlSizeSectionDataSource.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/SeparatorView.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/SizeControl.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/SizeInspectorView.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/SliderAttributesSectionDataSource.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/SnapshotStore.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/SnapshotViewModel.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/StackViewAttributesSectionDataSource.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/Startable.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/StepperControl.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/StepperPairControl.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/String+InspectorEX.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/SwitchAttributesSectionDataSource.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/TabBarAttributesSectionDataSource.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/TabBarItemAttributesSectionDataSource.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/TableViewAttributesSectionDataSource.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/TableViewSizeSectionDataSource.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/TextElement.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/TextFieldAttributesSectionDataSource.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/TextFieldControl.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/TextViewAttributesSectionDataSource.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/TextViewControl.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/Texts.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/ThumbnailBackgroundStyle.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/ToggleControl.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/ToogleCollapseButton.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/UIAction+InspectorEX.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/UIActivityIndicatorView+InspectorEX.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/UIBarStyle+InspectorEX.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/UIBlurEffect+InspectorEX.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/UIButton+InspectorEX.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/UIColor+InspectorEX.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/UIColorPickerViewController+InspectorEX.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/UIContextMenuConfiguration+InspectorEX.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/UIControl+InspectorEX.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/UIDataDetectorTypes+InspectorEX.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/UIDatePicker+InspectorEX.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/UIDatePickerStyle+InspectorEX.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/UIDocumentPickerViewController+InspectorEX.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/UIEdgeInsets+InspectorEX.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/UIFont+InspectorEX.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/UIImage+InspectorEX.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/UIImageView+InspectorEX.swift": [
-      "PToolsDebugInspectorLegacyUI"
-    ],
-    "PooToolsSource/Inspector/UIKeyCommand+InspectorEX.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/UIKeyCommandTableView.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/UIKeyboardAppearance+InspectorEX.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/UIKeyboardType+InspectorEX.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/UILabel+InspectorEX.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/UILayoutPriority+InspectorEX.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/UIMenu+InspectorEX.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/UIMenuElement+InspectorEX.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/UIModalPresentationStyle+InspectorEX.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/UIModalTransitionStyle+InspectorEX.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/UINavigationController+InspectorEX.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/UIPopoverPresentationController+InspectorEX.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/UIReturnKeyType+InspectorEX.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/UIScrollView+InspectorEX.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/UISemanticContentAttribute+InspectorEX.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/UIStackView+InspectorEX.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/UIStepper+InspectorEX.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/UISwitch+InspectorEX.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/UITableView+InspectorEX.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/UITextAutocapitalizationType+InspectorEX.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/UITextAutocorrectionType+InspectorEX.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/UITextContentType+InspectorEX.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/UITextField+InspectorEX.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/UITextSmartDashesType+InspectorEX.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/UITextSmartQuotesType+InspectorEX.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/UITextSpellCheckingType+InspectorEX.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/UITextView+InspectorEX.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/UIView+InspectorEX.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/UIViewController+InspectorEX.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/UIViewControllerTransitionPresenter.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/UIWindow+InspectorEX.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/UTTTypeOption.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/ViewAttributesSectionDataSource.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/ViewControllerAttributesSectionDataSource.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/ViewFrameSizeSectionDataSource.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/ViewHierarchy.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/ViewHierarchyActionableProtocol.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/ViewHierarchyColorSchemeDefault.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/ViewHierarchyControllerProtocol.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/ViewHierarchyCoordinator+AsyncOperationProtocol.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/ViewHierarchyCoordinator+LayerCommandProtocol.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/ViewHierarchyCoordinator+LayerConstructorProtocol.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/ViewHierarchyCoordinator+LayerViewDelegate.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/ViewHierarchyCoordinator.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/ViewHierarchyCoordinatorFactory.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/ViewHierarchyElement.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/ViewHierarchyElementAction.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/ViewHierarchyElementCatalog.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/ViewHierarchyElementController.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/ViewHierarchyElementDescriptionView.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/ViewHierarchyElementReference.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/ViewHierarchyElementRepresentable.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/ViewHierarchyElementThumbnailView.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/ViewHierarchyInformation.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/ViewHierarchyInterfaceStyle.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/ViewHierarchyIssue.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/ViewHierarchyLayer+InspectorEX.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/ViewHierarchyLayer.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/ViewHierarchyLayerAction.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/ViewHierarchyLayerConstructorProtocol.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/ViewHierarchyLayerManagerProtocol.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/ViewHierarchyRepresentable.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/ViewHierarchyRoot.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/ViewHierarchySnapshot.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/ViewHierarchyThumbnailViewController.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/WeekObject.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/WindowAttributesSectionDataSource.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Inspector/WireframeView.swift": [
-      "PToolsDebugInspectorLegacyUI"
+      "PToolsDebugInspectorUI"
     ],
     "PooToolsSource/Instructions/PTInstructionCoordinator.swift": [
       "PooToolsInstructions"
@@ -2687,6 +2696,9 @@
       "PToolsOverlay"
     ],
     "PooToolsSource/Overlay/PTOverlayLifecycle.swift": [
+      "PToolsOverlay"
+    ],
+    "PooToolsSource/Overlay/PTOverlayModalRoute.swift": [
       "PToolsOverlay"
     ],
     "PooToolsSource/Overlay/PTOverlayPresentation.swift": [
@@ -3388,11 +3400,14 @@
     "PooToolsSource/PToolsDebugCore/PTDebugSessionOwnerLedger.swift": [
       "PToolsDebugCore"
     ],
+    "PooToolsSource/PToolsDebugInspectorCore/PTDebugInspectorSnapshotModels.swift": [
+      "PToolsDebugInspectorCore"
+    ],
     "PooToolsSource/PToolsDebugInspectorCore/PTDebugInspectorSnapshotSignature.swift": [
       "PToolsDebugInspectorCore"
     ],
-    "PooToolsSource/PToolsDebugInspectorUI/PTDebugInspectorHighlight.swift": [
-      "PToolsDebugInspectorUI"
+    "PooToolsSource/PToolsDebugInspectorRuntime/PTDebugInspectorRuntime.swift": [
+      "PToolsDebugInspectorRuntime"
     ],
     "PooToolsSource/PToolsDebugInventoryCore/PTDebugInventoryCore.swift": [
       "PToolsDebugInventoryCore"
@@ -3405,6 +3420,12 @@
     ],
     "PooToolsSource/PToolsDebugMetricsUI/PTDebugMetricsTrackRenderer.swift": [
       "PToolsDebugMetricsUI"
+    ],
+    "PooToolsSource/PToolsDebugRuntime/PTDebugInventory.swift": [
+      "PToolsDebugStorageCore"
+    ],
+    "PooToolsSource/PToolsDebugRuntime/PTInstruments.swift": [
+      "PToolsDebugRuntime"
     ],
     "PooToolsSource/PToolsDeepLink/PTDeepLink.swift": [
       "PToolsDeepLink"
@@ -3631,6 +3652,12 @@
     "PooToolsSource/PToolsRouteCore/PTRouteCore.swift": [
       "PToolsRouteCore"
     ],
+    "PooToolsSource/PToolsSecurityCore/PTKeychainError.swift": [
+      "PToolsSecurityCore"
+    ],
+    "PooToolsSource/PToolsSecurityCore/PTKeychainService.swift": [
+      "PToolsSecurityCore"
+    ],
     "PooToolsSource/PToolsSecurityCore/PTSecurityKeychainQuery.swift": [
       "PToolsSecurityCore"
     ],
@@ -3653,6 +3680,9 @@
       "PToolsStudioProtocolCore"
     ],
     "PooToolsSource/PToolsStudioProtocolCore/PTStudioDiagnosticProtocol.swift": [
+      "PToolsStudioProtocolCore"
+    ],
+    "PooToolsSource/PToolsStudioProtocolCore/PTStudioDiagnosticSignature.swift": [
       "PToolsStudioProtocolCore"
     ],
     "PooToolsSource/PToolsSymbols/Generated/PTSymbols+iOS17.swift": [
@@ -3705,6 +3735,12 @@
     ],
     "PooToolsSource/PToolsTransferCore/PTTransferFileDownloadService.swift": [
       "PToolsTransferCore"
+    ],
+    "PooToolsSource/PToolsUIFoundation/PTKeyboardAnimation.swift": [
+      "PToolsUIFoundation"
+    ],
+    "PooToolsSource/PToolsUIFoundation/PTKeyboardCommand.swift": [
+      "PToolsUIFoundation"
     ],
     "PooToolsSource/PToolsUIFoundation/PTRichText.swift": [
       "PToolsUIFoundation"
@@ -4615,6 +4651,12 @@
     "Tests/PToolsUIFoundationTests/PTTabBarSelectionIntegrationTests.swift": [
       "PToolsUIFoundationTests"
     ],
+    "Tests/PToolsUIFoundationTests/PTTabBarV7IntegrationTests.swift": [
+      "PToolsUIFoundationTests"
+    ],
+    "Tests/PToolsUIFoundationTests/PTTabBarV7PresentationTests.swift": [
+      "PToolsUIFoundationTests"
+    ],
     "Tests/PToolsUIFoundationTests/PTUIFoundationContractTests.swift": [
       "PToolsUIFoundationTests"
     ],
@@ -4637,5 +4679,5 @@
       "PTAcknowledgementsGenerator"
     ]
   },
-  "source_count": 1545
+  "source_count": 1559
 }

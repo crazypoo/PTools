@@ -614,7 +614,7 @@ public actor PTTransferQueue: PTTransferService {
 
     public func events() async -> AsyncStream<PTTransferEvent> {
         let id = UUID()
-        return AsyncStream { continuation in
+        return AsyncStream(bufferingPolicy: .bufferingOldest(256)) { continuation in
             continuations[id] = continuation
             continuation.onTermination = { @Sendable [weak self] _ in
                 Task { await self?.removeContinuation(id) }
@@ -622,7 +622,19 @@ public actor PTTransferQueue: PTTransferService {
         }
     }
 
-    private func publish(_ event: PTTransferEvent) { continuations.values.forEach { $0.yield(event) } }
+    private func publish(_ event: PTTransferEvent) {
+        var terminated: [UUID] = []
+        for (id, continuation) in continuations {
+            if case .dropped = continuation.yield(event) {
+                // Progress may be coalesced by the caller through runtimeSnapshot,
+                // but an event gap must still be observable. End this subscription
+                // so the caller can resubscribe and read the terminal snapshot.
+                continuation.finish()
+                terminated.append(id)
+            }
+        }
+        terminated.forEach { continuations[$0] = nil }
+    }
     private func removeContinuation(_ id: UUID) { continuations[id] = nil }
 
     private static func perform(_ request: PTTransferRequest) async throws -> URL {

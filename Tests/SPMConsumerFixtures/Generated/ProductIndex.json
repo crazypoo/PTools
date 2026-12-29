@@ -182,6 +182,19 @@
     "statusReason": "independent iOS consumer build required"
   },
   {
+    "product": "PToolsInspectorFontRuntime",
+    "targets": [
+      "PToolsInspectorFontRuntime"
+    ],
+    "modules": [
+      "PToolsInspectorFontRuntime"
+    ],
+    "kind": "library",
+    "targetName": "SPMConsumer_PToolsInspectorFontRuntime",
+    "status": "not_run",
+    "statusReason": "independent iOS consumer build required"
+  },
+  {
     "product": "PToolsModelUIKit",
     "targets": [
       "PToolsModelUIKit"
@@ -2070,19 +2083,6 @@
     ],
     "kind": "library",
     "targetName": "SPMConsumer_PToolsDebugInspectorUI",
-    "status": "not_run",
-    "statusReason": "independent iOS consumer build required"
-  },
-  {
-    "product": "PToolsDebugInspectorLegacyUI",
-    "targets": [
-      "PToolsDebugInspectorLegacyUI"
-    ],
-    "modules": [
-      "PToolsDebugInspectorLegacyUI"
-    ],
-    "kind": "library",
-    "targetName": "SPMConsumer_PToolsDebugInspectorLegacyUI",
     "status": "not_run",
     "statusReason": "independent iOS consumer build required"
   },

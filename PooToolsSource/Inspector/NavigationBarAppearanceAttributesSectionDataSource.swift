@@ -5,9 +5,6 @@
 //
 
 import SwiftUI
-#if SWIFT_PACKAGE
-import ptools
-#endif
 import UIKit
 
 extension DefaultElementAttributesLibrary {
@@ -76,16 +73,16 @@ extension DefaultElementAttributesLibrary {
                     return .optionsList(
                         title: property.rawValue,
                         emptyTitle: "None",
-                        options: UIBlurEffect.Style.allCases.map(\.description),
+                        options: InspectorUIKitOptionCatalog.blurStyles.map(\.description),
                         selectedIndex: {
                             guard let style = appearance.backgroundEffect?.style else { return nil }
-                            return UIBlurEffect.Style.allCases.firstIndex(of: style)
+                            return InspectorUIKitOptionCatalog.blurStyles.firstIndex(of: style)
                         },
                         handler: {
                             if let newIndex = $0,
-                               (0 ..< UIBlurEffect.Style.allCases.count).contains(newIndex)
+                               (0 ..< InspectorUIKitOptionCatalog.blurStyles.count).contains(newIndex)
                             {
-                                let backgroundStyle = UIBlurEffect.Style.allCases[newIndex]
+                                let backgroundStyle = InspectorUIKitOptionCatalog.blurStyles[newIndex]
                                 appearance.backgroundEffect = UIBlurEffect(style: backgroundStyle)
                             }
                             else { appearance.backgroundEffect = .none }
@@ -113,11 +110,11 @@ extension DefaultElementAttributesLibrary {
                     return
                         .optionsList(
                             title: property.rawValue,
-                            options: UIView.ContentMode.allCases.map(\.description),
-                            selectedIndex: { UIView.ContentMode.allCases.firstIndex(of: appearance.backgroundImageContentMode) }
+                            options: InspectorUIKitOptionCatalog.contentModes.map(\.description),
+                            selectedIndex: { InspectorUIKitOptionCatalog.contentModes.firstIndex(of: appearance.backgroundImageContentMode) }
                         ) {
                             guard let newIndex = $0 else { return }
-                            let backgroundImageContentMode = UIView.ContentMode.allCases[newIndex]
+                            let backgroundImageContentMode = InspectorUIKitOptionCatalog.contentModes[newIndex]
                             appearance.backgroundImageContentMode = backgroundImageContentMode
                         }
 

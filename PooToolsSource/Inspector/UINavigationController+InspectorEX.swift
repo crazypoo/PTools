@@ -7,18 +7,15 @@
 //
 
 import UIKit
-#if SWIFT_PACKAGE
-import ptools
-#endif
 
-public extension UINavigationController {
+extension UINavigationController {
     convenience init(_ options: Option...) {
         self.init()
         apply(navigationControllerOptions: options)
     }
 }
 
-public extension UINavigationController {
+extension UINavigationController {
     
     func apply(navigationControllerOptions: UINavigationController.Option...) {
         apply(navigationControllerOptions: navigationControllerOptions)
@@ -88,23 +85,23 @@ public extension UINavigationController {
         
         // MARK: - Convenience
         
-        public static func viewControllers(_ viewController: UIViewController...) -> Self {
+        static func viewControllers(_ viewController: UIViewController...) -> Self {
             .viewControllers(viewController)
         }
         
-        public static func rootViewController(_ rootViewController: UIViewController) -> Self {
+        static func rootViewController(_ rootViewController: UIViewController) -> Self {
             .viewControllers([rootViewController])
         }
         
-        public static func viewControllerOptions(_ options: UIViewController.Option...) -> Self {
+        static func viewControllerOptions(_ options: UIViewController.Option...) -> Self {
             .viewControllerOptions(options)
         }
         
-        public static func viewOptions(_ options: UIView.Option...) -> Self {
+        static func viewOptions(_ options: UIView.Option...) -> Self {
             .viewControllerOptions(.viewOptions(options))
         }
         
-        public static func popoverPresentationControllerOptions(_ options: UIPopoverPresentationController.Option...) -> Self {
+        static func popoverPresentationControllerOptions(_ options: UIPopoverPresentationController.Option...) -> Self {
             .viewControllerOptions(.popoverPresentationControllerOptions(options))
         }
     }

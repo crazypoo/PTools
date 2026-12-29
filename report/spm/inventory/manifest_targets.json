@@ -448,7 +448,6 @@
       "PToolsNotifications",
       "PTNotificationPermission",
       "PooToolsDEBUG",
-      "PToolsDebugStudioBridge",
       "PooToolsDEBUGTrackingEyes",
       "PooToolsAll"
     ],
@@ -854,13 +853,15 @@
       "PToolsObservability",
       "PToolsObservabilityCore",
       "PToolsRealtimeCore",
+      "PToolsStorage",
       "PToolsStoreKit",
       "PToolsSync",
       "PToolsSyncCore",
       "PToolsTransfer",
       "PToolsTransferCore",
       "PToolsWebBridge",
-      "PToolsWebCore"
+      "PToolsWebCore",
+      "PooToolsRouter"
     ],
     "name": "PToolsApplicationInfrastructureTests",
     "path": "Tests/PToolsApplicationInfrastructureTests",
@@ -959,7 +960,6 @@
       "PooToolsSocketKit",
       "PooToolsTipsView",
       "PooToolsPicker",
-      "PToolsDebugInspectorLegacyUI",
       "PooToolsDEBUG",
       "PToolsDebugStudioBridge",
       "PooToolsDEBUGTrackingEyes",
@@ -1259,7 +1259,6 @@
     "product_memberships": [
       "PToolsBackgroundTasks",
       "PooToolsDEBUG",
-      "PToolsDebugStudioBridge",
       "PooToolsDEBUGTrackingEyes",
       "PooToolsAll"
     ],
@@ -1405,7 +1404,6 @@
       "PooToolsMessageKit",
       "PooToolsSocketKit",
       "PooToolsDEBUG",
-      "PToolsDebugStudioBridge",
       "PooToolsDEBUGTrackingEyes",
       "PooToolsAll"
     ],
@@ -1503,7 +1501,6 @@
       "PooToolsSocketKit",
       "PooToolsTipsView",
       "PooToolsPicker",
-      "PToolsDebugInspectorLegacyUI",
       "PooToolsDEBUG",
       "PToolsDebugStudioBridge",
       "PooToolsDEBUGTrackingEyes",
@@ -1568,6 +1565,7 @@
     "path": "PooToolsSource/PToolsCore",
     "product_memberships": [
       "ptools",
+      "PToolsLogging",
       "PToolsCore",
       "PToolsAcknowledgements",
       "PToolsNetworkModelCore",
@@ -1580,6 +1578,7 @@
       "PToolsSimulation",
       "PToolsConfiguration",
       "PToolsFeedback",
+      "PToolsAudio",
       "PToolsWidgetCore",
       "PToolsUIFoundation",
       "PooToolsSplitView",
@@ -1653,7 +1652,7 @@
       "PooToolsTipsView",
       "PooToolsPicker",
       "PToolsDebugConsoleUI",
-      "PToolsDebugInspectorLegacyUI",
+      "PToolsDebugInspectorUI",
       "PooToolsDEBUG",
       "PToolsDebugStudioBridge",
       "PooToolsDEBUGTrackingEyes",
@@ -1855,7 +1854,6 @@
       "PooToolsSocketKit",
       "PooToolsTipsView",
       "PooToolsPicker",
-      "PToolsDebugInspectorLegacyUI",
       "PooToolsDEBUG",
       "PToolsDebugStudioBridge",
       "PooToolsDEBUGTrackingEyes",
@@ -1958,7 +1956,6 @@
     "product_memberships": [
       "PToolsDebugConsoleUI",
       "PooToolsDEBUG",
-      "PToolsDebugStudioBridge",
       "PooToolsDEBUGTrackingEyes",
       "PooToolsAll"
     ],
@@ -2036,18 +2033,21 @@
     "type": "test"
   },
   {
-    "dependencies": [
-      "PToolsStudioProtocolCore"
-    ],
+    "dependencies": [],
     "name": "PToolsDebugInspectorCore",
     "path": "PooToolsSource/PToolsDebugInspectorCore",
     "product_memberships": [
       "PToolsDebugInspectorCore",
-      "PToolsDebugStudioBridge"
+      "PToolsDebugInspectorUI",
+      "PooToolsDEBUG",
+      "PToolsDebugStudioBridge",
+      "PooToolsDEBUGTrackingEyes",
+      "PooToolsAll"
     ],
     "resources": [],
-    "source_count": 1,
+    "source_count": 2,
     "sources": [
+      "PooToolsSource/PToolsDebugInspectorCore/PTDebugInspectorSnapshotModels.swift",
       "PooToolsSource/PToolsDebugInspectorCore/PTDebugInspectorSnapshotSignature.swift"
     ],
     "swift_settings": [
@@ -2089,23 +2089,62 @@
   },
   {
     "dependencies": [
-      "PToolsCore",
-      "PToolsOverlay",
-      "PToolsSymbols",
-      "PToolsUIFoundation",
-      "ptools"
+      "PToolsDebugInspectorCore"
     ],
-    "name": "PToolsDebugInspectorLegacyUI",
-    "path": "PooToolsSource/Inspector",
+    "name": "PToolsDebugInspectorRuntime",
+    "path": "PooToolsSource/PToolsDebugInspectorRuntime",
     "product_memberships": [
-      "PToolsDebugInspectorLegacyUI",
+      "PToolsDebugInspectorUI",
       "PooToolsDEBUG",
       "PToolsDebugStudioBridge",
       "PooToolsDEBUGTrackingEyes",
       "PooToolsAll"
     ],
     "resources": [],
-    "source_count": 305,
+    "source_count": 1,
+    "sources": [
+      "PooToolsSource/PToolsDebugInspectorRuntime/PTDebugInspectorRuntime.swift"
+    ],
+    "swift_settings": [
+      {
+        "kind": {
+          "enableUpcomingFeature": {
+            "_0": "StrictConcurrency"
+          }
+        },
+        "tool": "swift"
+      }
+    ],
+    "type": "regular"
+  },
+  {
+    "dependencies": [
+      "PToolsCore",
+      "PToolsDebugInspectorCore",
+      "PToolsDebugInspectorRuntime",
+      "PToolsInspectorFontRuntime",
+      "PToolsOverlay",
+      "PToolsSymbols",
+      "PToolsUIFoundation"
+    ],
+    "name": "PToolsDebugInspectorUI",
+    "path": "PooToolsSource",
+    "product_memberships": [
+      "PToolsDebugInspectorUI",
+      "PooToolsDEBUG",
+      "PToolsDebugStudioBridge",
+      "PooToolsDEBUGTrackingEyes",
+      "PooToolsAll"
+    ],
+    "resources": [
+      {
+        "path": "Resource",
+        "rule": {
+          "process": {}
+        }
+      }
+    ],
+    "source_count": 306,
     "sources": [
       "PooToolsSource/Inspector/AccessoryControl.swift",
       "PooToolsSource/Inspector/Actionable.swift",
@@ -2113,7 +2152,6 @@
       "PooToolsSource/Inspector/AdaptiveModalPresenter.swift",
       "PooToolsSource/Inspector/AdaptivePresentationControllerDelegate.swift",
       "PooToolsSource/Inspector/Animation.swift",
-      "PooToolsSource/Inspector/AnyHashable+InspectorEX.swift",
       "PooToolsSource/Inspector/ApplicationAttributesSectionDataSource.swift",
       "PooToolsSource/Inspector/ApplicationShortcutItemSectionDataSource.swift",
       "PooToolsSource/Inspector/Array+InspectorEX.swift",
@@ -2128,7 +2166,6 @@
       "PooToolsSource/Inspector/ButtonSizeSectionDataSource.swift",
       "PooToolsSource/Inspector/CACornerMask+InspectorEX.swift",
       "PooToolsSource/Inspector/CALayer+InspectorEX.swift",
-      "PooToolsSource/Inspector/CGRect+InspectorEX.swift",
       "PooToolsSource/Inspector/CGSize+InspectorEX.swift",
       "PooToolsSource/Inspector/CellViewModel.swift",
       "PooToolsSource/Inspector/CharacterSet+InspectorEX.swift",
@@ -2219,6 +2256,7 @@
       "PooToolsSource/Inspector/InspectorCommand.swift",
       "PooToolsSource/Inspector/InspectorConfiguration+KeyCommandSettings.swift",
       "PooToolsSource/Inspector/InspectorConfiguration.swift",
+      "PooToolsSource/Inspector/InspectorControlMenu.swift",
       "PooToolsSource/Inspector/InspectorCustomizationProviding.swift",
       "PooToolsSource/Inspector/InspectorElementItemSeparatorStyle.swift",
       "PooToolsSource/Inspector/InspectorElementKeyCommandSectionView.swift",
@@ -2236,6 +2274,7 @@
       "PooToolsSource/Inspector/InspectorModifier.swift",
       "PooToolsSource/Inspector/InspectorProvider.swift",
       "PooToolsSource/Inspector/InspectorUI.swift",
+      "PooToolsSource/Inspector/InspectorUIKitOptionCatalog.swift",
       "PooToolsSource/Inspector/InspectorViewController+UITableViewDataSource.swift",
       "PooToolsSource/Inspector/InspectorViewController+UITableViewDelegate.swift",
       "PooToolsSource/Inspector/InspectorViewController+UITableViewKeyCommandsDelegate.swift",
@@ -2289,7 +2328,9 @@
       "PooToolsSource/Inspector/OffsetControl.swift",
       "PooToolsSource/Inspector/OperationQueueManagerProtocol.swift",
       "PooToolsSource/Inspector/OptionListControl.swift",
-      "PooToolsSource/Inspector/Optional+InspectorEX.swift",
+      "PooToolsSource/Inspector/PTDebugInspectorHighlight.swift",
+      "PooToolsSource/Inspector/PTInspectorLogger.swift",
+      "PooToolsSource/Inspector/PTInspectorTaskTypes.swift",
       "PooToolsSource/Inspector/PointControl.swift",
       "PooToolsSource/Inspector/PreviewIdentitySectionDataSource.swift",
       "PooToolsSource/Inspector/RectControl.swift",
@@ -2344,7 +2385,6 @@
       "PooToolsSource/Inspector/UIFont+InspectorEX.swift",
       "PooToolsSource/Inspector/UIImage+InspectorEX.swift",
       "PooToolsSource/Inspector/UIImageView+InspectorEX.swift",
-      "PooToolsSource/Inspector/UIKeyCommand+InspectorEX.swift",
       "PooToolsSource/Inspector/UIKeyCommandTableView.swift",
       "PooToolsSource/Inspector/UIKeyboardAppearance+InspectorEX.swift",
       "PooToolsSource/Inspector/UIKeyboardType+InspectorEX.swift",
@@ -2412,31 +2452,6 @@
       "PooToolsSource/Inspector/WeekObject.swift",
       "PooToolsSource/Inspector/WindowAttributesSectionDataSource.swift",
       "PooToolsSource/Inspector/WireframeView.swift"
-    ],
-    "swift_settings": [
-      {
-        "kind": {
-          "define": {
-            "_0": "POOTOOLS_DEBUG"
-          }
-        },
-        "tool": "swift"
-      }
-    ],
-    "type": "regular"
-  },
-  {
-    "dependencies": [],
-    "name": "PToolsDebugInspectorUI",
-    "path": "PooToolsSource/PToolsDebugInspectorUI",
-    "product_memberships": [
-      "PToolsDebugInspectorUI",
-      "PToolsDebugStudioBridge"
-    ],
-    "resources": [],
-    "source_count": 1,
-    "sources": [
-      "PooToolsSource/PToolsDebugInspectorUI/PTDebugInspectorHighlight.swift"
     ],
     "swift_settings": [
       {
@@ -2539,7 +2554,6 @@
     "product_memberships": [
       "PToolsDebugMetricsUI",
       "PooToolsDEBUG",
-      "PToolsDebugStudioBridge",
       "PooToolsDEBUGTrackingEyes",
       "PooToolsAll"
     ],
@@ -2616,10 +2630,43 @@
   },
   {
     "dependencies": [
+      "PToolsDebugCore",
+      "PToolsDebugInventoryCore",
+      "PToolsDebugMetricsCore",
+      "PToolsLogging",
+      "ptools"
+    ],
+    "name": "PToolsDebugRuntime",
+    "path": "PooToolsSource/PToolsDebugRuntime",
+    "product_memberships": [
+      "PooToolsDEBUG",
+      "PToolsDebugStudioBridge",
+      "PooToolsDEBUGTrackingEyes",
+      "PooToolsAll"
+    ],
+    "resources": [],
+    "source_count": 1,
+    "sources": [
+      "PooToolsSource/PToolsDebugRuntime/PTInstruments.swift"
+    ],
+    "swift_settings": [
+      {
+        "kind": {
+          "enableUpcomingFeature": {
+            "_0": "StrictConcurrency"
+          }
+        },
+        "tool": "swift"
+      }
+    ],
+    "type": "regular"
+  },
+  {
+    "dependencies": [
       "PToolsDebugInventoryCore"
     ],
     "name": "PToolsDebugStorageCore",
-    "path": "PooToolsSource/Debug",
+    "path": "PooToolsSource/PToolsDebugRuntime",
     "product_memberships": [
       "PToolsDebugStorageCore",
       "PooToolsDEBUG",
@@ -2630,7 +2677,7 @@
     "resources": [],
     "source_count": 1,
     "sources": [
-      "PooToolsSource/Debug/PTDebugInventory.swift"
+      "PooToolsSource/PToolsDebugRuntime/PTDebugInventory.swift"
     ],
     "swift_settings": [
       {
@@ -2671,12 +2718,13 @@
   {
     "dependencies": [
       "PToolsDebugInspectorCore",
+      "PToolsDebugInspectorRuntime",
       "PToolsDebugInspectorUI",
       "PToolsDebugNetworkCore",
+      "PToolsDebugRuntime",
       "PToolsDebugStorageCore",
       "PToolsStudioProtocolCore",
-      "PToolsUIFoundation",
-      "PooToolsDEBUG"
+      "PToolsUIFoundation"
     ],
     "name": "PToolsDebugStudioBridge",
     "path": "PooToolsSource/DebugStudioBridge",
@@ -2684,8 +2732,9 @@
       "PToolsDebugStudioBridge"
     ],
     "resources": [],
-    "source_count": 8,
+    "source_count": 9,
     "sources": [
+      "PooToolsSource/DebugStudioBridge/PTDebugInspectorWireMapper.swift",
       "PooToolsSource/DebugStudioBridge/PTStudioBonjourDiscovery.swift",
       "PooToolsSource/DebugStudioBridge/PTStudioBridge.swift",
       "PooToolsSource/DebugStudioBridge/PTStudioDiagnosticAgent.swift",
@@ -2709,7 +2758,9 @@
   },
   {
     "dependencies": [
+      "PToolsDebugInspectorCore",
       "PToolsDebugStudioBridge",
+      "PToolsStudioProtocolCore",
       "PooToolsDEBUG"
     ],
     "name": "PToolsDebugStudioBridgeTests",
@@ -2785,7 +2836,6 @@
       "PToolsWidgetCore",
       "PooToolsRouter",
       "PooToolsDEBUG",
-      "PToolsDebugStudioBridge",
       "PooToolsDEBUGTrackingEyes",
       "PooToolsAll"
     ],
@@ -2884,7 +2934,6 @@
       "PooToolsSocketKit",
       "PooToolsTipsView",
       "PooToolsPicker",
-      "PToolsDebugInspectorLegacyUI",
       "PooToolsDEBUG",
       "PToolsDebugStudioBridge",
       "PooToolsDEBUGTrackingEyes",
@@ -3007,6 +3056,7 @@
       "ptools",
       "PToolsAcknowledgements",
       "PToolsFontCatalogCore",
+      "PToolsInspectorFontRuntime",
       "PToolsStorage",
       "PToolsContentState",
       "PToolsForm",
@@ -3076,7 +3126,7 @@
       "PooToolsSocketKit",
       "PooToolsTipsView",
       "PooToolsPicker",
-      "PToolsDebugInspectorLegacyUI",
+      "PToolsDebugInspectorUI",
       "PooToolsDEBUG",
       "PToolsDebugStudioBridge",
       "PooToolsDEBUGTrackingEyes",
@@ -3290,6 +3340,29 @@
   },
   {
     "dependencies": [
+      "PToolsFontCatalogCore"
+    ],
+    "name": "PToolsInspectorFontRuntime",
+    "path": "PooToolsSource",
+    "product_memberships": [
+      "PToolsInspectorFontRuntime",
+      "PToolsDebugInspectorUI",
+      "PooToolsDEBUG",
+      "PToolsDebugStudioBridge",
+      "PooToolsDEBUGTrackingEyes",
+      "PooToolsAll"
+    ],
+    "resources": [],
+    "source_count": 2,
+    "sources": [
+      "PooToolsSource/Font/PTFontDescriptor.swift",
+      "PooToolsSource/Font/PTFontRuntime.swift"
+    ],
+    "swift_settings": [],
+    "type": "regular"
+  },
+  {
+    "dependencies": [
       "ptools"
     ],
     "name": "PToolsListTests",
@@ -3306,7 +3379,9 @@
     "type": "test"
   },
   {
-    "dependencies": [],
+    "dependencies": [
+      "PToolsCore"
+    ],
     "name": "PToolsLogging",
     "path": "PooToolsSource/PToolsLogging",
     "product_memberships": [
@@ -3389,7 +3464,7 @@
       "PooToolsTipsView",
       "PooToolsPicker",
       "PToolsDebugConsoleUI",
-      "PToolsDebugInspectorLegacyUI",
+      "PToolsDebugInspectorUI",
       "PooToolsDEBUG",
       "PToolsDebugStudioBridge",
       "PooToolsDEBUGTrackingEyes",
@@ -3598,7 +3673,6 @@
       "PooToolsMessageKit",
       "PooToolsSocketKit",
       "PooToolsDEBUG",
-      "PToolsDebugStudioBridge",
       "PooToolsDEBUGTrackingEyes",
       "PooToolsAll"
     ],
@@ -3742,7 +3816,6 @@
       "PooToolsMessageKit",
       "PooToolsSocketKit",
       "PooToolsDEBUG",
-      "PToolsDebugStudioBridge",
       "PooToolsDEBUGTrackingEyes",
       "PooToolsAll"
     ],
@@ -3778,7 +3851,6 @@
       "PooToolsMessageKit",
       "PooToolsSocketKit",
       "PooToolsDEBUG",
-      "PToolsDebugStudioBridge",
       "PooToolsDEBUGTrackingEyes",
       "PooToolsAll"
     ],
@@ -3837,7 +3909,6 @@
     "product_memberships": [
       "PToolsNotifications",
       "PooToolsDEBUG",
-      "PToolsDebugStudioBridge",
       "PooToolsDEBUGTrackingEyes",
       "PooToolsAll"
     ],
@@ -3927,20 +3998,21 @@
       "PooToolsInstructions",
       "PooToolsTipsView",
       "PToolsDebugConsoleUI",
-      "PToolsDebugInspectorLegacyUI",
+      "PToolsDebugInspectorUI",
       "PooToolsDEBUG",
       "PToolsDebugStudioBridge",
       "PooToolsDEBUGTrackingEyes",
       "PooToolsAll"
     ],
     "resources": [],
-    "source_count": 6,
+    "source_count": 7,
     "sources": [
       "PooToolsSource/Overlay/PTOverlayAnimation.swift",
       "PooToolsSource/Overlay/PTOverlayCore.swift",
       "PooToolsSource/Overlay/PTOverlayGeometry.swift",
       "PooToolsSource/Overlay/PTOverlayInteraction.swift",
       "PooToolsSource/Overlay/PTOverlayLifecycle.swift",
+      "PooToolsSource/Overlay/PTOverlayModalRoute.swift",
       "PooToolsSource/Overlay/PTOverlayPresentation.swift"
     ],
     "swift_settings": [
@@ -4093,7 +4165,6 @@
       "PooToolsSocketKit",
       "PooToolsTipsView",
       "PooToolsPicker",
-      "PToolsDebugInspectorLegacyUI",
       "PooToolsDEBUG",
       "PToolsDebugStudioBridge",
       "PooToolsDEBUGTrackingEyes",
@@ -4317,7 +4388,6 @@
       "PToolsWidgetCore",
       "PooToolsRouter",
       "PooToolsDEBUG",
-      "PToolsDebugStudioBridge",
       "PooToolsDEBUGTrackingEyes",
       "PooToolsAll"
     ],
@@ -4358,23 +4428,90 @@
     "name": "PToolsSecurityCore",
     "path": "PooToolsSource/PToolsSecurityCore",
     "product_memberships": [
+      "ptools",
+      "PToolsAcknowledgements",
       "PToolsSecurityCore",
       "PToolsStorage",
+      "PToolsContentState",
+      "PToolsForm",
+      "PToolsDocuments",
       "PToolsConfiguration",
       "PToolsWidgetCore",
+      "PooToolsSplitView",
       "PToolsAuth",
+      "PToolsRealtime",
+      "PooToolsCustomerLabel",
+      "PooToolsProgressBar",
+      "PooToolsPageControl",
+      "PooToolsLoading",
+      "PooToolsHud",
+      "PooToolsLivePhoto",
+      "PooToolsShare",
+      "PooToolsPDF",
+      "PooToolsSVG",
+      "PooToolsNetwork",
       "PooToolsSecurity",
+      "PooToolsSearchBar",
+      "PooToolsSearch",
+      "PooToolsMediaViewer",
+      "PooToolsVideoCache",
+      "PooToolsImagePicker",
+      "PooToolsPhotoPicker",
+      "PooToolsHarbethKit",
+      "PooToolsFilterCamera",
+      "PooToolsWebKit",
+      "PooToolsImageEditor",
+      "PooToolsVideoEditor",
+      "PooToolsStepper",
+      "PooToolsBankCard",
       "PooToolsBioID",
+      "PooToolsCalendar",
+      "PooToolsTelephony",
+      "PooToolsCodeView",
+      "PooToolsCountry",
+      "PooToolsGuide",
+      "PooToolsInput",
+      "PooToolsKeyboard",
       "PooToolsKeyChain",
+      "PooToolsMotion",
+      "PooToolsRateView",
+      "PooToolsScrollBanner",
+      "PooToolsSegmented",
+      "PooToolsHandSign",
+      "PooToolsCheckUpdate",
+      "PooToolsLayout",
       "PooToolsLocation",
+      "PooToolsSmartScreenshot",
+      "PooToolsPagingControl",
+      "PooToolsScanQRCode",
+      "PooToolsStepCount",
+      "PooToolsContact",
+      "PooToolsVision",
+      "PooToolsRouter",
+      "PooToolsPing",
+      "PooToolsSpeedPanel",
+      "PooToolsNetworkSpeedTest",
+      "PooToolsOSSKitSpeech",
+      "PooToolsiOS17Tips",
+      "PooToolsWhatsNewsKit",
+      "PooToolsHeartRate",
+      "PooToolsChinesePinyin",
+      "PooToolsCircle",
+      "PooToolsMessageKit",
+      "PooToolsSocketKit",
+      "PooToolsTipsView",
+      "PooToolsPicker",
       "PooToolsDEBUG",
       "PToolsDebugStudioBridge",
       "PooToolsDEBUGTrackingEyes",
+      "PooToolsLaunchTimeProfiler",
       "PooToolsAll"
     ],
     "resources": [],
-    "source_count": 1,
+    "source_count": 3,
     "sources": [
+      "PooToolsSource/PToolsSecurityCore/PTKeychainError.swift",
+      "PooToolsSource/PToolsSecurityCore/PTKeychainService.swift",
       "PooToolsSource/PToolsSecurityCore/PTSecurityKeychainQuery.swift"
     ],
     "swift_settings": [
@@ -4490,7 +4627,6 @@
       "PToolsAuth",
       "PooToolsLocation",
       "PooToolsDEBUG",
-      "PToolsDebugStudioBridge",
       "PooToolsDEBUGTrackingEyes",
       "PooToolsAll"
     ],
@@ -4523,7 +4659,6 @@
       "PToolsAuth",
       "PooToolsLocation",
       "PooToolsDEBUG",
-      "PToolsDebugStudioBridge",
       "PooToolsDEBUGTrackingEyes",
       "PooToolsAll"
     ],
@@ -4573,15 +4708,15 @@
     "name": "PToolsStudioProtocolCore",
     "path": "PooToolsSource/PToolsStudioProtocolCore",
     "product_memberships": [
-      "PToolsDebugInspectorCore",
       "PToolsStudioProtocolCore",
       "PToolsDebugStudioBridge"
     ],
     "resources": [],
-    "source_count": 2,
+    "source_count": 3,
     "sources": [
       "PooToolsSource/PToolsStudioProtocolCore/PTStudioDiagnosticPrivacy.swift",
-      "PooToolsSource/PToolsStudioProtocolCore/PTStudioDiagnosticProtocol.swift"
+      "PooToolsSource/PToolsStudioProtocolCore/PTStudioDiagnosticProtocol.swift",
+      "PooToolsSource/PToolsStudioProtocolCore/PTStudioDiagnosticSignature.swift"
     ],
     "swift_settings": [
       {
@@ -4690,7 +4825,7 @@
       "PooToolsSocketKit",
       "PooToolsTipsView",
       "PooToolsPicker",
-      "PToolsDebugInspectorLegacyUI",
+      "PToolsDebugInspectorUI",
       "PooToolsDEBUG",
       "PToolsDebugStudioBridge",
       "PooToolsDEBUGTrackingEyes",
@@ -4805,9 +4940,82 @@
     "name": "PToolsTheme",
     "path": "PooToolsSource/PToolsTheme",
     "product_memberships": [
+      "ptools",
+      "PToolsAcknowledgements",
+      "PToolsStorage",
       "PToolsTheme",
       "PToolsContentState",
       "PToolsForm",
+      "PToolsDocuments",
+      "PToolsConfiguration",
+      "PToolsWidgetCore",
+      "PooToolsSplitView",
+      "PToolsAuth",
+      "PToolsRealtime",
+      "PooToolsCustomerLabel",
+      "PooToolsProgressBar",
+      "PooToolsPageControl",
+      "PooToolsLoading",
+      "PooToolsHud",
+      "PooToolsLivePhoto",
+      "PooToolsShare",
+      "PooToolsPDF",
+      "PooToolsSVG",
+      "PooToolsNetwork",
+      "PooToolsSearchBar",
+      "PooToolsSearch",
+      "PooToolsMediaViewer",
+      "PooToolsVideoCache",
+      "PooToolsImagePicker",
+      "PooToolsPhotoPicker",
+      "PooToolsHarbethKit",
+      "PooToolsFilterCamera",
+      "PooToolsWebKit",
+      "PooToolsImageEditor",
+      "PooToolsVideoEditor",
+      "PooToolsStepper",
+      "PooToolsBankCard",
+      "PooToolsBioID",
+      "PooToolsCalendar",
+      "PooToolsTelephony",
+      "PooToolsCodeView",
+      "PooToolsCountry",
+      "PooToolsGuide",
+      "PooToolsInput",
+      "PooToolsKeyboard",
+      "PooToolsKeyChain",
+      "PooToolsMotion",
+      "PooToolsRateView",
+      "PooToolsScrollBanner",
+      "PooToolsSegmented",
+      "PooToolsHandSign",
+      "PooToolsCheckUpdate",
+      "PooToolsLayout",
+      "PooToolsLocation",
+      "PooToolsSmartScreenshot",
+      "PooToolsPagingControl",
+      "PooToolsScanQRCode",
+      "PooToolsStepCount",
+      "PooToolsContact",
+      "PooToolsVision",
+      "PooToolsRouter",
+      "PooToolsPing",
+      "PooToolsSpeedPanel",
+      "PooToolsNetworkSpeedTest",
+      "PooToolsOSSKitSpeech",
+      "PooToolsiOS17Tips",
+      "PooToolsWhatsNewsKit",
+      "PooToolsHeartRate",
+      "PooToolsChinesePinyin",
+      "PooToolsCircle",
+      "PooToolsMessageKit",
+      "PooToolsSocketKit",
+      "PooToolsTipsView",
+      "PooToolsPicker",
+      "PooToolsDEBUG",
+      "PToolsDebugStudioBridge",
+      "PooToolsDEBUGTrackingEyes",
+      "PooToolsLaunchTimeProfiler",
       "PooToolsAll"
     ],
     "resources": [],
@@ -4933,7 +5141,6 @@
       "PooToolsSocketKit",
       "PooToolsTipsView",
       "PooToolsPicker",
-      "PToolsDebugInspectorLegacyUI",
       "PooToolsDEBUG",
       "PToolsDebugStudioBridge",
       "PooToolsDEBUGTrackingEyes",
@@ -5045,7 +5252,7 @@
       "PooToolsTipsView",
       "PooToolsPicker",
       "PToolsDebugConsoleUI",
-      "PToolsDebugInspectorLegacyUI",
+      "PToolsDebugInspectorUI",
       "PooToolsDEBUG",
       "PToolsDebugStudioBridge",
       "PooToolsDEBUGTrackingEyes",
@@ -5053,8 +5260,10 @@
       "PooToolsAll"
     ],
     "resources": [],
-    "source_count": 17,
+    "source_count": 19,
     "sources": [
+      "PooToolsSource/PToolsUIFoundation/PTKeyboardAnimation.swift",
+      "PooToolsSource/PToolsUIFoundation/PTKeyboardCommand.swift",
       "PooToolsSource/PToolsUIFoundation/PTRichText.swift",
       "PooToolsSource/PToolsUIFoundation/PTRichTextAttributes.swift",
       "PooToolsSource/PToolsUIFoundation/PTRichTextBuilder.swift",
@@ -5094,7 +5303,7 @@
     "path": "Tests/PToolsUIFoundationTests",
     "product_memberships": [],
     "resources": [],
-    "source_count": 14,
+    "source_count": 16,
     "sources": [
       "Tests/PToolsUIFoundationTests/PTAdaptiveBarLayoutTests.swift",
       "Tests/PToolsUIFoundationTests/PTCategoryCompatibilityTests.swift",
@@ -5109,6 +5318,8 @@
       "Tests/PToolsUIFoundationTests/PTTabBarOverflowProjectionTests.swift",
       "Tests/PToolsUIFoundationTests/PTTabBarPublicCompatibilityTests.swift",
       "Tests/PToolsUIFoundationTests/PTTabBarSelectionIntegrationTests.swift",
+      "Tests/PToolsUIFoundationTests/PTTabBarV7IntegrationTests.swift",
+      "Tests/PToolsUIFoundationTests/PTTabBarV7PresentationTests.swift",
       "Tests/PToolsUIFoundationTests/PTUIFoundationContractTests.swift"
     ],
     "swift_settings": [],
@@ -5610,7 +5821,6 @@
       "PooToolsShare",
       "PooToolsMessageKit",
       "PooToolsDEBUG",
-      "PToolsDebugStudioBridge",
       "PooToolsDEBUGTrackingEyes",
       "PooToolsAll"
     ],
@@ -5643,11 +5853,12 @@
       "PToolsConnectivity",
       "PToolsDebugConsoleUI",
       "PToolsDebugCore",
-      "PToolsDebugInspectorLegacyUI",
+      "PToolsDebugInspectorUI",
       "PToolsDebugInventoryCore",
       "PToolsDebugMetricsCore",
       "PToolsDebugMetricsUI",
       "PToolsDebugNetworkCore",
+      "PToolsDebugRuntime",
       "PToolsDebugStorageCore",
       "PToolsDeepLink",
       "PToolsNotifications",
@@ -5665,12 +5876,11 @@
     "path": "PooToolsSource",
     "product_memberships": [
       "PooToolsDEBUG",
-      "PToolsDebugStudioBridge",
       "PooToolsDEBUGTrackingEyes",
       "PooToolsAll"
     ],
     "resources": [],
-    "source_count": 101,
+    "source_count": 100,
     "sources": [
       "PooToolsSource/DEBUGLocation/CLLocationManager+PTDebugEx.swift",
       "PooToolsSource/DEBUGLocation/PTDebugLocationKit.swift",
@@ -5683,12 +5893,11 @@
       "PooToolsSource/Debug/PTDebugCoreExports.swift",
       "PooToolsSource/Debug/PTDebugFunction.swift",
       "PooToolsSource/Debug/PTDebugHookRegistry.swift",
-      "PooToolsSource/Debug/PTDebugInspectorLegacyExports.swift",
+      "PooToolsSource/Debug/PTDebugRuntimeExports.swift",
       "PooToolsSource/Debug/PTDebugShareManager.swift",
       "PooToolsSource/Debug/PTDebugStorageCoreExports.swift",
       "PooToolsSource/Debug/PTDebugViewController.swift",
       "PooToolsSource/Debug/PTDevFunction.swift",
-      "PooToolsSource/Debug/PTInstruments.swift",
       "PooToolsSource/Debug/PTInstrumentsUI.swift",
       "PooToolsSource/Debug/PTLaunchTimeTracker.swift",
       "PooToolsSource/Debug/PTPlatformDiagnosticsViewController.swift",
@@ -6200,7 +6409,6 @@
       "PooToolsKeyChain",
       "PooToolsLocation",
       "PooToolsDEBUG",
-      "PToolsDebugStudioBridge",
       "PooToolsDEBUGTrackingEyes",
       "PooToolsAll"
     ],
@@ -6354,7 +6562,6 @@
       "PooToolsMessageKit",
       "PooToolsSocketKit",
       "PooToolsDEBUG",
-      "PToolsDebugStudioBridge",
       "PooToolsDEBUGTrackingEyes",
       "PooToolsAll"
     ],
@@ -6593,7 +6800,6 @@
       "PooToolsMessageKit",
       "PooToolsSocketKit",
       "PooToolsDEBUG",
-      "PToolsDebugStudioBridge",
       "PooToolsDEBUGTrackingEyes",
       "PooToolsAll"
     ],
@@ -6690,7 +6896,6 @@
       "PToolsDocuments",
       "PooToolsPDF",
       "PooToolsDEBUG",
-      "PToolsDebugStudioBridge",
       "PooToolsDEBUGTrackingEyes",
       "PooToolsAll"
     ],
@@ -7225,7 +7430,6 @@
       "PooToolsSearchBar",
       "PooToolsSearch",
       "PooToolsDEBUG",
-      "PToolsDebugStudioBridge",
       "PooToolsDEBUGTrackingEyes",
       "PooToolsAll"
     ],
@@ -7311,7 +7515,6 @@
     "product_memberships": [
       "PooToolsShare",
       "PooToolsDEBUG",
-      "PToolsDebugStudioBridge",
       "PooToolsDEBUGTrackingEyes",
       "PooToolsAll"
     ],
@@ -7785,7 +7988,9 @@
       "PToolsFontCatalogCore",
       "PToolsLogging",
       "PToolsPermissionCore",
+      "PToolsSecurityCore",
       "PToolsSymbols",
+      "PToolsTheme",
       "PToolsTransferCore",
       "PToolsUIFoundation"
     ],
@@ -7863,7 +8068,6 @@
       "PooToolsSocketKit",
       "PooToolsTipsView",
       "PooToolsPicker",
-      "PToolsDebugInspectorLegacyUI",
       "PooToolsDEBUG",
       "PToolsDebugStudioBridge",
       "PooToolsDEBUGTrackingEyes",
@@ -7878,7 +8082,7 @@
         }
       }
     ],
-    "source_count": 338,
+    "source_count": 339,
     "sources": [
       "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift",
       "PooToolsSource/ActionsheetAndAlert/PTAlertConfig.swift",
@@ -8003,6 +8207,8 @@
       "PooToolsSource/Base/PTTabBarItemView.swift",
       "PooToolsSource/Base/PTTabBarLayoutEngine.swift",
       "PooToolsSource/Base/PTTabBarMediaContent.swift",
+      "PooToolsSource/Base/PTTabBarPresentation.swift",
+      "PooToolsSource/Base/PTTabBarPresentationRenderer.swift",
       "PooToolsSource/Base/PTTabBarSelectionCoordinator.swift",
       "PooToolsSource/Base/PTTabBarState.swift",
       "PooToolsSource/Base/PTTabBarView.swift",
@@ -8071,6 +8277,7 @@
       "PooToolsSource/Category/PHPhotoLibrary+PTEX.swift",
       "PooToolsSource/Category/PTColorRBGModel.swift",
       "PooToolsSource/Category/PTControlMenuCoordinator.swift",
+      "PooToolsSource/Category/PTGIFMetadata.swift",
       "PooToolsSource/Category/PTJson+PTEX.swift",
       "PooToolsSource/Category/PTKeyedDecoding+PTEX.swift",
       "PooToolsSource/Category/PTList+EX.swift",
@@ -8188,8 +8395,6 @@
       "PooToolsSource/FloatPanel/PTSheetViewController.swift",
       "PooToolsSource/FloatPanel/UIViewController+PTSheetEX.swift",
       "PooToolsSource/Font/PTFont.swift",
-      "PooToolsSource/Font/PTFontDescriptor.swift",
-      "PooToolsSource/Font/PTFontRuntime.swift",
       "PooToolsSource/Foundation/PTCopying.swift",
       "PooToolsSource/Language/PTLanguage.swift",
       "PooToolsSource/Line/PTImaginaryLineView.swift",

@@ -5,9 +5,6 @@
 //
 
 import UIKit
-#if SWIFT_PACKAGE
-import ptools
-#endif
 
 extension DefaultElementAttributesLibrary {
     final class DatePickerAttributesSectionDataSource: InspectorElementSectionDataSource {
@@ -42,14 +39,14 @@ extension DefaultElementAttributesLibrary {
                 case .datePickerStyle:
                     return .optionsList(
                         title: property.rawValue,
-                        options: UIDatePickerStyle.allCases.map(\.description),
-                        selectedIndex: { UIDatePickerStyle.allCases.firstIndex(of: datePicker.datePickerStyle) }
+                        options: InspectorUIKitOptionCatalog.datePickerStyles.map(\.description),
+                        selectedIndex: { InspectorUIKitOptionCatalog.datePickerStyles.firstIndex(of: datePicker.datePickerStyle) }
                     ) {
                         guard let newIndex = $0 else {
                             return
                         }
 
-                        let datePickerStyle = UIDatePickerStyle.allCases[newIndex]
+                        let datePickerStyle = InspectorUIKitOptionCatalog.datePickerStyles[newIndex]
 
                         if datePicker.datePickerMode == .countDownTimer, datePickerStyle == .inline || datePickerStyle == .compact {
                             datePicker.datePickerMode = .dateAndTime
@@ -61,12 +58,12 @@ extension DefaultElementAttributesLibrary {
                 case .datePickerMode:
                     return .optionsList(
                         title: property.rawValue,
-                        options: UIDatePicker.Mode.allCases.map(\.description),
-                        selectedIndex: { UIDatePicker.Mode.allCases.firstIndex(of: datePicker.datePickerMode) }
+                        options: InspectorUIKitOptionCatalog.datePickerModes.map(\.description),
+                        selectedIndex: { InspectorUIKitOptionCatalog.datePickerModes.firstIndex(of: datePicker.datePickerMode) }
                     ) {
                         guard let newIndex = $0 else { return }
 
-                        let datePickerMode = UIDatePicker.Mode.allCases[newIndex]
+                        let datePickerMode = InspectorUIKitOptionCatalog.datePickerModes[newIndex]
 
                         if datePickerMode == .countDownTimer, datePicker.datePickerStyle == .inline || datePicker.datePickerStyle == .compact {
                             return

@@ -7,20 +7,6 @@
 //
 
 import UIKit
-#if SWIFT_PACKAGE
-import ptools
-#endif
-
-extension UIDatePicker.Mode: @retroactive CaseIterable {
-    public typealias AllCases = [UIDatePicker.Mode]
-
-    public static let allCases: [UIDatePicker.Mode] = [
-        .time,
-        .date,
-        .dateAndTime,
-        .countDownTimer
-    ]
-}
 
 extension UIDatePicker.Mode: CustomStringConvertible {
     public var description: String {

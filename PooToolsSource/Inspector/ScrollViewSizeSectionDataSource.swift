@@ -5,9 +5,6 @@
 //
 
 import UIKit
-#if SWIFT_PACKAGE
-import ptools
-#endif
 
 extension DefaultElementSizeLibrary {
     final class ScrollViewSizeSectionDataSource: InspectorElementSectionDataSource {
@@ -52,11 +49,11 @@ extension DefaultElementSizeLibrary {
                     return .optionsList(
                         title: property.rawValue,
                         axis: .vertical,
-                        options: UIScrollView.ContentInsetAdjustmentBehavior.allCases.map(\.description),
-                        selectedIndex: { UIScrollView.ContentInsetAdjustmentBehavior.allCases.firstIndex(of: scrollView.contentInsetAdjustmentBehavior) },
+                        options: InspectorUIKitOptionCatalog.contentInsetAdjustmentBehaviors.map(\.description),
+                        selectedIndex: { InspectorUIKitOptionCatalog.contentInsetAdjustmentBehaviors.firstIndex(of: scrollView.contentInsetAdjustmentBehavior) },
                         handler: {
                             guard let newIndex = $0 else { return }
-                            let contentInsetAdjustmentBehavior = UIScrollView.ContentInsetAdjustmentBehavior.allCases[newIndex]
+                        let contentInsetAdjustmentBehavior = InspectorUIKitOptionCatalog.contentInsetAdjustmentBehaviors[newIndex]
                             scrollView.contentInsetAdjustmentBehavior = contentInsetAdjustmentBehavior
                         }
                     )

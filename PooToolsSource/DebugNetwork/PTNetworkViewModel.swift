@@ -46,7 +46,16 @@ final class PTNetworkViewModel {
 
     func refresh() async {
         let values = await PTNetworkCaptureStore.shared.summaries()
-        summaryByID = Dictionary(uniqueKeysWithValues: values.map { ($0.id, $0) })
+        var nextSummaryByID: [UUID: PTNetworkCaptureSummary] = [:]
+        nextSummaryByID.reserveCapacity(values.count)
+        for value in values {
+            // The capture actor owns the ordered ID list. If a corrupted or future
+            // data source violates that contract, retain the previous coherent UI
+            // snapshot instead of allowing a uniqueKeys initializer to trap.
+            guard nextSummaryByID[value.id] == nil else { return }
+            nextSummaryByID[value.id] = value
+        }
+        summaryByID = nextSummaryByID
         recordIDs = values.map(\.id)
         applyFilter()
     }

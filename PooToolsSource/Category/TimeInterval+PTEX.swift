@@ -9,6 +9,11 @@
 import UIKit
 
 public extension TimeInterval {
+    private var ptSafeWholeSeconds: Int? {
+        guard isFinite, self >= 0 else { return nil }
+        return Int(exactly: rounded(.down))
+    }
+
     var formattedString: String? {
         let formatter = DateComponentsFormatter()
         formatter.allowedUnits = [.hour, .minute, .second]
@@ -46,48 +51,44 @@ public extension TimeInterval {
     //MARK: 獲取播放時長(分:秒)
     ///獲取播放時長(分:秒)
     func getFormatPlayTime() -> String {
-        if self.isNaN{
+        guard let totalSeconds = ptSafeWholeSeconds else {
             return "00:00"
         }
-        var Min = Int(self / 60)
-        let Sec = Int(self.truncatingRemainder(dividingBy: 60))
-        var Hour = 0
-        if Min>=60 {
-            Hour = Int(Min / 60)
-            Min = Min - Hour*60
-            return String(format: "%02d:%02d:%02d", Hour, Min, Sec)
+        var minutes = totalSeconds / 60
+        let seconds = totalSeconds % 60
+        let hours = minutes / 60
+        if hours > 0 {
+            minutes -= hours * 60
+            return String(format: "%02d:%02d:%02d", hours, minutes, seconds)
         }
-        return String(format: "00:%02d:%02d", Min, Sec)
+        return String(format: "00:%02d:%02d", minutes, seconds)
     }
     
     //MARK: 獲取播放時長(時:分:秒)
     ///獲取播放時長(時:分:秒)
     func getFormatPlayTime(callBack:((_ h:String,_ m:String,_ s:String) -> Void)?) {
-        if self.isNaN{
+        guard let totalSeconds = ptSafeWholeSeconds else {
             callBack?("00","00","00")
             return
         }
-        var Min = Int(self / 60)
-        let Sec = Int(self.truncatingRemainder(dividingBy: 60))
-        var Hour = 0
-        if Min>=60 {
-            Hour = Int(Min / 60)
-            Min = Min - Hour*60
-            callBack?(String(format: "%02d", Hour),String(format: "%02d", Min),String(format: "%02d", Sec))
-            return
-        }
-        callBack?("00",String(format: "%02d", Min),String(format: "%02d", Sec))
+        var minutes = totalSeconds / 60
+        let seconds = totalSeconds % 60
+        let hours = minutes / 60
+        minutes -= hours * 60
+        callBack?(String(format: "%02d", hours),
+                  String(format: "%02d", minutes),
+                  String(format: "%02d", seconds))
     }
     
     /// 获取播放时长（天:时:分:秒）
     /// - Parameter callBack: 返回格式化的天、时、分、秒字符串
     func getFormatPlayTimeDHMS(callBack: ((_ d: String, _ h: String, _ m: String, _ s: String) -> Void)?) {
-        guard !self.isNaN, self > 0 else {
+        guard let totalSeconds = ptSafeWholeSeconds, totalSeconds > 0 else {
             callBack?("00", "00", "00", "00")
             return
         }
 
-        var seconds = Int(self)
+        var seconds = totalSeconds
         let days = seconds / 86400
         seconds %= 86400
 

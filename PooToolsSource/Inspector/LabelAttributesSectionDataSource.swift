@@ -5,9 +5,6 @@
 //
 
 import UIKit
-#if SWIFT_PACKAGE
-import ptools
-#endif
 
 extension DefaultElementAttributesLibrary {
     final class LabelAttributesSectionDataSource: InspectorElementSectionDataSource {
@@ -94,7 +91,7 @@ extension DefaultElementAttributesLibrary {
                         label.adjustsFontSizeToFitWidth = adjustsFontSizeToFitWidth
                     }
                 case .textAlignment:
-                    let allCases = NSTextAlignment.allCases.withImages
+                    let allCases = InspectorUIKitOptionCatalog.textAlignments.withImages
 
                     return .imageButtonGroup(
                         title: property.rawValue,

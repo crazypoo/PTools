@@ -54,7 +54,14 @@ def main() -> int:
     except json.JSONDecodeError as error:
         fail(f"dump-package returned invalid JSON: {error}")
     targets = {target["name"]: target for target in package.get("targets", [])}
-    for name in ("PToolsCore", "PToolsModelCore", "PToolsTheme", "PToolsSecurityCore", "ptools"):
+    for name in (
+        "PToolsCore",
+        "PToolsModelCore",
+        "PToolsTheme",
+        "PToolsSecurityCore",
+        "PToolsDebugInspectorUI",
+        "ptools",
+    ):
         if name not in targets:
             fail(f"missing target {name}")
 
@@ -80,6 +87,31 @@ def main() -> int:
         fail("ptools does not explicitly own PToolsTheme")
 
     names = set(targets)
+
+    # Inspector UI is a first-class debug product now.  It may consume the
+    # narrow Runtime/Core/UIFoundation owners, but it must not reintroduce the
+    # all-in-one umbrella either directly or through a transitive edge.
+    def reaches(name: str, wanted: str, seen: set[str] | None = None) -> bool:
+        seen = set() if seen is None else seen
+        if name == wanted:
+            return True
+        if name in seen:
+            return False
+        seen.add(name)
+        return any(reaches(dependency, wanted, seen) for dependency in deps(name) & names)
+
+    if reaches("PToolsDebugInspectorUI", "ptools"):
+        fail("PToolsDebugInspectorUI transitively depends on umbrella target ptools")
+
+    inspector_root = ROOT / "PooToolsSource" / "Inspector"
+    imported_umbrellas = [
+        str(path.relative_to(ROOT))
+        for path in inspector_root.glob("*.swift")
+        if "import ptools" in path.read_text(encoding="utf-8", errors="ignore")
+    ]
+    if imported_umbrellas:
+        fail("Inspector UI still imports umbrella ptools: " + ", ".join(imported_umbrellas))
+
     visiting: set[str] = set()
     visited: set[str] = set()
 

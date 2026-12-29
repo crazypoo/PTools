@@ -42,7 +42,7 @@ required_files=(
   PooToolsSource/Log/PTNSLog.swift
   PooToolsSource/Log/PTLogFileManager.swift
   PooToolsSource/LocalConsole/LocalConsole.swift
-  PooToolsSource/Debug/PTInstruments.swift
+  PooToolsSource/PToolsDebugRuntime/PTInstruments.swift
 )
 for file in "${required_files[@]}"; do
   [[ -f "$file" ]] || {
@@ -57,7 +57,7 @@ required_patterns=(
   'PooToolsSource/Log/PTLogFileManager.swift|PTLogger.installFileDestinationIfNeeded()'
   'PooToolsSource/Log/PTLogFileManager.swift|PTLogger.log('
   'PooToolsSource/LocalConsole/LocalConsole.swift|PTMemoryLogDestination'
-  'PooToolsSource/Debug/PTInstruments.swift|PTMemoryLogDestination'
+  'PooToolsSource/PToolsDebugRuntime/PTInstruments.swift|PTMemoryLogDestination'
   'PooToolsSource/PToolsLogging/Core/PTLogger.swift|public enum PTLogger'
   'PooToolsSource/PToolsLogging/Destinations/PTOSLogDestination.swift|public struct PTOSLogDestination'
   'PooToolsSource/PToolsLogging/Destinations/PTFileLogDestination.swift|public final class PTFileLogDestination'

@@ -66,7 +66,7 @@ struct FontReference: Hashable, CustomStringConvertible {
 
     static var allCases: [FontReference] {
         var references: [FontReference] = [.systemFontReference]
-        references += PToolsInspectorFontRuntime.PTFontRuntime.installedFonts
+        references += PTFontRuntime.installedFonts
             .filter { $0.familyName != .systemFontFamilyName }
             .map { descriptor in
                 let variation = variation(with: descriptor.postScriptName)

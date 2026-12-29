@@ -484,4 +484,7 @@ public enum PTNetworkCaptureChange: Sendable, Equatable {
     case updated(UUID)
     case removed(UUID)
     case reset
+    /// The authoritative capture actor must be queried again because one or
+    /// more delta notifications were replaced in a bounded subscriber queue.
+    case resyncRequired
 }

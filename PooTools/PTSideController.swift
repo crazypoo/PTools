@@ -11,7 +11,7 @@ import SnapKit
 import ptools
 import PooToolsCheckBox
 import PooToolsDEBUG
-import PToolsDebugInspectorLegacyUI
+import PToolsDebugInspectorUI
 
 class PTSideController: PTBaseSideController {
 

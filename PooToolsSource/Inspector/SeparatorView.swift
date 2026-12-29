@@ -7,7 +7,7 @@
 import UIKit
 import SnapKit
 #if SWIFT_PACKAGE
-import ptools
+import PToolsUIFoundation
 #endif
 
 final class SeparatorView: BaseView {

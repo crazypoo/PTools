@@ -10,10 +10,10 @@ import UIKit
 
 // MARK: - Horizontal Alignment
 
-public extension UIStackView {
+extension UIStackView {
     /// The layout of arranged views vertically to the stack view.
     enum HorizontalAlignment: RawRepresentable {
-        public init?(rawValue: UIStackView.Alignment) {
+        init?(rawValue: UIStackView.Alignment) {
             switch rawValue {
             case .fill:
                 self = .fill
@@ -48,7 +48,7 @@ public extension UIStackView {
         /// A layout for horizontal stacks where the stack view aligns the bottom edge of its arranged views along its bottom edge. This is equivalent to the UIStackView.Alignment.trailing alignment for vertical stacks.
         case bottom
         
-        public var rawValue: UIStackView.Alignment {
+        var rawValue: UIStackView.Alignment {
             switch self {
             case .fill:
                 return .fill
@@ -74,10 +74,10 @@ public extension UIStackView {
 
 // MARK: - Vertical Alignment
 
-public extension UIStackView {
+extension UIStackView {
     /// The layout of arranged views horizontally to the stack view.
     enum VerticalAlignment: RawRepresentable {
-        public init?(rawValue: UIStackView.Alignment) {
+        init?(rawValue: UIStackView.Alignment) {
             switch rawValue {
             case .fill:
                 self = .fill
@@ -108,7 +108,7 @@ public extension UIStackView {
         /// A layout for vertical stacks where the stack view aligns the trailing edge of its arranged views along its trailing edge. This is equivalent to the bottom alignment for horizontal stacks.
         case trailing
         
-        public var rawValue: UIStackView.Alignment {
+        var rawValue: UIStackView.Alignment {
             switch self {
             case .fill:
                 return .fill
@@ -126,7 +126,31 @@ public extension UIStackView {
     }
 }
 
-public extension UIStackView {
+extension UIStackView {
+    /// Adds views to the stack view while keeping the Inspector target
+    /// independent from the legacy PTools UIKit category module.
+    func addArrangedSubviews(_ views: [UIView]) {
+        views.forEach(addArrangedSubview)
+    }
+
+    /// Adds variadic views to the stack view while keeping the Inspector
+    /// target independent from the legacy PTools UIKit category module.
+    func addArrangedSubviews(_ views: UIView...) {
+        views.forEach(addArrangedSubview)
+    }
+
+    /// Removes every arranged subview from the stack view.
+    func removeAllArrangedSubviews() {
+        arrangedSubviews.forEach { $0.removeFromSuperview() }
+    }
+
+    /// Replaces the stack view's arranged subviews while preserving the
+    /// standard `UIStackView` removal semantics.
+    func replaceArrangedSubviews(with views: [UIView]) {
+        removeAllArrangedSubviews()
+        addArrangedSubviews(views)
+    }
+
     convenience init(_ options: Option...) {
         self.init(options)
     }
@@ -138,7 +162,7 @@ public extension UIStackView {
     }
 }
 
-public extension UIStackView {
+extension UIStackView {
     /// Applies the appeareance options to the stack view instance.
     /// - Parameter options: The stack view appearance options.
     func apply(stackViewOptions: Option...){
@@ -208,56 +232,56 @@ public extension UIStackView {
         // MARK: - Convenience
         
         /// The list of views arranged by the stack view.
-        public static func arrangedSubviews(_ views: UIView...) -> Self {
+        static func arrangedSubviews(_ views: UIView...) -> Self {
             .arrangedSubviews(views)
         }
         
-        public static func spacing<T: RawRepresentable>(_ spacing: T) -> Self where T.RawValue == CGFloat {
+        static func spacing<T: RawRepresentable>(_ spacing: T) -> Self where T.RawValue == CGFloat {
             .spacing(spacing.rawValue)
         }
         
         /// The appearance options of the stack view.
-        public static func viewOptions(_ options: UIView.Option...) -> Self {
+        static func viewOptions(_ options: UIView.Option...) -> Self {
             .viewOptions(options)
         }
         
         /// Describes the stack view layer's appearance.
-        public static func layerOptions(_ options: CALayer.Option...) -> Self {
+        static func layerOptions(_ options: CALayer.Option...) -> Self {
             .viewOptions(.layerOptions(options))
         }
         
         /// The priority with which a view resists being made smaller than its intrinsic width or height.
-        public static func compressionResistance(_ priority: UILayoutPriority, for axis: NSLayoutConstraint.Axis) -> Self {
+        static func compressionResistance(_ priority: UILayoutPriority, for axis: NSLayoutConstraint.Axis) -> Self {
             .viewOptions(.layoutCompression(.compressionResistance(priority, for: axis)))
         }
         
         /// The priority with which a view resists being made larger than its intrinsic width or height.
-        public static func huggingPriority(_ priority: UILayoutPriority, for axis: NSLayoutConstraint.Axis) -> Self {
+        static func huggingPriority(_ priority: UILayoutPriority, for axis: NSLayoutConstraint.Axis) -> Self {
             .viewOptions(.layoutCompression(.huggingPriority(priority, for: axis)))
         }
         
         /// The default spacing to use when laying out content in a view, taking into account the current language direction.
-        public static func directionalLayoutMargins(_ insets: NSDirectionalEdgeInsets) -> Self {
+        static func directionalLayoutMargins(_ insets: NSDirectionalEdgeInsets) -> Self {
             .viewOptions(.directionalLayoutMargins(insets))
         }
         
         /// The default spacing to use when laying out content in a view, taking into account the current language direction.
-        public static func directionalLayoutMargins(top: CGFloat = .zero, leading: CGFloat = .zero, bottom: CGFloat = .zero, trailing: CGFloat = .zero) -> Self {
+        static func directionalLayoutMargins(top: CGFloat = .zero, leading: CGFloat = .zero, bottom: CGFloat = .zero, trailing: CGFloat = .zero) -> Self {
             .directionalLayoutMargins(NSDirectionalEdgeInsets(top: top, leading: leading, bottom: bottom, trailing: trailing))
         }
         
         /// The default spacing to use when laying out content in a view, taking into account the current language direction.
-        public static func directionalLayoutMargins(horizontal: CGFloat = .zero, vertical: CGFloat = .zero) -> Self {
+        static func directionalLayoutMargins(horizontal: CGFloat = .zero, vertical: CGFloat = .zero) -> Self {
             .directionalLayoutMargins(top: vertical, leading: horizontal, bottom: vertical, trailing: horizontal)
         }
         
         /// The default spacing to use when laying out content in a view, taking into account the current language direction.
-        public static func directionalLayoutMargins<T: RawRepresentable>(top: T? = nil, leading: T? = nil, bottom: T? = nil, trailing: T? = nil) -> Self where T.RawValue == CGFloat {
+        static func directionalLayoutMargins<T: RawRepresentable>(top: T? = nil, leading: T? = nil, bottom: T? = nil, trailing: T? = nil) -> Self where T.RawValue == CGFloat {
             .directionalLayoutMargins(top: top?.rawValue ?? .zero, leading: leading?.rawValue ?? .zero, bottom: bottom?.rawValue ?? .zero, trailing: trailing?.rawValue ?? .zero)
         }
         
         /// The default spacing to use when laying out content in a view, taking into account the current language direction.
-        public static func directionalLayoutMargins<T: RawRepresentable>(horizontal: T? = nil, vertical: T? = nil) -> Self where T.RawValue == CGFloat {
+        static func directionalLayoutMargins<T: RawRepresentable>(horizontal: T? = nil, vertical: T? = nil) -> Self where T.RawValue == CGFloat {
             .directionalLayoutMargins(top: vertical?.rawValue ?? .zero, leading: horizontal?.rawValue ?? .zero, bottom: vertical?.rawValue ?? .zero, trailing: horizontal?.rawValue ?? .zero)
         }
     }
@@ -267,21 +291,8 @@ private func ptInspectorStackSpacing(_ value: CGFloat) -> CGFloat {
     value.isFinite ? min(1_000_000, max(-1_000_000, value)) : 0
 }
 
-extension UIStackView.Alignment: @retroactive CaseIterable {
-    public typealias AllCases = [UIStackView.Alignment]
-
-    public static let allCases: [UIStackView.Alignment] = [
-        .fill,
-        .leading,
-        .firstBaseline,
-        .center,
-        .trailing,
-        .lastBaseline
-    ]
-}
-
 extension UIStackView.Alignment: CustomStringConvertible {
-    public var description: String {
+    var description: String {
         switch self {
         case .fill:
             return "Fill"
@@ -307,20 +318,8 @@ extension UIStackView.Alignment: CustomStringConvertible {
     }
 }
 
-extension UIStackView.Distribution: @retroactive CaseIterable {
-    public typealias AllCases = [UIStackView.Distribution]
-
-    public static let allCases: [UIStackView.Distribution] = [
-        .fill,
-        .fillEqually,
-        .fillProportionally,
-        .equalSpacing,
-        .equalCentering
-    ]
-}
-
 extension UIStackView.Distribution: CustomStringConvertible {
-    public var description: String {
+    var description: String {
         switch self {
         case .fill:
             return "Fill"

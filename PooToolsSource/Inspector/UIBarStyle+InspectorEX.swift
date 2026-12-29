@@ -8,15 +8,6 @@
 
 import UIKit
 
-extension UIBarStyle: @retroactive CaseIterable {
-    public typealias AllCases = [UIBarStyle]
-
-    public static let allCases: [UIBarStyle] = [
-        .default,
-        .black
-    ]
-}
-
 extension UIBarStyle: CustomStringConvertible {
     public var description: String {
         switch self {

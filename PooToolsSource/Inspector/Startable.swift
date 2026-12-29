@@ -7,9 +7,6 @@
 //
 
 import Foundation
-#if SWIFT_PACKAGE
-import ptools
-#endif
 import UIKit
 
 public protocol Startable {

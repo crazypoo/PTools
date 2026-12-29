@@ -8,18 +8,6 @@
 
 import UIKit
 
-extension UISemanticContentAttribute: @retroactive CaseIterable {
-    public typealias AllCases = [UISemanticContentAttribute]
-
-    public static let allCases: [UISemanticContentAttribute] = [
-        .unspecified,
-        .playback,
-        .spatial,
-        .forceLeftToRight,
-        .forceRightToLeft
-    ]
-}
-
 extension UISemanticContentAttribute: CustomStringConvertible {
     public var description: String {
         switch self {

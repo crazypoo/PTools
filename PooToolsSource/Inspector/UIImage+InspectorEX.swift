@@ -8,13 +8,26 @@
 
 import UIKit
 #if SWIFT_PACKAGE
-import ptools
+import PToolsSymbols
 #endif
 import AVFoundation
 import QuartzCore
+
+private enum InspectorResourceResolver {
+    static let bundle: Bundle = {
 #if SWIFT_PACKAGE
-import PToolsSymbols
+        return .module
+#else
+        return Bundle(for: Inspector.self)
 #endif
+    }()
+
+    @MainActor
+    static func image(named name: String) -> UIImage? {
+        UIImage(named: name, in: bundle, compatibleWith: nil)
+            ?? UIImage(named: name)
+    }
+}
 
 extension UIImage {
     func withOptions(_ imageOptions: UIImage.Option...) -> UIImage {
@@ -53,7 +66,7 @@ extension UIImage {
     }
 }
 
-public extension UIImage {
+extension UIImage {
     
     func resized(_ newSize: CGSize) -> UIImage {
         guard
@@ -172,13 +185,13 @@ extension UIImage {
 
 extension UIImage {
     @MainActor static func icon(_ name: String) -> UIImage? {
-    PTResourceResolver.image(named: name)
+        InspectorResourceResolver.image(named: name)
     }
 }
 
 extension UIImage {
     @available(iOS 13, tvOS 13, *)
-    public convenience init(_ symbol: PTSymbol, weight: UIImage.SymbolWeight) {
+    convenience init(_ symbol: PTSymbol, weight: UIImage.SymbolWeight) {
         let configuration = UIImage.SymbolConfiguration(weight: weight)
         if let image = PTSymbolResolver.image(symbol, configuration: configuration), let cgImage = image.cgImage {
             self.init(cgImage: cgImage, scale: image.scale, orientation: image.imageOrientation)

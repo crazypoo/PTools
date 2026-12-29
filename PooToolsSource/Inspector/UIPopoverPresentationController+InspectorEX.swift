@@ -8,7 +8,7 @@
 
 import UIKit
 
-public extension UIPopoverPresentationController {
+extension UIPopoverPresentationController {
     
     func apply(popoverPresentationControllerOptions: Option...) {
         apply(popoverPresentationControllerOptions: popoverPresentationControllerOptions)
@@ -85,7 +85,7 @@ public extension UIPopoverPresentationController {
         
         // MARK: - Convenience
         
-        public static func containerViewOptions(_ options: UIView.Option...) -> Self {
+        static func containerViewOptions(_ options: UIView.Option...) -> Self {
             .containerViewOptions(options)
         }
     }

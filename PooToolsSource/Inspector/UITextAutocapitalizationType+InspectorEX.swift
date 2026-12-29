@@ -8,17 +8,6 @@
 
 import UIKit
 
-extension UITextAutocapitalizationType: @retroactive CaseIterable {
-    public typealias AllCases = [UITextAutocapitalizationType]
-
-    public static let allCases: [UITextAutocapitalizationType] = [
-        .none,
-        .words,
-        .sentences,
-        .allCharacters
-    ]
-}
-
 extension UITextAutocapitalizationType: CustomStringConvertible {
     public var description: String {
         switch self {

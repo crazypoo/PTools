@@ -9,7 +9,7 @@
 import UIKit
 import UniformTypeIdentifiers
 
-public extension UIDocumentPickerViewController {
+extension UIDocumentPickerViewController {
     
     /// Initializes the picker instance for opening a document from a remote location.
     static func forOpening(_ options: Option...) -> UIDocumentPickerViewController {
@@ -129,7 +129,7 @@ private extension Collection where Element == UIDocumentPickerViewController.Opt
     }
 }
 
-public extension UIDocumentPickerViewController {
+extension UIDocumentPickerViewController {
     
     func apply(documentPickerOptions: Option...) {
         apply(documentPickerOptions: documentPickerOptions)
@@ -190,25 +190,25 @@ public extension UIDocumentPickerViewController {
         
         // MARK: - Convenience
         
-        public static func viewOptions(_ options: UIView.Option...) -> Self {
+        static func viewOptions(_ options: UIView.Option...) -> Self {
             .viewControllerOptions(.viewOptions(options))
         }
         
         /// An array of documents to be exported or moved.
-        public static func urls(_ urls: URL...) -> Self {
+        static func urls(_ urls: URL...) -> Self {
             .urls(urls)
         }
 
-        public static func viewControllerOptions(_ options: UIViewController.Option...) -> Self {
+        static func viewControllerOptions(_ options: UIViewController.Option...) -> Self {
             .viewControllerOptions(options)
         }
         
-        public static func popoverPresentationControllerOptions(_ options: UIPopoverPresentationController.Option...) -> Self {
+        static func popoverPresentationControllerOptions(_ options: UIPopoverPresentationController.Option...) -> Self {
             .viewControllerOptions(.popoverPresentationControllerOptions(options))
         }
         
         /// An array of uniform type identifiers (UTIs) that uniquely identify a file’s type.
-        public static func documentTypes(_ options: UTTTypeOption...) -> Self {
+        static func documentTypes(_ options: UTTTypeOption...) -> Self {
             .documentTypes(options)
         }
     }

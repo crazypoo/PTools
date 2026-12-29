@@ -491,6 +491,15 @@ public actor PTFormEngine {
     // Preflight the entire batch before changing actor state. A missing or duplicate
     // ID never leaves a partially updated form snapshot.
     public func performUpdates(_ mutations: [PTFormMutation]) throws {
+        // `normalize` rejects duplicate section IDs at construction time, but keep
+        // this boundary explicit because the actor owns a mutable section array and
+        // this method is also the only batch path that builds an ID-indexed view.
+        var sectionIDs = Set<String>()
+        for section in sections {
+            guard sectionIDs.insert(section.id).inserted else {
+                throw PTFormError.duplicateSection(section.id)
+            }
+        }
         var availableFields = Set(fields.keys)
         var membership = Dictionary(uniqueKeysWithValues:
             sections.map { ($0.id, Set($0.fieldIDs)) })

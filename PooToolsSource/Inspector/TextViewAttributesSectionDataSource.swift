@@ -5,9 +5,6 @@
 //
 
 import UIKit
-#if SWIFT_PACKAGE
-import ptools
-#endif
 
 extension DefaultElementAttributesLibrary {
     final class TextViewAttributesSectionDataSource: InspectorElementSectionDataSource {
@@ -102,7 +99,7 @@ extension DefaultElementAttributesLibrary {
                     }
 
                 case .textAlignment:
-                    let allCases = NSTextAlignment.allCases.withImages
+                    let allCases = InspectorUIKitOptionCatalog.textAlignments.withImages
 
                     return .imageButtonGroup(
                         title: property.rawValue,
@@ -162,113 +159,113 @@ extension DefaultElementAttributesLibrary {
                 case .textContentType:
                     return .optionsList(
                         title: property.rawValue,
-                        options: UITextContentType.allCases.map(\.description),
+                        options: InspectorUIKitOptionCatalog.textContentTypes.map(\.description),
                         selectedIndex: {
                             guard let textContentType = textView.textContentType else {
                                 return nil
                             }
 
-                            return UITextContentType.allCases.firstIndex(of: textContentType)
+                            return InspectorUIKitOptionCatalog.textContentTypes.firstIndex(of: textContentType)
                         }
                     ) {
                         guard let newIndex = $0 else { return }
 
-                        let textContentType = UITextContentType.allCases[newIndex]
+                        let textContentType = InspectorUIKitOptionCatalog.textContentTypes[newIndex]
                         textView.textContentType = textContentType
                     }
 
                 case .autocapitalizationType:
                     return .optionsList(
                         title: property.rawValue,
-                        options: UITextAutocapitalizationType.allCases.map(\.description),
-                        selectedIndex: { UITextAutocapitalizationType.allCases.firstIndex(of: textView.autocapitalizationType) }
+                        options: InspectorUIKitOptionCatalog.autocapitalizationTypes.map(\.description),
+                        selectedIndex: { InspectorUIKitOptionCatalog.autocapitalizationTypes.firstIndex(of: textView.autocapitalizationType) }
                     ) {
                         guard let newIndex = $0 else { return }
 
-                        let autocapitalizationType = UITextAutocapitalizationType.allCases[newIndex]
+                        let autocapitalizationType = InspectorUIKitOptionCatalog.autocapitalizationTypes[newIndex]
                         textView.autocapitalizationType = autocapitalizationType
                     }
 
                 case .autocorrectionType:
                     return .optionsList(
                         title: property.rawValue,
-                        options: UITextAutocorrectionType.allCases.map(\.description),
-                        selectedIndex: { UITextAutocorrectionType.allCases.firstIndex(of: textView.autocorrectionType) }
+                        options: InspectorUIKitOptionCatalog.autocorrectionTypes.map(\.description),
+                        selectedIndex: { InspectorUIKitOptionCatalog.autocorrectionTypes.firstIndex(of: textView.autocorrectionType) }
                     ) {
                         guard let newIndex = $0 else { return }
 
-                        let autocorrectionType = UITextAutocorrectionType.allCases[newIndex]
+                        let autocorrectionType = InspectorUIKitOptionCatalog.autocorrectionTypes[newIndex]
                         textView.autocorrectionType = autocorrectionType
                     }
 
                 case .smartDashesType:
                     return .optionsList(
                         title: property.rawValue,
-                        options: UITextSmartDashesType.allCases.map(\.description),
-                        selectedIndex: { UITextSmartDashesType.allCases.firstIndex(of: textView.smartDashesType) }
+                        options: InspectorUIKitOptionCatalog.smartDashesTypes.map(\.description),
+                        selectedIndex: { InspectorUIKitOptionCatalog.smartDashesTypes.firstIndex(of: textView.smartDashesType) }
                     ) {
                         guard let newIndex = $0 else { return }
 
-                        let smartDashesType = UITextSmartDashesType.allCases[newIndex]
+                        let smartDashesType = InspectorUIKitOptionCatalog.smartDashesTypes[newIndex]
                         textView.smartDashesType = smartDashesType
                     }
 
                 case .smartQuotesType:
                     return .optionsList(
                         title: property.rawValue,
-                        options: UITextSmartQuotesType.allCases.map(\.description),
-                        selectedIndex: { UITextSmartQuotesType.allCases.firstIndex(of: textView.smartQuotesType) }
+                        options: InspectorUIKitOptionCatalog.smartQuotesTypes.map(\.description),
+                        selectedIndex: { InspectorUIKitOptionCatalog.smartQuotesTypes.firstIndex(of: textView.smartQuotesType) }
                     ) {
                         guard let newIndex = $0 else { return }
 
-                        let smartQuotesType = UITextSmartQuotesType.allCases[newIndex]
+                        let smartQuotesType = InspectorUIKitOptionCatalog.smartQuotesTypes[newIndex]
                         textView.smartQuotesType = smartQuotesType
                     }
 
                 case .spellCheckingType:
                     return .optionsList(
                         title: property.rawValue,
-                        options: UITextSpellCheckingType.allCases.map(\.description),
-                        selectedIndex: { UITextSpellCheckingType.allCases.firstIndex(of: textView.spellCheckingType) }
+                        options: InspectorUIKitOptionCatalog.spellCheckingTypes.map(\.description),
+                        selectedIndex: { InspectorUIKitOptionCatalog.spellCheckingTypes.firstIndex(of: textView.spellCheckingType) }
                     ) {
                         guard let newIndex = $0 else { return }
 
-                        let spellCheckingType = UITextSpellCheckingType.allCases[newIndex]
+                        let spellCheckingType = InspectorUIKitOptionCatalog.spellCheckingTypes[newIndex]
                         textView.spellCheckingType = spellCheckingType
                     }
 
                 case .keyboardType:
                     return .optionsList(
                         title: property.rawValue,
-                        options: UIKeyboardType.allCases.map(\.description),
-                        selectedIndex: { UIKeyboardType.allCases.firstIndex(of: textView.keyboardType) }
+                        options: InspectorUIKitOptionCatalog.keyboardTypes.map(\.description),
+                        selectedIndex: { InspectorUIKitOptionCatalog.keyboardTypes.firstIndex(of: textView.keyboardType) }
                     ) {
                         guard let newIndex = $0 else { return }
 
-                        let keyboardType = UIKeyboardType.allCases[newIndex]
+                        let keyboardType = InspectorUIKitOptionCatalog.keyboardTypes[newIndex]
                         textView.keyboardType = keyboardType
                     }
 
                 case .keyboardAppearance:
                     return .optionsList(
                         title: property.rawValue,
-                        options: UIKeyboardAppearance.allCases.map(\.description),
-                        selectedIndex: { UIKeyboardAppearance.allCases.firstIndex(of: textView.keyboardAppearance) }
+                        options: InspectorUIKitOptionCatalog.keyboardAppearances.map(\.description),
+                        selectedIndex: { InspectorUIKitOptionCatalog.keyboardAppearances.firstIndex(of: textView.keyboardAppearance) }
                     ) {
                         guard let newIndex = $0 else { return }
 
-                        let keyboardAppearance = UIKeyboardAppearance.allCases[newIndex]
+                        let keyboardAppearance = InspectorUIKitOptionCatalog.keyboardAppearances[newIndex]
                         textView.keyboardAppearance = keyboardAppearance
                     }
                 case .returnKey:
                     return .optionsList(
                         title: property.rawValue,
-                        options: UIReturnKeyType.allCases.map(\.description),
-                        selectedIndex: { UIReturnKeyType.allCases.firstIndex(of: textView.returnKeyType) }
+                        options: InspectorUIKitOptionCatalog.returnKeyTypes.map(\.description),
+                        selectedIndex: { InspectorUIKitOptionCatalog.returnKeyTypes.firstIndex(of: textView.returnKeyType) }
                     ) {
                         guard let newIndex = $0 else { return }
 
-                        let returnKeyType = UIReturnKeyType.allCases[newIndex]
+                        let returnKeyType = InspectorUIKitOptionCatalog.returnKeyTypes[newIndex]
                         textView.returnKeyType = returnKeyType
                     }
                 case .enablesReturnKeyAutomatically:

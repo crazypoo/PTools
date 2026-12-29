@@ -5,9 +5,6 @@
 //
 
 import UIKit
-#if SWIFT_PACKAGE
-import ptools
-#endif
 
 extension DefaultElementSizeLibrary {
     final class ContentLayoutPrioritySizeSectionDataSource: InspectorElementSectionDataSource {
@@ -47,11 +44,11 @@ extension DefaultElementSizeLibrary {
                 case .horizontalHugging:
                     return .optionsList(
                         title: property.rawValue,
-                        options: UILayoutPriority.allCases.map(\.description),
-                        selectedIndex: { UILayoutPriority.allCases.firstIndex(of: view.contentHuggingPriority(for: .horizontal)) },
+                        options: InspectorUIKitOptionCatalog.layoutPriorities.map(\.description),
+                        selectedIndex: { InspectorUIKitOptionCatalog.layoutPriorities.firstIndex(of: view.contentHuggingPriority(for: .horizontal)) },
                         handler: {
                             guard let newIndex = $0 else { return }
-                            let priority = UILayoutPriority.allCases[newIndex]
+                            let priority = InspectorUIKitOptionCatalog.layoutPriorities[newIndex]
                             view.setContentHuggingPriority(priority, for: .horizontal)
                         }
                     )
@@ -59,33 +56,33 @@ extension DefaultElementSizeLibrary {
                 case .verticalHugging:
                     return .optionsList(
                         title: property.rawValue,
-                        options: UILayoutPriority.allCases.map(\.description),
-                        selectedIndex: { UILayoutPriority.allCases.firstIndex(of: view.contentHuggingPriority(for: .vertical)) },
+                        options: InspectorUIKitOptionCatalog.layoutPriorities.map(\.description),
+                        selectedIndex: { InspectorUIKitOptionCatalog.layoutPriorities.firstIndex(of: view.contentHuggingPriority(for: .vertical)) },
                         handler: {
                             guard let newIndex = $0 else { return }
-                            let priority = UILayoutPriority.allCases[newIndex]
+                            let priority = InspectorUIKitOptionCatalog.layoutPriorities[newIndex]
                             view.setContentHuggingPriority(priority, for: .vertical)
                         }
                     )
                 case .horizontalCompressionResistance:
                     return .optionsList(
                         title: property.rawValue,
-                        options: UILayoutPriority.allCases.map(\.description),
-                        selectedIndex: { UILayoutPriority.allCases.firstIndex(of: view.contentCompressionResistancePriority(for: .horizontal)) },
+                        options: InspectorUIKitOptionCatalog.layoutPriorities.map(\.description),
+                        selectedIndex: { InspectorUIKitOptionCatalog.layoutPriorities.firstIndex(of: view.contentCompressionResistancePriority(for: .horizontal)) },
                         handler: {
                             guard let newIndex = $0 else { return }
-                            let priority = UILayoutPriority.allCases[newIndex]
+                            let priority = InspectorUIKitOptionCatalog.layoutPriorities[newIndex]
                             view.setContentCompressionResistancePriority(priority, for: .horizontal)
                         }
                     )
                 case .verticalCompressionResistance:
                     return .optionsList(
                         title: property.rawValue,
-                        options: UILayoutPriority.allCases.map(\.description),
-                        selectedIndex: { UILayoutPriority.allCases.firstIndex(of: view.contentCompressionResistancePriority(for: .vertical)) },
+                        options: InspectorUIKitOptionCatalog.layoutPriorities.map(\.description),
+                        selectedIndex: { InspectorUIKitOptionCatalog.layoutPriorities.firstIndex(of: view.contentCompressionResistancePriority(for: .vertical)) },
                         handler: {
                             guard let newIndex = $0 else { return }
-                            let priority = UILayoutPriority.allCases[newIndex]
+                            let priority = InspectorUIKitOptionCatalog.layoutPriorities[newIndex]
                             view.setContentCompressionResistancePriority(priority, for: .vertical)
                         }
                     )

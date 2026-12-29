@@ -6,7 +6,7 @@
 
 import UIKit
 #if SWIFT_PACKAGE
-import ptools
+import PToolsUIFoundation
 #endif
 
 @MainActor
@@ -34,7 +34,7 @@ final class ElementInspectorConfiguration {
     }
 
     func panelPreferredCompressedSize(in bounds: CGRect?) -> CGSize {
-        let hostWidth = bounds?.width ?? PTSceneContext.activeWindow()?.bounds.width ?? 0
+        let hostWidth = bounds?.width ?? PTUIKitSceneResolver.activeWindow()?.bounds.width ?? 0
         let resolvedWidth = hostWidth > 0 ? hostWidth : 414
         return CGSize(width: min(resolvedWidth, 414), height: .zero)
     }

@@ -5,9 +5,6 @@
 //
 
 import UIKit
-#if SWIFT_PACKAGE
-import ptools
-#endif
 
 extension DefaultElementAttributesLibrary {
     
@@ -53,8 +50,8 @@ extension DefaultElementAttributesLibrary {
                 case .type:
                     return .optionsList(
                         title: property.rawValue,
-                        options: UIButton.ButtonType.allCases.map(\.description),
-                        selectedIndex: { UIButton.ButtonType.allCases.firstIndex(of: button.buttonType) },
+                        options: InspectorUIKitOptionCatalog.buttonTypes.map(\.description),
+                        selectedIndex: { InspectorUIKitOptionCatalog.buttonTypes.firstIndex(of: button.buttonType) },
                         handler: nil
                     )
                 case .fontName:

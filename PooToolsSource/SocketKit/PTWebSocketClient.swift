@@ -103,6 +103,7 @@ public enum PTWebSocketError: Error, LocalizedError, Sendable, Equatable {
     case invalidURL
     case notConnected
     case queueFull
+    case messageStreamOverflow
     case connectionFailed(String)
     case transport(String)
     case send(String)
@@ -117,6 +118,7 @@ public enum PTWebSocketError: Error, LocalizedError, Sendable, Equatable {
         case .invalidURL: return "WebSocket URL 无效 / Invalid WebSocket URL / URL WebSocket no válida"
         case .notConnected: return "WebSocket 尚未连接 / WebSocket is not connected / WebSocket no está conectado"
         case .queueFull: return "WebSocket 发送队列已满 / WebSocket send queue is full / La cola de envío WebSocket está llena"
+        case .messageStreamOverflow: return "WebSocket 消息流溢出，需要重新同步 / WebSocket message stream overflow requires resync / El flujo de mensajes WebSocket requiere resincronización"
         case .connectionFailed(let message), .transport(let message), .send(let message), .receive(let message): return message
         case .pingTimeout: return "WebSocket 心跳超时 / WebSocket heartbeat timed out / Tiempo de espera del heartbeat agotado"
         case .trustEvaluationFailed: return "WebSocket 信任校验失败 / WebSocket trust evaluation failed / Falló la validación de confianza"
@@ -502,7 +504,7 @@ public actor PTURLSessionWebSocketTransport: PTWebSocketTransport {
     private var connectionGeneration: UInt64 = 0
 
     public init() {
-        let pair = AsyncStream<PTWebSocketTransportEvent>.makeStream()
+        let pair = AsyncStream<PTWebSocketTransportEvent>.makeStream(bufferingPolicy: .bufferingNewest(128))
         eventStream = pair.stream
         eventContinuation = pair.continuation
     }
@@ -726,8 +728,8 @@ public actor PTWebSocketClient {
         self.transport = transport ?? PTURLSessionWebSocketTransport()
         self.buffer = PTWebSocketSendBuffer(configuration: configuration.sendBuffer)
         self.heartbeatEnabled = configuration.heartbeat.enabled
-        let eventPair = AsyncStream<PTWebSocketEvent>.makeStream()
-        let messagePair = AsyncStream<PTWebSocketMessage>.makeStream()
+        let eventPair = AsyncStream<PTWebSocketEvent>.makeStream(bufferingPolicy: .bufferingNewest(256))
+        let messagePair = AsyncStream<PTWebSocketMessage>.makeStream(bufferingPolicy: .bufferingOldest(512))
         events = eventPair.stream
         eventContinuation = eventPair.continuation
         messages = messagePair.stream
@@ -746,7 +748,7 @@ public actor PTWebSocketClient {
     }
 
     public func makeEventStream() -> AsyncStream<PTWebSocketEvent> {
-        let pair = AsyncStream<PTWebSocketEvent>.makeStream()
+        let pair = AsyncStream<PTWebSocketEvent>.makeStream(bufferingPolicy: .bufferingNewest(256))
         eventSubscribers[UUID()] = pair.continuation
         return pair.stream
     }
@@ -1143,7 +1145,18 @@ public actor PTWebSocketClient {
     private func emit(_ event: PTWebSocketEvent) {
         eventContinuation.yield(event)
         for continuation in eventSubscribers.values { continuation.yield(event) }
-        if case .message(let message) = event { messageContinuation.yield(message) }
+        if case .message(let message) = event,
+           case .dropped = messageContinuation.yield(message) {
+            // Ordered application messages cannot be repaired by dropping the
+            // oldest frame. Terminate the stream and move the connection through
+            // the normal failure/reconnect path so the consumer must resync.
+            messageContinuation.finish()
+            handleTerminal(generation: currentGeneration,
+                           error: .messageStreamOverflow,
+                           context: PTWebSocketCloseContext(code: nil,
+                                                            reason: "Message stream overflow",
+                                                            wasClean: false))
+        }
     }
 
     private func normalize(_ error: Error, fallback: (String) -> PTWebSocketError) -> PTWebSocketError {

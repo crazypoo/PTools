@@ -6,7 +6,7 @@
 
 import UIKit
 #if SWIFT_PACKAGE
-import ptools
+import PToolsDebugInspectorRuntime
 #endif
 import UniformTypeIdentifiers
 
@@ -189,6 +189,9 @@ final class ViewHierarchyElementController {
         parent: ViewHierarchyElementController? = nil
     ) {
         objectIdentifier = ObjectIdentifier(viewController)
+        #if SWIFT_PACKAGE
+        _ = PTDebugInspectorRuntime.shared.register(viewController.view)
+        #endif
         self.isCollapsed = isCollapsed
         underlyingViewController = viewController
         self.depth = depth

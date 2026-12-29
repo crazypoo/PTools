@@ -54,10 +54,18 @@ public class PTHarBethFilter:NSObject {
             return nil
         }
         
-        let width = min(targetSize.width, CGFloat(Int.max))
-        let height = min(targetSize.height, CGFloat(Int.max))
-        guard width.isFinite, height.isFinite, width > 0, height > 0,
-              let texture = try? TextureLoader.makeTexture(width: max(1, Int(width)), height: max(1, Int(height))) else {
+        let widthValue = targetSize.width.rounded(.down)
+        let heightValue = targetSize.height.rounded(.down)
+        guard widthValue.isFinite, heightValue.isFinite,
+              widthValue > 0, heightValue > 0,
+              let width = Int(exactly: widthValue),
+              let height = Int(exactly: heightValue) else {
+            return nil
+        }
+        let pixelResult = width.multipliedReportingOverflow(by: height)
+        guard !pixelResult.overflow,
+              pixelResult.partialValue <= 16_777_216,
+              let texture = try? TextureLoader.makeTexture(width: width, height: height) else {
             return nil
         }
         let filter = C7SolidColor(color: color)
@@ -300,7 +308,8 @@ public class PTHarBethFilter:NSObject {
             case .storyboard:
                 var filter = C7Storyboard()
                 return (filter, (2, 1, 10), {
-                    filter.ranks = Int(ceil($0))
+                    guard $0.isFinite else { return filter }
+                    filter.ranks = Int(max(1, min(10, $0.rounded(.up))))
                     return filter
                 })
             case .none:

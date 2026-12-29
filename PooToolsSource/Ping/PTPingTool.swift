@@ -74,7 +74,7 @@ public enum PTPingState: Sendable, Equatable {
 }
 
 struct PTPingItem: Sendable {
-    var sendTime = Date()
+    var sendUptime = ProcessInfo.processInfo.systemUptime
     var sequence: UInt16 = 0
 }
 
@@ -116,6 +116,7 @@ open class PTPingTool: NSObject {
     private var sendTimer: Timer?
     private var checkTimer: Timer?
     private var pingAddressIP = ""
+    private var lifecycleGeneration: UInt64 = 0
 
     deinit {
         NotificationCenter.default.removeObserver(self)
@@ -142,6 +143,8 @@ open class PTPingTool: NSObject {
     ///   - interval: 是否重复定时ping
     ///   - complete: 请求的回调
     public func start(pingType: AddressStyle = .any, interval: PTPingTimeInterval = .second(0), complete: PingComplete? = nil) {
+        lifecycleGeneration &+= 1
+        let generation = lifecycleGeneration
         //移除消息订阅
         NotificationCenter.default.removeObserver(self)
         //切到后台
@@ -149,11 +152,12 @@ open class PTPingTool: NSObject {
         //切到前台
         NotificationCenter.default.addObserver(self, selector: #selector(_didBecomeActive), name: UIApplication.didBecomeActiveNotification, object: nil)
         //开始请求
-        pingStart(pingType: pingType, interval: interval, complete: complete)
+        pingStart(pingType: pingType, interval: interval, complete: complete, generation: generation)
     }
 
     //结束ping
     public func stop() {
+        lifecycleGeneration &+= 1
         //移除消息订阅
         NotificationCenter.default.removeObserver(self)
         //移除顶部状态栏显示
@@ -169,7 +173,10 @@ open class PTPingTool: NSObject {
 
 private extension PTPingTool {
     /// 开始ping请求
-    func pingStart(pingType: AddressStyle = .any, interval: PTPingTimeInterval = .second(0), complete: PingComplete? = nil) {
+    func pingStart(pingType: AddressStyle = .any,
+                  interval: PTPingTimeInterval = .second(0),
+                  complete: PingComplete? = nil,
+                  generation: UInt64) {
         pingStop()
         if showNetworkActivityIndicator == .auto || showNetworkActivityIndicator == .always {
             PTPingActivityIndicator.shared.isHidden = false
@@ -186,12 +193,13 @@ private extension PTPingTool {
 
         if interval.second > 0 {
             // 3. 修复闭包并发捕获：在 Timer 闭包内部声明 @MainActor，确保对 self 的访问安全
-            let timer = Timer(timeInterval: interval.second, repeats: true, block: { [weak self, pingType, interval, complete] (_) in
+            let timer = Timer(timeInterval: interval.second, repeats: true, block: { [weak self, pingType, interval, complete, generation] (_) in
                             
                 // 内层的 Task 同样需要声明捕获这些变量
-                Task { @MainActor [weak self, pingType, interval, complete] in
+                Task { @MainActor [weak self, pingType, interval, complete, generation] in
                     guard let self = self else { return }
-                    self.pingStart(pingType: pingType, interval: interval, complete: complete)
+                    guard self.lifecycleGeneration == generation else { return }
+                    self.pingStart(pingType: pingType, interval: interval, complete: complete, generation: generation)
                 }
             })
             sendTimer = timer
@@ -229,6 +237,7 @@ private extension PTPingTool {
         if debugLog {
             PTNSLogConsole("didEnterBackground: stop ping", levelType: PTLogMode, loggerType: .network)
         }
+        lifecycleGeneration &+= 1
         pingStop()
     }
 
@@ -293,7 +302,9 @@ extension PTPingTool: SimplePingDelegate {
     
     // 代理方法将由 SimplePing 在其调度的 RunLoop (此处为 Main) 上触发，受 @MainActor 保护
     nonisolated public func simplePing(_ pinger: SimplePing, didStart address: Data) {
+        let pingerID = ObjectIdentifier(pinger)
         Task { @MainActor in
+            guard ObjectIdentifier(self.pinger) == pingerID else { return }
             self.state = .ready
             self.pingAddressIP = self.displayAddressForAddress(address: NSData(data: address))
             if self.debugLog {
@@ -305,7 +316,9 @@ extension PTPingTool: SimplePingDelegate {
     }
 
     nonisolated public func simplePing(_ pinger: SimplePing, didFail error: Error) {
+        let pingerID = ObjectIdentifier(pinger)
         Task { @MainActor in
+            guard ObjectIdentifier(self.pinger) == pingerID else { return }
             self.state = .failed
             if self.debugLog {
                 PTNSLogConsole("ping failed: ", self.shortErrorFromError(error: error as NSError), levelType: .error, loggerType: .network)
@@ -324,13 +337,16 @@ extension PTPingTool: SimplePingDelegate {
     }
 
     nonisolated public func simplePing(_ pinger: SimplePing, didSendPacket packet: Data, sequenceNumber: UInt16) {
+        let pingerID = ObjectIdentifier(pinger)
         Task { @MainActor in
+            guard ObjectIdentifier(self.pinger) == pingerID else { return }
             self.state = .sending(sequence: sequenceNumber)
             if self.debugLog {
                 PTNSLogConsole("ping sent \(packet.count) data bytes, icmp_seq=\(sequenceNumber)", levelType: PTLogMode, loggerType: .network)
             }
             self.isPing = true
-            self.lastSendItem = PTPingItem(sendTime: Date(), sequence: sequenceNumber)
+            self.lastSendItem = PTPingItem(sendUptime: ProcessInfo.processInfo.systemUptime,
+                                           sequence: sequenceNumber)
             self.state = .waiting(sequence: sequenceNumber)
             
             //发送数据之后监测是否超时
@@ -342,7 +358,10 @@ extension PTPingTool: SimplePingDelegate {
                 self.checkTimer = Timer(timeInterval: self.timeout.second, repeats: false, block: { [weak self = self] (_) in
                     Task { @MainActor [weak self] in
                         guard let self = self else { return }
-                        if self.lastSendItem?.sequence != self.lastReciveItem?.sequence {
+                        guard ObjectIdentifier(self.pinger) == pingerID,
+                              self.lastSendItem?.sequence == sequenceNumber,
+                              self.lastReciveItem?.sequence != sequenceNumber else { return }
+                        if self.lastSendItem?.sequence == sequenceNumber {
                             PTPingActivityIndicator.shared.update(time: 460)
                             //超时
                             if let complete = self.complete {
@@ -365,7 +384,9 @@ extension PTPingTool: SimplePingDelegate {
     }
 
     nonisolated public func simplePing(_ pinger: SimplePing, didFailToSendPacket packet: Data, sequenceNumber: UInt16, error: Error) {
+        let pingerID = ObjectIdentifier(pinger)
         Task { @MainActor in
+            guard ObjectIdentifier(self.pinger) == pingerID else { return }
             self.state = .failed
             if self.debugLog {
                 PTNSLogConsole("ping send error: ", sequenceNumber, self.shortErrorFromError(error: error as NSError), levelType: .error, loggerType: .network)
@@ -382,26 +403,34 @@ extension PTPingTool: SimplePingDelegate {
     }
 
     nonisolated public func simplePing(_ pinger: SimplePing, didReceivePingResponsePacket packet: Data, sequenceNumber: UInt16) {
+        let pingerID = ObjectIdentifier(pinger)
         Task { @MainActor in
+            guard ObjectIdentifier(self.pinger) == pingerID else { return }
             self.state = .success
-            if let sendPingItem = self.lastSendItem {
-                let time = Date().timeIntervalSince(sendPingItem.sendTime).truncatingRemainder(dividingBy: 1) * 1000
+            if let sendPingItem = self.lastSendItem,
+               sendPingItem.sequence == sequenceNumber {
+                let elapsed = ProcessInfo.processInfo.systemUptime - sendPingItem.sendUptime
+                let time = max(0, elapsed.isFinite ? elapsed * 1000 : 0)
                 if self.debugLog {
                     PTNSLogConsole("\(packet.count) bytes from \(self.pingAddressIP): icmp_seq=\(sequenceNumber) time=\(time)ms", levelType: PTLogMode, loggerType: .network)
                 }
-                PTPingActivityIndicator.shared.update(time: Int(time))
+                let displayMilliseconds = Int(exactly: time.rounded()) ?? Int.max
+                PTPingActivityIndicator.shared.update(time: displayMilliseconds)
                 if let complete = self.complete {
                     let response = PTPingResponse(pingAddressIP: self.pingAddressIP, responseTime: .millisecond(time), responseBytes: packet.count)
                     complete(response, nil)
                 }
-                self.lastReciveItem = PTPingItem(sendTime: Date(), sequence: sequenceNumber)
+                self.lastReciveItem = PTPingItem(sendUptime: ProcessInfo.processInfo.systemUptime,
+                                                sequence: sequenceNumber)
                 self.pingComplete()
             }
         }
     }
 
     nonisolated public func simplePing(_ pinger: SimplePing, didReceiveUnexpectedPacket packet: Data) {
+        let pingerID = ObjectIdentifier(pinger)
         Task { @MainActor in
+            guard ObjectIdentifier(self.pinger) == pingerID else { return }
             self.state = .failed
             if self.debugLog {
                 PTNSLogConsole("unexpected receive packet, size=\(packet.count)", levelType: PTLogMode, loggerType: .network)
@@ -437,18 +466,21 @@ private final class PTPingDriver {
 public actor PTPingSession {
     private var continuation: AsyncThrowingStream<PTPingResponse, Error>.Continuation?
     private var loopTask: Task<Void, Never>?
+    private var sessionGeneration: UInt64 = 0
     public private(set) var state: PTPingState = .idle
 
     public init() {}
 
     public func start(host: String,
                       interval: Duration = .seconds(1)) -> AsyncThrowingStream<PTPingResponse, Error> {
+        sessionGeneration &+= 1
+        let generation = sessionGeneration
         stopCurrent()
         state = .resolving
 
         let stream = AsyncThrowingStream<PTPingResponse, Error> { [weak self] continuation in
             guard let self else { return }
-            Task { await self.install(continuation: continuation, host: host, interval: interval) }
+            Task { await self.install(continuation: continuation, host: host, interval: interval, generation: generation) }
             continuation.onTermination = { @Sendable [weak self] _ in
                 Task { await self?.stop() }
             }
@@ -457,25 +489,27 @@ public actor PTPingSession {
     }
 
     public func stop() {
+        sessionGeneration &+= 1
         stopCurrent()
     }
 
     private func install(continuation: AsyncThrowingStream<PTPingResponse, Error>.Continuation,
                          host: String,
-                         interval: Duration) {
+                         interval: Duration,
+                         generation: UInt64) {
         self.continuation = continuation
         let boundedInterval = max(Self.seconds(from: interval), 0.05)
         let task = Task { @MainActor [weak self] in
             let driver = PTPingDriver(host: host)
             driver.start { [weak self] response, error in
-                Task { await self?.receive(response: response, error: error) }
+                    Task { await self?.receive(response: response, error: error, generation: generation) }
             }
             do {
                 while !Task.isCancelled {
                     try await Task.sleep(for: .milliseconds(Int64(boundedInterval * 1000)))
                     guard !Task.isCancelled else { break }
                     driver.start { [weak self] response, error in
-                        Task { await self?.receive(response: response, error: error) }
+                        Task { await self?.receive(response: response, error: error, generation: generation) }
                     }
                 }
             } catch {
@@ -488,7 +522,8 @@ public actor PTPingSession {
         loopTask = task
     }
 
-    private func receive(response: PTPingResponse?, error: Error?) {
+    private func receive(response: PTPingResponse?, error: Error?, generation: UInt64) {
+        guard generation == sessionGeneration else { return }
         if let response {
             state = .success
             continuation?.yield(response)

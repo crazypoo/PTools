@@ -7,28 +7,6 @@
 //
 
 import UIKit
-#if SWIFT_PACKAGE
-import ptools
-#endif
-
-extension UIReturnKeyType: @retroactive CaseIterable {
-    public typealias AllCases = [UIReturnKeyType]
-
-    public static let allCases: [UIReturnKeyType] = [
-        .default,
-        .go,
-        .google,
-        .join,
-        .next,
-        .route,
-        .search,
-        .send,
-        .yahoo,
-        .done,
-        .emergencyCall,
-        .continue
-    ]
-}
 
 extension UIReturnKeyType: CustomStringConvertible {
     public var description: String {

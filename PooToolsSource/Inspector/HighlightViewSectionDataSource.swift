@@ -5,9 +5,6 @@
 //
 
 import UIKit
-#if SWIFT_PACKAGE
-import ptools
-#endif
 
 extension DefaultElementIdentityLibrary {
     final class HighlightViewSectionDataSource: InspectorElementSectionDataSource {
@@ -42,7 +39,7 @@ extension DefaultElementIdentityLibrary {
                         title: property.rawValue,
                         isOn: { !highlightView.isHidden },
                         handler: { isOn in
-                            PTGCDManager.shared.runOnMain {
+                            Task { @MainActor in
                                 highlightView.isHidden = !isOn
                             }
                         }

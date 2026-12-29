@@ -31,7 +31,7 @@ import PToolsAuthCore
 import PToolsConfiguration
 import PToolsDatabase
 import PToolsDatabaseCore
-import PToolsDebugInspectorLegacyUI
+import PToolsDebugInspectorUI
 import PToolsMap
 import PToolsMapCore
 import PToolsModelCore

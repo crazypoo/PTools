@@ -5,10 +5,6 @@
 //
 
 import UIKit
-#if SWIFT_PACKAGE
-import ptools
-#endif
-
 private final class PTLiveViewHierarchyDisplayLinkProxy: NSObject {
     weak var owner: LiveViewHierarchyElementThumbnailView?
 

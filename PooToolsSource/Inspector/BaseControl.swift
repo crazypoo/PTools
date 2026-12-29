@@ -5,9 +5,6 @@
 //
 
 import UIKit
-#if SWIFT_PACKAGE
-import ptools
-#endif
 
 // MARK: - UIControl.Event Extension
 
@@ -76,7 +73,7 @@ class BaseControl: UIControl, InternalViewProtocol {
     // 中文：让 Inspector 控件统一复用 PTools 菜单提供器。
     override func contextMenuInteraction(_ interaction: UIContextMenuInteraction,
                                          configurationForMenuAtLocation location: CGPoint) -> UIContextMenuConfiguration? {
-        PTControlMenuCoordinator.configuration(for: self, location: location)
+        InspectorControlMenuCoordinator.configuration(for: self, location: location)
     }
 
     private(set) lazy var contentView = UIStackView.horizontal(
@@ -159,7 +156,7 @@ class BaseControl: UIControl, InternalViewProtocol {
 }
 
 @MainActor
-extension BaseControl: PTNativeControlMenuHost {}
+extension BaseControl: InspectorNativeControlMenuHost {}
 
 extension BaseControl: @MainActor ElementInspectorAppearanceProviding {}
 

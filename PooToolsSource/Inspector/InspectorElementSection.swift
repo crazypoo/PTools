@@ -5,9 +5,6 @@
 //
 
 import Foundation
-#if SWIFT_PACKAGE
-import ptools
-#endif
 
 /// An array of element inspector sections.
 public typealias InspectorElementSections = [InspectorElementSection]

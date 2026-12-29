@@ -5,9 +5,6 @@
 //
 
 import Foundation
-#if SWIFT_PACKAGE
-import ptools
-#endif
 
 enum Texts {
     static let expandCollapseHint = NSLocalizedString(

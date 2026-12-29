@@ -5,9 +5,6 @@
 //
 
 import UIKit
-#if SWIFT_PACKAGE
-import ptools
-#endif
 
 public protocol ViewHierarchyRepresentable {
     var application: UIApplication { get }

@@ -196,33 +196,52 @@ public final class PTLivePhoto: Sendable {
         let assetIdentifier = UUID().uuidString
         let _keyPhotoURL = await (imageURL != nil ? imageURL : generateKeyPhoto(from: videoURL))
         
+        guard !Task.isCancelled else { throw .assetGenerationFailed }
+        var temporaryURLs: [URL] = []
+        var keepTemporaryURLs = false
+        defer {
+            if !keepTemporaryURLs {
+                temporaryURLs.forEach { try? FileManager.default.removeItem(at: $0) }
+            }
+        }
+
         guard let keyPhotoURL = _keyPhotoURL,
               let pairedImageURL = addAssetID(assetIdentifier, toImage: keyPhotoURL, saveTo: cacheDirectoryURL.appendingPathComponent(assetIdentifier).appendingPathExtension("jpg")) else {
             throw .assetGenerationFailed
         }
+        temporaryURLs.append(pairedImageURL)
         
         // 使用 continuation 桥接基于回调的 AVAssetWriter
         let pairedVideoURL: URL? = await withCheckedContinuation { continuation in
+            let completionGate = PTCompletionGate()
             addAssetID(assetIdentifier, toVideo: videoURL, saveTo: cacheDirectoryURL.appendingPathComponent(assetIdentifier).appendingPathExtension("mov"), progress: progress) { url in
-                continuation.resume(returning: url)
+                completionGate.complete {
+                    continuation.resume(returning: url)
+                }
             }
         }
         
         guard let finalVideoURL = pairedVideoURL else {
             throw .assetGenerationFailed
         }
+        temporaryURLs.append(finalVideoURL)
+        guard !Task.isCancelled else { throw .assetGenerationFailed }
         
         do {
             let livePhoto = try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<PHLivePhoto, Error>) in
+                let completionGate = PTCompletionGate()
                 PHLivePhoto.request(withResourceFileURLs: [finalVideoURL, pairedImageURL], placeholderImage: nil, targetSize: CGSize.zero, contentMode: .aspectFit) { (livePhoto, info) in
                     if let isDegraded = info[PHLivePhotoInfoIsDegradedKey] as? Bool, isDegraded { return }
-                    if let lp = livePhoto {
-                        continuation.resume(returning: lp)
-                    } else {
-                        continuation.resume(throwing: PTLivePhotoError.assetGenerationFailed)
+                    completionGate.complete {
+                        if let lp = livePhoto {
+                            continuation.resume(returning: lp)
+                        } else {
+                            continuation.resume(throwing: PTLivePhotoError.assetGenerationFailed)
+                        }
                     }
                 }
             }
+            keepTemporaryURLs = true
             return (livePhoto, (pairedImageURL, finalVideoURL))
         } catch {
             throw .assetGenerationFailed
@@ -266,6 +285,7 @@ public final class PTLivePhoto: Sendable {
                 
             } catch {
                 PTNSLogConsole("[PTLivePhoto] 提取或写入资源文件失败: \(error)")
+                try? FileManager.default.removeItem(at: fileURL)
                 // 捕获到内部 Error 后，统一抛出我们自定义的强类型错误
                 throw .missingResources
             }
@@ -502,6 +522,7 @@ public final class PTLivePhoto: Sendable {
 // MARK: - Extension 工具方法 (原生 Async/Await 化)
 fileprivate extension AVAsset {
     func countFrames(exact: Bool) async -> Int {
+        let maximumFrameCount = 30_000
         var frameCount = 0
         guard let videoTrack = try? await self.loadTracks(withMediaType: .video).first else { return 0 }
         
@@ -518,8 +539,10 @@ fileprivate extension AVAsset {
                seconds.isFinite,
                estimatedValue.isFinite,
                estimatedValue > 0,
-               estimatedValue <= Double(Int.max) {
-                return Int(estimatedValue.rounded(.down))
+               estimatedValue.isFinite,
+               let exactCount = Int(exactly: estimatedValue.rounded(.down)),
+               exactCount > 0 {
+                return min(exactCount, maximumFrameCount)
             }
         }
         
@@ -527,7 +550,8 @@ fileprivate extension AVAsset {
             let videoReaderOutput = AVAssetReaderTrackOutput(track: videoTrack, outputSettings: nil)
             videoReader.add(videoReaderOutput)
             if videoReader.startReading() {
-                while let _ = videoReaderOutput.copyNextSampleBuffer() {
+                while frameCount < maximumFrameCount,
+                      let _ = videoReaderOutput.copyNextSampleBuffer() {
                     autoreleasepool {
                         frameCount += 1
                     }
@@ -567,25 +591,34 @@ fileprivate extension AVAsset {
     }
     
     func makeStillImageTimeRange(percent: Float, inFrameCount: Int = 0) async -> CMTimeRange {
-        guard let time = try? await self.load(.duration) else { return .zero }
-        var computedTime = time
+        guard let time = try? await self.load(.duration),
+              time.isNumeric,
+              time.timescale > 0,
+              time.value > 0,
+              percent.isFinite,
+              (0...1).contains(percent) else { return .zero }
         let frameCount = inFrameCount == 0 ? await self.countFrames(exact: false) : inFrameCount
-        let safeFrameCount = max(frameCount, 1)
-        
-        let frameDuration = Int64(Float(computedTime.value) / Float(safeFrameCount))
-        computedTime.value = Int64(Float(computedTime.value) * percent)
-        return CMTimeRangeMake(start: computedTime, duration: CMTimeMake(value: frameDuration, timescale: computedTime.timescale))
+        guard frameCount > 0 else { return .zero }
+        let safeFrameCount = min(frameCount, 30_000)
+        let start = CMTimeMultiplyByFloat64(time, multiplier: Double(percent))
+        let duration = CMTimeMultiplyByFloat64(time, multiplier: 1 / Double(safeFrameCount))
+        guard start.isNumeric, duration.isNumeric,
+              start.isValid, duration.isValid,
+              duration.value > 0 else { return .zero }
+        return CMTimeRange(start: start, duration: duration)
     }
     
     func getAssetFrame(percent: Float) async throws -> UIImage? {
+        guard percent.isFinite, (0...1).contains(percent) else { return nil }
         let imageGenerator = AVAssetImageGenerator(asset: self)
         imageGenerator.appliesPreferredTrackTransform = true
         imageGenerator.requestedTimeToleranceAfter = CMTimeMake(value: 1, timescale: 100)
         imageGenerator.requestedTimeToleranceBefore = CMTimeMake(value: 1, timescale: 100)
         
         let duration = try await self.load(.duration)
-        var time = duration
-        time.value = Int64(Float(time.value) * percent)
+        guard duration.isNumeric, duration.isValid else { return nil }
+        let time = CMTimeMultiplyByFloat64(duration, multiplier: Double(percent))
+        guard time.isNumeric, time.isValid else { return nil }
         
         // 拥抱现代 Async 的图片生成 API (iOS 16+)
         // 若需兼容更低版本，可替换回 copyCGImage 配合 withCheckedThrowingContinuation

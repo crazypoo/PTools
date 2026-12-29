@@ -1,0 +1,163 @@
+{
+  "schema": "PT601-V10-V9-Continuation-Routing/1",
+  "sourceLedger": "Data/pt601-v9-task-ledger.json",
+  "policy": "Historical V9 ledger is not rewritten; every IN_PROGRESS item has a V10 successor route.",
+  "routes": [
+    {
+      "source": "PT601-V9-003",
+      "successorTasks": [
+        "PT601-V10-010"
+      ],
+      "status": "ROUTED",
+      "evidence": "V10 continuation task owns the unresolved V9 boundary; V9 ledger remains immutable."
+    },
+    {
+      "source": "PT601-V9-004",
+      "successorTasks": [
+        "PT601-V10-012",
+        "PT601-V10-025"
+      ],
+      "status": "ROUTED",
+      "evidence": "V10 continuation task owns the unresolved V9 boundary; V9 ledger remains immutable."
+    },
+    {
+      "source": "PT601-V9-006",
+      "successorTasks": [
+        "PT601-V10-011",
+        "PT601-V10-024"
+      ],
+      "status": "ROUTED",
+      "evidence": "V10 continuation task owns the unresolved V9 boundary; V9 ledger remains immutable."
+    },
+    {
+      "source": "PT601-V9-008",
+      "successorTasks": [
+        "PT601-V10-012"
+      ],
+      "status": "ROUTED",
+      "evidence": "V10 continuation task owns the unresolved V9 boundary; V9 ledger remains immutable."
+    },
+    {
+      "source": "PT601-V9-009",
+      "successorTasks": [
+        "PT601-V10-057"
+      ],
+      "status": "ROUTED",
+      "evidence": "V10 continuation task owns the unresolved V9 boundary; V9 ledger remains immutable."
+    },
+    {
+      "source": "PT601-V9-014",
+      "successorTasks": [
+        "PT601-V10-021"
+      ],
+      "status": "ROUTED",
+      "evidence": "V10 continuation task owns the unresolved V9 boundary; V9 ledger remains immutable."
+    },
+    {
+      "source": "PT601-V9-017",
+      "successorTasks": [
+        "PT601-V10-020"
+      ],
+      "status": "ROUTED",
+      "evidence": "V10 continuation task owns the unresolved V9 boundary; V9 ledger remains immutable."
+    },
+    {
+      "source": "PT601-V9-023",
+      "successorTasks": [
+        "PT601-V10-022"
+      ],
+      "status": "ROUTED",
+      "evidence": "V10 continuation task owns the unresolved V9 boundary; V9 ledger remains immutable."
+    },
+    {
+      "source": "PT601-V9-025",
+      "successorTasks": [
+        "PT601-V10-020",
+        "PT601-V10-021"
+      ],
+      "status": "ROUTED",
+      "evidence": "V10 continuation task owns the unresolved V9 boundary; V9 ledger remains immutable."
+    },
+    {
+      "source": "PT601-V9-026",
+      "successorTasks": [
+        "PT601-V10-013",
+        "PT601-V10-016"
+      ],
+      "status": "ROUTED",
+      "evidence": "V10 continuation task owns the unresolved V9 boundary; V9 ledger remains immutable."
+    },
+    {
+      "source": "PT601-V9-041",
+      "successorTasks": [
+        "PT601-V10-020"
+      ],
+      "status": "ROUTED",
+      "evidence": "V10 continuation task owns the unresolved V9 boundary; V9 ledger remains immutable."
+    },
+    {
+      "source": "PT601-V9-064",
+      "successorTasks": [
+        "PT601-V10-024"
+      ],
+      "status": "ROUTED",
+      "evidence": "V10 continuation task owns the unresolved V9 boundary; V9 ledger remains immutable."
+    },
+    {
+      "source": "PT601-V9-065",
+      "successorTasks": [
+        "PT601-V10-024"
+      ],
+      "status": "ROUTED",
+      "evidence": "V10 continuation task owns the unresolved V9 boundary; V9 ledger remains immutable."
+    },
+    {
+      "source": "PT601-V9-066",
+      "successorTasks": [
+        "PT601-V10-023"
+      ],
+      "status": "ROUTED",
+      "evidence": "V10 continuation task owns the unresolved V9 boundary; V9 ledger remains immutable."
+    },
+    {
+      "source": "PT601-V9-067",
+      "successorTasks": [
+        "PT601-V10-023"
+      ],
+      "status": "ROUTED",
+      "evidence": "V10 continuation task owns the unresolved V9 boundary; V9 ledger remains immutable."
+    },
+    {
+      "source": "PT601-V9-072",
+      "successorTasks": [
+        "PT601-V10-025"
+      ],
+      "status": "ROUTED",
+      "evidence": "V10 continuation task owns the unresolved V9 boundary; V9 ledger remains immutable."
+    },
+    {
+      "source": "PT601-V9-083",
+      "successorTasks": [
+        "PT601-V10-057"
+      ],
+      "status": "ROUTED",
+      "evidence": "V10 continuation task owns the unresolved V9 boundary; V9 ledger remains immutable."
+    },
+    {
+      "source": "PT601-V9-085",
+      "successorTasks": [
+        "PT601-V10-062"
+      ],
+      "status": "ROUTED",
+      "evidence": "V10 continuation task owns the unresolved V9 boundary; V9 ledger remains immutable."
+    },
+    {
+      "source": "PT601-V9-086",
+      "successorTasks": [
+        "PT601-V10-064"
+      ],
+      "status": "ROUTED",
+      "evidence": "V10 continuation task owns the unresolved V9 boundary; V9 ledger remains immutable."
+    }
+  ]
+}

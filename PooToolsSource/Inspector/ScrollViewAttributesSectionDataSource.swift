@@ -5,9 +5,6 @@
 //
 
 import UIKit
-#if SWIFT_PACKAGE
-import ptools
-#endif
 
 extension DefaultElementAttributesLibrary {
     final class ScrollViewAttributesSectionDataSource: InspectorElementSectionDataSource {
@@ -58,12 +55,12 @@ extension DefaultElementAttributesLibrary {
                 case .indicatorStyle:
                     return .optionsList(
                         title: property.rawValue,
-                        options: UIScrollView.IndicatorStyle.allCases.map(\.description),
-                        selectedIndex: { UIScrollView.IndicatorStyle.allCases.firstIndex(of: scrollView.indicatorStyle) }
+                        options: InspectorUIKitOptionCatalog.indicatorStyles.map(\.description),
+                        selectedIndex: { InspectorUIKitOptionCatalog.indicatorStyles.firstIndex(of: scrollView.indicatorStyle) }
                     ) {
                         guard let newIndex = $0 else { return }
 
-                        let indicatorStyle = UIScrollView.IndicatorStyle.allCases[newIndex]
+                        let indicatorStyle = InspectorUIKitOptionCatalog.indicatorStyles[newIndex]
 
                         scrollView.indicatorStyle = indicatorStyle
                     }
@@ -186,12 +183,12 @@ extension DefaultElementAttributesLibrary {
                 case .keyboardDismissMode:
                     return .optionsList(
                         title: property.rawValue,
-                        options: UIScrollView.KeyboardDismissMode.allCases.map(\.description),
-                        selectedIndex: { UIScrollView.KeyboardDismissMode.allCases.firstIndex(of: scrollView.keyboardDismissMode) }
+                        options: InspectorUIKitOptionCatalog.keyboardDismissModes.map(\.description),
+                        selectedIndex: { InspectorUIKitOptionCatalog.keyboardDismissModes.firstIndex(of: scrollView.keyboardDismissMode) }
                     ) {
                         guard let newIndex = $0 else { return }
 
-                        let keyboardDismissMode = UIScrollView.KeyboardDismissMode.allCases[newIndex]
+                        let keyboardDismissMode = InspectorUIKitOptionCatalog.keyboardDismissModes[newIndex]
 
                         scrollView.keyboardDismissMode = keyboardDismissMode
                     }

@@ -1,0 +1,26 @@
+{
+  "schema": "PT601-V10-Release-Governance/1",
+  "plan": "PT601-V10-001..064",
+  "version": "6.0.1",
+  "tagPolicy": "JAX_DECIDES",
+  "policy": {
+    "swiftpmOnly": true,
+    "noAutomaticCommitPushTag": true,
+    "exactCandidateEvidence": true,
+    "verifyOnlyDoesNotWriteTrackedReports": true
+  },
+  "phases": {
+    "A": "SOURCE_STATIC_DONE_EXTERNAL_PENDING",
+    "B": "SOURCE_STATIC_DONE_EXTERNAL_PENDING",
+    "C": "SOURCE_STATIC_DONE_EXTERNAL_PENDING",
+    "D": "SOURCE_STATIC_DONE_EXTERNAL_PENDING",
+    "E": "SOURCE_STATIC_DONE_EXTERNAL_PENDING",
+    "F": "SOURCE_STATIC_DONE_EXTERNAL_PENDING"
+  },
+  "externalEvidence": {
+    "consumerMatrix": "PENDING_JAX",
+    "archive": "PENDING_JAX",
+    "runtime": "PENDING_JAX",
+    "device": "PENDING_JAX"
+  }
+}

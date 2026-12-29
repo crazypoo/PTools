@@ -104,6 +104,8 @@ public actor PTNetworkCaptureStore {
 
     public func changes() -> AsyncStream<PTNetworkCaptureChange> {
         let token = UUID()
+        // The compatibility/default stream remains lossless. UI and Studio
+        // callers should use the bounded overload below and reload snapshots.
         return AsyncStream { continuation in
             continuations[token] = continuation
             continuation.onTermination = { [weak self] _ in
@@ -116,7 +118,8 @@ public actor PTNetworkCaptureStore {
     /// Existing changes() behavior remains unchanged for legacy UI observers.
     public func changes(bufferingNewest limit: Int) -> AsyncStream<PTNetworkCaptureChange> {
         let token = UUID()
-        return AsyncStream(bufferingPolicy: .bufferingNewest(max(1, limit))) { continuation in
+        let boundedLimit = min(max(1, limit), 4_096)
+        return AsyncStream(bufferingPolicy: .bufferingNewest(boundedLimit)) { continuation in
             continuations[token] = continuation
             continuation.onTermination = { [weak self] _ in
                 Task { await self?.removeContinuation(token) }
@@ -134,7 +137,14 @@ public actor PTNetworkCaptureStore {
     }
 
     private func emit(_ change: PTNetworkCaptureChange) {
-        continuations.values.forEach { $0.yield(change) }
+        for continuation in continuations.values {
+            // The bounded stream intentionally uses newest semantics. The new
+            // notification remains queued after an old delta is replaced, and
+            // snapshot-driven consumers reload the authoritative actor state.
+            // `resyncRequired` remains available for a future transport that
+            // cannot guarantee a newest notification after overflow.
+            _ = continuation.yield(change)
+        }
     }
 
     private func replace(_ record: PTNetworkCaptureRecord, change: PTNetworkCaptureChange) {

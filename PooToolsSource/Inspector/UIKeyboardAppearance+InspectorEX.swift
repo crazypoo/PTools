@@ -8,16 +8,6 @@
 
 import UIKit
 
-extension UIKeyboardAppearance: @retroactive CaseIterable {
-    public typealias AllCases = [UIKeyboardAppearance]
-
-    public static let allCases: [UIKeyboardAppearance] = [
-        .default,
-        .dark,
-        .light
-    ]
-}
-
 extension UIKeyboardAppearance: CustomStringConvertible {
     public var description: String {
         switch self {

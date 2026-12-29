@@ -6,9 +6,6 @@
 
 #if canImport(SwiftUI)
 import SwiftUI
-#if SWIFT_PACKAGE
-import ptools
-#endif
 
 public extension View {
     func inspect(
@@ -59,7 +56,7 @@ struct InspectorModifier: ViewModifier {
                     elementIconProvider: inspectorIconProvider,
                     didFinish: {
                         let _ = withAnimation(reduceMotion ? nil : .spring) {
-                            PTGCDManager.shared.runOnMain {
+                            Task { @MainActor in
                                 self.isPresented = false
                             }
                         }

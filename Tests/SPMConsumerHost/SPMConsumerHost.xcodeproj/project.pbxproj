@@ -162,7 +162,6 @@
 		6EDF30625D6295C42809EEE2 /* ImportSmoke.swift in Sources */ = {isa = PBXBuildFile; fileRef = 16741A7098DF86F43494276D /* ImportSmoke.swift */; };
 		6FF9110307B14EA44C0DBCC6 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AA9EE810E2519E52369E4EE7 /* Foundation.framework */; };
 		7221B40C7EE7A3E973B94A6F /* ImportSmoke.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3168E02884CC01D27CDF9277 /* ImportSmoke.swift */; };
-		723DC56C164AE7056803F0F7 /* ImportSmoke.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8EFF6AC4FF26B7F83C9F4CD4 /* ImportSmoke.swift */; };
 		730754BCFD14580DA4046CCE /* ImportSmoke.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A748BE097FEB16099A751C8 /* ImportSmoke.swift */; };
 		73BB088CBD90C73048A70726 /* ImportSmoke.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC9B776191AF7708A1706CCA /* ImportSmoke.swift */; };
 		745294EC7B1B8B374EE4C631 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AA9EE810E2519E52369E4EE7 /* Foundation.framework */; };
@@ -348,7 +347,6 @@
 		0190FF94FC87F87AAB68957F /* SPMConsumer_PooToolsShare.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SPMConsumer_PooToolsShare.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		01BA0AE7C04499C93912479E /* ImportSmoke.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ImportSmoke.swift; path = ../SPMConsumerFixtures/Generated/PooToolsContact/ImportSmoke.swift; sourceTree = "<group>"; };
 		04C01332EF51C687FA684821 /* SPMConsumer_PToolsMap.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SPMConsumer_PToolsMap.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		05A1EF4CD460AC792898DF9F /* SPMConsumer_PToolsDebugInspectorLegacyUI.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SPMConsumer_PToolsDebugInspectorLegacyUI.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		05ACC0420ADDA10E5BDE2D74 /* SPMConsumer_PooToolsLivePhoto.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SPMConsumer_PooToolsLivePhoto.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		06AF5CF195A28396FB3D355F /* SPMConsumer_PToolsNotifications.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SPMConsumer_PToolsNotifications.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		06E06BF160455035FECD2401 /* SPMConsumer_PooToolsImageEditor.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SPMConsumer_PooToolsImageEditor.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -524,7 +522,6 @@
 		8DE50FAEADC80F96A1398BBC /* SPMConsumer_PTSpeechPermission.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SPMConsumer_PTSpeechPermission.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		8E5B5AAD4E34228162B6EF68 /* SPMConsumer_PToolsTransferCore.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SPMConsumer_PToolsTransferCore.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		8E8189488EB914A0F058EAC6 /* SPMConsumer_PToolsModelCore.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SPMConsumer_PToolsModelCore.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		8EFF6AC4FF26B7F83C9F4CD4 /* ImportSmoke.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ImportSmoke.swift; path = ../SPMConsumerFixtures/Generated/PToolsDebugInspectorLegacyUI/ImportSmoke.swift; sourceTree = "<group>"; };
 		9024BEAB3FAAD536B4B63977 /* ImportSmoke.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ImportSmoke.swift; path = ../SPMConsumerFixtures/Generated/PooToolsPhotoPicker/ImportSmoke.swift; sourceTree = "<group>"; };
 		904F17218FFC7BFF74A94ACA /* ImportSmoke.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ImportSmoke.swift; path = ../SPMConsumerFixtures/Generated/PooToolsSegmented/ImportSmoke.swift; sourceTree = "<group>"; };
 		90B447BB947BD7ADB107DE68 /* SPMConsumer_PooToolsCheckUpdate.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SPMConsumer_PooToolsCheckUpdate.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -1754,14 +1751,6 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		C4D340B3AD3EA9FA9EED191F /* Frameworks */ = {
-			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				1753285617B8DEA17E02D388 /* Foundation.framework in Frameworks */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 		C52A438E786173FC3661B44A /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -2191,7 +2180,6 @@
 				0A258CE5E0BE0CD255DA8622 /* ImportSmoke.swift */,
 				6F11C9A85B215303E7BD708C /* ImportSmoke.swift */,
 				DA32AB7F00BD40285F0C352A /* ImportSmoke.swift */,
-				8EFF6AC4FF26B7F83C9F4CD4 /* ImportSmoke.swift */,
 				F935E539616C45EC5ED0EA2B /* ImportSmoke.swift */,
 				D91CA54A89BDC7E6D3737F39 /* ImportSmoke.swift */,
 				6EF9E1169F2FF57DB2830B65 /* ImportSmoke.swift */,
@@ -2364,7 +2352,6 @@
 				C663B33A0827834660DA895A /* SPMConsumer_PToolsDebugMetricsUI.app */,
 				9E4CC479685785855E3F64EB /* SPMConsumer_PToolsDebugInspectorCore.app */,
 				CF61D7F117A9E6EBA90D3311 /* SPMConsumer_PToolsDebugInspectorUI.app */,
-				05A1EF4CD460AC792898DF9F /* SPMConsumer_PToolsDebugInspectorLegacyUI.app */,
 				4B0894F7E8DA5EC0E512C5E4 /* SPMConsumer_PToolsDebugNetworkCore.app */,
 				70583168762119D1E263E16E /* SPMConsumer_PToolsDebugInventoryCore.app */,
 				FFBD149BD49F206B31E8825E /* SPMConsumer_PToolsDebugStorageCore.app */,
@@ -2847,26 +2834,6 @@
 			);
 			productName = SPMConsumer_PToolsVariantCore;
 			productReference = BBD3CA1D828845F09D1CB2BF /* SPMConsumer_PToolsVariantCore.app */;
-			productType = "com.apple.product-type.application";
-		};
-		258399369CC000B5468B817E /* SPMConsumer_PToolsDebugInspectorLegacyUI */ = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = C7593913015CA6EC06689402 /* Build configuration list for PBXNativeTarget "SPMConsumer_PToolsDebugInspectorLegacyUI" */;
-			buildPhases = (
-				0B86787882B0D3264D8DE788 /* Sources */,
-				C4D340B3AD3EA9FA9EED191F /* Frameworks */,
-				0D41A95AC3690ED49910DC11 /* Resources */,
-			);
-			buildRules = (
-			);
-			dependencies = (
-			);
-			name = SPMConsumer_PToolsDebugInspectorLegacyUI;
-			packageProductDependencies = (
-				76E6B29FC2BE0547C2B19E8D /* PToolsDebugInspectorLegacyUI */,
-			);
-			productName = SPMConsumer_PToolsDebugInspectorLegacyUI;
-			productReference = 05A1EF4CD460AC792898DF9F /* SPMConsumer_PToolsDebugInspectorLegacyUI.app */;
 			productType = "com.apple.product-type.application";
 		};
 		26F9963D4DF363DE0123E8E9 /* SPMConsumer_PToolsDebugMetricsUI */ = {
@@ -5913,7 +5880,6 @@
 				26F9963D4DF363DE0123E8E9 /* SPMConsumer_PToolsDebugMetricsUI */,
 				6C042AADE6375AE1236EA452 /* SPMConsumer_PToolsDebugInspectorCore */,
 				616DA13F39F6B17A1139364F /* SPMConsumer_PToolsDebugInspectorUI */,
-				258399369CC000B5468B817E /* SPMConsumer_PToolsDebugInspectorLegacyUI */,
 				A98DE201E14584CEBF9EDCEE /* SPMConsumer_PToolsDebugNetworkCore */,
 				C86DB06EF994214E8A1858B2 /* SPMConsumer_PToolsDebugInventoryCore */,
 				9D86B8A49AD06512D3DCF912 /* SPMConsumer_PToolsDebugStorageCore */,
@@ -5985,13 +5951,6 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		0CEEC928F9D4DADE21162655 /* Resources */ = {
-			isa = PBXResourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		0D41A95AC3690ED49910DC11 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -7145,14 +7104,6 @@
 			buildActionMask = 2147483647;
 			files = (
 				CD52A7B65784D28B4B5B6B7E /* ImportSmoke.swift in Sources */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		0B86787882B0D3264D8DE788 /* Sources */ = {
-			isa = PBXSourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				723DC56C164AE7056803F0F7 /* ImportSmoke.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -8717,27 +8668,6 @@
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
 				PRODUCT_BUNDLE_IDENTIFIER = org.pootools.consumer.spmconsumer_ptoolsdebugstoragecore;
-				SDKROOT = iphoneos;
-				SUPPORTED_PLATFORMS = iphonesimulator;
-				SWIFT_STRICT_CONCURRENCY = complete;
-				SWIFT_VERSION = 6.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
-				VALIDATE_PRODUCT = YES;
-			};
-			name = Release;
-		};
-		0CD641A2BE18116A0C27F7AF /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CLANG_ENABLE_OBJC_WEAK = NO;
-				CODE_SIGNING_ALLOWED = NO;
-				CODE_SIGNING_REQUIRED = NO;
-				INFOPLIST_FILE = Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
-				PRODUCT_BUNDLE_IDENTIFIER = org.pootools.consumer.spmconsumer_ptoolsdebuginspectorlegacyui;
 				SDKROOT = iphoneos;
 				SUPPORTED_PLATFORMS = iphonesimulator;
 				SWIFT_STRICT_CONCURRENCY = complete;
@@ -12783,26 +12713,6 @@
 			};
 			name = Release;
 		};
-		AB44BD31F79713634D126A08 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CLANG_ENABLE_OBJC_WEAK = NO;
-				CODE_SIGNING_ALLOWED = NO;
-				CODE_SIGNING_REQUIRED = NO;
-				INFOPLIST_FILE = Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
-				PRODUCT_BUNDLE_IDENTIFIER = org.pootools.consumer.spmconsumer_ptoolsdebuginspectorlegacyui;
-				SDKROOT = iphoneos;
-				SUPPORTED_PLATFORMS = iphonesimulator;
-				SWIFT_STRICT_CONCURRENCY = complete;
-				SWIFT_VERSION = 6.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
-			};
-			name = Debug;
-		};
 		AB97F1186A12A21A890513CE /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -16574,15 +16484,6 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		C7593913015CA6EC06689402 /* Build configuration list for PBXNativeTarget "SPMConsumer_PToolsDebugInspectorLegacyUI" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				0CD641A2BE18116A0C27F7AF /* Release */,
-				AB44BD31F79713634D126A08 /* Debug */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
-		};
 		C77A9CB4FAB6563CFA22804D /* Build configuration list for PBXNativeTarget "SPMConsumer_PToolsAcknowledgementsCore" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
@@ -17330,11 +17231,6 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 0F78BD74F4D85E0D5C26A9BF /* XCLocalSwiftPackageReference ".." */;
 			productName = PooToolsPing;
-		};
-		76E6B29FC2BE0547C2B19E8D /* PToolsDebugInspectorLegacyUI */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 0F78BD74F4D85E0D5C26A9BF /* XCLocalSwiftPackageReference ".." */;
-			productName = PToolsDebugInspectorLegacyUI;
 		};
 		7800EC34C06D808843A6E5D2 /* PToolsAudio */ = {
 			isa = XCSwiftPackageProductDependency;

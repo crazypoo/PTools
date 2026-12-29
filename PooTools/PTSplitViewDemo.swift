@@ -9,7 +9,7 @@ import ptools
 import PooToolsNetwork
 import PooToolsRouter
 import PooToolsSplitView
-import PToolsDebugInspectorLegacyUI
+import PToolsDebugInspectorUI
 
 // English: This model keeps Demo identifiers stable so state restoration never stores UIKit instances.
 // Español: Este modelo mantiene identificadores estables para que la restauración nunca guarde instancias UIKit.

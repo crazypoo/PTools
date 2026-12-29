@@ -85,7 +85,14 @@ public struct PTLicenseManifest: Codable, Hashable, Sendable {
         _ other: PTLicenseManifest,
         policy: PTAcknowledgementsMergePolicy = .errorOnConflict
     ) throws -> PTLicenseManifest {
-        var result = Dictionary(uniqueKeysWithValues: entries.map { ($0.id, $0) })
+        var result: [String: PTAcknowledgement] = [:]
+        result.reserveCapacity(entries.count + other.entries.count)
+        for entry in entries {
+            guard result[entry.id] == nil else {
+                throw PTAcknowledgementsError.duplicateIdentity(id: entry.id)
+            }
+            result[entry.id] = entry
+        }
         for incoming in other.entries {
             guard let existing = result[incoming.id] else {
                 result[incoming.id] = incoming

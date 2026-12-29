@@ -133,23 +133,5 @@ public struct PTSheetOptions {
         value.isFinite ? max(0, value) : fallback
     }
     
-    // MARK: - Deprecated / Unavailable
-    
-    @available(*, unavailable, message: "cornerRadius, minimumSpaceAbovePullBar, gripSize and gripColor are now properties on SheetViewController. Use them instead.")
-    public init(pullBarHeight: CGFloat? = nil,
-                gripSize: CGSize? = nil,
-                gripColor: UIColor? = nil,
-                cornerRadius: CGFloat? = nil,
-                presentingViewCornerRadius: CGFloat? = nil,
-                shouldExtendBackground: Bool? = nil,
-                setIntrinsicHeightOnNavigationControllers: Bool? = nil,
-                useFullScreenMode: Bool? = nil,
-                shrinkPresentingViewController: Bool? = nil,
-                useInlineMode: Bool? = nil,
-                minimumSpaceAbovePullBar: CGFloat? = nil) {
-        // 这个方法由于标记了 unavailable，实际上代码体并不会被执行，留空或保留默认初始化即可。
-        // 为了兼容旧版 API 占位，只需调用基础 init。
-        self.init()
-    }
 }
 #endif // os(iOS) || os(tvOS) || os(watchOS)

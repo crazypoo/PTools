@@ -7,11 +7,8 @@
 //
 
 import UIKit
-#if SWIFT_PACKAGE
-import ptools
-#endif
 
-public extension Notification.Name {
+extension Notification.Name {
     
     /// Posted immediately prior to the display of the keyboard.
     ///

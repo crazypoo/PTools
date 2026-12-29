@@ -57,18 +57,28 @@ enum PTVideoTimelineRequestBudget {
 public class PTVideoFrameTimeLineFunction {
     public static func frameTimes(for asset: AVAsset,
                                   numberOfFrames: Int) async -> [CMTime] {
-        // 增加一个小小的安全防御，防止除以 0
-        guard numberOfFrames > 0 else { return [] }
+        guard numberOfFrames > 0,
+              numberOfFrames <= PTVideoTimelineRequestBudget.maximumFrameCount,
+              !Task.isCancelled else { return [] }
         
         do {
             // 🌟 1. Swift 6 适配：异步读取时长，彻底告别主线程卡顿
             let duration = try await asset.load(.duration)
             
-            let timeIncrement = (duration.seconds * 1000) / Double(numberOfFrames)
+            guard duration.isValid, duration.isNumeric,
+                  duration.seconds.isFinite, duration.seconds > 0 else { return [] }
+            let durationMilliseconds = duration.seconds * 1000
+            guard durationMilliseconds.isFinite, durationMilliseconds > 0 else { return [] }
             var timesForThumbnails = [CMTime]()
+            timesForThumbnails.reserveCapacity(numberOfFrames)
 
             for index in 0..<numberOfFrames {
-                let cmTime = CMTime(value: Int64(timeIncrement * Float64(index)), timescale: 1000)
+                guard !Task.isCancelled else { return [] }
+                let milliseconds = (durationMilliseconds * Double(index) / Double(numberOfFrames)).rounded(.down)
+                guard milliseconds.isFinite, milliseconds >= 0,
+                      let value = Int64(exactly: milliseconds) else { return [] }
+                let cmTime = CMTime(value: value, timescale: 1000)
+                guard cmTime.isValid, cmTime.isNumeric else { return [] }
                 timesForThumbnails.append(cmTime)
             }
 

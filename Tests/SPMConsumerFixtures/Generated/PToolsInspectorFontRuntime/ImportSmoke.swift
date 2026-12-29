@@ -1,8 +1,8 @@
-// English: Minimal iOS host source for the isolated SwiftPM product PToolsDebugInspectorLegacyUI.
-// Español: Fuente mínima del host iOS para el producto SwiftPM aislado PToolsDebugInspectorLegacyUI.
-// 中文：用于隔离验证 SwiftPM product PToolsDebugInspectorLegacyUI 的最小 iOS 宿主源码。
+// English: Minimal iOS host source for the isolated SwiftPM product PToolsInspectorFontRuntime.
+// Español: Fuente mínima del host iOS para el producto SwiftPM aislado PToolsInspectorFontRuntime.
+// 中文：用于隔离验证 SwiftPM product PToolsInspectorFontRuntime 的最小 iOS 宿主源码。
 import UIKit
-import PToolsDebugInspectorLegacyUI
+import PToolsInspectorFontRuntime
 
 @main
 final class ConsumerApp: UIResponder, UIApplicationDelegate {

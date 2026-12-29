@@ -8,7 +8,7 @@
 
 import UIKit
 
-public extension UIViewController {
+extension UIViewController {
     
     var topPresentedViewController: UIViewController {
         presentedViewController?.topPresentedViewController ?? self
@@ -24,7 +24,7 @@ public extension UIViewController {
     }
 }
 
-public extension UIViewController {
+extension UIViewController {
     
     func apply(viewControllerOptions: Option...) {
         apply(viewControllerOptions: viewControllerOptions)
@@ -129,7 +129,7 @@ public extension UIViewController {
         /// A Boolean value indicating whether the toolbar at the bottom of the screen is hidden when the view controller is pushed on to a navigation controller.
         case hidesBottomBarWhenPushed(Bool)
         
-        public enum UserInterfaceStyle {
+        enum UserInterfaceStyle {
             case unspecified, light, dark
             
             var rawValue: UIUserInterfaceStyle {
@@ -167,11 +167,11 @@ public extension UIViewController {
         
         // MARK: - Convenience
         
-        public static func viewOptions(_ options: UIView.Option...) -> Self {
+        static func viewOptions(_ options: UIView.Option...) -> Self {
             .viewOptions(options)
         }
         
-        public static func popoverPresentationControllerOptions(_ options: UIPopoverPresentationController.Option...) -> Self {
+        static func popoverPresentationControllerOptions(_ options: UIPopoverPresentationController.Option...) -> Self {
             .popoverPresentationControllerOptions(options)
         }
     }
@@ -252,7 +252,7 @@ extension UIViewController {
     }
 }
 
-@objc public extension UIViewController {
+@objc extension UIViewController {
     func inspectorKeyCommandHandler(_ sender: Any) {
         guard
             let commandGroups = Inspector.sharedInstance.manager?.commandGroups,

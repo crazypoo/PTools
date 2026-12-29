@@ -8,16 +8,6 @@
 
 import UIKit
 
-extension UISwitch.Style: @retroactive CaseIterable {
-    public typealias AllCases = [UISwitch.Style]
-
-    public static let allCases: [UISwitch.Style] = [
-        .automatic,
-        .checkbox,
-        .sliding
-    ]
-}
-
 extension UISwitch.Style: CustomStringConvertible {
     public var description: String {
         switch self {

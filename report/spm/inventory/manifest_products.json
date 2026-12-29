@@ -447,17 +447,6 @@
     }
   },
   {
-    "name": "PToolsDebugInspectorLegacyUI",
-    "targets": [
-      "PToolsDebugInspectorLegacyUI"
-    ],
-    "type": {
-      "library": [
-        "automatic"
-      ]
-    }
-  },
-  {
     "name": "PToolsDebugInspectorUI",
     "targets": [
       "PToolsDebugInspectorUI"
@@ -615,6 +604,17 @@
     "name": "PToolsHTTPServer",
     "targets": [
       "PToolsHTTPServer"
+    ],
+    "type": {
+      "library": [
+        "automatic"
+      ]
+    }
+  },
+  {
+    "name": "PToolsInspectorFontRuntime",
+    "targets": [
+      "PToolsInspectorFontRuntime"
     ],
     "type": {
       "library": [

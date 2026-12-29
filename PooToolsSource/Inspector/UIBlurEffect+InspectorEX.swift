@@ -7,9 +7,6 @@
 //
 
 import UIKit
-#if SWIFT_PACKAGE
-import ptools
-#endif
 
 extension UIBlurEffect.Style: CustomStringConvertible {
     public var description: String {
@@ -58,33 +55,6 @@ extension UIBlurEffect.Style: CustomStringConvertible {
             return "Unkown"
         }
     }
-}
-
-extension UIBlurEffect.Style: @retroactive CaseIterable {
-    public typealias AllCases = [UIBlurEffect.Style]
-
-    public static let allCases: [UIBlurEffect.Style] = [
-        .regular,
-        .prominent,
-
-        .systemUltraThinMaterial,
-        .systemThinMaterial,
-        .systemMaterial,
-        .systemThickMaterial,
-        .systemChromeMaterial,
-
-        .systemUltraThinMaterialLight,
-        .systemThinMaterialLight,
-        .systemMaterialLight,
-        .systemThickMaterialLight,
-        .systemChromeMaterialLight,
-
-        .systemUltraThinMaterialDark,
-        .systemThinMaterialDark,
-        .systemMaterialDark,
-        .systemThickMaterialDark,
-        .systemChromeMaterialDark
-    ]
 }
 
 extension UIBlurEffect {

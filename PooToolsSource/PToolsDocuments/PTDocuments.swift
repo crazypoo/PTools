@@ -162,16 +162,19 @@ public final class PTDocumentAccessLease {
 }
 
 @MainActor
-public final class PTDocumentPickerCoordinator: NSObject, UIDocumentPickerDelegate {
+public final class PTDocumentPickerCoordinator: NSObject, UIDocumentPickerDelegate, UIAdaptivePresentationControllerDelegate {
     public static let shared = PTDocumentPickerCoordinator()
 
     private final class Context {
         let request: PTDocumentRequest
         let completion: @MainActor @Sendable ([PTDocumentSelection]) -> Void
+        weak var presenter: UIViewController?
 
         init(request: PTDocumentRequest,
+             presenter: UIViewController,
              completion: @escaping @MainActor @Sendable ([PTDocumentSelection]) -> Void) {
             self.request = request
+            self.presenter = presenter
             self.completion = completion
         }
     }
@@ -183,11 +186,17 @@ public final class PTDocumentPickerCoordinator: NSObject, UIDocumentPickerDelega
     public func present(from presenter: UIViewController,
                         request: PTDocumentRequest = .init(),
                         completion: @escaping @MainActor @Sendable ([PTDocumentSelection]) -> Void) {
+        guard presenter.viewIfLoaded?.window != nil,
+              presenter.presentedViewController == nil else {
+            completion([])
+            return
+        }
         let picker = UIDocumentPickerViewController(forOpeningContentTypes: request.allowedContentTypes.isEmpty ? [.item] : request.allowedContentTypes, asCopy: request.shouldCopyImportedFiles)
         picker.allowsMultipleSelection = request.allowsMultipleSelection
         picker.delegate = self
-        contexts[ObjectIdentifier(picker)] = Context(request: request, completion: completion)
+        contexts[ObjectIdentifier(picker)] = Context(request: request, presenter: presenter, completion: completion)
         presenter.present(picker, animated: true)
+        picker.presentationController?.delegate = self
     }
 
     public func documentPicker(_ controller: UIDocumentPickerViewController, didPickDocumentsAt urls: [URL]) {
@@ -197,8 +206,18 @@ public final class PTDocumentPickerCoordinator: NSObject, UIDocumentPickerDelega
     }
 
     public func documentPickerWasCancelled(_ controller: UIDocumentPickerViewController) {
+        finish(controller, selections: [])
+    }
+
+    public func presentationControllerDidDismiss(_ presentationController: UIPresentationController) {
+        guard let controller = presentationController.presentedViewController as? UIDocumentPickerViewController else { return }
+        finish(controller, selections: [])
+    }
+
+    private func finish(_ controller: UIDocumentPickerViewController,
+                        selections: [PTDocumentSelection]) {
         guard let context = contexts.removeValue(forKey: ObjectIdentifier(controller)) else { return }
-        context.completion([])
+        context.completion(selections)
     }
 }
 

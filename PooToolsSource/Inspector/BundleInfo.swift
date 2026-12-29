@@ -5,9 +5,6 @@
 //
 
 import Foundation
-#if SWIFT_PACKAGE
-import ptools
-#endif
 import UIKit
 
 struct BundleInfo: Codable {

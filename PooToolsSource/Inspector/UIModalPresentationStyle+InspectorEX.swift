@@ -8,23 +8,6 @@
 
 import UIKit
 
-extension UIModalPresentationStyle: @retroactive CaseIterable {
-    public typealias AllCases = [UIModalPresentationStyle]
-
-    public static let allCases: [UIModalPresentationStyle] = [
-        .automatic,
-        .fullScreen,
-        .pageSheet,
-        .formSheet,
-        .currentContext,
-        .custom,
-        .overFullScreen,
-        .overCurrentContext,
-        .popover,
-        .none
-    ]
-}
-
 extension UIModalPresentationStyle: CustomStringConvertible {
     public var description: String {
         switch self {

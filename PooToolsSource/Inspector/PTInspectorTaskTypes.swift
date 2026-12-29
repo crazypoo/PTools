@@ -1,6 +1,6 @@
 //
 //  PTInspectorTaskTypes.swift
-//  PToolsDebugInspectorLegacyUI
+//  PToolsDebugInspectorUI
 //
 //  Inspector-local callback contracts. These deliberately do not reuse the
 //  umbrella PTActionTask/PTBoolTask aliases: the Inspector UI owns the

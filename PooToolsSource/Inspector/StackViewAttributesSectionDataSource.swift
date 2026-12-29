@@ -5,9 +5,6 @@
 //
 
 import UIKit
-#if SWIFT_PACKAGE
-import ptools
-#endif
 
 extension DefaultElementAttributesLibrary {
     final class StackViewAttributesSectionDataSource: InspectorElementSectionDataSource {
@@ -40,36 +37,36 @@ extension DefaultElementAttributesLibrary {
                 case .axis:
                     return .textButtonGroup(
                         title: property.rawValue,
-                        texts: NSLayoutConstraint.Axis.allCases.map(\.description),
-                        selectedIndex: { NSLayoutConstraint.Axis.allCases.firstIndex(of: stackView.axis) }
+                        texts: InspectorUIKitOptionCatalog.constraintAxes.map(\.description),
+                        selectedIndex: { InspectorUIKitOptionCatalog.constraintAxes.firstIndex(of: stackView.axis) }
                     ) {
                         guard let newIndex = $0 else { return }
 
-                        let axis = NSLayoutConstraint.Axis.allCases[newIndex]
+                        let axis = InspectorUIKitOptionCatalog.constraintAxes[newIndex]
 
                         stackView.axis = axis
                     }
                 case .alignment:
                     return .optionsList(
                         title: property.rawValue,
-                        options: UIStackView.Alignment.allCases.map(\.description),
-                        selectedIndex: { UIStackView.Alignment.allCases.firstIndex(of: stackView.alignment) }
+                        options: InspectorUIKitOptionCatalog.stackAlignments.map(\.description),
+                        selectedIndex: { InspectorUIKitOptionCatalog.stackAlignments.firstIndex(of: stackView.alignment) }
                     ) {
                         guard let newIndex = $0 else { return }
 
-                        let alignment = UIStackView.Alignment.allCases[newIndex]
+                        let alignment = InspectorUIKitOptionCatalog.stackAlignments[newIndex]
 
                         stackView.alignment = alignment
                     }
                 case .distribution:
                     return .optionsList(
                         title: property.rawValue,
-                        options: UIStackView.Distribution.allCases.map(\.description),
-                        selectedIndex: { UIStackView.Distribution.allCases.firstIndex(of: stackView.distribution) }
+                        options: InspectorUIKitOptionCatalog.stackDistributions.map(\.description),
+                        selectedIndex: { InspectorUIKitOptionCatalog.stackDistributions.firstIndex(of: stackView.distribution) }
                     ) {
                         guard let newIndex = $0 else { return }
 
-                        let distribution = UIStackView.Distribution.allCases[newIndex]
+                        let distribution = InspectorUIKitOptionCatalog.stackDistributions[newIndex]
 
                         stackView.distribution = distribution
                     }

@@ -12,12 +12,12 @@ final class PTDebugInspectorCoreTests: XCTestCase {
         let withoutPreview = PTStudioDiagnosticEntry(
             id: node.id, parentID: node.parentID, kind: node.kind,
             name: node.name, frame: node.frame, attributes: node.attributes)
-        let original = PTDebugInspectorSnapshotSignature.fingerprint(entries: [node])
+        let original = PTStudioDiagnosticSignature.fingerprint(entries: [node])
         XCTAssertNotNil(original)
         XCTAssertEqual(original,
-            PTDebugInspectorSnapshotSignature.fingerprint(entries: [node]))
+            PTStudioDiagnosticSignature.fingerprint(entries: [node]))
         XCTAssertEqual(original,
-            PTDebugInspectorSnapshotSignature.fingerprint(entries: [withoutPreview]))
+            PTStudioDiagnosticSignature.fingerprint(entries: [withoutPreview]))
     }
 
     func testPropertyChangesInvalidateFingerprint() {
@@ -26,8 +26,8 @@ final class PTDebugInspectorCoreTests: XCTestCase {
         let after = PTStudioDiagnosticEntry(id: "node", kind: "UIView",
             name: "UIView", attributes: ["alpha": "0.5"])
         XCTAssertNotEqual(
-            PTDebugInspectorSnapshotSignature.fingerprint(entries: [before]),
-            PTDebugInspectorSnapshotSignature.fingerprint(entries: [after]))
+            PTStudioDiagnosticSignature.fingerprint(entries: [before]),
+            PTStudioDiagnosticSignature.fingerprint(entries: [after]))
     }
     func testReadOnlyConstraintMetadataChangesFingerprintWithoutChangingWireShape() throws {
         let id = "view-123"
@@ -38,8 +38,8 @@ final class PTDebugInspectorCoreTests: XCTestCase {
                          "translatesAutoresizingMaskIntoConstraints": "false"])
         var changed = oldEntry
         changed.attributes["ownActiveConstraints"] = "2"
-        let before = PTDebugInspectorSnapshotSignature.fingerprint(entries: [oldEntry])
-        let after = PTDebugInspectorSnapshotSignature.fingerprint(entries: [changed])
+        let before = PTStudioDiagnosticSignature.fingerprint(entries: [oldEntry])
+        let after = PTStudioDiagnosticSignature.fingerprint(entries: [changed])
         XCTAssertNotEqual(before, after)
         let data = try JSONEncoder().encode(changed)
         let decoded = try JSONDecoder().decode(PTStudioDiagnosticEntry.self, from: data)
@@ -62,8 +62,8 @@ final class PTDebugInspectorCoreTests: XCTestCase {
         let after = PTStudioDiagnosticEntry(id: "node", kind: "UIView", name: "UILabel",
                                             constraints: [constraint])
         XCTAssertNotEqual(
-            PTDebugInspectorSnapshotSignature.fingerprint(entries: [before]),
-            PTDebugInspectorSnapshotSignature.fingerprint(entries: [after]))
+            PTStudioDiagnosticSignature.fingerprint(entries: [before]),
+            PTStudioDiagnosticSignature.fingerprint(entries: [after]))
 
         let legacyEntryData = Data(#"{"id":"legacy","kind":"UIView","name":"UIView","attributes":{}}"#.utf8)
         let legacyEntry = try JSONDecoder().decode(PTStudioDiagnosticEntry.self, from: legacyEntryData)
@@ -128,15 +128,48 @@ final class PTDebugInspectorCoreTests: XCTestCase {
         XCTAssertTrue(snapshot.filtered(query: "does-not-exist").isEmpty)
     }
 
+    func testSnapshotValidationRejectsDuplicateOrOrphanGraphWithoutDiffTrap() {
+        let duplicate = PTDebugInspectorSnapshot(
+            sessionID: UUID(),
+            nodes: [
+                PTDebugInspectorNode(id: "same", kind: "UIView", name: "A"),
+                PTDebugInspectorNode(id: "same", kind: "UIView", name: "B")
+            ])
+        XCTAssertFalse(duplicate.isValid)
+        XCTAssertTrue(duplicate.filtered(query: ".").isEmpty)
+
+        let orphan = PTDebugInspectorSnapshot(
+            sessionID: UUID(),
+            nodes: [PTDebugInspectorNode(id: "child", parentID: "missing", kind: "UIView", name: "Child")])
+        XCTAssertFalse(orphan.isValid)
+        let diff = PTDebugInspectorSnapshotDiff.between(duplicate, orphan)
+        XCTAssertEqual(diff.insertedIDs, ["child"])
+    }
+
+    func testDecodedSnapshotUsesBoundedOptionsAndRejectsInvalidGraph() throws {
+        let options = try JSONDecoder().decode(
+            PTDebugInspectorSnapshotOptions.self,
+            from: Data(#"{"maxNodes":-1,"maxDepth":999,"maxPreviewBytes":9999999,"maxPreviewPixels":999999999}"#.utf8))
+        XCTAssertEqual(options.maxNodes, 1)
+        XCTAssertEqual(options.maxDepth, 128)
+        XCTAssertEqual(options.maxPreviewBytes, 512_000)
+        XCTAssertEqual(options.maxPreviewPixels, 16_777_216)
+
+        let invalid = Data(#"{"sessionID":"00000000-0000-0000-0000-000000000001","sceneCount":1,"nodes":[{"id":"child","parentID":"missing","kind":"UIView","name":"Child","depth":0}],"wasTruncated":false}"#.utf8)
+        XCTAssertThrowsError(try JSONDecoder().decode(PTDebugInspectorSnapshot.self, from: invalid))
+    }
+
     func testSnapshotOptionsStayWithinCollectorBudget() {
         let options = PTDebugInspectorSnapshotOptions(maxNodes: 99_999,
                                                        maxDepth: 0,
                                                        maxPreviewCount: 99,
-                                                       maxPreviewBytes: 9_999_999)
+                                                       maxPreviewBytes: 9_999_999,
+                                                       maxPreviewPixels: 99_999_999)
         XCTAssertEqual(options.maxNodes, 10_000)
         XCTAssertEqual(options.maxDepth, 1)
         XCTAssertEqual(options.maxPreviewCount, 4)
         XCTAssertEqual(options.maxPreviewBytes, 512_000)
+        XCTAssertEqual(options.maxPreviewPixels, 16_777_216)
     }
 
 }

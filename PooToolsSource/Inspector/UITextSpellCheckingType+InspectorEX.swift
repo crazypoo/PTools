@@ -7,19 +7,6 @@
 //
 
 import UIKit
-#if SWIFT_PACKAGE
-import ptools
-#endif
-
-extension UITextSpellCheckingType: @retroactive CaseIterable {
-    public typealias AllCases = [UITextSpellCheckingType]
-
-    public static let allCases: [UITextSpellCheckingType] = [
-        .default,
-        .no,
-        .yes
-    ]
-}
 
 extension UITextSpellCheckingType: CustomStringConvertible {
     var description: String {

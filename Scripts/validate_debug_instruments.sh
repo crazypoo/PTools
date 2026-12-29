@@ -7,7 +7,7 @@ cd "$repo_root"
 
 debug_file="PooToolsSource/Debug/PTDebugHookRegistry.swift"
 manager_file="PooToolsSource/Debug/PTDebugFunction.swift"
-instrument_file="PooToolsSource/Debug/PTInstruments.swift"
+instrument_file="PooToolsSource/PToolsDebugRuntime/PTInstruments.swift"
 ui_file="PooToolsSource/Debug/PTInstrumentsUI.swift"
 console_file="PooToolsSource/LocalConsole/LocalConsole.swift"
 
@@ -46,7 +46,7 @@ require_fragment "$manager_file" "import PToolsOverlay" "SwiftPM Debug imports p
 require_fragment "$manager_file" "window.windowLevel = PTOverlayZOrder.windowLevel(for: .debug)" "Debug coordinator uses shared public overlay z-order"
 require_fragment "PooToolsSource/PToolsDebugConsoleUI/PTConsoleWindow.swift" "public static let debugWindowLevel:" "cross-target console z-order is public"
 require_fragment "Package.swift" 'name: "PooToolsDEBUG",' "Debug aggregate target remains declared"
-require_fragment "Package.swift" 'dependencies: ["PToolsDebugInspectorLegacyUI", "PToolsDebugConsoleUI"' "Debug aggregate links ConsoleUI target"
+require_fragment "Package.swift" 'dependencies: ["PToolsDebugInspectorUI", "PToolsDebugConsoleUI"' "Debug aggregate links the formal Inspector UI and ConsoleUI targets"
 
 # English: Require bounded recording and safe archive analysis APIs.
 # Español: Exige grabación acotada y APIs seguras para analizar archivos.

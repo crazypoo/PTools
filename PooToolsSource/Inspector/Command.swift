@@ -5,9 +5,6 @@
 //
 
 import UIKit
-#if SWIFT_PACKAGE
-import ptools
-#endif
 
 typealias Command = Inspector.Command
 
@@ -46,6 +43,20 @@ public extension Inspector {
             self.modifierFlags = modifierFlags
             self.isSelected = isSelected
             self.closure = closure
+        }
+
+        public static func == (lhs: Self, rhs: Self) -> Bool {
+            lhs.title == rhs.title &&
+                lhs.keyInput == rhs.keyInput &&
+                lhs.modifierFlags == rhs.modifierFlags &&
+                lhs.isSelected == rhs.isSelected
+        }
+
+        public func hash(into hasher: inout Hasher) {
+            hasher.combine(title)
+            hasher.combine(keyInput)
+            hasher.combine(modifierFlags.rawValue)
+            hasher.combine(isSelected)
         }
     }
 }

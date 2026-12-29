@@ -8,7 +8,7 @@
 
 import UIKit
 
-public extension UIScrollView {
+extension UIScrollView {
     convenience init(_ options: Option...) {
         self.init(options)
     }
@@ -19,7 +19,7 @@ public extension UIScrollView {
     }
 }
 
-public extension UIScrollView {
+extension UIScrollView {
     
     func apply(scrollViewOptions: Option...) {
         apply(scrollViewOptions: scrollViewOptions)
@@ -115,12 +115,12 @@ public extension UIScrollView {
         case contentInset(UIEdgeInsets)
         
         /// The custom distance that the content view is inset from the safe area or scroll view edges.
-        public static func contentInset(top: CGFloat = .zero, left: CGFloat = .zero, bottom: CGFloat = .zero, right: CGFloat = .zero) -> Self {
+        static func contentInset(top: CGFloat = .zero, left: CGFloat = .zero, bottom: CGFloat = .zero, right: CGFloat = .zero) -> Self {
             .contentInset(UIEdgeInsets(top: top, left: left, bottom: bottom, right: right))
         }
         
         /// The custom distance that the content view is inset from the safe area or scroll view edges.
-        public static func contentInset<T: RawRepresentable>(top: T? = nil, left: T? = nil, bottom: T? = nil, right: T? = nil) -> Self where T.RawValue == CGFloat {
+        static func contentInset<T: RawRepresentable>(top: T? = nil, left: T? = nil, bottom: T? = nil, right: T? = nil) -> Self where T.RawValue == CGFloat {
             .contentInset(UIEdgeInsets(top: top, left: left, bottom: bottom, right: right))
         }
         
@@ -185,40 +185,29 @@ public extension UIScrollView {
         case viewOptions(UIView.Options)
         
         /// The appearance options of the view.
-        public static func viewOptions(_ options: UIView.Option...) -> Self {
+        static func viewOptions(_ options: UIView.Option...) -> Self {
             .viewOptions(options)
         }
         
         /// Describes the layer's appearance.
-        public static func layerOptions(_ layerOptions: CALayer.Option...) -> Self {
+        static func layerOptions(_ layerOptions: CALayer.Option...) -> Self {
             .viewOptions(.layerOptions(layerOptions))
         }
         
         /// The priority with which a view resists being made smaller than its intrinsic width or height.
-        public static func compressionResistance(_ priority: UILayoutPriority, for axis: NSLayoutConstraint.Axis) -> Self {
+        static func compressionResistance(_ priority: UILayoutPriority, for axis: NSLayoutConstraint.Axis) -> Self {
             .viewOptions(.layoutCompression(.compressionResistance(priority, for: axis)))
         }
         
         /// The priority with which a view resists being made larger than its intrinsic width or height.
-        public static func huggingPriority(_ priority: UILayoutPriority, for axis: NSLayoutConstraint.Axis) -> Self {
+        static func huggingPriority(_ priority: UILayoutPriority, for axis: NSLayoutConstraint.Axis) -> Self {
             .viewOptions(.layoutCompression(.huggingPriority(priority, for: axis)))
         }
     }
 }
 
-extension UIScrollView.ContentInsetAdjustmentBehavior: @retroactive CaseIterable {
-    public typealias AllCases = [UIScrollView.ContentInsetAdjustmentBehavior]
-
-    public static let allCases: [UIScrollView.ContentInsetAdjustmentBehavior] = [
-        .automatic,
-        .scrollableAxes,
-        .never,
-        .always
-    ]
-}
-
 extension UIScrollView.ContentInsetAdjustmentBehavior: CustomStringConvertible {
-    public var description: String {
+    var description: String {
         switch self {
         case .automatic:
             return "Automatic"
@@ -234,18 +223,8 @@ extension UIScrollView.ContentInsetAdjustmentBehavior: CustomStringConvertible {
     }
 }
 
-extension UIScrollView.IndicatorStyle: @retroactive CaseIterable {
-    public typealias AllCases = [UIScrollView.IndicatorStyle]
-
-    public static let allCases: [UIScrollView.IndicatorStyle] = [
-        .default,
-        .black,
-        .white
-    ]
-}
-
 extension UIScrollView.IndicatorStyle: CustomStringConvertible {
-    public var description: String {
+    var description: String {
         switch self {
         case .default:
             return "Default Style"
@@ -262,18 +241,8 @@ extension UIScrollView.IndicatorStyle: CustomStringConvertible {
     }
 }
 
-extension UIScrollView.KeyboardDismissMode: @retroactive CaseIterable {
-    public typealias AllCases = [UIScrollView.KeyboardDismissMode]
-
-    public static let allCases: [UIScrollView.KeyboardDismissMode] = [
-        .none,
-        .onDrag,
-        .interactive
-    ]
-}
-
 extension UIScrollView.KeyboardDismissMode: CustomStringConvertible {
-    public var description: String {
+    var description: String {
         switch self {
         case .none:
             return "Do Not Dismiss"

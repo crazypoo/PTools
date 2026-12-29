@@ -7,22 +7,6 @@
 //
 
 import UIKit
-#if SWIFT_PACKAGE
-import ptools
-#endif
-
-extension UIControl.ContentHorizontalAlignment: @retroactive CaseIterable {
-    public typealias AllCases = [UIControl.ContentHorizontalAlignment]
-
-    public static let allCases: [UIControl.ContentHorizontalAlignment] = [
-        .leading,
-        .left,
-        .center,
-        .trailing,
-        .right,
-        .fill
-    ]
-}
 
 extension UIControl.ContentHorizontalAlignment: @MainActor CustomImageConvertible {
     @MainActor var image: UIImage? {
@@ -49,17 +33,6 @@ extension UIControl.ContentHorizontalAlignment: @MainActor CustomImageConvertibl
             return nil
         }
     }
-}
-
-extension UIControl.ContentVerticalAlignment: @retroactive CaseIterable {
-    public typealias AllCases = [UIControl.ContentVerticalAlignment]
-
-    public static let allCases: [UIControl.ContentVerticalAlignment] = [
-        .top,
-        .center,
-        .bottom,
-        .fill
-    ]
 }
 
 extension UIControl.ContentVerticalAlignment: @MainActor CustomImageConvertible {

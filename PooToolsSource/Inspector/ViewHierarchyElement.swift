@@ -6,7 +6,7 @@
 
 import UIKit
 #if SWIFT_PACKAGE
-import ptools
+import PToolsDebugInspectorRuntime
 #endif
 import UniformTypeIdentifiers
 
@@ -127,6 +127,9 @@ final class ViewHierarchyElement {
         parent: ViewHierarchyElementReference? = .none
     ) {
         underlyingView = view
+        #if SWIFT_PACKAGE
+        _ = PTDebugInspectorRuntime.shared.register(view)
+        #endif
         self.depth = depth
         self.parent = parent
         self.iconProvider = iconProvider
@@ -185,7 +188,16 @@ extension ViewHierarchyElement: @MainActor ViewHierarchyElementReference {
             underlyingView?.isHidden ?? false
         }
         set {
-            underlyingView?.isHidden = newValue
+            guard let underlyingView else { return }
+            #if SWIFT_PACKAGE
+            if PTDebugInspectorRuntime.shared.applyLocalMutation(
+                to: underlyingView,
+                property: .isHidden,
+                value: String(newValue)) {
+                return
+            }
+            #endif
+            underlyingView.isHidden = newValue
         }
     }
 

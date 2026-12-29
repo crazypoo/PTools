@@ -38,6 +38,12 @@ private struct PTAsyncAVURLRequestState: Sendable {
     var didFinish = false
 }
 
+private struct PTAsyncLivePhotoRequestState: Sendable {
+    var requestID = PHInvalidImageRequestID
+    var continuation: CheckedContinuation<PHLivePhoto?, Never>?
+    var didFinish = false
+}
+
 public extension PHAsset {
     // 使用 objc_Association 来存储状态
     @MainActor
@@ -471,10 +477,66 @@ public extension PTPOP where Base: PHAsset {
     }
     
     func convertPHAssetToPHLivePhotoAsync() async -> PHLivePhoto? {
-        await withCheckedContinuation { continuation in
-            convertPHAssetToPHLivePhoto { livePhoto in
-                continuation.resume(returning: livePhoto)
+        let state = OSAllocatedUnfairLock(initialState: PTAsyncLivePhotoRequestState())
+        return await withTaskCancellationHandler(operation: {
+            await withCheckedContinuation { (continuation: CheckedContinuation<PHLivePhoto?, Never>) in
+                let shouldResumeImmediately = state.withLock { state -> Bool in
+                    guard !state.didFinish else { return true }
+                    state.continuation = continuation
+                    return false
+                }
+                guard !shouldResumeImmediately else {
+                    continuation.resume(returning: nil)
+                    return
+                }
+
+                let options = PHLivePhotoRequestOptions()
+                options.isNetworkAccessAllowed = true
+                let requestID = PHImageManager.default().requestLivePhoto(
+                    // This extension is on PTPOP, so `self` is the wrapper;
+                    // PhotoKit requires the wrapped PHAsset instance.
+                    for: base,
+                    targetSize: PHImageManagerMaximumSize,
+                    contentMode: .aspectFit,
+                    options: options) { livePhoto, info in
+                    let isCancelled = info?[PHImageCancelledKey] as? Bool ?? false
+                    let isDegraded = info?[PHImageResultIsDegradedKey] as? Bool ?? false
+                    guard !isDegraded else { return }
+                    let continuation = state.withLock { state -> CheckedContinuation<PHLivePhoto?, Never>? in
+                        guard !state.didFinish else { return nil }
+                        state.didFinish = true
+                        state.requestID = PHInvalidImageRequestID
+                        let continuation = state.continuation
+                        state.continuation = nil
+                        return continuation
+                    }
+                    continuation?.resume(returning: isCancelled ? nil : livePhoto)
+                }
+                let shouldCancelImmediately = state.withLock { state -> Bool in
+                    guard !state.didFinish else { return true }
+                    state.requestID = requestID
+                    return false
+                }
+                if shouldCancelImmediately, requestID != PHInvalidImageRequestID {
+                    PHImageManager.default().cancelImageRequest(requestID)
+                }
             }
-        }
+        }, onCancel: {
+            Task { @MainActor in
+                let cancellation = state.withLock { state -> (PHImageRequestID, CheckedContinuation<PHLivePhoto?, Never>?) in
+                    guard !state.didFinish else { return (PHInvalidImageRequestID, nil) }
+                    state.didFinish = true
+                    let requestID = state.requestID
+                    state.requestID = PHInvalidImageRequestID
+                    let continuation = state.continuation
+                    state.continuation = nil
+                    return (requestID, continuation)
+                }
+                if cancellation.0 != PHInvalidImageRequestID {
+                    PHImageManager.default().cancelImageRequest(cancellation.0)
+                }
+                cancellation.1?.resume(returning: nil)
+            }
+        })
     }
 }

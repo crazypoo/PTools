@@ -21,7 +21,7 @@ required_files=(
   PooToolsSource/PToolsLogging/Destinations/PTMemoryLogDestination.swift
   PooToolsSource/PToolsLogging/Privacy/PTLogRedactor.swift
   PooToolsSource/LocalConsole/LocalConsole.swift
-  PooToolsSource/Debug/PTInstruments.swift
+  PooToolsSource/PToolsDebugRuntime/PTInstruments.swift
   PooToolsSource/NetWork/Network+Logging.swift
   Tests/PToolsLoggingTests/PTLoggingFoundationTests.swift
   Tests/PToolsLoggingTests/PTLoggingPerformanceTests.swift
@@ -51,7 +51,7 @@ required_patterns=(
   'PooToolsSource/LocalConsole/LocalConsole.swift|logCategoryFilter'
   'PooToolsSource/LocalConsole/LocalConsole.swift|logLevelFilter'
   'PooToolsSource/LocalConsole/LocalConsole.swift|logKeywordFilter'
-  'PooToolsSource/Debug/PTInstruments.swift|PTLogRecord'
+  'PooToolsSource/PToolsDebugRuntime/PTInstruments.swift|PTLogRecord'
   'PooToolsSource/NetWork/Network+Logging.swift|redactedHeaders'
   'Tests/PToolsLoggingTests/PTLoggingPerformanceTests.swift|measure'
 )

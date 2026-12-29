@@ -10,10 +10,9 @@ import UIKit
 import SnapKit
 #if SWIFT_PACKAGE
 import PToolsUIFoundation
-import ptools
 #endif
 
-public extension UIView {
+extension UIView {
     convenience init(_ options: Option...) {
         self.init(options)
     }
@@ -42,7 +41,7 @@ public extension UIView {
     }
 }
 
-public extension UIView {
+extension UIView {
     /// Applies the layout compression options to the view instance.
     /// - Parameter layoutCompressionOptions: The view layout compresison options.
     func apply(layoutCompressionOptions: LayoutCompressionOption...) {
@@ -75,7 +74,7 @@ public extension UIView {
     }
 }
 
-public extension UIView {
+extension UIView {
     /// Applies the appearance options to the view instance.
     /// - Parameter viewOptions: The view appearance options.
     func apply(viewOptions: Option...) {
@@ -242,48 +241,48 @@ public extension UIView {
         // MARK: - Convenience
         
         /// The priority with which a view resists being made smaller than its intrinsic width or height.
-        public static func compressionResistance(_ priority: UILayoutPriority, for axis: NSLayoutConstraint.Axis) -> Self {
+        static func compressionResistance(_ priority: UILayoutPriority, for axis: NSLayoutConstraint.Axis) -> Self {
             .layoutCompression(.compressionResistance(priority, for: axis))
         }
         
         /// The priority with which a view resists being made larger than its intrinsic width or height.
-        public static func huggingPriority(_ priority: UILayoutPriority, for axis: NSLayoutConstraint.Axis) -> Self {
+        static func huggingPriority(_ priority: UILayoutPriority, for axis: NSLayoutConstraint.Axis) -> Self {
             .layoutCompression(.huggingPriority(priority, for: axis))
         }
         
         /// Describes the layer's appearance.
-        public static func layerOptions(_ layerOptions: CALayer.Option...) -> Self {
+        static func layerOptions(_ layerOptions: CALayer.Option...) -> Self {
             .layerOptions(layerOptions)
         }
         
         /// Describes the view's layout compression and hugging priorities.
-        public static func layoutCompression(_ options: LayoutCompressionOption...) -> Self {
+        static func layoutCompression(_ options: LayoutCompressionOption...) -> Self {
             .layoutCompression(options)
         }
         
         /// The default spacing to use when laying out content in a view, taking into account the current language direction.
-        public static func directionalLayoutMargins(top: CGFloat = .zero, leading: CGFloat = .zero, bottom: CGFloat = .zero, trailing: CGFloat = .zero) -> Self {
+        static func directionalLayoutMargins(top: CGFloat = .zero, leading: CGFloat = .zero, bottom: CGFloat = .zero, trailing: CGFloat = .zero) -> Self {
             .directionalLayoutMargins(NSDirectionalEdgeInsets(top: top, leading: leading, bottom: bottom, trailing: trailing))
         }
         
         /// The default spacing to use when laying out content in a view, taking into account the current language direction.
-        public static func directionalLayoutMargins(horizontal: CGFloat = .zero, vertical: CGFloat = .zero) -> Self {
+        static func directionalLayoutMargins(horizontal: CGFloat = .zero, vertical: CGFloat = .zero) -> Self {
             .directionalLayoutMargins(top: vertical, leading: horizontal, bottom: vertical, trailing: horizontal)
         }
         
         /// The default spacing to use when laying out content in a view, taking into account the current language direction.
-        public static func directionalLayoutMargins<T: RawRepresentable>(top: T? = nil, leading: T? = nil, bottom: T? = nil, trailing: T? = nil) -> Self where T.RawValue == CGFloat {
+        static func directionalLayoutMargins<T: RawRepresentable>(top: T? = nil, leading: T? = nil, bottom: T? = nil, trailing: T? = nil) -> Self where T.RawValue == CGFloat {
             .directionalLayoutMargins(top: top?.rawValue ?? .zero, leading: leading?.rawValue ?? .zero, bottom: bottom?.rawValue ?? .zero, trailing: trailing?.rawValue ?? .zero)
         }
         
         /// The default spacing to use when laying out content in a view, taking into account the current language direction.
-        public static func directionalLayoutMargins<T: RawRepresentable>(horizontal: T? = nil, vertical: T? = nil) -> Self where T.RawValue == CGFloat {
+        static func directionalLayoutMargins<T: RawRepresentable>(horizontal: T? = nil, vertical: T? = nil) -> Self where T.RawValue == CGFloat {
             .directionalLayoutMargins(top: vertical?.rawValue ?? .zero, leading: horizontal?.rawValue ?? .zero, bottom: vertical?.rawValue ?? .zero, trailing: horizontal?.rawValue ?? .zero)
         }
     }
 }
 
-public extension UIView {
+extension UIView {
     
     /// Animate changes to one or more views using the keyboard animation's duration and animation curve.
     ///
@@ -308,19 +307,6 @@ public extension UIView {
             completion: completion
         )
     }
-}
-
-extension UIView.AutoresizingMask: @retroactive CaseIterable {
-    public typealias AllCases = [UIView.AutoresizingMask]
-
-    public static let allCases: [UIView.AutoresizingMask] = [
-        .flexibleLeftMargin,
-        .flexibleWidth,
-        .flexibleRightMargin,
-        .flexibleTopMargin,
-        .flexibleHeight,
-        .flexibleBottomMargin
-    ]
 }
 
 extension UIView.AutoresizingMask: CustomStringConvertible {
@@ -348,32 +334,12 @@ extension UIView.AutoresizingMask: CustomStringConvertible {
     var description: String {
         var strings = [String]()
 
-        for mask in Self.allCases where contains(mask) {
+        for mask in InspectorUIKitOptionCatalog.autoresizingMasks where contains(mask) {
             strings.append(mask.name)
         }
 
         return "Flexible \(strings.joined(separator: ", "))"
     }
-}
-
-extension UIView.ContentMode: @retroactive CaseIterable {
-    public typealias AllCases = [UIView.ContentMode]
-
-    public static let allCases: [UIView.ContentMode] = [
-        .scaleToFill,
-        .scaleAspectFit,
-        .scaleAspectFill,
-        .redraw,
-        .center,
-        .top,
-        .bottom,
-        .left,
-        .right,
-        .topLeft,
-        .topRight,
-        .bottomLeft,
-        .bottomRight
-    ]
 }
 
 extension UIView.ContentMode: CustomStringConvertible {
@@ -623,9 +589,11 @@ extension UIView {
 
     @MainActor
     private static let performSwizzling: Void = {
-        Swizzle(UIView.self, owner: "debug.inspector") {
-            #selector(didMoveToWindow) <-> #selector(swizzled_didMoveToWindow)
-        }
+        PTInspectorMethodSwizzler.exchange(
+            UIView.self,
+            original: #selector(UIView.didMoveToWindow),
+            swizzled: #selector(UIView.swizzled_didMoveToWindow)
+        )
     }()
     
     @MainActor
@@ -648,6 +616,22 @@ extension UIView {
     @MainActor
     static func startSwizzling() {
         _ = performSwizzling
+    }
+}
+
+/// Inspector-local method exchange. The Inspector target is a standalone SPM
+/// product and intentionally does not depend on PTools' legacy global
+/// `Swizzle` builder or its `<->` operator.
+private enum PTInspectorMethodSwizzler {
+    static func exchange(_ type: AnyClass, original: Selector, swizzled: Selector) {
+        guard
+            let originalMethod = class_getInstanceMethod(type, original),
+            let swizzledMethod = class_getInstanceMethod(type, swizzled)
+        else {
+            return
+        }
+
+        method_exchangeImplementations(originalMethod, swizzledMethod)
     }
 }
 
@@ -696,11 +680,9 @@ extension UIView: @MainActor ViewHierarchyElementRepresentable {
         _isSystemContainer
     }
 
-//    #if !targetEnvironment(macCatalyst)
-//    public var className: String {
-//        _className
-//    }
-//    #endif
+    var className: String {
+        _className
+    }
 
     var classNameWithoutQualifiers: String {
         _classNameWithoutQualifiers

@@ -6,7 +6,7 @@
 
 import UIKit
 #if SWIFT_PACKAGE
-import ptools
+import PToolsDebugInspectorRuntime
 #endif
 
 public typealias Closure = @MainActor @Sendable () -> Void
@@ -49,6 +49,7 @@ public final class Inspector {
     private(set) var contextMenuPresenter: ContextMenuPresenter?
 
     private(set) var swiftUIHost: InspectorSwiftUIHost?
+    private let highlightOwnerID = UUID()
 
     func start(swiftUI swiftUIHost: InspectorSwiftUIHost) {
         self.swiftUIHost = swiftUIHost
@@ -56,12 +57,26 @@ public final class Inspector {
     }
 
     func start() {
+        let selectedScene = ViewHierarchy.shared.keyWindow?.windowScene
+        ViewHierarchy.shared.selectScene(selectedScene)
+        let runtime = PTDebugInspectorRuntime.shared
+        runtime.start(scene: selectedScene)
+        #if SWIFT_PACKAGE
+        runtime.highlightHandler = { [highlightOwnerID] view in
+            PTDebugInspectorHighlight.show(view, ownerID: highlightOwnerID)
+        }
+        #endif
         setup()
         manager?.start()
     }
 
     func stop() {
         manager?.teardown()
+        #if SWIFT_PACKAGE
+        PTDebugInspectorHighlight.stop(ownerID: highlightOwnerID)
+        #endif
+        PTDebugInspectorRuntime.shared.stop()
+        ViewHierarchy.shared.selectScene(nil)
         contextMenuPresenter?.removeAllInteractions()
         contextMenuPresenter = .none
         manager = .none

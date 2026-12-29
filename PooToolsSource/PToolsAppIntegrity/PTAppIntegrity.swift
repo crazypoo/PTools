@@ -7,6 +7,65 @@ import Foundation
 import DeviceCheck
 #endif
 
+// System integrity APIs do not expose cancellation. The gate makes the
+// Swift async bridge cancellable and ignores a late system callback after the
+// caller has moved on or reset the current key epoch.
+private final class PTAppIntegrityContinuationGate<Value: Sendable>: @unchecked Sendable {
+    private let lock = NSLock()
+    private var continuation: CheckedContinuation<Value, Error>?
+    private var didFinish = false
+    private var wasCancelled = false
+
+    func install(_ continuation: CheckedContinuation<Value, Error>) {
+        let cancelImmediately = withLock {
+            if didFinish || wasCancelled { return true }
+            self.continuation = continuation
+            return false
+        }
+        if cancelImmediately {
+            continuation.resume(throwing: CancellationError())
+        }
+    }
+
+    func finishSuccess(_ value: Value) {
+        let continuation = takeContinuation()
+        continuation?.resume(returning: value)
+    }
+
+    func finishFailure(_ error: Error) {
+        let continuation = takeContinuation()
+        continuation?.resume(throwing: error)
+    }
+
+    func cancel() {
+        let continuation = withLock { () -> CheckedContinuation<Value, Error>? in
+            wasCancelled = true
+            guard !didFinish else { return nil }
+            didFinish = true
+            let continuation = self.continuation
+            self.continuation = nil
+            return continuation
+        }
+        continuation?.resume(throwing: CancellationError())
+    }
+
+    private func takeContinuation() -> CheckedContinuation<Value, Error>? {
+        withLock {
+            guard !didFinish, !wasCancelled else { return nil }
+            didFinish = true
+            let continuation = self.continuation
+            self.continuation = nil
+            return continuation
+        }
+    }
+
+    private func withLock<T>(_ operation: () -> T) -> T {
+        lock.lock()
+        defer { lock.unlock() }
+        return operation()
+    }
+}
+
 public enum PTAppIntegrityCapability: Sendable, Equatable {
     case unsupported
     case appAttest
@@ -339,35 +398,74 @@ public actor PTAppIntegrityService {
 
     public func attest(keyID: String, clientDataHash: Data) async throws -> Data {
         guard appAttest.isSupported else { throw PTAppIntegrityError.unsupported }
-        return try await withCheckedThrowingContinuation { continuation in
-            appAttest.attestKey(keyID, clientDataHash: clientDataHash) { attestation, error in
-                if let error { continuation.resume(throwing: PTAppIntegrityError.failed(error.localizedDescription)) }
-                else if let attestation { continuation.resume(returning: attestation) }
-                else { continuation.resume(throwing: PTAppIntegrityError.unavailable) }
+        let epoch = keyGenerationEpoch
+        let gate = PTAppIntegrityContinuationGate<Data>()
+        let attestation = try await withTaskCancellationHandler(operation: {
+            try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Data, Error>) in
+                gate.install(continuation)
+                guard !Task.isCancelled else {
+                    gate.cancel()
+                    return
+                }
+                appAttest.attestKey(keyID, clientDataHash: clientDataHash) { attestation, error in
+                    if let error { gate.finishFailure(PTAppIntegrityError.failed(error.localizedDescription)) }
+                    else if let attestation { gate.finishSuccess(attestation) }
+                    else { gate.finishFailure(PTAppIntegrityError.unavailable) }
+                }
             }
-        }
+        }, onCancel: {
+            gate.cancel()
+        })
+        guard epoch == keyGenerationEpoch else { throw PTAppIntegrityError.unavailable }
+        return attestation
     }
 
     public func assertion(keyID: String, clientDataHash: Data) async throws -> Data {
         guard appAttest.isSupported else { throw PTAppIntegrityError.unsupported }
-        return try await withCheckedThrowingContinuation { continuation in
-            appAttest.generateAssertion(keyID, clientDataHash: clientDataHash) { assertion, error in
-                if let error { continuation.resume(throwing: PTAppIntegrityError.failed(error.localizedDescription)) }
-                else if let assertion { continuation.resume(returning: assertion) }
-                else { continuation.resume(throwing: PTAppIntegrityError.unavailable) }
+        let epoch = keyGenerationEpoch
+        let gate = PTAppIntegrityContinuationGate<Data>()
+        let assertion = try await withTaskCancellationHandler(operation: {
+            try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Data, Error>) in
+                gate.install(continuation)
+                guard !Task.isCancelled else {
+                    gate.cancel()
+                    return
+                }
+                appAttest.generateAssertion(keyID, clientDataHash: clientDataHash) { assertion, error in
+                    if let error { gate.finishFailure(PTAppIntegrityError.failed(error.localizedDescription)) }
+                    else if let assertion { gate.finishSuccess(assertion) }
+                    else { gate.finishFailure(PTAppIntegrityError.unavailable) }
+                }
             }
-        }
+        }, onCancel: {
+            gate.cancel()
+        })
+        guard epoch == keyGenerationEpoch else { throw PTAppIntegrityError.unavailable }
+        return assertion
     }
 
     public func deviceCheckToken() async throws -> Data {
         guard deviceCheck.isSupported else { throw PTAppIntegrityError.unsupported }
-        return try await withCheckedThrowingContinuation { continuation in
-            deviceCheck.generateToken { token, error in
-                if let error { continuation.resume(throwing: PTAppIntegrityError.failed(error.localizedDescription)) }
-                else if let token { continuation.resume(returning: token) }
-                else { continuation.resume(throwing: PTAppIntegrityError.unavailable) }
+        let epoch = keyGenerationEpoch
+        let gate = PTAppIntegrityContinuationGate<Data>()
+        let token = try await withTaskCancellationHandler(operation: {
+            try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Data, Error>) in
+                gate.install(continuation)
+                guard !Task.isCancelled else {
+                    gate.cancel()
+                    return
+                }
+                deviceCheck.generateToken { token, error in
+                    if let error { gate.finishFailure(PTAppIntegrityError.failed(error.localizedDescription)) }
+                    else if let token { gate.finishSuccess(token) }
+                    else { gate.finishFailure(PTAppIntegrityError.unavailable) }
+                }
             }
-        }
+        }, onCancel: {
+            gate.cancel()
+        })
+        guard epoch == keyGenerationEpoch else { throw PTAppIntegrityError.unavailable }
+        return token
     }
     #endif
 

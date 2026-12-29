@@ -8,17 +8,6 @@
 
 import UIKit
 
-extension UIModalTransitionStyle: @retroactive CaseIterable {
-    public typealias AllCases = [UIModalTransitionStyle]
-
-    public static let allCases: [UIModalTransitionStyle] = [
-        .coverVertical,
-        .flipHorizontal,
-        .crossDissolve,
-        .partialCurl
-    ]
-}
-
 extension UIModalTransitionStyle: CustomStringConvertible {
     public var description: String {
         switch self {

@@ -6,7 +6,8 @@
 
 import UIKit
 #if SWIFT_PACKAGE
-import ptools
+import PToolsUIFoundation
+import PToolsSymbols
 #endif
 
 final class ElementNameView: LayerViewComponent {

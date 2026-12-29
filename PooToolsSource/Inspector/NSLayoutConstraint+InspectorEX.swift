@@ -8,7 +8,6 @@
 
 import UIKit
 #if SWIFT_PACKAGE
-import ptools
 import PToolsDebugInspectorCore
 #endif
 
@@ -102,15 +101,6 @@ extension NSLayoutConstraint.Attribute {
     }
 }
 
-extension NSLayoutConstraint.Axis: @retroactive CaseIterable {
-    public typealias AllCases = [NSLayoutConstraint.Axis]
-
-    public static let allCases: [NSLayoutConstraint.Axis] = [
-        .horizontal,
-        vertical
-    ]
-}
-
 extension NSLayoutConstraint.Axis: CustomStringConvertible {
     public var description: String {
         switch self {
@@ -124,11 +114,6 @@ extension NSLayoutConstraint.Axis: CustomStringConvertible {
             return "\(self) (unsupported)"
         }
     }
-}
-
-extension NSLayoutConstraint.Relation: @retroactive CaseIterable {
-    public typealias AllCases = [NSLayoutConstraint.Relation]
-    public static let allCases: [NSLayoutConstraint.Relation] = [.lessThanOrEqual, .equal, .greaterThanOrEqual]
 }
 
 extension NSLayoutConstraint.Relation: CustomStringConvertible {

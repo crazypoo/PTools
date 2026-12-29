@@ -57,11 +57,8 @@ private func ptCheckedImagePixelDimensions(size: CGSize, scale: CGFloat) -> (wid
     let pixelHeight = (size.height * scale).rounded(.up)
     guard pixelWidth.isFinite, pixelHeight.isFinite,
           pixelWidth > 0, pixelHeight > 0,
-          Double(pixelWidth) <= Double(Int.max),
-          Double(pixelHeight) <= Double(Int.max) else { return nil }
-
-    let width = Int(pixelWidth)
-    let height = Int(pixelHeight)
+          let width = Int(exactly: pixelWidth),
+          let height = Int(exactly: pixelHeight) else { return nil }
     let pixels = width.multipliedReportingOverflow(by: height)
     guard !pixels.overflow,
           Int64(pixels.partialValue) <= ptMaximumImagePixelCount else { return nil }
@@ -235,26 +232,22 @@ public extension UIImage {
     }
     
     private func transform(size:CGSize) -> UIImage {
-        let destW = size.width
-        let destH = size.height
-        let sourceW = size.width
-        let sourceH = size.height
-        
-        guard destW > 0, destH > 0,
-              sourceW > 0, sourceH > 0,
+        guard let dimensions = ptCheckedImagePixelDimensions(size: size, scale: 1),
+              let layout = ptCheckedImageBufferLayout(width: dimensions.width,
+                                                       height: dimensions.height),
               let imageRef = cgImage,
               let colorSpace = imageRef.colorSpace,
               let bitmap = CGContext(data: nil,
-                                      width: Int(destW),
-                                      height: Int(destH),
-                                      bitsPerComponent: imageRef.bitsPerComponent,
-                                      bytesPerRow: 4 * Int(destW),
-                                      space: colorSpace,
-                                      bitmapInfo: CGBitmapInfo.byteOrder32Little.rawValue | CGImageAlphaInfo.premultipliedFirst.rawValue) else {
+                                     width: dimensions.width,
+                                     height: dimensions.height,
+                                     bitsPerComponent: imageRef.bitsPerComponent,
+                                     bytesPerRow: layout.bytesPerRow,
+                                     space: colorSpace,
+                                     bitmapInfo: CGBitmapInfo.byteOrder32Little.rawValue | CGImageAlphaInfo.premultipliedFirst.rawValue) else {
             return self
         }
         
-        bitmap.draw(imageRef, in: CGRect(x: 0, y: 0, width: sourceW, height: sourceH))
+        bitmap.draw(imageRef, in: CGRect(origin: .zero, size: size))
         
         guard let ref = bitmap.makeImage() else { return self }
         return UIImage(cgImage: ref)
@@ -1205,6 +1198,7 @@ public extension PTPOP where Base: UIImage {
         }
 
         let maxFrameCount = configuration.boundedMaxFrameCount
+        guard maxFrameCount > 0 else { return nil }
         let ratio = CGFloat(max(frameCount, maxFrameCount)) / CGFloat(maxFrameCount)
         frameCount = min(frameCount, maxFrameCount)
 
@@ -1213,7 +1207,13 @@ public extension PTPOP where Base: UIImage {
         var totalPixelBytes: Int64 = 0
 
         for i in 0..<frameCount {
-            let index = Int(floor(CGFloat(i) * ratio))
+            let rawIndex = (CGFloat(i) * ratio).rounded(.down)
+            guard rawIndex.isFinite,
+                  let index = Int(exactly: rawIndex),
+                  index >= 0,
+                  index < CGImageSourceGetCount(imageSource) else {
+                return nil
+            }
 
             let frameImage: UIImage? = autoreleasepool {
                 guard let imageRef = CGImageSourceCreateImageAtIndex(imageSource, index, info as CFDictionary) else {
@@ -1227,9 +1227,15 @@ public extension PTPOP where Base: UIImage {
                 // Second to ms
                 // Convierte los segundos a milisegundos.
                 // 将秒转换为毫秒。
-                guard currFrameDuration.isFinite else { return nil }
-                let milliseconds = min(max(currFrameDuration * 1_000, 1), Double(Int.max))
-                frameDuration.append(Int(milliseconds.rounded()))
+                guard currFrameDuration.isFinite, currFrameDuration >= 0 else { return nil }
+                let rawMilliseconds = (currFrameDuration * 1_000).rounded(.up)
+                let maximumFrameDurationMilliseconds = 60 * 60 * 1_000
+                let boundedMilliseconds = min(max(1, rawMilliseconds),
+                                              Double(maximumFrameDurationMilliseconds))
+                guard boundedMilliseconds.isFinite,
+                      let milliseconds = Int(exactly: boundedMilliseconds),
+                      milliseconds > 0 else { return nil }
+                frameDuration.append(milliseconds)
 
                 guard let pixelCount = ptCheckedImagePixelCount(size: CGSize(width: imageRef.width,
                                                                               height: imageRef.height),

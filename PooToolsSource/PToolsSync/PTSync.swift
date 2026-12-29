@@ -553,7 +553,7 @@ public actor PTSyncEngine {
 
     public func events() -> AsyncStream<PTSyncEvent> {
         let id = UUID()
-        return AsyncStream { continuation in
+        return AsyncStream(bufferingPolicy: .bufferingOldest(256)) { continuation in
             continuations[id] = continuation
             continuation.onTermination = { @Sendable [weak self] _ in
                 Task { await self?.removeContinuation(id) }
@@ -623,7 +623,17 @@ public actor PTSyncEngine {
     }
 
     private func publish(_ event: PTSyncEvent) {
-        continuations.values.forEach { $0.yield(event) }
+        var terminated: [UUID] = []
+        for (id, continuation) in continuations {
+            if case .dropped = continuation.yield(event) {
+                // Sync events carry ordered mutation/terminal information. A
+                // dropped event requires the persisted queue/checkpoint to be
+                // re-read rather than pretending the stream is complete.
+                continuation.finish()
+                terminated.append(id)
+            }
+        }
+        terminated.forEach { continuations[$0] = nil }
     }
 
     private func removeContinuation(_ id: UUID) { continuations[id] = nil }

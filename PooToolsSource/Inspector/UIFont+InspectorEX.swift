@@ -8,7 +8,7 @@
 
 import UIKit
 
-public extension UIFont {
+extension UIFont {
     static func preferredFont(
         forTextStyle textStyle: TextStyle,
         with symbolicTraits: UIFontDescriptor.SymbolicTraits,

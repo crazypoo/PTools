@@ -5,9 +5,6 @@
 //
 
 import UIKit
-#if SWIFT_PACKAGE
-import ptools
-#endif
 
 extension ViewHierarchyCoordinator: @MainActor ViewHierarchyLayerConstructorProtocol {
     var isShowingLayers: Bool {
@@ -141,7 +138,7 @@ extension ViewHierarchyCoordinator: @MainActor ViewHierarchyLayerConstructorProt
 
             if let highlightView = layerView as? InspectorHighlightView {
                 highlightView.perform(.dismiss) { _ in
-                    PTGCDManager.shared.runOnMain {
+                    Task { @MainActor in
                         highlightView.removeFromSuperview()
                     }
                 }

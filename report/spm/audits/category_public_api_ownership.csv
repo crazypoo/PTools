@@ -7,7 +7,7 @@ PooToolsSource/Category/AnyClass+PTEX.swift,ptools,yes,3
 PooToolsSource/Category/Array+PTEX.swift,ptools,yes,6
 PooToolsSource/Category/AutoScale+PTEX.swift,ptools,yes,6
 PooToolsSource/Category/Bool+PTEX.swift,ptools,yes,1
-PooToolsSource/Category/Bundle+PTEX.swift,ptools,yes,1
+PooToolsSource/Category/Bundle+PTEX.swift,ptools,yes,5
 PooToolsSource/Category/CGFloat+PTEX.swift,ptools,yes,4
 PooToolsSource/Category/CGPoint+PTEX.swift,ptools,yes,1
 PooToolsSource/Category/CGRect+PTEX.swift,ptools,yes,3
@@ -17,7 +17,7 @@ PooToolsSource/Category/Character+PTEX.swift,ptools,yes,2
 PooToolsSource/Category/Collection+PTEX.swift,ptools,yes,2
 PooToolsSource/Category/CoreLocation+PTEX.swift,ptools,yes,1
 PooToolsSource/Category/Data+PTEX.swift,ptools,yes,4
-PooToolsSource/Category/Date+PTEX.swift,ptools,yes,3
+PooToolsSource/Category/Date+PTEX.swift,ptools,yes,5
 PooToolsSource/Category/DateFormatter+PTEX.swift,ptools,yes,1
 PooToolsSource/Category/Decimal+PTEX.swift,ptools,yes,1
 PooToolsSource/Category/Device+PTEX.swift,ptools,yes,7
@@ -47,11 +47,12 @@ PooToolsSource/Category/PHAsset+PTEX.swift,ptools,yes,4
 PooToolsSource/Category/PHPhotoLibrary+PTEX.swift,ptools,yes,1
 PooToolsSource/Category/PTColorRBGModel.swift,ptools,yes,10
 PooToolsSource/Category/PTControlMenuCoordinator.swift,ptools,yes,5
+PooToolsSource/Category/PTGIFMetadata.swift,ptools,yes,0
 PooToolsSource/Category/PTJson+PTEX.swift,ptools,yes,0
 PooToolsSource/Category/PTKeyedDecoding+PTEX.swift,ptools,yes,0
 PooToolsSource/Category/PTList+EX.swift,ptools,yes,49
 PooToolsSource/Category/PTVideoExportService.swift,ptools,yes,4
-PooToolsSource/Category/PTVideoThumbnailService.swift,ptools,yes,17
+PooToolsSource/Category/PTVideoThumbnailService.swift,ptools,yes,16
 PooToolsSource/Category/String+PTEX+Crypto.swift,ptools,yes,5
 PooToolsSource/Category/String+PTEX+Password.swift,ptools,yes,1
 PooToolsSource/Category/String+PTEX.swift,ptools,yes,13
@@ -71,7 +72,7 @@ PooToolsSource/Category/UIFont+PTEX.swift,ptools,yes,3
 PooToolsSource/Category/UIGestureRecognizer+PTEX.swift,ptools,yes,7
 PooToolsSource/Category/UIGraphicsImageRenderer+PTEX.swift,ptools,yes,1
 PooToolsSource/Category/UIImage+PTEX+GIF.swift,ptools,yes,3
-PooToolsSource/Category/UIImage+PTEX.swift,ptools,yes,5
+PooToolsSource/Category/UIImage+PTEX.swift,ptools,yes,9
 PooToolsSource/Category/UIImage+PTFaceAware.swift,ptools,yes,4
 PooToolsSource/Category/UIImageAsset+PTEX.swift,ptools,yes,1
 PooToolsSource/Category/UIImageView+PTEX.swift,ptools,yes,8
@@ -80,7 +81,7 @@ PooToolsSource/Category/UINavigationBar+PTEX.swift,ptools,yes,1
 PooToolsSource/Category/UINavigationController+PTEX.swift,ptools,yes,1
 PooToolsSource/Category/UIPageControl+PTEX.swift,ptools,yes,2
 PooToolsSource/Category/UIRefreshControl+PTEX.swift,ptools,yes,2
-PooToolsSource/Category/UIScreen+PTEX.swift,ptools,yes,3
+PooToolsSource/Category/UIScreen+PTEX.swift,ptools,yes,5
 PooToolsSource/Category/UIScrollView+PTEX.swift,ptools,yes,1
 PooToolsSource/Category/UIScrollView+PTRefreshEX.swift,ptools,yes,168
 PooToolsSource/Category/UISctckView+PTEX.swift,ptools,yes,1

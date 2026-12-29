@@ -5,6 +5,10 @@
 //
 
 import UIKit
+#if SWIFT_PACKAGE
+import PToolsDebugInspectorCore
+import PToolsDebugInspectorRuntime
+#endif
 
 @MainActor
 final class ViewHierarchyRoot {
@@ -41,6 +45,12 @@ final class ViewHierarchyRoot {
 
     let windows: [UIWindow]
 
+    #if SWIFT_PACKAGE
+    /// Local Inspector adapters and Studio now share this bounded collector
+    /// snapshot and its registry identity graph.
+    private(set) var runtimeSnapshot: PTDebugInspectorSnapshot?
+    #endif
+
     private let catalog: ViewHierarchyElementCatalog
 
     private(set) lazy var bundleInfo: BundleInfo? = {
@@ -66,8 +76,16 @@ final class ViewHierarchyRoot {
         catalog: ViewHierarchyElementCatalog
     ) {
         self.application = application
-        windows = ViewHierarchy.windows(for: application)
+        windows = ViewHierarchy.shared.application === application
+            ? ViewHierarchy.shared.windows
+            : ViewHierarchy.windows(for: application)
         self.catalog = catalog
+        #if SWIFT_PACKAGE
+        runtimeSnapshot = nil
+        if PTDebugInspectorRuntime.shared.isRunning {
+            runtimeSnapshot = PTDebugInspectorRuntime.shared.snapshot()
+        }
+        #endif
     }
 
     @discardableResult

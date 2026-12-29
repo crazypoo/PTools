@@ -593,7 +593,7 @@ private actor PTTransferCancellationSignal {
     private var isCancelled = false
 
     init() {
-        let channel = AsyncStream<Void>.makeStream()
+        let channel = AsyncStream<Void>.makeStream(bufferingPolicy: .bufferingNewest(1))
         stream = channel.stream
         continuation = channel.continuation
     }

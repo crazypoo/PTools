@@ -7,9 +7,6 @@
 //
 
 import UIKit
-#if SWIFT_PACKAGE
-import ptools
-#endif
 
 open class DismissableViewController: UIViewController, @MainActor Dismissable {
     open var dismissHandler: ((DismissableViewController) -> Void)?

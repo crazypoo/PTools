@@ -154,7 +154,7 @@ public final class PTAudioSessionCoordinator: NSObject {
 
     public func events() -> AsyncStream<PTAudioEvent> {
         let id = UUID()
-        return AsyncStream { continuation in
+        return AsyncStream(bufferingPolicy: .bufferingNewest(64)) { continuation in
             continuations[id] = continuation
             continuation.onTermination = { @Sendable [weak self] _ in
                 Task { @MainActor in self?.continuations[id] = nil }
@@ -213,7 +213,17 @@ public final class PTAudioSessionCoordinator: NSObject {
     }
 
     private func emit(_ event: PTAudioEvent) {
-        continuations.values.forEach { $0.yield(event) }
+        var terminated: [UUID] = []
+        for (id, continuation) in continuations {
+            if case .dropped = continuation.yield(event) {
+                // Audio notifications are lifecycle events, not a replayable
+                // value stream. A slow subscriber must resubscribe instead of
+                // assuming it observed the interruption/reset sequence.
+                continuation.finish()
+                terminated.append(id)
+            }
+        }
+        terminated.forEach { continuations[$0] = nil }
     }
 
     private static func category(for value: PTAudioSessionCategory) -> AVAudioSession.Category {

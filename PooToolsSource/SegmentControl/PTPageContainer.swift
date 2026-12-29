@@ -388,8 +388,10 @@ open class PTPageContainer: UIView, UIScrollViewDelegate {
               descriptors.indices.contains(selectedIndex),
               descriptors.count > 1 else { return }
         let raw = max(0, min(CGFloat(max(0, descriptors.count - 1)), scrollView.contentOffset.x / bounds.width))
-        let lowerIndex = min(descriptors.count - 1, max(0, Int(floor(raw))))
-        let upperIndex = min(descriptors.count - 1, max(0, Int(ceil(raw))))
+        guard let rawLowerIndex = Int(exactly: raw.rounded(.down)),
+              let rawUpperIndex = Int(exactly: raw.rounded(.up)) else { return }
+        let lowerIndex = min(descriptors.count - 1, max(0, rawLowerIndex))
+        let upperIndex = min(descriptors.count - 1, max(0, rawUpperIndex))
         guard lowerIndex != upperIndex else { return }
 
         let fromIndex: Int
@@ -439,8 +441,7 @@ open class PTPageContainer: UIView, UIScrollViewDelegate {
         let upperBound = CGFloat(descriptors.count - 1)
         let boundedQuotient = min(upperBound, max(0, quotient))
         guard boundedQuotient.isFinite,
-              boundedQuotient <= CGFloat(Int.max) else { return }
-        let rawIndex = Int(boundedQuotient.rounded())
+              let rawIndex = Int(exactly: boundedQuotient.rounded()) else { return }
         guard descriptors.indices.contains(rawIndex) else { return }
         if let expectedID, descriptors[rawIndex].id != expectedID {
             // A completion from an interrupted animation must not commit a page

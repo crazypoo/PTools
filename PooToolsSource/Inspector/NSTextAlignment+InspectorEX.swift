@@ -7,21 +7,6 @@
 //
 
 import UIKit
-#if SWIFT_PACKAGE
-import ptools
-#endif
-
-extension NSTextAlignment: @retroactive CaseIterable {
-    public typealias AllCases = [NSTextAlignment]
-
-    public static let allCases: [NSTextAlignment] = [
-        .left,
-        .center,
-        .right,
-        .justified,
-        .natural
-    ]
-}
 
 extension NSTextAlignment: @MainActor CustomImageConvertible {
     @MainActor var image: UIImage? {

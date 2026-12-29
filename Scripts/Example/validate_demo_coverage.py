@@ -261,13 +261,19 @@ def write_report(entries: list[dict[str, object]], failures: list[str]) -> None:
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--check", action="store_true", help="validate without changing source registries")
+    parser.add_argument(
+        "--verify-only",
+        action="store_true",
+        help="validate without rewriting generated reports",
+    )
     args = parser.parse_args()
     try:
         entries, failures = validate()
     except (OSError, ValueError, json.JSONDecodeError) as error:
         print(f"FAIL [DEMO_REGISTRY_PARSE] {error}", file=sys.stderr)
         return 1
-    write_report(entries, failures)
+    if not args.verify_only:
+        write_report(entries, failures)
     if failures:
         print("FAIL [DEMO_COVERAGE]")
         print("\n".join(f"- {failure}" for failure in failures))

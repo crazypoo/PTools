@@ -150,6 +150,8 @@ where Attributes: ActivityAttributes, Attributes: Sendable, Attributes.ContentSt
                       staleDate: Date? = nil,
                       relevanceScore: Double? = nil) async throws -> PTActivityID {
         generation &+= 1
+        pushTokenContinuations.values.forEach { $0.finish() }
+        pushTokenContinuations.removeAll(keepingCapacity: true)
         let content = ActivityContent(state: state,
                                       staleDate: staleDate,
                                       relevanceScore: relevanceScore ?? 0)
@@ -251,6 +253,8 @@ where Attributes: ActivityAttributes, Attributes: Sendable, Attributes.ContentSt
         let isStillCurrent = self.generation == endingGeneration && self.activity?.id == identifier.rawValue
         if isStillCurrent {
             tokenTask?.cancel()
+            pushTokenContinuations.values.forEach { $0.finish() }
+            pushTokenContinuations.removeAll(keepingCapacity: true)
             self.activity = nil
             self.lastContentData = nil
             diagnostics = PTActivityDiagnostics(identifier: diagnostics.identifier,
@@ -265,7 +269,7 @@ where Attributes: ActivityAttributes, Attributes: Sendable, Attributes.ContentSt
 
     public func pushTokens() -> AsyncStream<Data> {
         let id = UUID()
-        return AsyncStream { continuation in
+        return AsyncStream(bufferingPolicy: .bufferingNewest(1)) { continuation in
             pushTokenContinuations[id] = continuation
             if let pushToken { continuation.yield(pushToken) }
             continuation.onTermination = { @Sendable [weak self] _ in

@@ -28,7 +28,7 @@
     "PooToolsSource/Core/PTUtils+SceneConcurrency.swift": "Scene context owns process-level notification observer.",
     "PooToolsSource/Core/PTUtils.swift": "Core compatibility observer.",
     "PooToolsSource/DarkMode/PTDrakModeOption.swift": "Theme manager owns environment observer.",
-    "PooToolsSource/Debug/PTInstruments.swift": "Instrument overlay display-link owner.",
+    "PooToolsSource/PToolsDebugRuntime/PTInstruments.swift": "Instrument overlay display-link owner.",
     "PooToolsSource/DebugStudioBridge/PTStudioDiagnosticAgent.swift": "Opt-in diagnostic worker is stored on the agent and cancelled by stop before the peer/client is released.",
     "PooToolsSource/Debug/StdoutCapture.swift": "Stdout capture compatibility observer.",
     "PooToolsSource/DebugNetwork/PTNetworkHelper.swift": "Network helper stores its timer in PTLifecycleBag.",

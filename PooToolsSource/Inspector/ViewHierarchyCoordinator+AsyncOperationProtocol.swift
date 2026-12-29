@@ -6,14 +6,14 @@
 
 import UIKit
 #if SWIFT_PACKAGE
-import ptools
+import PToolsUIFoundation
 #endif
 
 extension ViewHierarchyCoordinator: @MainActor AsyncOperationProtocol {
     func asyncOperation(name: String, execute closure: @escaping Closure) {
         let mainTask = MainThreadOperation(name: name, closure: closure)
 
-        guard let keyWindow = PTSceneContext.activeWindow() else {
+        guard let keyWindow = PTUIKitSceneResolver.activeWindow() else {
             return operationQueue.addOperation(mainTask)
         }
 

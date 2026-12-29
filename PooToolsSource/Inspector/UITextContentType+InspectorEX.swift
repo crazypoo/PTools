@@ -8,47 +8,6 @@
 
 import UIKit
 
-extension UITextContentType: @retroactive CaseIterable {
-    public typealias AllCases = [UITextContentType]
-
-    public static let allCases: [UITextContentType] = {
-        return [
-            .name,
-            .namePrefix,
-            .givenName,
-            .middleName,
-            .familyName,
-            .nameSuffix,
-            .nickname,
-            // --
-            .jobTitle,
-            .organizationName,
-            // --
-            .location,
-            .fullStreetAddress,
-            .streetAddressLine1,
-            .streetAddressLine2,
-            .addressCity,
-            .addressState,
-            .addressCityAndState,
-            .sublocality,
-            .countryName,
-            .postalCode,
-            // --
-            .telephoneNumber,
-            .emailAddress,
-            // --
-            .URL,
-            .creditCardNumber,
-            // --
-            .username,
-            .password,
-            .newPassword,
-            .oneTimeCode
-        ]
-    }()
-}
-
 extension UITextContentType: CustomStringConvertible {
     var description: String {
         switch self {

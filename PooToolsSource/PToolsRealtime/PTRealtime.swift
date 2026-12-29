@@ -29,7 +29,7 @@ public actor PTRealtimeClient {
     public func events() -> AsyncStream<PTRealtimeEvent> {
         continuation?.finish()
         let id = UUID()
-        let pair = AsyncStream<PTRealtimeEvent>.makeStream()
+        let pair = AsyncStream<PTRealtimeEvent>.makeStream(bufferingPolicy: .bufferingOldest(256))
         continuation = pair.continuation
         eventStreamID = id
         pair.continuation.onTermination = { @Sendable [weak self] _ in
@@ -41,7 +41,7 @@ public actor PTRealtimeClient {
     public func statuses() -> AsyncStream<PTRealtimeStatus> {
         statusContinuation?.finish()
         let id = UUID()
-        let pair = AsyncStream<PTRealtimeStatus>.makeStream()
+        let pair = AsyncStream<PTRealtimeStatus>.makeStream(bufferingPolicy: .bufferingNewest(1))
         statusContinuation = pair.continuation
         statusStreamID = id
         pair.continuation.onTermination = { @Sendable [weak self] _ in
@@ -168,7 +168,16 @@ public actor PTRealtimeClient {
     private func publish(_ event: PTRealtimeEvent) {
         lastEventID = event.id ?? lastEventID
         if let retryAfter = event.retryAfter { serverReconnectDelay = retryAfter }
-        continuation?.yield(event)
+        guard let continuation else { return }
+        if case .dropped = continuation.yield(event) {
+            // SSE events are ordered business messages. A gap cannot be repaired
+            // by keeping the newest value; finish the stream and let the caller
+            // reconnect using lastEventID/resync semantics.
+            continuation.finish()
+            self.continuation = nil
+            eventStreamID = nil
+            statusContinuation?.yield(.failed(.streamOverflow))
+        }
     }
 
     private func waitForReconnect(generation: UInt64) async -> Bool {
@@ -293,14 +302,21 @@ public actor PTWebSocketRealtimeAdapter {
 
     public func events() -> AsyncStream<PTRealtimeEvent> {
         let messages = client.messages
-        return AsyncStream { continuation in
+        return AsyncStream(bufferingPolicy: .bufferingOldest(256)) { continuation in
             let relayTask = Task {
                 for await message in messages {
                     guard !Task.isCancelled else { return }
                     switch message {
-                    case .text(let value): continuation.yield(PTRealtimeEvent(data: value))
+                    case .text(let value):
+                        if case .dropped = continuation.yield(PTRealtimeEvent(data: value)) {
+                            continuation.finish()
+                            return
+                        }
                     case .data(let value):
-                        continuation.yield(PTRealtimeEvent(data: String(decoding: value, as: UTF8.self)))
+                        if case .dropped = continuation.yield(PTRealtimeEvent(data: String(decoding: value, as: UTF8.self))) {
+                            continuation.finish()
+                            return
+                        }
                     }
                 }
                 continuation.finish()

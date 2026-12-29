@@ -83,7 +83,7 @@ public actor PTObservabilityRecorder {
 
     public func stream() -> AsyncStream<PTObservabilityRecord> {
         let id = UUID()
-        return AsyncStream { continuation in
+        return AsyncStream(bufferingPolicy: .bufferingNewest(256)) { continuation in
             continuations[id] = continuation
             continuation.onTermination = { @Sendable [weak self] _ in
                 Task { await self?.removeContinuation(id) }
@@ -327,9 +327,15 @@ public actor PTPersistentObservabilityBuffer {
             }
             return base
         }
-        var acknowledgements = Dictionary(uniqueKeysWithValues: batch.map {
-            ($0.id, $0.acknowledgedSinkIDs)
-        })
+        var acknowledgements: [UUID: Set<String>] = [:]
+        acknowledgements.reserveCapacity(batch.count)
+        for stored in batch {
+            // A duplicate durable record ID would make per-record acknowledgements
+            // ambiguous. Stop the flush and leave the persisted batch untouched so
+            // the caller can repair/retry instead of silently merging two records.
+            guard acknowledgements[stored.id] == nil else { return 0 }
+            acknowledgements[stored.id] = stored.acknowledgedSinkIDs
+        }
         for stored in batch {
             for (index, sink) in sinks.enumerated() {
                 guard !Task.isCancelled else { return 0 }

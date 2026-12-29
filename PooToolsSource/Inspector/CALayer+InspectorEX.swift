@@ -8,7 +8,7 @@
 
 import UIKit
 
-public extension CALayer {
+extension CALayer {
     /// Applies the appearance options to the layer instance.
     /// - Parameter options: The layer appearance options.
     func apply(layerOptions: Option...) {
@@ -126,15 +126,15 @@ public extension CALayer {
         case rasterizationScale(CGFloat)
         
         // MARK: - Convenience
-        public static func borderColor(_ color: UIColor) -> Self {
+        static func borderColor(_ color: UIColor) -> Self {
             .borderColor(color.cgColor)
         }
         
-        public static func backgroundColor(_ color: UIColor) -> Self {
+        static func backgroundColor(_ color: UIColor) -> Self {
             .backgroundColor(color.cgColor)
         }
         
-        public static func shadowColor(_ color: UIColor) -> Self {
+        static func shadowColor(_ color: UIColor) -> Self {
             .shadowColor(color.cgColor)
         }
     }

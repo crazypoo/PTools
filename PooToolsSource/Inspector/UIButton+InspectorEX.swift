@@ -22,17 +22,3 @@ extension UIButton.ButtonType: CustomStringConvertible {
         }
     }
 }
-
-extension UIButton.ButtonType: @retroactive CaseIterable {
-    public typealias AllCases = [UIButton.ButtonType]
-
-    public static let allCases: [UIButton.ButtonType] = [
-        .custom,
-        .system,
-        .detailDisclosure,
-        .infoLight,
-        .infoDark,
-        .contactAdd,
-        .close
-    ]
-}

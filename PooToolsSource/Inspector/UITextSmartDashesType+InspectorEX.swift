@@ -7,19 +7,6 @@
 //
 
 import UIKit
-#if SWIFT_PACKAGE
-import ptools
-#endif
-
-extension UITextSmartDashesType: @retroactive CaseIterable {
-    public typealias AllCases = [UITextSmartDashesType]
-
-    public static let allCases: [UITextSmartDashesType] = [
-        .default,
-        .no,
-        .yes
-    ]
-}
 
 extension UITextSmartDashesType: CustomStringConvertible {
     public var description: String {

@@ -6,8 +6,8 @@
 
 import UIKit
 #if SWIFT_PACKAGE
-import ptools
 import PToolsDebugInspectorCore
+import PToolsDebugInspectorRuntime
 #endif
 
 extension DefaultElementIdentityLibrary {
@@ -61,14 +61,24 @@ extension DefaultElementIdentityLibrary {
                             switch descriptor.key {
                             case "isHidden":
                                 switch value.lowercased() {
-                                case "true", "1": view.isHidden = true
-                                case "false", "0": view.isHidden = false
+                                case "true", "1":
+                                    if !PTDebugInspectorRuntime.shared.applyLocalMutation(to: view, property: .isHidden, value: "true") {
+                                        view.isHidden = true
+                                    }
+                                case "false", "0":
+                                    if !PTDebugInspectorRuntime.shared.applyLocalMutation(to: view, property: .isHidden, value: "false") {
+                                        view.isHidden = false
+                                    }
                                 default: break
                                 }
                             case "alpha":
                                 guard let alpha = Double(value), alpha.isFinite,
                                       (0.1...1).contains(alpha) else { return }
-                                view.alpha = CGFloat(alpha)
+                                if !PTDebugInspectorRuntime.shared.applyLocalMutation(to: view,
+                                                                                         property: .alpha,
+                                                                                         value: String(alpha)) {
+                                    view.alpha = CGFloat(alpha)
+                                }
                             default:
                                 break
                             }

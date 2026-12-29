@@ -67,7 +67,13 @@ KNOWN_SYMBOLS = {
     "PTControlMenuFactory": "ptools",
     "PTControlMenuSelectionItem": "ptools",
     "PTCoreUserDefaultsWrapper": "ptools",
-    "PTFontRuntime": "ptools",
+    # English: Font discovery now has its own direct SwiftPM owner so the
+    # Inspector UI does not depend on the removed legacy umbrella target.
+    # Español: La detección de fuentes tiene ahora su propio propietario
+    # SwiftPM directo para que Inspector UI no dependa del target heredado.
+    # 中文：字体运行时现在由独立的 SwiftPM target 直接持有，Inspector UI
+    # 不再依赖已经移除的旧 umbrella target。
+    "PTFontRuntime": "PToolsInspectorFontRuntime",
     "PTLayoutButton": "ptools",
     "PTMediaSaveService": "ptools",
     "PTNavBar": "ptools",

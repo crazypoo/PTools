@@ -5,9 +5,6 @@
 //
 
 import UIKit
-#if SWIFT_PACKAGE
-import ptools
-#endif
 
 extension DefaultElementAttributesLibrary {
     final class SwitchAttributesSectionDataSource: InspectorElementSectionDataSource {
@@ -47,12 +44,12 @@ extension DefaultElementAttributesLibrary {
                 case .preferredStyle:
                     return .textButtonGroup(
                         title: property.rawValue,
-                        texts: UISwitch.Style.allCases.map(\.description),
-                        selectedIndex: { UISwitch.Style.allCases.firstIndex(of: switchControl.preferredStyle) },
+                        texts: InspectorUIKitOptionCatalog.switchStyles.map(\.description),
+                        selectedIndex: { InspectorUIKitOptionCatalog.switchStyles.firstIndex(of: switchControl.preferredStyle) },
                         handler: {
                             guard let newIndex = $0 else { return }
 
-                            let preferredStyle = UISwitch.Style.allCases[newIndex]
+                            let preferredStyle = InspectorUIKitOptionCatalog.switchStyles[newIndex]
 
                             switchControl.preferredStyle = preferredStyle
                         }

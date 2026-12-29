@@ -5,7 +5,7 @@ set -euo pipefail
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$repo_root"
 
-instrument_file="PooToolsSource/Debug/PTInstruments.swift"
+instrument_file="PooToolsSource/PToolsDebugRuntime/PTInstruments.swift"
 ui_file="PooToolsSource/Debug/PTInstrumentsUI.swift"
 
 require_fragment() {
@@ -99,7 +99,7 @@ fi
 require_fragment "Package.swift" 'name: "PToolsDebugInventoryCore"' "SwiftPM independent inventory target"
 inspector_core="PooToolsSource/PToolsDebugInspectorCore/PTDebugInspectorSnapshotSignature.swift"
 require_fragment "$inspector_core" "public enum PTDebugInspectorSnapshotSignature" "UIKit-free Inspector fingerprint owner"
-require_fragment "$studio_agent" "PTDebugInspectorSnapshotSignature.fingerprint(entries:" "Studio reuses canonical fingerprint"
+require_fragment "$studio_agent" "PTDebugInspectorSnapshotSignature.fingerprint(snapshot:" "Studio reuses canonical fingerprint"
 require_fragment "Package.swift" 'name: "PToolsDebugInspectorCore"' "SwiftPM inspector target"
 if rg -n '^import (UIKit|AppKit|SwiftUI)' "$inspector_core"; then
   printf 'FAIL: DebugInspectorCore must remain platform-neutral\n' >&2
@@ -121,10 +121,10 @@ require_fragment "Package.swift" 'name: "PToolsDebugNetworkCore"' "standalone Sw
 for excluded_source in \
   'DebugNetwork/PTNetworkCaptureModels.swift' \
   'DebugNetwork/PTNetworkCaptureStore.swift' \
-  'DebugNetwork/PTNetworkRedactor.swift' \
-  'Debug/PTDebugInventory.swift'; do
+  'DebugNetwork/PTNetworkRedactor.swift'; do
   require_fragment "Package.swift" "$excluded_source" "no duplicated SwiftPM capture source: $excluded_source"
 done
+require_fragment "Package.swift" 'sources: ["PTDebugInventory.swift"]' "Storage adapter has an explicit standalone source list"
 require_fragment "Package.swift" '"PToolsDebugNetworkCore", "PToolsDebugCore"' "Debug facade consumes capture core"
 require_fragment "PooToolsSource/DebugNetwork/PTNetworkCaptureCoreExport.swift" '@_exported import PToolsDebugNetworkCore' "legacy import surface preserved"
 require_fragment "PooToolsSource/DebugStudioBridge/PTStudioBridge.swift" 'import PToolsDebugNetworkCore' "Studio bridge uses canonical capture data types"
@@ -139,26 +139,30 @@ done
 # must not own additional copies of Storage, Console or Inspector helpers.
 require_fragment "Package.swift" 'name: "PToolsDebugStorageCore"' "Storage facade has an independent SwiftPM target"
 require_fragment "Package.swift" 'name: "PToolsDebugInspectorUI"' "Inspector overlay has an independent UIKit target"
-require_fragment "Package.swift" '"Debug/PTDebugInventory.swift"' "Storage adapter excluded from DEBUG compilation"
+require_fragment "Package.swift" 'sources: ["PTDebugInventory.swift"]' "Storage adapter has an explicit standalone source list"
 require_fragment "PooToolsSource/Debug/PTDebugStorageCoreExports.swift" '@_exported import PToolsDebugStorageCore' "legacy Storage facade import"
 require_fragment "PooToolsSource/Debug/PTDebugCoreExports.swift" '@_exported import PToolsDebugCore' "legacy Console event import"
-require_fragment "PooToolsSource/DebugStudioBridge/PTStudioDiagnosticAgent.swift" 'PTDebugInspectorHighlight.show(view)' "single Inspector overlay owner"
+require_fragment "PooToolsSource/DebugStudioBridge/PTStudioDiagnosticAgent.swift" 'PTDebugInspectorHighlight.show(view, ownerID:' "single Inspector overlay owner"
 require_fragment "PooToolsSource/PToolsDebugCore/PTDebugEvents.swift" 'public final class PTDebugEventCenter' "Console event center in Foundation Core"
 require_fragment "PooToolsSource/DebugNetwork/PTNetworkDebugSupport.swift" 'import PToolsDebugNetworkCore' "presentation imports canonical Network models"
 if rg -n '^public (struct PTDebugEvent|final class PTDebugEventCenter)' PooToolsSource/Debug/PTDebugFunction.swift; then
   printf 'FAIL: Console event declarations still duplicated in UIKit DEBUG\n' >&2
   exit 1
 fi
-if rg -n '^import (UIKit|AppKit|SwiftUI)' PooToolsSource/PToolsDebugCore/PTDebugEvents.swift PooToolsSource/Debug/PTDebugInventory.swift; then
+if rg -n '^import (UIKit|AppKit|SwiftUI)' PooToolsSource/PToolsDebugCore/PTDebugEvents.swift PooToolsSource/PToolsDebugRuntime/PTDebugInventory.swift; then
   printf 'FAIL: Console/Storage core source unexpectedly depends on presentation\n' >&2
   exit 1
 fi
 
-require_fragment "Package.swift" 'name: "PToolsDebugInspectorLegacyUI"' "full local Inspector UIKit target"
+require_fragment "Package.swift" 'name: "PToolsDebugInspectorUI"' "formal local Inspector UIKit target"
 require_fragment "Package.swift" 'name: "PToolsDebugConsoleCore"' "Console data core target"
 require_fragment "Package.swift" 'exclude: ["PTDebugEvents.swift"]' "Debug Core compilation must not duplicate Console events"
-require_fragment "Package.swift" 'path: "PooToolsSource/Inspector"' "Inspector source ownership"
-require_fragment "PooToolsSource/Debug/PTDebugInspectorLegacyExports.swift" '@_exported import PToolsDebugInspectorLegacyUI' "Inspector 5.x import facade"
+require_fragment "Package.swift" 'sources: ["Inspector"]' "Inspector source ownership"
+require_fragment "PooToolsSource/Inspector/Inspector.swift" 'public final class Inspector' "formal Inspector public entry"
+if rg -n 'PToolsDebugInspectorLegacyUI|PTDebugInspectorLegacyExports.swift' Package.swift Scripts/module_registry.json PooToolsSource Tests; then
+  printf 'FAIL: removed LegacyUI target or export facade remains in active sources\n' >&2
+  exit 1
+fi
 require_fragment "PooToolsSource/PToolsDebugCore/PTDebugConsoleExports.swift" '@_exported import PToolsDebugConsoleCore' "Console 5.x import facade"
 require_fragment "PooToolsSource/Debug/PTInstrumentsUI.swift" 'PTDebugTimelineGeometry(' "Metrics UI uses independent geometry"
 require_fragment "PooToolsSource/DebugNetwork/PTNetworkWatcherViewController.swift" 'changes(bufferingNewest: 32)' "DebugNetwork UI bounded subscriber"

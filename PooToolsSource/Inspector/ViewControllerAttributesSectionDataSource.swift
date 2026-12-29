@@ -5,9 +5,6 @@
 //
 
 import UIKit
-#if SWIFT_PACKAGE
-import ptools
-#endif
 
 extension DefaultElementAttributesLibrary {
     @MainActor final class ViewControllerAttributesSectionDataSource: InspectorElementSectionDataSource {
@@ -125,12 +122,12 @@ extension DefaultElementAttributesLibrary {
                         title: property.rawValue,
                         emptyTitle: "Default",
                         axis: .horizontal,
-                        options: UIModalTransitionStyle.allCases.map(\.description),
-                        selectedIndex: { UIModalTransitionStyle.allCases.firstIndex(of: viewController.modalTransitionStyle) },
+                        options: InspectorUIKitOptionCatalog.modalTransitionStyles.map(\.description),
+                        selectedIndex: { InspectorUIKitOptionCatalog.modalTransitionStyles.firstIndex(of: viewController.modalTransitionStyle) },
                         handler: {
                             guard let newIndex = $0 else { return }
 
-                            let modalTransitionStyle = UIModalTransitionStyle.allCases[newIndex]
+                            let modalTransitionStyle = InspectorUIKitOptionCatalog.modalTransitionStyles[newIndex]
                             viewController.modalTransitionStyle = modalTransitionStyle
                         }
                     )
@@ -139,12 +136,12 @@ extension DefaultElementAttributesLibrary {
                         title: property.rawValue,
                         emptyTitle: "Default",
                         axis: .horizontal,
-                        options: UIModalPresentationStyle.allCases.map(\.description),
-                        selectedIndex: { UIModalPresentationStyle.allCases.firstIndex(of: viewController.modalPresentationStyle) },
+                        options: InspectorUIKitOptionCatalog.modalPresentationStyles.map(\.description),
+                        selectedIndex: { InspectorUIKitOptionCatalog.modalPresentationStyles.firstIndex(of: viewController.modalPresentationStyle) },
                         handler: {
                             guard let newIndex = $0 else { return }
 
-                            let modalPresentationStyle = UIModalPresentationStyle.allCases[newIndex]
+                            let modalPresentationStyle = InspectorUIKitOptionCatalog.modalPresentationStyles[newIndex]
                             viewController.modalPresentationStyle = modalPresentationStyle
                         }
                     )

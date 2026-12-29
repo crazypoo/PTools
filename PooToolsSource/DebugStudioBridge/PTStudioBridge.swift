@@ -186,6 +186,13 @@ public actor PTStudioBridge {
             pending.removeAll()
             pendingOrder.removeAll()
             enqueue(kind: .sessionReset)
+        case .resyncRequired:
+            // The store remains authoritative. Rebuild the pending projection
+            // from a fresh snapshot after a bounded delta queue replacement.
+            await materializePending()
+            for record in await store.records() {
+                mark(record.id, kind: record.phase == .finalized ? .recordFinalize : .recordUpsert)
+            }
         }
         scheduleFlush(after: config.batchInterval)
     }

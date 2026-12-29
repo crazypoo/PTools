@@ -5,9 +5,6 @@
 //
 
 import UIKit
-#if SWIFT_PACKAGE
-import ptools
-#endif
 
 extension DefaultElementAttributesLibrary {
     final class NavigationItemAttributesSectionDataSource: InspectorElementSectionDataSource {
@@ -72,12 +69,12 @@ extension DefaultElementAttributesLibrary {
                     return .optionsList(
                         title: property.rawValue,
                         axis: .vertical,
-                        options: UINavigationItem.LargeTitleDisplayMode.allCases.map(\.description),
-                        selectedIndex: { UINavigationItem.LargeTitleDisplayMode.allCases.firstIndex(of: navigationItem.largeTitleDisplayMode) },
+                        options: InspectorUIKitOptionCatalog.largeTitleDisplayModes.map(\.description),
+                        selectedIndex: { InspectorUIKitOptionCatalog.largeTitleDisplayModes.firstIndex(of: navigationItem.largeTitleDisplayMode) },
                         handler: {
                             guard let newIndex = $0 else { return }
 
-                            let largeTitleDisplayMode = UINavigationItem.LargeTitleDisplayMode.allCases[newIndex]
+                            let largeTitleDisplayMode = InspectorUIKitOptionCatalog.largeTitleDisplayModes[newIndex]
                             navigationItem.largeTitleDisplayMode = largeTitleDisplayMode
                         }
                     )
@@ -85,16 +82,6 @@ extension DefaultElementAttributesLibrary {
             }
         }
     }
-}
-
-extension UINavigationItem.LargeTitleDisplayMode: @retroactive CaseIterable {
-    public typealias AllCases = [UINavigationItem.LargeTitleDisplayMode]
-
-    public static let allCases: [UINavigationItem.LargeTitleDisplayMode] = [
-        automatic,
-        always,
-        never
-    ]
 }
 
 extension UINavigationItem.LargeTitleDisplayMode: CustomStringConvertible {

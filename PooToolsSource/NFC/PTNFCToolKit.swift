@@ -82,6 +82,9 @@ public class PTNFCToolKit: NSObject {
     private var apduCompletion: ((Data) -> Void)?
     private var writeMessage: NFCNDEFMessage?
     private var shouldLockAfterWrite: Bool = false
+    private var sessionGeneration: UInt64 = 0
+    private var activeSessionGeneration: UInt64 = 0
+    private var sessionFinished = true
 
     // MARK: - Public API
 
@@ -89,6 +92,7 @@ public class PTNFCToolKit: NSObject {
     // Invalida la sesión activa antes de iniciar otra.
     // 开始新的会话前先使当前会话失效。
     public func invalidate() {
+        sessionGeneration &+= 1
         readerSession?.invalidate()
         clear()
     }
@@ -99,9 +103,10 @@ public class PTNFCToolKit: NSObject {
 
     public func startReading(onSuccess: @escaping ([NFCNDEFPayload]) -> Void,
                              onError: @escaping (Error) -> Void) {
-        invalidate()
+        beginSession()
         guard NFCTagReaderSession.readingAvailable else {
             onError(NSError(domain: "PTNFCToolKit", code: 0, userInfo: [NSLocalizedDescriptionKey: "設備不支援 NFC"]))
+            clear()
             return
         }
 
@@ -118,9 +123,10 @@ public class PTNFCToolKit: NSObject {
                              lockAfterWrite: Bool = false,
                              onSuccess: @escaping PTActionTask,
                              onError: @escaping (Error) -> Void) {
-        invalidate()
+        beginSession()
         guard NFCTagReaderSession.readingAvailable else {
             onError(NSError(domain: "PTNFCToolKit", code: 1, userInfo: [NSLocalizedDescriptionKey: "設備不支援 NFC"]))
+            clear()
             return
         }
 
@@ -137,9 +143,10 @@ public class PTNFCToolKit: NSObject {
     public func sendAPDU(command: NFCISO7816APDU,
                          onSuccess: @escaping (Data) -> Void,
                          onError: @escaping (Error) -> Void) {
-        invalidate()
+        beginSession()
         guard NFCTagReaderSession.readingAvailable else {
             onError(NSError(domain: "PTNFCToolKit", code: 2, userInfo: [NSLocalizedDescriptionKey: "設備不支援 NFC"]))
+            clear()
             return
         }
 
@@ -161,6 +168,31 @@ public class PTNFCToolKit: NSObject {
         apduCommand = nil
         apduCompletion = nil
         shouldLockAfterWrite = false
+        activeSessionGeneration = 0
+        sessionFinished = true
+    }
+
+    private func beginSession() {
+        invalidate()
+        activeSessionGeneration = sessionGeneration
+        sessionFinished = false
+    }
+
+    private func isCurrent(_ session: NFCTagReaderSession) -> Bool {
+        readerSession === session &&
+        activeSessionGeneration == sessionGeneration &&
+        !sessionFinished
+    }
+
+    /// Every CoreNFC terminal callback goes through this MainActor gate. A
+    /// late callback from session A cannot clear or complete session B.
+    private func finish(_ session: NFCTagReaderSession, action: () -> Void) {
+        guard isCurrent(session) else { return }
+        sessionFinished = true
+        action()
+        if readerSession === session {
+            clear()
+        }
     }
 }
 
@@ -174,8 +206,9 @@ extension PTNFCToolKit: NFCTagReaderSessionDelegate {
     
     nonisolated public func tagReaderSession(_ session: NFCTagReaderSession, didInvalidateWithError error: Error) {
         Task { @MainActor in
-            self.onError?(error)
-            self.clear()
+            self.finish(session) {
+                self.onError?(error)
+            }
         }
     }
 
@@ -189,8 +222,9 @@ extension PTNFCToolKit: NFCTagReaderSessionDelegate {
                 // 在后台线程直接操作 session，不跨界
                 safeBox.session.invalidate(errorMessage: "連線失敗: \(error.localizedDescription)")
                 Task { @MainActor in
-                    self.onError?(error)
-                    self.clear()
+                    self.finish(safeBox.session) {
+                        self.onError?(error)
+                    }
                 }
                 return
             }
@@ -215,7 +249,7 @@ extension PTNFCToolKit {
             // 确保你的 PTNSLogConsole 支持跨并发域，或者它本身就是全局安全的
             print("MiFare UID: \(uidString)")
             session.invalidate(errorMessage: miFareErrorMsg)
-            self.clear()
+            self.finish(session) {}
 
         case .iso7816(let iso7816Tag):
             let safeBox = PTNFCSessionSendableBox(session: session)
@@ -228,15 +262,17 @@ extension PTNFCToolKit {
                     if let error = error {
                         safeBox.session.invalidate(errorMessage: "\(localApduErrorMsg)：\(error.localizedDescription)")
                         Task { @MainActor in
-                            self.onError?(error)
-                            self.clear()
+                            self.finish(safeBox.session) {
+                                self.onError?(error)
+                            }
                         }
                     } else {
                         safeBox.session.alertMessage = String(format: localApduSuccessMsg, String(sw1), String(sw2))
                         safeBox.session.invalidate()
                         Task { @MainActor in
-                            self.apduCompletion?(data)
-                            self.clear()
+                            self.finish(safeBox.session) {
+                                self.apduCompletion?(data)
+                            }
                         }
                     }
                 }
@@ -248,17 +284,17 @@ extension PTNFCToolKit {
             let uidString = iso15693Tag.identifier.map { String(format: "%02x", $0) }.joined()
             print("ISO15693 UID: \(uidString)")
             session.invalidate(errorMessage: nfc15693ErrorMsg)
-            self.clear()
+            self.finish(session) {}
 
         case .feliCa(let felicaTag):
             let idmString = felicaTag.currentIDm.map { String(format: "%02x", $0) }.joined()
             print("FeliCa IDm: \(idmString)")
             session.invalidate(errorMessage: felicaErrorMsg)
-            self.clear()
+            self.finish(session) {}
             
         @unknown default:
             session.invalidate(errorMessage: unknowErrorMsg)
-            self.clear()
+            self.finish(session) {}
         }
     }
 
@@ -279,8 +315,9 @@ extension PTNFCToolKit {
             if let error = error {
                 safeBox.session.invalidate(errorMessage: "\(localFindErrorMsg)\(error.localizedDescription)")
                 Task { @MainActor in
-                    self?.onError?(error)
-                    self?.clear()
+                    self?.finish(safeBox.session) {
+                        self?.onError?(error)
+                    }
                 }
                 return
             }
@@ -300,10 +337,10 @@ extension PTNFCToolKit {
                 }
             case .notSupported:
                 safeBox.session.invalidate(errorMessage: localNotSupportMsg)
-                Task { @MainActor in self?.clear() }
+                Task { @MainActor in self?.finish(safeBox.session) {} }
             @unknown default:
                 safeBox.session.invalidate(errorMessage: localUnknowStateMsg)
-                Task { @MainActor in self?.clear() }
+                Task { @MainActor in self?.finish(safeBox.session) {} }
             }
         }
     }
@@ -320,8 +357,9 @@ extension PTNFCToolKit {
             if let error = error {
                 safeBox.session.invalidate(errorMessage: "\(localReadErrorMsg)\(error.localizedDescription)")
                 Task { @MainActor in
-                    self?.onError?(error)
-                    self?.clear()
+                    self?.finish(safeBox.session) {
+                        self?.onError?(error)
+                    }
                 }
                 return
             }
@@ -336,12 +374,13 @@ extension PTNFCToolKit {
 
                 Task { @MainActor in
                     let safeRecords = recordSnapshots.compactMap { $0.makePayload() }
-                    self?.onReadSuccess?(safeRecords)
-                    self?.clear()
+                    self?.finish(safeBox.session) {
+                        self?.onReadSuccess?(safeRecords)
+                    }
                 }
             } else {
                 safeBox.session.invalidate(errorMessage: localUnFindMsg)
-                Task { @MainActor in self?.clear() }
+                Task { @MainActor in self?.finish(safeBox.session) {} }
             }
         }
     }
@@ -358,8 +397,9 @@ extension PTNFCToolKit {
             if let error = error {
                 safeBox.session.invalidate(errorMessage: "\(localWritingErrorMsg)\(error.localizedDescription)")
                 Task { @MainActor in
-                    self.onError?(error)
-                    self.clear()
+                    self.finish(safeBox.session) {
+                        self.onError?(error)
+                    }
                 }
                 return
             }
@@ -372,8 +412,9 @@ extension PTNFCToolKit {
                 safeBox.session.alertMessage = localWritingSuccessMsg
                 safeBox.session.invalidate()
                 Task { @MainActor in
-                    self.onWriteSuccess?()
-                    self.clear()
+                    self.finish(safeBox.session) {
+                        self.onWriteSuccess?()
+                    }
                 }
             }
         }
@@ -389,15 +430,17 @@ extension PTNFCToolKit {
             if let error = error {
                 safeBox.session.invalidate(errorMessage: "\(localLockErrorMsg)\(error.localizedDescription)")
                 Task { @MainActor in
-                    self.onError?(error)
-                    self.clear()
+                    self.finish(safeBox.session) {
+                        self.onError?(error)
+                    }
                 }
             } else {
                 safeBox.session.alertMessage = localOnlyReadMsg
                 safeBox.session.invalidate()
                 Task { @MainActor in
-                    self.onWriteSuccess?()
-                    self.clear()
+                    self.finish(safeBox.session) {
+                        self.onWriteSuccess?()
+                    }
                 }
             }
         }

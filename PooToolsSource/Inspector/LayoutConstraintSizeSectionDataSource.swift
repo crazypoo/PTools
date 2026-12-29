@@ -5,9 +5,6 @@
 //
 
 import UIKit
-#if SWIFT_PACKAGE
-import ptools
-#endif
 
 extension DefaultElementSizeLibrary {
     final class LayoutConstraintSizeSectionDataSource: NSObject, @MainActor InspectorElementSectionDataSource {
@@ -109,8 +106,8 @@ extension DefaultElementSizeLibrary {
                     return .optionsList(
                         title: property.rawValue,
                         emptyTitle: property.rawValue,
-                        options: NSLayoutConstraint.Relation.allCases.map(\.description),
-                        selectedIndex: { NSLayoutConstraint.Relation.allCases.firstIndex(of: underlyingConstraint.relation) },
+                        options: InspectorUIKitOptionCatalog.constraintRelations.map(\.description),
+                        selectedIndex: { InspectorUIKitOptionCatalog.constraintRelations.firstIndex(of: underlyingConstraint.relation) },
                         handler: nil
                     )
                 case .secondItem:

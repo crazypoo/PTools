@@ -5,9 +5,6 @@
 //
 
 import UIKit
-#if SWIFT_PACKAGE
-import ptools
-#endif
 
 extension DefaultElementSizeLibrary {
     final class ViewFrameSizeSectionDataSource: InspectorElementSectionDataSource {
@@ -47,12 +44,12 @@ extension DefaultElementSizeLibrary {
                 case .autoresizingMask:
                     return .optionsList(
                         title: property.rawValue,
-                        options: UIView.AutoresizingMask.allCases.map(\.description),
-                        selectedIndex: { UIView.AutoresizingMask.allCases.firstIndex(of: view.autoresizingMask) },
+                        options: InspectorUIKitOptionCatalog.autoresizingMasks.map(\.description),
+                        selectedIndex: { InspectorUIKitOptionCatalog.autoresizingMasks.firstIndex(of: view.autoresizingMask) },
                         handler: {
                             guard let newIndex = $0 else { return }
 
-                            let autoresizingMask = UIView.AutoresizingMask.allCases[newIndex]
+                        let autoresizingMask = InspectorUIKitOptionCatalog.autoresizingMasks[newIndex]
                             view.autoresizingMask = autoresizingMask
                         }
                     )

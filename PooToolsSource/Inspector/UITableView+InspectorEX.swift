@@ -8,14 +8,14 @@
 
 import UIKit
 
-public extension UITableView {
+extension UITableView {
     convenience init(_ options: Option...) {
         self.init(frame: .zero, style: options.style)
         apply(tableViewOptions: options)
     }
 }
 
-public extension UITableView {
+extension UITableView {
     /// Applies the appeareance options to the table view instance.
     /// - Parameter tableViewOptions: The table view appearance options.
     func apply(tableViewOptions: Option...) {
@@ -250,7 +250,7 @@ public extension UITableView {
 
 // MARK: - Convenience -
 
-public extension UITableView.Option {
+extension UITableView.Option {
     /// The options for the table view.
     static func indicatorStyle(_ indicatorStyle: UIScrollView.IndicatorStyle) -> Self {
         .scrollViewOptions(.indicatorStyle(indicatorStyle))

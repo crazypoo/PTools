@@ -6,9 +6,6 @@
 
 import UIKit
 import SnapKit
-#if canImport(ptools)
-import ptools
-#endif
 
 protocol OptionListControlDelegate: AnyObject {
     func optionListControlDidChangeSelectedIndex(_ optionListControl: OptionListControl)
@@ -99,13 +96,13 @@ final class OptionListControl: BaseFormControl {
         // English: Reuse the shared selection menu so the current index is read at presentation time.
         // Español: Reutiliza el menú de selección compartido para leer el índice actual al presentarlo.
         // 中文：复用统一选择菜单，在菜单展示时读取最新选中索引。
-        pt_setSelectionMenuProvider(
+        inspectorSetSelectionMenuProvider(
             trigger: .primaryAction,
             items: { [options] in
                 options.enumerated().map { index, option in
-                    PTControlMenuSelectionItem(id: index,
-                                               title: option.title.description,
-                                               selectedImage: option.icon)
+                    InspectorControlMenuSelectionItem(id: index,
+                                                      title: option.title.description,
+                                                      selectedImage: option.icon)
                 }
             },
             selectedID: { [weak self] in self?.selectedIndex },

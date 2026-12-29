@@ -166,7 +166,7 @@ public actor PTConnectivityMonitor: PTConnectivityProviding {
     public func snapshots() -> AsyncStream<PTConnectivitySnapshot> {
         start()
         let id = UUID()
-        return AsyncStream { continuation in
+        return AsyncStream(bufferingPolicy: .bufferingNewest(1)) { continuation in
             observers[id] = continuation
             continuation.yield(snapshot)
             continuation.onTermination = { @Sendable [weak self] _ in

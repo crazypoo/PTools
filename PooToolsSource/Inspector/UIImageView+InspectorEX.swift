@@ -8,7 +8,7 @@
 
 import UIKit
 
-public extension UIImageView {
+extension UIImageView {
     convenience init(_ options: Option...) {
         self.init(options)
     }
@@ -19,7 +19,7 @@ public extension UIImageView {
     }
 }
 
-public extension UIImageView {
+extension UIImageView {
     
     func apply(imageViewOptions: Options) {
         imageViewOptions.forEach { option in
@@ -69,32 +69,32 @@ public extension UIImageView {
         // MARK: - Convenience
         
         /// The image view’s background color.
-        public static func backgroundColor(_ color: UIColor?) -> Self {
+        static func backgroundColor(_ color: UIColor?) -> Self {
             .viewOptions(.backgroundColor(color))
         }
         
         /// The image view’s tint color.
-        public static func tintColor(_ color: UIColor) -> Self {
+        static func tintColor(_ color: UIColor) -> Self {
             .viewOptions(.tintColor(color))
         }
         
         /// The options for the stack view.
-        public static func viewOptions(_ options: UIView.Option...) -> Self {
+        static func viewOptions(_ options: UIView.Option...) -> Self {
             .viewOptions(options)
         }
         
         /// Describes the stack view layer's appearance.
-        public static func layerOptions(_ options: CALayer.Option...) -> Self {
+        static func layerOptions(_ options: CALayer.Option...) -> Self {
             .viewOptions(.layerOptions(options))
         }
         
         /// The priority with which a view resists being made smaller than its intrinsic width or height.
-        public static func compressionResistance(_ priority: UILayoutPriority, for axis: NSLayoutConstraint.Axis) -> Self {
+        static func compressionResistance(_ priority: UILayoutPriority, for axis: NSLayoutConstraint.Axis) -> Self {
             .viewOptions(.layoutCompression(.compressionResistance(priority, for: axis)))
         }
         
         /// The priority with which a view resists being made larger than its intrinsic width or height.
-        public static func huggingPriority(_ priority: UILayoutPriority, for axis: NSLayoutConstraint.Axis) -> Self {
+        static func huggingPriority(_ priority: UILayoutPriority, for axis: NSLayoutConstraint.Axis) -> Self {
             .viewOptions(.layoutCompression(.huggingPriority(priority, for: axis)))
         }
     }

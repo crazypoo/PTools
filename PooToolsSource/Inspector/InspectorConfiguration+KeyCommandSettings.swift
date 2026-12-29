@@ -5,9 +5,6 @@
 //
 
 import UIKit
-#if SWIFT_PACKAGE
-import ptools
-#endif
 
 public extension InspectorConfiguration {
     struct KeyCommandSettings: Hashable {
@@ -27,6 +24,22 @@ public extension InspectorConfiguration {
             modifierFlags: [.control, .alternate]
         )
 
+        public static func == (lhs: Self, rhs: Self) -> Bool {
+            lhs.layerToggleInputRange == rhs.layerToggleInputRange &&
+            lhs.layerToggleModifierFlags.rawValue == rhs.layerToggleModifierFlags.rawValue &&
+            lhs.allLayersToggleInput == rhs.allLayersToggleInput &&
+            lhs.presentationOptions == rhs.presentationOptions &&
+            lhs.presentationSettings == rhs.presentationSettings
+        }
+
+        public func hash(into hasher: inout Hasher) {
+            hasher.combine(layerToggleInputRange)
+            hasher.combine(layerToggleModifierFlags.rawValue)
+            hasher.combine(allLayersToggleInput)
+            hasher.combine(presentationOptions)
+            hasher.combine(presentationSettings)
+        }
+
         public struct KeyCommandOptions: Hashable {
             public var input: String
             public var modifierFlags: UIKeyModifierFlags
@@ -38,12 +51,16 @@ public extension InspectorConfiguration {
                 self.input = input
                 self.modifierFlags = modifierFlags
             }
-        }
-    }
-}
 
-extension UIKeyModifierFlags: @retroactive Hashable {
-    public func hash(into hasher: inout Hasher) {
-        hasher.combine(rawValue)
+            public static func == (lhs: Self, rhs: Self) -> Bool {
+                lhs.input == rhs.input &&
+                lhs.modifierFlags.rawValue == rhs.modifierFlags.rawValue
+            }
+
+            public func hash(into hasher: inout Hasher) {
+                hasher.combine(input)
+                hasher.combine(modifierFlags.rawValue)
+            }
+        }
     }
 }

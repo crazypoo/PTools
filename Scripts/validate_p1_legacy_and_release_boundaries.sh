@@ -15,7 +15,8 @@ fail() {
 
 [[ -f docs/PT6/PT6_P1_DEBUG_RELEASE_POLICY.md ]] || fail "debug/release policy document is missing"
 [[ -f PooToolsSource/PToolsSecurityCore/PTSecurityKeychainQuery.swift ]] || fail "shared Security query core is missing"
-[[ -f PooToolsSource/NetWork/PTNetworkLegacyAdapters.swift ]] || fail "Network legacy adapter boundary is missing"
+[[ -f PooToolsSource/PToolsNetworkCore/PTNetworkTransport.swift ]] || fail "canonical Network transport core is missing"
+[[ -f PooToolsSource/NetWork/PTNetworkArchitecture.swift ]] || fail "Network presentation/transport architecture boundary is missing"
 
 if rg -n '^import PToolsModelLegacy(SmartCodable|KakaJSON)' PooToolsSource/NetWork/PTNetworkModelBridge.swift PooToolsSource/NetWorkModelCore; then
   fail "PToolsNetworkModelCore still imports a legacy model codec"
@@ -25,7 +26,7 @@ if rg -n 'name: "PToolsNetworkModelCore"[\s\S]{0,260}PToolsModelLegacy' Package.
   fail "PToolsNetworkModelCore manifest dependencies still include a legacy codec"
 fi
 
-rg -q --fixed-strings 'PTNetworkLegacyAdapters.swift' Package.swift || fail "legacy adapter is not an explicit Network source"
+rg -q --fixed-strings 'name: "PToolsNetworkCore"' Package.swift || fail "canonical Network transport core is not in the manifest"
 rg -q --fixed-strings 'PToolsSecurityCore' Package.swift || fail "shared Security core is not in the manifest"
 
 for pod in FLEX InAppViewDebugger LookinServer; do
@@ -55,7 +56,7 @@ PY
 
 rg -q 'PooToolsAll.*explicit development aggregate' docs/PT6/PT6_P1_DEBUG_RELEASE_POLICY.md \
   || fail "PooToolsAll debug aggregate policy is undocumented"
-rg -q --fixed-strings 'PTInstrumentRedactor' PooToolsSource/Debug/PTInstruments.swift \
+rg -q --fixed-strings 'PTInstrumentRedactor' PooToolsSource/PToolsDebugRuntime/PTInstruments.swift \
   || fail "Debug instrumentation redaction boundary is missing"
 rg -q --fixed-strings 'public enum PTMediaPickerOutcomeStatus' PooToolsSource/PhotoPicker/PTMediaLibListModel.swift \
   || fail "PhotoPicker typed outcome status is missing"

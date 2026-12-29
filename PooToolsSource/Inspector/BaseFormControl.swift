@@ -6,9 +6,6 @@
 
 import UIKit
 import SnapKit
-#if SWIFT_PACKAGE
-import ptools
-#endif
 
 class BaseFormControl: BaseControl {
     let titleFont: UIFont = .preferredFont(forTextStyle: .footnote)

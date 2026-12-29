@@ -8,7 +8,7 @@
 
 import Foundation
 
-public extension NumberFormatter {
+extension NumberFormatter {
     convenience init(_ options: Option...) {
         self.init(options)
     }
@@ -33,7 +33,7 @@ public extension NumberFormatter {
     }
 }
 
-public extension NumberFormatter {
+extension NumberFormatter {
     func apply(numberFormatterOptions options: Option...) {
         apply(numberFormatterOptions: options)
     }

@@ -7,9 +7,6 @@
 //
 
 import UIKit
-#if SWIFT_PACKAGE
-import ptools
-#endif
 
 /// Navigation controllers, split view controller, and tab bar controllers conform to this protocol by defauilt.
 public protocol RootViewControllerProtocol: UIViewController {}

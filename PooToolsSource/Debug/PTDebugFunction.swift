@@ -8,7 +8,7 @@
 
 import UIKit
 #if SWIFT_PACKAGE
-import PToolsDebugInspectorLegacyUI
+import PToolsDebugInspectorUI
 import PToolsDebugConsoleUI
 import PToolsOverlay
 import ptools

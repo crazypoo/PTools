@@ -99,10 +99,19 @@ public class PTEventOnCalendar: NSObject {
                                   notes:String,
                                   eventType:EKEntityType,
                                   remindTime:TimeInterval) async throws {
-        return try await withUnsafeThrowingContinuation { continuation in
+        return try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Void, Error>) in
+            let completionGate = PTCompletionGate()
             PTEventOnCalendar.createEvent(startDate: startDate, endDate: endDate, eventTitle: eventTitle, location: location, notes: notes, eventType: eventType, remindTime: remindTime) { finish, error in
-                if error != nil {
-                    continuation.resume(throwing: error!)
+                completionGate.complete {
+                    if Task.isCancelled {
+                        continuation.resume(throwing: CancellationError())
+                    } else if let error {
+                        continuation.resume(throwing: error)
+                    } else if finish {
+                        continuation.resume(returning: ())
+                    } else {
+                        continuation.resume(throwing: PTEventOnCalendar.PTEventError)
+                    }
                 }
             }
         }
@@ -118,20 +127,27 @@ public class PTEventOnCalendar: NSObject {
                                   handle:(@Sendable (_ finish: Bool, _ error: Error?) -> Void)? = nil) {
         let eventStore = EKEventStore()
         let storeBox = PTSendableEventStoreBox(store: eventStore)
+        guard startDate.date <= endDate.date, remindTime.isFinite else {
+            handle?(false, PTEventOnCalendar.PTEventError)
+            return
+        }
         switch eventType {
         case .event:
             PTGCDManager.shared.runOnMain {
-                switch PTPermission.calendar(access: .full).status {
-                case .authorized:
-                    eventStore.requestFullAccessToEvents { granted, error in
-                        PTEventOnCalendar.eventCreateFunction(eventStore: storeBox.store, startDate: startDate, endDate: endDate, eventTitle: eventTitle, location: location, notes: notes, remindTime: remindTime,handle: handle)
+                let finishFullAccess: @Sendable (Bool, Error?) -> Void = { granted, error in
+                    guard granted, error == nil else {
+                        handle?(false, error ?? PTEventOnCalendar.PTEventError)
+                        return
                     }
+                    PTEventOnCalendar.eventCreateFunction(eventStore: storeBox.store, startDate: startDate, endDate: endDate, eventTitle: eventTitle, location: location, notes: notes, remindTime: remindTime, handle: handle)
+                }
+                switch PTPermission.calendar(access: .full).status {
+                case .authorized, .notDetermined:
+                    eventStore.requestFullAccessToEvents(completion: finishFullAccess)
                 case .denied:
                     switch PTPermission.calendar(access: .write).status {
-                    case .authorized:
-                        eventStore.requestWriteOnlyAccessToEvents { granted, error in
-                            PTEventOnCalendar.eventCreateFunction(eventStore: storeBox.store, startDate: startDate, endDate: endDate, eventTitle: eventTitle, location: location, notes: notes, remindTime: remindTime,handle: handle)
-                        }
+                    case .authorized, .notDetermined:
+                        eventStore.requestWriteOnlyAccessToEvents(completion: finishFullAccess)
                     default:
                         handle?(false,PTEventOnCalendar.PTEventError)
                     }
@@ -141,10 +157,14 @@ public class PTEventOnCalendar: NSObject {
             }
         case .reminder:
             eventStore.requestFullAccessToReminders { granted, error in
+                guard granted, error == nil else {
+                    handle?(false, error ?? PTEventOnCalendar.PTEventError)
+                    return
+                }
                 PTEventOnCalendar.remindCreateFunction(eventStore: storeBox.store, startDate: startDate, endDate: endDate, eventTitle: eventTitle, location: location, notes: notes, remindTime: remindTime, handle: handle)
             }
         @unknown default:
-            break
+            handle?(false, PTEventOnCalendar.PTEventError)
         }
     }
             
@@ -291,6 +311,11 @@ extension PTEventOnCalendar {
                                    notes:String,
                                    remindTime:TimeInterval,
                                    handle: (@Sendable (_ finish: Bool, _ error: Error?) -> Void)? = nil) {
+        guard startDate.date <= endDate.date, remindTime.isFinite,
+              let calendar = eventStore.defaultCalendarForNewEvents else {
+            handle?(false, PTEventOnCalendar.PTEventError)
+            return
+        }
         let event = EKEvent(eventStore: eventStore)
         event.title = eventTitle
         event.location = location
@@ -298,7 +323,7 @@ extension PTEventOnCalendar {
         event.endDate = endDate.date
         event.notes = notes
         event.addAlarm(EKAlarm(relativeOffset: remindTime))
-        event.calendar = eventStore.defaultCalendarForNewEvents
+        event.calendar = calendar
 
         do {
             try eventStore.save(event, span: .thisEvent)
@@ -441,6 +466,11 @@ extension PTEventOnCalendar {
                                     notes:String,
                                     remindTime:TimeInterval,
                                     handle:(@Sendable (_ finish:Bool,_ error:Error?) -> Void)? = nil) {
+        guard startDate.date <= endDate.date, remindTime.isFinite,
+              let calendar = eventStore.defaultCalendarForNewReminders() else {
+            handle?(false, PTEventOnCalendar.PTEventError)
+            return
+        }
         let event = EKReminder(eventStore: eventStore)
         event.title = eventTitle
         event.location = location
@@ -449,7 +479,7 @@ extension PTEventOnCalendar {
         event.notes = notes
         event.priority = 1
         event.addAlarm(EKAlarm(absoluteDate: startDate.date.addingTimeInterval(-abs(remindTime))))
-        event.calendar = eventStore.defaultCalendarForNewReminders()
+        event.calendar = calendar
         do {
             try eventStore.save(event, commit: true)
             PTGCDManager.shared.delayOnMain(time: 0.2) {

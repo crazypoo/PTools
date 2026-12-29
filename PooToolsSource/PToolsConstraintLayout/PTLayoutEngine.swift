@@ -50,6 +50,21 @@ internal enum PTLayoutEngine {
             return Prepared(result: .failure(issue), group: group)
         }
 
+        // draftID is normally assigned by `enumerated()`, but keep the invariant
+        // explicit before creating the lookup table so a future resolver cannot
+        // silently trap or overwrite an entry.
+        guard Set(resolved.map(\.draftID)).count == resolved.count else {
+            let issue = PTLayoutIssue(code: .ambiguousMatch,
+                                      owner: transaction.owner.displayName,
+                                      anchor: "draftID",
+                                      fileID: transaction.fileID,
+                                      line: transaction.line,
+                                      reason: "布局事务包含重复的 draft ID。",
+                                      suggestion: "每个事务内的 draft ID 必须唯一。")
+            PTLayoutDiagnostics.report(issue, ownerView: transaction.owner.owningView)
+            return Prepared(result: .failure(issue),
+                            group: PTLayoutConstraintGroup(constraints: [], issue: issue))
+        }
         let resolvedByID = Dictionary(uniqueKeysWithValues: resolved.map { ($0.draftID, $0) })
         let handles = transaction.allHandles()
         var resultHandles: [PTLayoutConstraint] = []

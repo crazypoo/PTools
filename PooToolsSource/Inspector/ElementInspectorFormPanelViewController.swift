@@ -5,10 +5,6 @@
 //
 
 import UIKit
-#if SWIFT_PACKAGE
-import ptools
-#endif
-
 protocol ElementInspectorFormPanelDelegate: OperationQueueManagerProtocol {
     func elementInspectorFormPanel(_ formPanelViewController: ElementInspectorFormPanelViewController,
                                    didTap colorPreviewControl: ColorPreviewControl)

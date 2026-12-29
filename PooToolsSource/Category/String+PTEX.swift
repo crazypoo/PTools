@@ -954,8 +954,9 @@ public extension String {
         let totalHeight = UIView.sizeFor(string: self, font: font,lineSpacing: lineSpacing, width: labelShowWidth).height
         guard lineHeight.isFinite, lineHeight > 0, totalHeight.isFinite, totalHeight >= 0 else { return 0 }
         let rawLineCount = (totalHeight / lineHeight).rounded(.up)
-        guard rawLineCount.isFinite, rawLineCount <= CGFloat(Int.max) else { return 0 }
-        return max(0, Int(rawLineCount))
+        guard rawLineCount.isFinite, rawLineCount >= 0,
+              let lineCount = Int(exactly: rawLineCount) else { return 0 }
+        return min(lineCount, 100_000)
     }
     
     @MainActor func truncatedText(maxLineNumber:Int,
@@ -1236,8 +1237,9 @@ fileprivate extension PTUtils {
         guard widthValue.isFinite, heightValue.isFinite,
               widthValue >= 1, heightValue >= 1,
               widthValue * heightValue <= maximumPixelCount else { return nil }
-        let width = Int(widthValue)
-        let height = Int(heightValue)
+        guard let width = Int(exactly: widthValue),
+              let height = Int(exactly: heightValue),
+              width > 0, height > 0 else { return nil }
 
         let context = CIContext()
         let colorSpace = CGColorSpaceCreateDeviceGray()

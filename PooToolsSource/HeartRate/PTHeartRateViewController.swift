@@ -125,6 +125,8 @@ open class PTHeartRateViewController: PTBaseViewController {
     private var measurementStartedFlag = false
     private var timer: Timer?
     private var svgaIsPlaying:Bool = false
+    private var captureGeneration: UInt64 = 0
+    private var captureActive = false
     
     var validFrameCounter = 0
         
@@ -223,22 +225,30 @@ open class PTHeartRateViewController: PTBaseViewController {
         let specs = VideoSpec(fps: 30, size: CGSize(width: 300, height: 300))
         let manager = PTHeartRateManager(cameraType: .back, preferredSpec: specs, previewContainer: previewLayer.layer)
         heartRateManager = manager
-        manager.imageBufferHandler = { [weak self] imageBuffer in
-            let box = PTHeartRateSampleBufferBox(value: imageBuffer)
-            Task { @MainActor [weak self, box] in
-                self?.handle(buffer: box.value)
-            }
-        }
         if let error = manager.configurationError {
             PTNSLogConsole(error.localizedDescription, levelType: .error, loggerType: .health)
         }
     }
 
     private func initCaptureSession() {
+        captureGeneration &+= 1
+        let generation = captureGeneration
+        captureActive = true
+        heartRateManager?.imageBufferHandler = { [weak self] imageBuffer in
+            let box = PTHeartRateSampleBufferBox(value: imageBuffer)
+            Task { @MainActor [weak self, box, generation] in
+                guard let self,
+                      self.captureActive,
+                      self.captureGeneration == generation else { return }
+                self.handle(buffer: box.value)
+            }
+        }
         heartRateManager?.startCapture()
     }
 
     private func deinitCaptureSession() {
+        captureGeneration &+= 1
+        captureActive = false
         timer?.invalidate()
         timer = nil
         heartRateManager?.stopCapture()
@@ -311,13 +321,11 @@ extension PTHeartRateViewController {
         
         let hsv = rgb2hsv((red: redmean, green: greenmean, blue: bluemean, alpha: 1.0))
         if (hsv.1 > 0.5 && hsv.2 > 0.5) {
-            Task { @MainActor in
-                self.validFrames.text = "PT HeartRate loading".localized()
-                self.toggleTorch(status: true)
-                if !self.measurementStartedFlag {
-                    self.startMeasurement()
-                    self.measurementStartedFlag = true
-                }
+            validFrames.text = "PT HeartRate loading".localized()
+            toggleTorch(status: true)
+            if !measurementStartedFlag {
+                startMeasurement()
+                measurementStartedFlag = true
             }
             validFrameCounter += 1
             inputs.append(hsv.0)
@@ -335,11 +343,9 @@ extension PTHeartRateViewController {
             validFrameCounter = 0
             measurementStartedFlag = false
             pulseDetector.reset()
-            Task { @MainActor in
-                self.validFrames.text = "PT HeartRate touch".localized()
-                self.player.stop()
-                self.svgaIsPlaying = false
-            }
+            validFrames.text = "PT HeartRate touch".localized()
+            player.stop()
+            svgaIsPlaying = false
         }
     }
 }

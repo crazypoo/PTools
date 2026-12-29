@@ -8,7 +8,7 @@
 
 import UIKit
 
-public extension UIStepper {
+extension UIStepper {
     
     convenience init(frame: CGRect = .zero, options: Options) {
         self.init(frame: frame)
@@ -17,7 +17,7 @@ public extension UIStepper {
     }
 }
 
-public extension UIStepper {
+extension UIStepper {
     
     func applyOptions(_ options: Options) {
         // UIStepper raises an Objective-C exception for an invalid range or
@@ -47,7 +47,7 @@ public extension UIStepper {
          
          The default value for this property is `true`.
         */
-        public var isContinuous: Bool
+        var isContinuous: Bool
         
         /**
          The automatic vs. nonautomatic repeat state of the stepper.
@@ -56,7 +56,7 @@ public extension UIStepper {
          
          The default value for this property is `true`.
         */
-        public var autorepeat: Bool
+        var autorepeat: Bool
         
         /**
          The wrap vs. no-wrap state of the stepper.
@@ -65,7 +65,7 @@ public extension UIStepper {
          
          The default value for this property is `false`.
         */
-        public var wraps: Bool
+        var wraps: Bool
         
         /**
          The numeric value of the stepper.
@@ -74,20 +74,20 @@ public extension UIStepper {
          
          This property is clamped at its lower extreme to minimumValue and is clamped at its upper extreme to maximumValue.
          */
-        public var value: Double
+        var value: Double
         
         /**
          The lowest possible numeric value for the stepper.
          
          Must be numerically less than maximumValue. If you attempt to set a value equal to or greater than maximumValue, the system raises an [invalidArgumentException](apple-reference-documentation://hsX4-I43qu) exception.
          */
-        public var minimumValue: Double
+        var minimumValue: Double
         /**
          The highest possible numeric value for the stepper.
          
          Must be numerically greater than minimumValue. If you attempt to set a value equal to or lower than minimumValue, the system raises an [invalidArgumentException](apple-reference-documentation://hsX4-I43qu) exception.
          */
-        public var maximumValue: Double
+        var maximumValue: Double
         
         /**
          The step, or increment, value for the stepper.
@@ -96,7 +96,7 @@ public extension UIStepper {
          
          The default value for this property is `1`.
          */
-        public var stepValue: Double
+        var stepValue: Double
         
         /// Initializes a UIStepper configurator object.
         /// - Parameters:
@@ -107,7 +107,7 @@ public extension UIStepper {
         ///   - isContinuous: The continuous vs. noncontinuous state of the stepper.
         ///   - autorepeat: The automatic vs. nonautomatic repeat state of the stepper.
         ///   - wraps: The wrap vs. no-wrap state of the stepper.
-        public init(
+        init(
             value: Double,
             minimumValue: Double,
             maximumValue: Double,
@@ -137,7 +137,7 @@ public extension UIStepper {
         ///   - isContinuous: The continuous vs. noncontinuous state of the stepper.
         ///   - autorepeat: The automatic vs. nonautomatic repeat state of the stepper.
         ///   - wraps: The wrap vs. no-wrap state of the stepper.
-        public init(
+        init(
             value: Int,
             minimumValue: Int,
             maximumValue: Int,
@@ -158,7 +158,7 @@ public extension UIStepper {
             self.wraps        = wraps
         }
         
-        @MainActor public static let defaultOptions = UIStepper.Options(
+        @MainActor static let defaultOptions = UIStepper.Options(
             value: 0,
             minimumValue: 0,
             maximumValue: 100

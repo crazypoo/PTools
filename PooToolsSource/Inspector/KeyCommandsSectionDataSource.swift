@@ -5,9 +5,6 @@
 //
 
 import UIKit
-#if SWIFT_PACKAGE
-import ptools
-#endif
 
 extension DefaultElementAttributesLibrary {
     final class KeyCommandsSectionDataSource: InspectorElementSectionDataSource {
@@ -107,24 +104,11 @@ extension UIKeyCommand {
     }
 }
 
-extension UIKeyModifierFlags: @retroactive CaseIterable {
-    public typealias AllCases = [UIKeyModifierFlags]
-
-    public static let allCases: [UIKeyModifierFlags] = [
-        .alphaShift,
-        .shift,
-        .control,
-        .alternate,
-        .command,
-        .numericPad
-    ]
-}
-
 extension UIKeyModifierFlags {
     var symbols: [String?] {
         var symbols = [String?]()
 
-        Self.allCases.forEach { flag in
+        InspectorUIKitOptionCatalog.keyModifierFlags.forEach { flag in
             if contains(flag) {
                 symbols.append({
                     switch flag {

@@ -14,6 +14,20 @@ public struct PTDebugInspectorRect: Codable, Equatable, Sendable, Hashable {
         self.width = width.isFinite ? max(0, width) : 0
         self.height = height.isFinite ? max(0, height) : 0
     }
+
+    private enum CodingKeys: String, CodingKey {
+        case x, y, width, height
+    }
+
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.init(
+            x: try container.decode(Double.self, forKey: .x),
+            y: try container.decode(Double.self, forKey: .y),
+            width: try container.decode(Double.self, forKey: .width),
+            height: try container.decode(Double.self, forKey: .height)
+        )
+    }
 }
 
 /// Bounded, value-only snapshot options shared by local and Studio collectors.
@@ -22,15 +36,33 @@ public struct PTDebugInspectorSnapshotOptions: Codable, Equatable, Sendable {
     public let maxDepth: Int
     public let maxPreviewCount: Int
     public let maxPreviewBytes: Int
+    public let maxPreviewPixels: Int
 
     public init(maxNodes: Int = 900,
                 maxDepth: Int = 20,
                 maxPreviewCount: Int = 1,
-                maxPreviewBytes: Int = 120_000) {
+                maxPreviewBytes: Int = 120_000,
+                maxPreviewPixels: Int = 16_777_216) {
         self.maxNodes = min(max(1, maxNodes), 10_000)
         self.maxDepth = min(max(1, maxDepth), 128)
         self.maxPreviewCount = min(max(0, maxPreviewCount), 4)
         self.maxPreviewBytes = min(max(0, maxPreviewBytes), 512_000)
+        self.maxPreviewPixels = min(max(1, maxPreviewPixels), 16_777_216)
+    }
+
+    private enum CodingKeys: String, CodingKey {
+        case maxNodes, maxDepth, maxPreviewCount, maxPreviewBytes, maxPreviewPixels
+    }
+
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.init(
+            maxNodes: try container.decodeIfPresent(Int.self, forKey: .maxNodes) ?? 900,
+            maxDepth: try container.decodeIfPresent(Int.self, forKey: .maxDepth) ?? 20,
+            maxPreviewCount: try container.decodeIfPresent(Int.self, forKey: .maxPreviewCount) ?? 1,
+            maxPreviewBytes: try container.decodeIfPresent(Int.self, forKey: .maxPreviewBytes) ?? 120_000,
+            maxPreviewPixels: try container.decodeIfPresent(Int.self, forKey: .maxPreviewPixels) ?? 16_777_216
+        )
     }
 }
 
@@ -212,6 +244,44 @@ public struct PTDebugInspectorConstraintSnapshot: Codable, Equatable, Sendable, 
         self.canEditPriority = canEditPriority
         self.canEditIdentifier = canEditIdentifier
     }
+
+    private enum CodingKeys: String, CodingKey {
+        case identifier, firstItem, secondItem, axis, relation, constant, multiplier,
+             priority, isActive, canEditConstant, canEditPriority, canEditIdentifier
+    }
+
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        guard let value = Self(
+            identifier: try container.decodeIfPresent(String.self, forKey: .identifier),
+            firstItem: try container.decode(String.self, forKey: .firstItem),
+            secondItem: try container.decodeIfPresent(String.self, forKey: .secondItem),
+            axis: try container.decode(Axis.self, forKey: .axis),
+            relation: try container.decode(Relation.self, forKey: .relation),
+            constant: try container.decode(Double.self, forKey: .constant),
+            multiplier: try container.decode(Double.self, forKey: .multiplier),
+            priority: try container.decode(Double.self, forKey: .priority),
+            isActive: try container.decode(Bool.self, forKey: .isActive),
+            canEditConstant: try container.decodeIfPresent(Bool.self, forKey: .canEditConstant) ?? true,
+            canEditPriority: try container.decodeIfPresent(Bool.self, forKey: .canEditPriority) ?? true,
+            canEditIdentifier: try container.decodeIfPresent(Bool.self, forKey: .canEditIdentifier) ?? true
+        ) else {
+            throw DecodingError.dataCorruptedError(
+                forKey: .firstItem,
+                in: container,
+                debugDescription: "Invalid Inspector constraint values"
+            )
+        }
+        self = value
+    }
+}
+
+public enum PTDebugInspectorSnapshotValidationError: Error, Equatable, Sendable {
+    case emptyNodeID
+    case duplicateNodeID(String)
+    case orphanParent(nodeID: String, parentID: String)
+    case cycle(nodeID: String)
+    case invalidDepth(nodeID: String)
 }
 
 public struct PTDebugInspectorSnapshot: Codable, Equatable, Sendable {
@@ -230,9 +300,80 @@ public struct PTDebugInspectorSnapshot: Codable, Equatable, Sendable {
         self.wasTruncated = wasTruncated
     }
 
+    public var validationErrors: [PTDebugInspectorSnapshotValidationError] {
+        var errors: [PTDebugInspectorSnapshotValidationError] = []
+        var seenIDs = Set<String>()
+        for node in nodes {
+            guard !node.id.isEmpty else {
+                errors.append(.emptyNodeID)
+                continue
+            }
+            guard seenIDs.insert(node.id).inserted else {
+                errors.append(.duplicateNodeID(node.id))
+                continue
+            }
+            if node.depth < 0 || node.depth > 128 {
+                errors.append(.invalidDepth(nodeID: node.id))
+            }
+        }
+        let ids = Set(nodes.map(\.id))
+        for node in nodes {
+            if let parentID = node.parentID, !ids.contains(parentID) {
+                errors.append(.orphanParent(nodeID: node.id, parentID: parentID))
+            }
+        }
+        var parentByID: [String: String] = [:]
+        for node in nodes where !node.id.isEmpty {
+            if let parentID = node.parentID {
+                parentByID[node.id] = parentID
+            }
+        }
+        for node in nodes where !node.id.isEmpty {
+            var path = Set<String>()
+            var current: String? = node.id
+            while let id = current, let parent = parentByID[id] {
+                guard path.insert(id).inserted else {
+                    errors.append(.cycle(nodeID: node.id))
+                    break
+                }
+                current = parent
+            }
+        }
+        return errors
+    }
+
+    public var isValid: Bool { validationErrors.isEmpty }
+
+    init(sessionID: UUID, sceneCount: Int, nodes: [PTDebugInspectorNode], wasTruncated: Bool,
+         validating: Bool) throws {
+        self.init(sessionID: sessionID, sceneCount: sceneCount, nodes: nodes, wasTruncated: wasTruncated)
+        if validating, let error = validationErrors.first {
+            throw error
+        }
+    }
+
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        let sessionID = try container.decode(UUID.self, forKey: .sessionID)
+        let sceneCount = try container.decodeIfPresent(Int.self, forKey: .sceneCount) ?? 0
+        let nodes = try container.decodeIfPresent([PTDebugInspectorNode].self, forKey: .nodes) ?? []
+        let wasTruncated = try container.decodeIfPresent(Bool.self, forKey: .wasTruncated) ?? false
+        do {
+            try self.init(sessionID: sessionID, sceneCount: sceneCount, nodes: nodes,
+                          wasTruncated: wasTruncated, validating: true)
+        } catch let error as PTDebugInspectorSnapshotValidationError {
+            throw DecodingError.dataCorruptedError(
+                forKey: .nodes,
+                in: container,
+                debugDescription: "Invalid Inspector snapshot: \(error)"
+            )
+        }
+    }
+
     /// `.` is deliberately the explicit all-tree token used by the old UI.
     /// Empty queries also preserve the historical all-tree result.
     public func filtered(query: String) -> [PTDebugInspectorNode] {
+        guard isValid, let parentByID = Self.uniqueNodeMap(nodes) else { return [] }
         let needle = query.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !needle.isEmpty, needle != "." else { return nodes }
         let foldedNeedle = needle.folding(options: [.caseInsensitive, .diacriticInsensitive],
@@ -248,18 +389,29 @@ public struct PTDebugInspectorSnapshot: Codable, Equatable, Sendable {
         // Keep matching nodes and their ancestors so a filtered result remains
         // navigable instead of producing disconnected leaf rows.
         var visible = matches
-        var parentByID = Dictionary(uniqueKeysWithValues: nodes.map { ($0.id, $0.parentID) })
         var changed = true
         while changed {
             changed = false
             for id in Array(visible) {
-                if let parent = parentByID[id] ?? nil, visible.insert(parent).inserted {
+                if let parent = parentByID[id]?.parentID, visible.insert(parent).inserted {
                     changed = true
                 }
             }
         }
-        parentByID.removeAll(keepingCapacity: false)
         return nodes.filter { visible.contains($0.id) }
+    }
+
+    static func uniqueNodeMap(_ nodes: [PTDebugInspectorNode]) -> [String: PTDebugInspectorNode]? {
+        var result: [String: PTDebugInspectorNode] = [:]
+        for node in nodes {
+            guard !node.id.isEmpty, result[node.id] == nil else { return nil }
+            result[node.id] = node
+        }
+        return result
+    }
+
+    private enum CodingKeys: String, CodingKey {
+        case sessionID, sceneCount, nodes, wasTruncated
     }
 }
 
@@ -281,8 +433,13 @@ public struct PTDebugInspectorSnapshotDiff: Codable, Equatable, Sendable {
 
     public static func between(_ old: PTDebugInspectorSnapshot,
                                _ new: PTDebugInspectorSnapshot) -> Self {
-        let oldByID = Dictionary(uniqueKeysWithValues: old.nodes.map { ($0.id, $0) })
-        let newByID = Dictionary(uniqueKeysWithValues: new.nodes.map { ($0.id, $0) })
+        guard let oldByID = PTDebugInspectorSnapshot.uniqueNodeMap(old.nodes),
+              let newByID = PTDebugInspectorSnapshot.uniqueNodeMap(new.nodes) else {
+            let oldIDs = Set(old.nodes.map(\.id).filter { !$0.isEmpty })
+            let newIDs = Set(new.nodes.map(\.id).filter { !$0.isEmpty })
+            return Self(insertedIDs: Array(newIDs.subtracting(oldIDs)),
+                        removedIDs: Array(oldIDs.subtracting(newIDs)))
+        }
         let inserted = newByID.keys.filter { oldByID[$0] == nil }
         let removed = oldByID.keys.filter { newByID[$0] == nil }
         let shared = oldByID.keys.filter { newByID[$0] != nil }

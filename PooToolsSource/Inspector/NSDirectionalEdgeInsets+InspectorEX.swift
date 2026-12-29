@@ -8,7 +8,7 @@
 
 import UIKit
 
-public extension NSDirectionalEdgeInsets {
+extension NSDirectionalEdgeInsets {
     // MARK: - init(insets:)
     
     init(insets: UIEdgeInsets) {

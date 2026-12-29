@@ -5,10 +5,6 @@
 //
 
 import UIKit
-#if SWIFT_PACKAGE
-import ptools
-#endif
-
 struct ManagerDependencies {
     var configuration: InspectorConfiguration
     var coordinatorFactory: ViewHierarchyCoordinatorFactoryProtocol.Type

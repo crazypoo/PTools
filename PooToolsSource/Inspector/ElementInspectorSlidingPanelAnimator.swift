@@ -5,9 +5,6 @@
 //
 
 import UIKit
-#if SWIFT_PACKAGE
-import ptools
-#endif
 
 private extension ElementInspectorSlidingPanelAnimator {
     final class BackgroundGestureView: BaseView {
@@ -66,7 +63,7 @@ final class ElementInspectorSlidingPanelAnimator: NSObject, UIViewControllerAnim
         context: UnsafeMutableRawPointer?
     ) {
         guard keyPath == .bounds else { return }
-        PTGCDManager.shared.runOnMain {
+        Task { @MainActor in
             guard let containerView = self.shadowView.superview else { return }
 
             self.shadowView.frame = self.topLeftMargins(of: containerView)

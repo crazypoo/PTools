@@ -6,9 +6,6 @@
 
 import UIKit
 import SnapKit
-#if SWIFT_PACKAGE
-import ptools
-#endif
 
 final class LengthMeasurementView: BaseView {
     let axis: NSLayoutConstraint.Axis

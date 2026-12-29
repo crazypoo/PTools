@@ -232,11 +232,13 @@ public extension UILabel {
 
         guard textRect.height.isFinite, textRect.height >= 0 else { return 0 }
         let rawNumberOfLines = ceil(textRect.height / labelFont.lineHeight)
-        guard rawNumberOfLines.isFinite, rawNumberOfLines <= CGFloat(Int.max) else { return 0 }
-        let numberOfLines = Int(rawNumberOfLines)
+        guard rawNumberOfLines.isFinite, rawNumberOfLines >= 0,
+              let numberOfLines = Int(exactly: rawNumberOfLines) else { return 0 }
 
-        let visibleLines = min(numberOfLines, Int(labelHeight / labelFont.lineHeight))
-        return visibleLines
+        let rawVisibleLines = floor(labelHeight / labelFont.lineHeight)
+        guard rawVisibleLines.isFinite, rawVisibleLines >= 0,
+              let visibleLineCount = Int(exactly: rawVisibleLines) else { return 0 }
+        return min(numberOfLines, visibleLineCount)
     }
 
 }

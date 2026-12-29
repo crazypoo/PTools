@@ -43,12 +43,12 @@ extension DefaultElementAttributesLibrary {
                 case .type:
                     return .optionsList(
                         title: property.rawValue,
-                        options: MKMapType.allCases.map(\.description),
-                        selectedIndex: { MKMapType.allCases.firstIndex(of: mapView.mapType) }
+                        options: InspectorUIKitOptionCatalog.mapTypes.map(\.description),
+                        selectedIndex: { InspectorUIKitOptionCatalog.mapTypes.firstIndex(of: mapView.mapType) }
                     ) {
                         guard let newIndex = $0 else { return }
 
-                        let mapType = MKMapType.allCases[newIndex]
+                        let mapType = InspectorUIKitOptionCatalog.mapTypes[newIndex]
 
                         mapView.mapType = mapType
                     }
@@ -157,58 +157,14 @@ extension MKPointOfInterestFilter {
             return "Excluding All"
         default:
             // ⚠️ 假设前提：你的项目中已经通过其他 extension 为
-            // MKPointOfInterestCategory 实现了 CaseIterable 和 description。
-            return MKPointOfInterestCategory.allCases
+            return InspectorUIKitOptionCatalog.pointOfInterestCategories
                 .compactMap { includes($0) ? $0.description : nil }
                 .joined(separator: ", ")
         }
     }
 }
 
-extension MKPointOfInterestCategory: @retroactive CaseIterable, CustomStringConvertible {
-    public static let allCases: [MKPointOfInterestCategory] = [
-        .airport,
-        .amusementPark,
-        .aquarium,
-        .atm,
-        .bakery,
-        .bank,
-        .beach,
-        .brewery,
-        .cafe,
-        .campground,
-        .carRental,
-        .evCharger,
-        .fireStation,
-        .fitnessCenter,
-        .foodMarket,
-        .gasStation,
-        .hospital,
-        .hotel,
-        .laundry,
-        .library,
-        .marina,
-        .movieTheater,
-        .museum,
-        .nationalPark,
-        .nightlife,
-        .park,
-        .parking,
-        .pharmacy,
-        .police,
-        .postOffice,
-        .publicTransport,
-        .restaurant,
-        .restroom,
-        .school,
-        .stadium,
-        .store,
-        .theater,
-        .university,
-        .winery,
-        .zoo
-    ]
-
+extension MKPointOfInterestCategory: CustomStringConvertible {
     var description: String {
         switch self {
         case .airport: return "Airport"

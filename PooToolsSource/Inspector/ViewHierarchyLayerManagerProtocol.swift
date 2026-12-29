@@ -5,9 +5,6 @@
 //
 
 import UIKit
-#if SWIFT_PACKAGE
-import ptools
-#endif
 
 protocol ViewHierarchyLayerManagerProtocol {
     var isShowingLayers: Bool { get }

@@ -11,7 +11,7 @@ import UIKit
 import PToolsUIFoundation
 #endif
 
-public extension Notification {
+extension Notification {
     
     /// This property contains information about the keyboard animation, if applicable.
     var keyboardAnimationInfo: KeyboardAnimationInfo? {

@@ -7,22 +7,6 @@
 //
 
 import UIKit
-#if SWIFT_PACKAGE
-import ptools
-#endif
-
-extension UIDatePickerStyle: @retroactive CaseIterable {
-    public typealias AllCases = [UIDatePickerStyle]
-
-    public static var allCases: [UIDatePickerStyle] {
-        return [
-            .automatic,
-            .wheels,
-            .compact,
-            .inline
-        ]
-    }
-}
 
 extension UIDatePickerStyle: CustomStringConvertible {
     public var description: String {

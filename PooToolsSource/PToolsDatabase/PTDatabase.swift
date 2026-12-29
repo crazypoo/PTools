@@ -495,6 +495,7 @@ public actor PTDatabase {
     public func close() {
         lifecycleFence.invalidate()
         handle = nil
+        finishObserversForLifecycleChange()
     }
 
     public func reopen() throws {
@@ -505,7 +506,7 @@ public actor PTDatabase {
 
     public func changes() -> AsyncStream<PTDatabaseChange> {
         let id = UUID()
-        return AsyncStream { continuation in
+        return AsyncStream(bufferingPolicy: .bufferingOldest(256)) { continuation in
             observers[id] = continuation
             continuation.onTermination = { @Sendable [weak self] _ in
                 Task { await self?.removeObserver(id) }
@@ -515,7 +516,7 @@ public actor PTDatabase {
 
     public func observe(table: String? = nil) -> AsyncStream<PTDatabaseObservation> {
         let id = UUID()
-        return AsyncStream { continuation in
+        return AsyncStream(bufferingPolicy: .bufferingOldest(256)) { continuation in
             observationObservers[id] = (table, continuation)
             continuation.onTermination = { @Sendable [weak self] _ in
                 Task { await self?.removeObservation(id) }
@@ -802,12 +803,43 @@ public actor PTDatabase {
     }
 
     private func publish(_ change: PTDatabaseChange, table: String?) {
-        observers.values.forEach { $0.yield(change) }
-        let observation = PTDatabaseObservation(table: table, change: change)
-        observationObservers.values.forEach { observer in
-            guard observer.table == nil || observer.table == table else { return }
-            observer.continuation.yield(observation)
+        var terminatedObservers: [UUID] = []
+        for (id, continuation) in observers {
+            if case .dropped = continuation.yield(change) {
+                // Transaction changes are ordered business events. Do not
+                // silently continue after a gap; the consumer must resubscribe
+                // and rebuild from the authoritative database snapshot.
+                _ = continuation.yield(.resyncRequired)
+                continuation.finish()
+                terminatedObservers.append(id)
+            }
         }
+        terminatedObservers.forEach { observers[$0] = nil }
+
+        let observation = PTDatabaseObservation(table: table, change: change)
+        var terminatedObservationObservers: [UUID] = []
+        for (id, observer) in observationObservers {
+            guard observer.table == nil || observer.table == table else { continue }
+            if case .dropped = observer.continuation.yield(observation) {
+                _ = observer.continuation.yield(.init(table: table, change: .resyncRequired))
+                observer.continuation.finish()
+                terminatedObservationObservers.append(id)
+            }
+        }
+        terminatedObservationObservers.forEach { observationObservers[$0] = nil }
+    }
+
+    private func finishObserversForLifecycleChange() {
+        for continuation in observers.values {
+            _ = continuation.yield(.resyncRequired)
+            continuation.finish()
+        }
+        for observer in observationObservers.values {
+            _ = observer.continuation.yield(.init(change: .resyncRequired))
+            observer.continuation.finish()
+        }
+        observers.removeAll(keepingCapacity: true)
+        observationObservers.removeAll(keepingCapacity: true)
     }
 
     private func removeObserver(_ id: UUID) { observers[id] = nil }

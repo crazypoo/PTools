@@ -6,9 +6,6 @@
 
 import UIKit
 import SnapKit
-#if SWIFT_PACKAGE
-import ptools
-#endif
 
 final class ToogleCollapseButton: BaseControl {
     private lazy var imageView = UIImageView(image: .expandSymbol, highlightedImage: .collapseSymbol).then {
