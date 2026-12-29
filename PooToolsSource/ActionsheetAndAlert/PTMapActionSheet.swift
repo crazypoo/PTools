@@ -10,10 +10,10 @@ import UIKit
 import MapKit
 
 public extension String {
-    @MainActor static let BaiduMap = "PT Map baidu".localized()
-    @MainActor static let AMap = "PT Map avi".localized()
-    @MainActor static let QQMap = "PT Map qq".localized()
-    @MainActor static let GoogleMap = "PT Map google".localized()
+    @MainActor static var BaiduMap: String { "PT Map baidu".localized() }
+    @MainActor static var AMap: String { "PT Map avi".localized() }
+    @MainActor static var QQMap: String { "PT Map qq".localized() }
+    @MainActor static var GoogleMap: String { "PT Map google".localized() }
 }
 
 private enum PTMapOption: Hashable {

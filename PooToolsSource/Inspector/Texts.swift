@@ -6,14 +6,18 @@
 
 import Foundation
 #if SWIFT_PACKAGE
-import ptools
+import PToolsLocalization
 #endif
 
 enum Texts {
     static func localized(_ key: String, fallback: String) -> String {
 #if SWIFT_PACKAGE
-        let value = key.localized(tableName: "Inspector", bundle: .module)
-        return value == key ? fallback : value
+        return PTLocalizationService.shared.localized(
+            key,
+            tableName: "Inspector",
+            bundle: .module,
+            fallback: fallback
+        )
 #else
         return NSLocalizedString(key, tableName: "Inspector", bundle: .main, value: fallback, comment: "Inspector text")
 #endif
@@ -21,7 +25,7 @@ enum Texts {
 
     static func formatted(_ key: String, fallback: String, _ arguments: CVarArg...) -> String {
 #if SWIFT_PACKAGE
-        let locale = PTLanguage.share.locale
+        let locale = PTLocalizationService.shared.snapshot.locale
 #else
         let locale = Locale.current
 #endif

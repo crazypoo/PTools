@@ -1006,12 +1006,7 @@ let package = Package(
             ],
             path: "PooToolsSource",
             exclude: [
-                "PToolsDevice/PrivacyInfo.xcprivacy",
-                "Resource/en.lproj/Localizable.strings",
-                "Resource/es.lproj/Localizable.strings",
-                "Resource/zh-Hans.lproj/Localizable.strings",
-                "Resource/zh-Hant.lproj/Localizable.strings",
-                "Resource/zh-HK.lproj/Localizable.strings"
+                "PToolsDevice/PrivacyInfo.xcprivacy"
             ],
             sources: [
                 "Core", "Blur", "ActionsheetAndAlert", "Base", "AppStore",
@@ -1251,7 +1246,7 @@ let package = Package(
         // The iOS highlight overlay is a presentation-only Inspector leaf.
         .target(
             name: "PToolsDebugInspectorUI",
-            dependencies: ["PToolsCore", "PToolsUIFoundation", "PToolsSymbols", "PToolsOverlay", "PToolsInspectorFontRuntime", "PToolsDebugInspectorCore", "PToolsDebugInspectorRuntime", "ptools", "SnapKit"],
+            dependencies: ["PToolsCore", "PToolsUIFoundation", "PToolsSymbols", "PToolsOverlay", "PToolsInspectorFontRuntime", "PToolsDebugInspectorCore", "PToolsDebugInspectorRuntime", "PToolsLocalization", "SnapKit"],
             // Keep the target root aligned with its own resource directory.
             // Processing `Resources` from the target root flattens the resource
             // files into the bundle, while processing `Inspector/Resources`

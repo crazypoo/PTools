@@ -315,11 +315,17 @@ private enum PTLocalizationResolver {
 public final class PTLanguage: NSObject, Sendable {
     public static let share = PTLanguage()
     private static let languageLock = OSAllocatedUnfairLock<Void>(initialState: ())
+#if !SWIFT_PACKAGE
     private static let revisionLock = OSAllocatedUnfairLock<UInt64>(initialState: 0)
+#endif
 
     /// Changes only after the persisted language value has been committed.
     public static var revision: UInt64 {
+#if SWIFT_PACKAGE
+        PTLocalizationService.shared.snapshot.revision
+#else
         revisionLock.withLock { $0 }
+#endif
     }
 
     /// 当前App语言，修改此属性会自动触发全App的UI刷新
@@ -331,6 +337,9 @@ public final class PTLanguage: NSObject, Sendable {
                 if storedLanguage != selectedLanguage {
                     PTCoreUserDefaultsWrapper.shared.AppLanguage = selectedLanguage
                 }
+#if SWIFT_PACKAGE
+                PTLocalizationService.shared.synchronize(language: selectedLanguage)
+#endif
                 return selectedLanguage
             }
         } set {
@@ -347,18 +356,27 @@ public final class PTLanguage: NSObject, Sendable {
                 return true
             }
             if didChange {
+#if SWIFT_PACKAGE
+                let snapshot = PTLocalizationService.shared.commit(language: selectedLanguage)
+                Self.postLanguageDidChange(revision: snapshot.revision)
+#else
                 let revision = Self.revisionLock.withLock { value in
                     value &+= 1
                     return value
                 }
                 Self.postLanguageDidChange(revision: revision)
+#endif
             }
         }
     }
 
     /// 当前选中语言对应的 Locale。
     public var locale: Locale {
+#if SWIFT_PACKAGE
+        PTLocalizationService.shared.snapshot.locale
+#else
         Locale(identifier: language)
+#endif
     }
 
     /// 使用类型安全的语言枚举切换语言。

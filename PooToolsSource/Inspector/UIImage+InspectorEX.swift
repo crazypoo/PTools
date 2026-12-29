@@ -187,6 +187,16 @@ extension UIImage {
     @MainActor static func icon(_ name: String) -> UIImage? {
         InspectorResourceResolver.image(named: name)
     }
+
+    /// Resolve an Inspector-owned icon without allowing an unavailable resource
+    /// to crash static initialization.
+    @MainActor static func inspectorSafeIcon(_ name: String, fallback: UIImage) -> UIImage {
+        guard let image = icon(name) else {
+            PTInspectorLogger.warning("Missing Inspector icon", name)
+            return fallback
+        }
+        return image
+    }
 }
 
 extension UIImage {
@@ -207,20 +217,44 @@ extension UIImage {
 extension UIImage {
     @MainActor static let elementAttributesPanel: UIImage = IconKit.imageOfSliderHorizontal().withRenderingMode(.alwaysTemplate)
     @MainActor static let elementChildrenPanel: UIImage = IconKit.imageOfRelationshipDiagram().withRenderingMode(.alwaysTemplate)
-    @MainActor static let elementIdentityPanel: UIImage = .icon("identityPanel")!
+    @MainActor static let elementIdentityPanel: UIImage = .inspectorSafeIcon(
+        "identityPanel",
+        fallback: UIImage(systemName: "person.crop.square") ?? UIImage()
+    )
     @MainActor static let elementSizePanel: UIImage = IconKit.imageOfSetSquareFill().withRenderingMode(.alwaysTemplate)
 }
 
 extension UIImage {
     static let applicationIcon: UIImage = UIImage(.app.badgeFill)
-    @MainActor static let collapseMirroredSymbol: UIImage = .icon("collapse-mirrored")!
-    @MainActor static let collapseSymbol: UIImage = .icon("collapse")!
-    @MainActor static let expandSymbol: UIImage = .icon("expand")!
-    @MainActor static let hiddenViewSymbol: UIImage = .icon("Hidden-32_Normal")!
-    @MainActor static let infoOutlineSymbol: UIImage = .icon("info.circle")!
+    @MainActor static let collapseMirroredSymbol: UIImage = .inspectorSafeIcon(
+        "collapse-mirrored",
+        fallback: UIImage(systemName: "chevron.up.chevron.down") ?? UIImage()
+    )
+    @MainActor static let collapseSymbol: UIImage = .inspectorSafeIcon(
+        "collapse",
+        fallback: UIImage(systemName: "arrow.down.right.and.arrow.up.left") ?? UIImage()
+    )
+    @MainActor static let expandSymbol: UIImage = .inspectorSafeIcon(
+        "expand",
+        fallback: UIImage(systemName: "arrow.up.left.and.arrow.down.right") ?? UIImage()
+    )
+    @MainActor static let hiddenViewSymbol: UIImage = .inspectorSafeIcon(
+        "Hidden-32_Normal",
+        fallback: UIImage(systemName: "eye.slash") ?? UIImage()
+    )
+    @MainActor static let infoOutlineSymbol: UIImage = .inspectorSafeIcon(
+        "info.circle",
+        fallback: UIImage(systemName: "info.circle") ?? UIImage()
+    )
     @MainActor static let infoSymbol: UIImage = IconKit.imageOfInfoCircleFill().withRenderingMode(.alwaysTemplate)
-    @MainActor static let missingSymbol: UIImage = .icon("missing-view-32_Normal")!
-    @MainActor static let warningSymbol: UIImage = .icon("exclamationmark.triangle")!
+    @MainActor static let missingSymbol: UIImage = .inspectorSafeIcon(
+        "missing-view-32_Normal",
+        fallback: UIImage(systemName: "questionmark.square.dashed") ?? UIImage()
+    )
+    @MainActor static let warningSymbol: UIImage = .inspectorSafeIcon(
+        "exclamationmark.triangle",
+        fallback: UIImage(systemName: "exclamationmark.triangle") ?? UIImage()
+    )
 }
 
 extension UIImage {

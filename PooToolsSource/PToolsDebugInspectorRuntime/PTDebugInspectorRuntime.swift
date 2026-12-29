@@ -360,19 +360,31 @@ public final class PTDebugInspectorViewCollector {
         guard let screen = view.window?.screen else { return nil }
         let rawSize = CGSize(width: min(460, view.bounds.width),
                              height: min(600, view.bounds.height))
-        let displayScale = max(1, screen.scale)
-        let rawPixels = Double(rawSize.width) * Double(rawSize.height) *
-            Double(displayScale * displayScale)
         // A decoded RGBA image is an upper-bound budget for the renderer. The
         // JPEG byte limit is still checked after encoding, but it can no
         // longer be the first protection against an oversized allocation.
         let bytePixelBudget = max(1, options.maxPreviewBytes / 4)
-        let pixelBudget = min(options.maxPreviewPixels, bytePixelBudget)
-        let pixelScale = rawPixels > Double(pixelBudget)
-            ? sqrt(Double(pixelBudget) / rawPixels)
+        let pixelLimit = min(options.maxPreviewPixels, bytePixelBudget)
+#if SWIFT_PACKAGE
+        guard let renderBudget = PTDebugInspectorPixelBudget.fitting(
+            width: Double(rawSize.width),
+            height: Double(rawSize.height),
+            scale: Double(screen.scale),
+            maximumPixels: pixelLimit
+        ) else { return nil }
+        let displayScale = CGFloat(renderBudget.scale)
+        let size = CGSize(width: renderBudget.pointWidth,
+                          height: renderBudget.pointHeight)
+#else
+        let displayScale = max(1, screen.scale)
+        let rawPixels = Double(rawSize.width) * Double(rawSize.height) *
+            Double(screen.scale * screen.scale)
+        let pixelScale = rawPixels > Double(pixelLimit)
+            ? sqrt(Double(pixelLimit) / rawPixels)
             : 1
         let size = CGSize(width: max(1 / displayScale, rawSize.width * pixelScale),
                           height: max(1 / displayScale, rawSize.height * pixelScale))
+#endif
         let format = UIGraphicsImageRendererFormat.default()
         format.scale = displayScale
         let renderer = UIGraphicsImageRenderer(size: size, format: format)
@@ -385,7 +397,7 @@ public final class PTDebugInspectorViewCollector {
         guard ProcessInfo.processInfo.systemUptime - startedAt <=
                 (Double(options.maxTraversalMilliseconds) / 1_000) else { return nil }
         guard let cgImage = image.cgImage,
-              cgImage.width * cgImage.height <= pixelBudget else { return nil }
+              cgImage.width * cgImage.height <= pixelLimit else { return nil }
         guard let data = image.jpegData(compressionQuality: 0.45),
               data.count <= options.maxPreviewBytes else { return nil }
         let encoded = data.base64EncodedString()

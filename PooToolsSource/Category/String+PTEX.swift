@@ -281,10 +281,10 @@ public enum PTConstellationType {
 }
 
 public extension String {
-    @MainActor static let CameraAuthorizationFail = "PT Setting camera fail".localized()
-    @MainActor static let PhotoAuthorizationFail = "PT Setting photo fail".localized()
-    @MainActor static let MicAuthorizationFail = "PT Setting mic fail".localized()
-    @MainActor static let LocationAuthorizationFail = "PT Setting location fail".localized()
+    @MainActor static var CameraAuthorizationFail: String { "PT Setting camera fail".localized() }
+    @MainActor static var PhotoAuthorizationFail: String { "PT Setting photo fail".localized() }
+    @MainActor static var MicAuthorizationFail: String { "PT Setting mic fail".localized() }
+    @MainActor static var LocationAuthorizationFail: String { "PT Setting location fail".localized() }
     
     @MainActor static func authorizationSet(type:PTPermission.Kind) -> String {
         var name:String = ""

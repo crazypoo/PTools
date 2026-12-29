@@ -32,4 +32,32 @@ final class PTLocalizationTests: XCTestCase {
         XCTAssertTrue(PTLocalizationResourceBundle.bundle.path(forResource: "Localizable", ofType: "xcstrings") != nil
             || PTLocalizationResourceBundle.bundle.localizations.contains("en"))
     }
+
+    func testServiceKeepsRevisionStableForSameLanguage() {
+        let service = PTLocalizationService.shared
+        let first = service.commit(language: "en")
+        let second = service.commit(language: "en")
+        XCTAssertEqual(first, second)
+
+        let changed = service.commit(language: "zh-Hans")
+        XCTAssertGreaterThanOrEqual(changed.revision, first.revision)
+        XCTAssertEqual(changed.language, "zh-Hans")
+    }
+
+    func testServiceResolvesRegionalFallbackAndTypedFormatting() {
+        let service = PTLocalizationService.shared
+        _ = service.commit(language: "zh-TW")
+        XCTAssertEqual(service.snapshot.language, "zh-HK")
+
+        let key: PTLocalizationKey = "Found %d results"
+        let value = service.formatted(key, fallback: "Found %d results", arguments: 3)
+        XCTAssertFalse(value.isEmpty)
+    }
+
+    func testServiceSupportsPluralFormattingBoundary() {
+        let service = PTLocalizationService.shared
+        _ = service.commit(language: "en")
+        let key: PTLocalizationKey = "Found %d results"
+        XCTAssertEqual(service.localizedPlural(key, count: 2, fallback: "Found %d results"), "Found 2 results")
+    }
 }

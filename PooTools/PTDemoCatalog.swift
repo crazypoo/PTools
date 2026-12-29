@@ -32,6 +32,7 @@ import PToolsConfiguration
 import PToolsDatabase
 import PToolsDatabaseCore
 import PToolsDebugInspectorUI
+import PToolsLocalization
 import PToolsMap
 import PToolsMapCore
 import PToolsModelCore
@@ -257,6 +258,7 @@ enum PTDemoRegistry {
         make("device.rotation", "PooToolsRotation", "旋转屏幕", .permissionsDevice, .action, .action, .simulatorLimited, legacy: "旋转屏幕", tags: ["orientation"]),
         make("ui.share", "PooToolsShare", "分享", .uiComponents, .interactive, .sheet, .runnable, legacy: "分享", tags: ["share"]),
         make("network.check-update", "PooToolsCheckUpdate", "检测更新", .networkConnectivity, .scenario, .sheet, .runnable, legacy: "检测更新", tags: ["update"]),
+        make("theme.localization-catalog", "PToolsLocalization", "Localization · String Catalog", .themeAccessibility, .interactive, .push, .runnable, tags: ["localization", "string-catalog", "foundation", "revision"]),
         make("theme.language", "PToolsCore", "語言", .themeAccessibility, .action, .action, .runnable, legacy: "語言", tags: ["language", "localization"]),
         make("theme.dark-mode", "PToolsTheme", "DarkMode", .themeAccessibility, .interactive, .push, .runnable, legacy: "DarkMode", tags: ["theme"]),
         make("ui.slider", "PooToolsSlider", "滑动条", .uiComponents, .interactive, .sheet, .runnable, legacy: "滑动条", tags: ["control"]),
@@ -472,6 +474,8 @@ final class PTDemoCoordinator {
             return PTCollectionLayoutSwitchLabViewController()
         case "ui.collection-skeleton-lab":
             return PTCollectionSkeletonLabViewController()
+        case "theme.localization-catalog":
+            return PTLocalizationCatalogDemoViewController()
         case let id where id.hasPrefix("ui.layout."):
             return PTLayoutLabViewController(demoID: descriptor.id)
         case "ui.control-menu":
@@ -2911,6 +2915,80 @@ private final class PTCollectionRefreshLabViewController: PTBaseViewController {
                 }
             }
         }
+    }
+}
+
+// English: Exercise the Foundation-only String Catalog owner without PTLanguage or a legacy table.
+// Español: Ejercita el propietario Foundation-only del catálogo sin PTLanguage ni tablas antiguas.
+// 中文：不依赖 PTLanguage 或旧字符串表，直接验证 Foundation-only String Catalog owner。
+@MainActor
+private final class PTLocalizationCatalogDemoViewController: PTBaseViewController {
+    private let languageControl = UISegmentedControl(items: ["EN", "ES", "简", "繁", "HK"])
+    private let languageLabel = UILabel()
+    private let revisionLabel = UILabel()
+    private let localizedLabel = UILabel()
+    private let formattedLabel = UILabel()
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        navigationItem.title = "Localization · String Catalog"
+        view.backgroundColor = .systemBackground
+
+        languageControl.selectedSegmentIndex = 2
+        languageControl.addTarget(self, action: #selector(languageChanged), for: .valueChanged)
+        [languageLabel, revisionLabel, localizedLabel, formattedLabel].forEach {
+            $0.numberOfLines = 0
+            $0.font = .preferredFont(forTextStyle: .body)
+        }
+        languageLabel.textColor = .secondaryLabel
+        revisionLabel.textColor = .secondaryLabel
+
+        let stack = UIStackView(arrangedSubviews: [
+            descriptionLabel(),
+            languageControl,
+            languageLabel,
+            revisionLabel,
+            localizedLabel,
+            formattedLabel
+        ])
+        stack.axis = .vertical
+        stack.spacing = 14
+        view.addSubview(stack)
+        stack.snp.makeConstraints { make in
+            make.leading.trailing.equalTo(view.safeAreaLayoutGuide).inset(20)
+            make.top.equalTo(view.safeAreaLayoutGuide).offset(20)
+        }
+        updateLabels()
+    }
+
+    @objc private func languageChanged() {
+        updateLabels()
+    }
+
+    private func updateLabels() {
+        let languages = ["en", "es", "zh-Hans", "zh-Hant", "zh-HK"]
+        let requested = languages[languageControl.selectedSegmentIndex]
+        let snapshot = PTLocalizationService.shared.commit(language: requested)
+        languageLabel.text = "language = \(snapshot.language)"
+        revisionLabel.text = "revision = \(snapshot.revision)"
+        localizedLabel.text = PTLocalizationService.shared.localized(
+            "Cancel",
+            fallback: "Cancel"
+        )
+        formattedLabel.text = PTLocalizationService.shared.formatted(
+            "Found %d results",
+            fallback: "Found %d results",
+            arguments: 3
+        )
+    }
+
+    private func descriptionLabel() -> UILabel {
+        let label = UILabel()
+        label.numberOfLines = 0
+        label.font = .preferredFont(forTextStyle: .footnote)
+        label.textColor = .secondaryLabel
+        label.text = "Independent Foundation localization consumer.\n独立 Foundation 本地化 consumer。"
+        return label
     }
 }
 

@@ -75,30 +75,110 @@
           "stringUnit": {
             "state": "translated",
             "value": "Found %d results"
+          },
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Found %d result"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Found %d results"
+                }
+              }
+            }
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Se encontraron %d resultados"
+          },
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Se encontró %d resultado"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Se encontraron %d resultados"
+                }
+              }
+            }
           }
         },
         "zh-HK": {
           "stringUnit": {
             "state": "translated",
             "value": "找到 %d 個結果"
+          },
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "找到 %d 個結果"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "找到 %d 個結果"
+                }
+              }
+            }
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
             "value": "找到 %d 个结果"
+          },
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "找到 %d 个结果"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "找到 %d 个结果"
+                }
+              }
+            }
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
             "value": "找到 %d 個結果"
+          },
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "找到 %d 個結果"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "找到 %d 個結果"
+                }
+              }
+            }
           }
         }
       }

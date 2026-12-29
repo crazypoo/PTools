@@ -131,33 +131,84 @@ private extension UIImage {
     static let button: UIImage = UIImage(.hand.tapFill)
     static let collectionView: UIImage = UIImage.pt_symbol(.squareGrid3x1BelowLineGrid1x2) ?? UIImage()
     static let collectionViewController: UIImage = UIImage(.square.grid_3x3)
-    @MainActor static let containerViewSymbol: UIImage = .icon("filled-view-32_Normal")!
+    @MainActor static let containerViewSymbol: UIImage = .inspectorSafeIcon(
+        "filled-view-32_Normal",
+        fallback: UIImage(systemName: "rectangle") ?? UIImage()
+    )
     static let control: UIImage = UIImage.pt_symbol(.dialMinFill) ?? UIImage()
-    @MainActor static let datePicker: UIImage = .icon("UIDatePicker_32_Normal")!
-    @MainActor static let emptyViewSymbol: UIImage = .icon("EmptyView-32_Normal")!
-    @MainActor static let horizontalStack: UIImage = .icon("HStack-32_Normal")!
+    @MainActor static let datePicker: UIImage = .inspectorSafeIcon(
+        "UIDatePicker_32_Normal",
+        fallback: UIImage(systemName: "calendar") ?? UIImage()
+    )
+    @MainActor static let emptyViewSymbol: UIImage = .inspectorSafeIcon(
+        "EmptyView-32_Normal",
+        fallback: UIImage(systemName: "rectangle.dashed") ?? UIImage()
+    )
+    @MainActor static let horizontalStack: UIImage = .inspectorSafeIcon(
+        "HStack-32_Normal",
+        fallback: UIImage(systemName: "rectangle.split.3x1") ?? UIImage()
+    )
     static let imageView: UIImage = UIImage(.photo)
-    @MainActor static let keyWindow: UIImage = .icon("Key-UIWindow-32_Normal")!
+    @MainActor static let keyWindow: UIImage = .inspectorSafeIcon(
+        "Key-UIWindow-32_Normal",
+        fallback: UIImage(systemName: "key.fill") ?? UIImage()
+    )
     static let keyboardWindow: UIImage = UIImage(.keyboard.macwindow,weight: .regular)
     static let mapView: UIImage = UIImage(.map)
-    @MainActor static let navigationBar: UIImage = .icon("NavigationBar-32_Normal")!
+    @MainActor static let navigationBar: UIImage = .inspectorSafeIcon(
+        "NavigationBar-32_Normal",
+        fallback: UIImage(systemName: "rectangle.topthird.inset.filled") ?? UIImage()
+    )
     static let navigationController: UIImage = UIImage(.chevron.leftSquare)
     static let nsObject: UIImage = UIImage(.shippingbox,weight:.regular)
-    @MainActor static let pageViewController: UIImage = .icon("UIPageViewController")!
-    @MainActor static let scrollView: UIImage = .icon("UIScrollView_32_Normal")!
-    @MainActor static let searchController: UIImage = .icon("UISearchController")!
-    @MainActor static let segmentedControl: UIImage = .icon("UISegmentedControl_32_Normal")!
-    @MainActor static let slider: UIImage = .icon("UISlider_32_Normal")!
+    @MainActor static let pageViewController: UIImage = .inspectorSafeIcon(
+        "UIPageViewController",
+        fallback: UIImage(systemName: "rectangle.on.rectangle") ?? UIImage()
+    )
+    @MainActor static let scrollView: UIImage = .inspectorSafeIcon(
+        "UIScrollView_32_Normal",
+        fallback: UIImage(systemName: "scroll") ?? UIImage()
+    )
+    @MainActor static let searchController: UIImage = .inspectorSafeIcon(
+        "UISearchController",
+        fallback: UIImage(systemName: "magnifyingglass") ?? UIImage()
+    )
+    @MainActor static let segmentedControl: UIImage = .inspectorSafeIcon(
+        "UISegmentedControl_32_Normal",
+        fallback: UIImage(systemName: "rectangle.split.3x1") ?? UIImage()
+    )
+    @MainActor static let slider: UIImage = .inspectorSafeIcon(
+        "UISlider_32_Normal",
+        fallback: UIImage(systemName: "slider.horizontal.3") ?? UIImage()
+    )
     static let staticText: UIImage = UIImage(.textformat.abc,weight:.bold)
-    @MainActor static let tabBar: UIImage = .icon("TabbedView-32_Normal")!
-    @MainActor static let tabBarController: UIImage = .icon("TabbedView-32_Normal")!
+    @MainActor static let tabBar: UIImage = .inspectorSafeIcon(
+        "TabbedView-32_Normal",
+        fallback: UIImage(systemName: "menubar.arrow.up.rectangle") ?? UIImage()
+    )
+    @MainActor static let tabBarController: UIImage = .inspectorSafeIcon(
+        "TabbedView-32_Normal",
+        fallback: UIImage(systemName: "menubar.arrow.up.rectangle") ?? UIImage()
+    )
     static let tableView: UIImage = UIImage(.square.fillTextGrid_1x2)
-    @MainActor static let tableViewController: UIImage = .icon("UITableViewController")!
+    @MainActor static let tableViewController: UIImage = .inspectorSafeIcon(
+        "UITableViewController",
+        fallback: UIImage(systemName: "tablecells") ?? UIImage()
+    )
     static let textField: UIImage = (UIImage.pt_symbol(.characterTextbox) ?? UIImage()).applyingSymbolConfiguration(.init(weight: .bold)) ?? UIImage()
     static let textView: UIImage = UIImage(.textformat.abcDottedunderline,weight:.bold)
-    @MainActor static let toggle: UIImage = .icon("Toggle-32_Normal")!
-    @MainActor static let toolbar: UIImage = .icon("UIToolbar-32_Normal")!
-    @MainActor static let verticalStack: UIImage = .icon("VStack-32_Normal")!
+    @MainActor static let toggle: UIImage = .inspectorSafeIcon(
+        "Toggle-32_Normal",
+        fallback: UIImage(systemName: "switch.2") ?? UIImage()
+    )
+    @MainActor static let toolbar: UIImage = .inspectorSafeIcon(
+        "UIToolbar-32_Normal",
+        fallback: UIImage(systemName: "rectangle.bottomthird.inset.filled") ?? UIImage()
+    )
+    @MainActor static let verticalStack: UIImage = .inspectorSafeIcon(
+        "VStack-32_Normal",
+        fallback: UIImage(systemName: "rectangle.split.1x3") ?? UIImage()
+    )
     static let webView: UIImage = UIImage(.safari)
     static let window: UIImage = UIImage(.macwindow,weight:.regular)
 }

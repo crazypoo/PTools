@@ -198,8 +198,16 @@ public class PTImageEditorConfig: NSObject {
     public var undoDisable:UIImage = "⇠".emojiToImage(emojiFont: .appfont(size: 20)).withTintColor(.lightGray)
     public var redoNormal:UIImage = "↪️".emojiToImage(emojiFont: .appfont(size: 20))
     public var redoDisable:UIImage = "⇢".emojiToImage(emojiFont: .appfont(size: 20)).withTintColor(.lightGray)
-    public var doingAlertTitle:String = "PT Alert Doning".localized()
-    public var deleteAlertTitle:String = "PT Photo picker drop delete".localized()
+    private var doingAlertTitleOverride: String?
+    public var doingAlertTitle: String {
+        get { doingAlertTitleOverride ?? "PT Alert Doning".localized() }
+        set { doingAlertTitleOverride = newValue }
+    }
+    private var deleteAlertTitleOverride: String?
+    public var deleteAlertTitle: String {
+        get { deleteAlertTitleOverride ?? "PT Photo picker drop delete".localized() }
+        set { deleteAlertTitleOverride = newValue }
+    }
     /*
      Cut
      */
@@ -222,9 +230,21 @@ public class PTImageEditorConfig: NSObject {
      */
     public var adjustSliderFont:UIFont = .appfont(size: 12)
     public var adjustSliderCellFont:UIFont = .appfont(size: 12)
-    public var adjustBrightnessString:String = "PT Photo picker brightness".localized()
-    public var adjustSaturationString:String = "PT Photo picker saturation".localized()
-    public var adjustContrastString:String = "PT Photo picker contrast".localized()
+    private var adjustBrightnessStringOverride: String?
+    public var adjustBrightnessString: String {
+        get { adjustBrightnessStringOverride ?? "PT Photo picker brightness".localized() }
+        set { adjustBrightnessStringOverride = newValue }
+    }
+    private var adjustSaturationStringOverride: String?
+    public var adjustSaturationString: String {
+        get { adjustSaturationStringOverride ?? "PT Photo picker saturation".localized() }
+        set { adjustSaturationStringOverride = newValue }
+    }
+    private var adjustContrastStringOverride: String?
+    public var adjustContrastString: String {
+        get { adjustContrastStringOverride ?? "PT Photo picker contrast".localized() }
+        set { adjustContrastStringOverride = newValue }
+    }
     
     public var drawLineWidth:CGFloat = 6
     public var mosaicLineWidth:CGFloat = 25

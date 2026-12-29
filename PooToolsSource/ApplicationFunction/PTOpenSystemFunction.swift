@@ -30,8 +30,8 @@ public class PTOpenSystemConfig:NSObject {
 @objcMembers
 public class PTOpenSystemFunction: NSObject {
     
-    static let setScheme = "PT Open setting".localized()
-    static let setPhone = "PT Open setting phone".localized()
+    static var setScheme: String { "PT Open setting".localized() }
+    static var setPhone: String { "PT Open setting phone".localized() }
     
     private class func showAlert(_ msg:String) {
         UIAlertController.drop(title: "PT Alert Opps".localized(),subTitle: msg)

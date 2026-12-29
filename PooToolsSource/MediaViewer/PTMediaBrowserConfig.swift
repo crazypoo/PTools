@@ -127,18 +127,42 @@ public class PTMediaBrowserConfig: NSObject {
     public var iCloudDocumentName:String = ""
     ///背景模糊
     public var dynamicBackground:Bool = false
+    private var showMoreOverride: String?
     ///更多文字设置
-    public var showMore:String = "...\("PT More".localized())"
+    public var showMore: String {
+        get { showMoreOverride ?? "...\("PT More".localized())" }
+        set { showMoreOverride = newValue }
+    }
+    private var saveDescOverride: String?
     ///保存
-    public var saveDesc:String = "PT Media save".localized()
+    public var saveDesc: String {
+        get { saveDescOverride ?? "PT Media save".localized() }
+        set { saveDescOverride = newValue }
+    }
+    private var deleteDescOverride: String?
     ///删除
-    public var deleteDesc:String = "PT Media delete".localized()
+    public var deleteDesc: String {
+        get { deleteDescOverride ?? "PT Media delete".localized() }
+        set { deleteDescOverride = newValue }
+    }
+    private var actionTitleOverride: String?
     ///ActionSheet Title
-    public var actionTitle:String = "PT Media option".localized()
+    public var actionTitle: String {
+        get { actionTitleOverride ?? "PT Media option".localized() }
+        set { actionTitleOverride = newValue }
+    }
+    private var actionCancelOverride: String?
     ///ActionSheet Cancel
-    public var actionCancel:String = "PT Button cancel".localized()
+    public var actionCancel: String {
+        get { actionCancelOverride ?? "PT Button cancel".localized() }
+        set { actionCancelOverride = newValue }
+    }
+    private var imageReloadButtonOverride: String?
     ///Image reload
-    public var imageReloadButton:String = "PT Image load fail".localized()
+    public var imageReloadButton: String {
+        get { imageReloadButtonOverride ?? "PT Image load fail".localized() }
+        set { imageReloadButtonOverride = newValue }
+    }
 
     public var pageControlOption:PTMediaPageControlOption = .scrolling
     

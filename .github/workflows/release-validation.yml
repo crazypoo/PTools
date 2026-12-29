@@ -17,4 +17,4 @@ jobs:
         with:
           fetch-depth: 0
       - name: Validate PT601 6.0.1 release hand-off
-        run: python3 Scripts/CI/validate_pt601_release_gate.py --require-complete
+        run: python3 Scripts/CI/validate_pt601_release_gate.py --require-complete --evidence "$RUNNER_TEMP/pt601-v13-external-evidence.json"

@@ -238,9 +238,9 @@ extension PTDebugViewController:UITextFieldDelegate {
 }
 
 fileprivate extension String {
-    @MainActor static let ipMode = "\("PT Debug network input title".localized())\("PT Debug mode select".localized())"
-    @MainActor static let addressInput = "PT Debug mode custom address".localized()
-    @MainActor static let DebugMode = "PT Debug mode".localized()
+    @MainActor static var ipMode: String { "\("PT Debug network input title".localized())\("PT Debug mode select".localized())" }
+    @MainActor static var addressInput: String { "PT Debug mode custom address".localized() }
+    @MainActor static var DebugMode: String { "PT Debug mode".localized() }
     
     static let socketMode = "Socket Mode"
     static let socketAddressInput = "Socket address input"

@@ -38,24 +38,92 @@ public class PTVideoEditorConfig: NSObject {
     public var trimLeftImage:UIImage = UIImage(.arrow.left)
     public var trimRightImage:UIImage = UIImage(.arrow.right)
 
-    public var trimTitle:String = "PT Video editor function trim".localized()
-    public var cropTitle:String = "PT Video editor function crop".localized()
-    public var rotateTitle:String = "PT Video editor function rotate".localized()
-    public var presetsTitle:String = "PT Video editor function export preset".localized()
-    public var filterTitle:String = "PT Video editor function filter".localized()
-    public var rewriteTitle:String = "PT Video editor function rewrite".localized()
-    public var muteTitle:String = "PT Video editor function mute".localized()
-    public var speedTitle:String = "PT Video editor function speed".localized()
+    private var trimTitleOverride: String?
+    public var trimTitle: String {
+        get { trimTitleOverride ?? "PT Video editor function trim".localized() }
+        set { trimTitleOverride = newValue }
+    }
+    private var cropTitleOverride: String?
+    public var cropTitle: String {
+        get { cropTitleOverride ?? "PT Video editor function crop".localized() }
+        set { cropTitleOverride = newValue }
+    }
+    private var rotateTitleOverride: String?
+    public var rotateTitle: String {
+        get { rotateTitleOverride ?? "PT Video editor function rotate".localized() }
+        set { rotateTitleOverride = newValue }
+    }
+    private var presetsTitleOverride: String?
+    public var presetsTitle: String {
+        get { presetsTitleOverride ?? "PT Video editor function export preset".localized() }
+        set { presetsTitleOverride = newValue }
+    }
+    private var filterTitleOverride: String?
+    public var filterTitle: String {
+        get { filterTitleOverride ?? "PT Video editor function filter".localized() }
+        set { filterTitleOverride = newValue }
+    }
+    private var rewriteTitleOverride: String?
+    public var rewriteTitle: String {
+        get { rewriteTitleOverride ?? "PT Video editor function rewrite".localized() }
+        set { rewriteTitleOverride = newValue }
+    }
+    private var muteTitleOverride: String?
+    public var muteTitle: String {
+        get { muteTitleOverride ?? "PT Video editor function mute".localized() }
+        set { muteTitleOverride = newValue }
+    }
+    private var speedTitleOverride: String?
+    public var speedTitle: String {
+        get { speedTitleOverride ?? "PT Video editor function speed".localized() }
+        set { speedTitleOverride = newValue }
+    }
 
-    public var alertTitleOpps = "PT Alert Opps".localized()
-    public var alertTitleDoing = "PT Alert Doning".localized()
-    public var alertTitleConvetering = "PT Video editor convetering".localized()
-    public var alertTitleOutputing = "PT Video editor ouputing".localized()
-    public var alertTitleSaveDone = "PT Video editor function save done".localized()
-    public var alertTitleSaveError = "PT Photo picker save video error".localized()
-    public var alertTitleOutputType = "PT Video editor output type".localized()
-    public var alertTitleOutputTypeOption = "PT Video editor function export preset select current".localized()
-    public var alertTitleExportType = "PT Video editor function export preset select".localized()
+    private var alertTitleOppsOverride: String?
+    public var alertTitleOpps: String {
+        get { alertTitleOppsOverride ?? "PT Alert Opps".localized() }
+        set { alertTitleOppsOverride = newValue }
+    }
+    private var alertTitleDoingOverride: String?
+    public var alertTitleDoing: String {
+        get { alertTitleDoingOverride ?? "PT Alert Doning".localized() }
+        set { alertTitleDoingOverride = newValue }
+    }
+    private var alertTitleConveteringOverride: String?
+    public var alertTitleConvetering: String {
+        get { alertTitleConveteringOverride ?? "PT Video editor convetering".localized() }
+        set { alertTitleConveteringOverride = newValue }
+    }
+    private var alertTitleOutputingOverride: String?
+    public var alertTitleOutputing: String {
+        get { alertTitleOutputingOverride ?? "PT Video editor ouputing".localized() }
+        set { alertTitleOutputingOverride = newValue }
+    }
+    private var alertTitleSaveDoneOverride: String?
+    public var alertTitleSaveDone: String {
+        get { alertTitleSaveDoneOverride ?? "PT Video editor function save done".localized() }
+        set { alertTitleSaveDoneOverride = newValue }
+    }
+    private var alertTitleSaveErrorOverride: String?
+    public var alertTitleSaveError: String {
+        get { alertTitleSaveErrorOverride ?? "PT Photo picker save video error".localized() }
+        set { alertTitleSaveErrorOverride = newValue }
+    }
+    private var alertTitleOutputTypeOverride: String?
+    public var alertTitleOutputType: String {
+        get { alertTitleOutputTypeOverride ?? "PT Video editor output type".localized() }
+        set { alertTitleOutputTypeOverride = newValue }
+    }
+    private var alertTitleOutputTypeOptionOverride: String?
+    public var alertTitleOutputTypeOption: String {
+        get { alertTitleOutputTypeOptionOverride ?? "PT Video editor function export preset select current".localized() }
+        set { alertTitleOutputTypeOptionOverride = newValue }
+    }
+    private var alertTitleExportTypeOverride: String?
+    public var alertTitleExportType: String {
+        get { alertTitleExportTypeOverride ?? "PT Video editor function export preset select".localized() }
+        set { alertTitleExportTypeOverride = newValue }
+    }
 
     private var pri_filters: [PTHarBethFilter] = [.none,.cigaussian,.hueBlend,.alphaBlend,.luminosityBlend,.zoomBlur,.vignette,.pixellated,.crosshatch,.polkadot,.posterize,.monochrome,.voronoioverlay,.monochromedilation,.motionblur,.meanblur,.gaussianblur,.bilateralblur,.mpsgaussian,.colormatrix4x4,.convolution3x3,.sharpen3x3,.sepia,.granularity,.comicstrip,.oilpainting,.sketch]
     /// Filters for image editor.

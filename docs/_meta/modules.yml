@@ -1865,6 +1865,22 @@
   canonical_slug: "ptools-font-catalog-core"
   aliases: []
 -
+  id: "ptools-inspector-font-runtime"
+  name: "PToolsInspectorFontRuntime"
+  swiftpm_product: "PToolsInspectorFontRuntime"
+  cocoapods_subspec: ""
+  source: "PooToolsSource/Font"
+  category: "font-runtime"
+  status: "stable"
+  minimum_ios: "17.0"
+  swift: "6+"
+  dependencies:
+    - "PToolsFontCatalogCore"
+  owner: "PTools maintainers"
+  docs: true
+  canonical_slug: "ptools-inspector-font-runtime"
+  aliases: []
+-
   id: "ptools-localization"
   name: "PToolsLocalization"
   swiftpm_product: "PToolsLocalization"

@@ -9,8 +9,8 @@
 import UIKit
 import SnapKit
 #if SWIFT_PACKAGE
+import PToolsDebugInspectorCore
 import PToolsUIFoundation
-import ptools
 #endif
 
 extension UIView {
@@ -558,24 +558,33 @@ extension UIView {
 
     func snapshot(afterScreenUpdates: Bool, with size: CGSize? = nil) -> UIImage {
         let requestedSize = size ?? bounds.size
-        guard
-            requestedSize.width.isFinite,
-            requestedSize.height.isFinite,
-            requestedSize.width > 0,
-            requestedSize.height > 0,
-            requestedSize.width <= 4096,
-            requestedSize.height <= 4096,
-            requestedSize.width * requestedSize.height <= 16_777_216
-        else {
+        let displayScale = window?.windowScene?.screen.scale ?? 1
+#if SWIFT_PACKAGE
+        guard let pixelBudget = PTDebugInspectorPixelBudget.fitting(
+            width: Double(requestedSize.width),
+            height: Double(requestedSize.height),
+            scale: Double(displayScale)
+        ) else { return UIImage() }
+        let renderSize = CGSize(width: pixelBudget.pointWidth,
+                                height: pixelBudget.pointHeight)
+#else
+        guard requestedSize.width.isFinite,
+              requestedSize.height.isFinite,
+              requestedSize.width > 0,
+              requestedSize.height > 0,
+              requestedSize.width <= 4096,
+              requestedSize.height <= 4096,
+              requestedSize.width * requestedSize.height <= 16_777_216 else {
             return UIImage()
         }
-
+        let renderSize = requestedSize
+#endif
         let format = UIGraphicsImageRendererFormat()
-        format.scale = window?.windowScene?.screen.scale ?? 1
-        let renderer = UIGraphicsImageRenderer(size: requestedSize, format: format)
+        format.scale = displayScale
+        let renderer = UIGraphicsImageRenderer(size: renderSize, format: format)
 
         let image = renderer.image { context in
-            let drawn = drawHierarchy(in: CGRect(origin: .zero, size: requestedSize), afterScreenUpdates: afterScreenUpdates)
+            let drawn = drawHierarchy(in: CGRect(origin: .zero, size: renderSize), afterScreenUpdates: afterScreenUpdates)
             if !drawn {
                 layer.render(in: context.cgContext)
             }
@@ -679,6 +688,10 @@ extension UIView: @MainActor ViewHierarchyElementRepresentable {
 
     var isSystemContainer: Bool {
         _isSystemContainer
+    }
+
+    var className: String {
+        _className
     }
 
     var classNameWithoutQualifiers: String {

@@ -1,0 +1,59 @@
+{
+  "schema": "PT601-V13-Task-Ledger/1",
+  "plan": "PT601-V13-001..025",
+  "version": "6.0.1",
+  "protectedTag": "4eb621ff583cb9ffb6f12a5a605ef81a31e18888",
+  "basedOn": {
+    "sha": "0a5b515094f92e63824434f7c08e6770c0cca6cc",
+    "tree": "0d0ef539bf4c12d53e9f3d74ae80b2656b684803",
+    "version": "6.0.1",
+    "workingTreeAtBaseline": "CLEAN",
+    "source": "PT601-V12 current candidate"
+  },
+  "candidatePolicy": {
+    "attestation": "Scripts/CI/pt601_v13_provenance.py",
+    "requireCleanWorkingTreeForRelease": true,
+    "requireSameCandidateExternalEvidence": true,
+    "historicalLedgersImmutable": true,
+    "tagPolicy": "JAX_DECIDES"
+  },
+  "history": {
+    "v12Ledger": "Data/pt601-v12-task-ledger.json",
+    "v11Ledger": "Data/pt601-v11-task-ledger.json",
+    "protectedTag": "6.0.0 is immutable; this ledger never rewrites it"
+  },
+  "phases": {
+    "A": { "range": "001..007", "total": 7 },
+    "B": { "range": "008..011", "total": 4 },
+    "C": { "range": "012..019", "total": 8 },
+    "D": { "range": "020..023", "total": 4 },
+    "E": { "range": "024..025", "total": 2 }
+  },
+  "tasks": [
+    { "id": "PT601-V13-001", "number": 1, "phase": "A", "priority": "P0", "title": "固定发布候选与拒绝历史自锁", "sourceStatus": "CODE_DONE", "staticStatus": "PASS", "unitStatus": "NOT_RUN", "consumerStatus": "NOT_RUN", "archiveStatus": "PENDING_JAX", "deviceStatus": "PENDING_JAX", "sourceEvidence": [], "testEvidence": [], "blockers": [] },
+    { "id": "PT601-V13-002", "number": 2, "phase": "A", "priority": "P0", "title": "唯一正式发布gate", "sourceStatus": "CODE_DONE", "staticStatus": "PASS", "unitStatus": "NOT_RUN", "consumerStatus": "NOT_RUN", "archiveStatus": "PENDING_JAX", "deviceStatus": "PENDING_JAX", "sourceEvidence": [], "testEvidence": [], "blockers": [] },
+    { "id": "PT601-V13-003", "number": 3, "phase": "A", "priority": "P0", "title": "修复真实Safety失败", "sourceStatus": "CODE_DONE", "staticStatus": "PASS", "unitStatus": "NOT_RUN", "consumerStatus": "NOT_RUN", "archiveStatus": "PENDING_JAX", "deviceStatus": "PENDING_JAX", "sourceEvidence": [], "testEvidence": [], "blockers": [] },
+    { "id": "PT601-V13-004", "number": 4, "phase": "A", "priority": "P0", "title": "资源gate识别真实target", "sourceStatus": "CODE_DONE", "staticStatus": "PASS", "unitStatus": "NOT_RUN", "consumerStatus": "NOT_RUN", "archiveStatus": "PENDING_JAX", "deviceStatus": "PENDING_JAX", "sourceEvidence": [], "testEvidence": [], "blockers": [] },
+    { "id": "PT601-V13-005", "number": 5, "phase": "A", "priority": "P0", "title": "真实工具链失败分类", "sourceStatus": "CODE_DONE", "staticStatus": "PASS", "unitStatus": "NOT_RUN", "consumerStatus": "NOT_RUN", "archiveStatus": "PENDING_JAX", "deviceStatus": "PENDING_JAX", "sourceEvidence": [], "testEvidence": [], "blockers": [] },
+    { "id": "PT601-V13-006", "number": 6, "phase": "A", "priority": "P0", "title": "verify-only和完整provenance", "sourceStatus": "CODE_DONE", "staticStatus": "PASS", "unitStatus": "NOT_RUN", "consumerStatus": "NOT_RUN", "archiveStatus": "PENDING_JAX", "deviceStatus": "PENDING_JAX", "sourceEvidence": [], "testEvidence": [], "blockers": [] },
+    { "id": "PT601-V13-007", "number": 7, "phase": "A", "priority": "P1", "title": "仓库文档治理", "sourceStatus": "CODE_DONE", "staticStatus": "PASS", "unitStatus": "NOT_RUN", "consumerStatus": "NOT_RUN", "archiveStatus": "PENDING_JAX", "deviceStatus": "PENDING_JAX", "sourceEvidence": [], "testEvidence": [], "blockers": [] },
+    { "id": "PT601-V13-008", "number": 8, "phase": "B", "priority": "P0", "title": "Inspector图标资产主权恢复", "sourceStatus": "CODE_DONE", "staticStatus": "PASS", "unitStatus": "NOT_RUN", "consumerStatus": "NOT_RUN", "archiveStatus": "PENDING_JAX", "deviceStatus": "PENDING_JAX", "sourceEvidence": [], "testEvidence": [], "blockers": [] },
+    { "id": "PT601-V13-009", "number": 9, "phase": "B", "priority": "P0", "title": "彻底删除图标强制解包", "sourceStatus": "CODE_DONE", "staticStatus": "PASS", "unitStatus": "NOT_RUN", "consumerStatus": "NOT_RUN", "archiveStatus": "PENDING_JAX", "deviceStatus": "PENDING_JAX", "sourceEvidence": [], "testEvidence": [], "blockers": [] },
+    { "id": "PT601-V13-010", "number": 10, "phase": "B", "priority": "P0", "title": "Inspector再解耦", "sourceStatus": "CODE_DONE", "staticStatus": "PASS", "unitStatus": "NOT_RUN", "consumerStatus": "NOT_RUN", "archiveStatus": "PENDING_JAX", "deviceStatus": "PENDING_JAX", "sourceEvidence": [], "testEvidence": [], "blockers": [] },
+    { "id": "PT601-V13-011", "number": 11, "phase": "B", "priority": "P0", "title": "本地/远程截图预分配预算", "sourceStatus": "CODE_DONE", "staticStatus": "PASS", "unitStatus": "NOT_RUN", "consumerStatus": "NOT_RUN", "archiveStatus": "PENDING_JAX", "deviceStatus": "PENDING_JAX", "sourceEvidence": [], "testEvidence": [], "blockers": [] },
+    { "id": "PT601-V13-012", "number": 12, "phase": "C", "priority": "P0", "title": "Catalog成为真正唯一源", "sourceStatus": "CODE_DONE", "staticStatus": "PASS", "unitStatus": "NOT_RUN", "consumerStatus": "NOT_RUN", "archiveStatus": "PENDING_JAX", "deviceStatus": "PENDING_JAX", "sourceEvidence": [], "testEvidence": [], "blockers": [] },
+    { "id": "PT601-V13-013", "number": 13, "phase": "C", "priority": "P0", "title": "单一Catalog validator及格式审计", "sourceStatus": "CODE_DONE", "staticStatus": "PASS", "unitStatus": "NOT_RUN", "consumerStatus": "NOT_RUN", "archiveStatus": "PENDING_JAX", "deviceStatus": "PENDING_JAX", "sourceEvidence": [], "testEvidence": [], "blockers": [] },
+    { "id": "PT601-V13-014", "number": 14, "phase": "C", "priority": "P0", "title": "Foundation语言状态真正归位", "sourceStatus": "CODE_DONE", "staticStatus": "PASS", "unitStatus": "NOT_RUN", "consumerStatus": "NOT_RUN", "archiveStatus": "PENDING_JAX", "deviceStatus": "PENDING_JAX", "sourceEvidence": [], "testEvidence": [], "blockers": [] },
+    { "id": "PT601-V13-015", "number": 15, "phase": "C", "priority": "P0", "title": "正确繁简地区匹配与真实missing", "sourceStatus": "CODE_DONE", "staticStatus": "PASS", "unitStatus": "NOT_RUN", "consumerStatus": "NOT_RUN", "archiveStatus": "PENDING_JAX", "deviceStatus": "PENDING_JAX", "sourceEvidence": [], "testEvidence": [], "blockers": [] },
+    { "id": "PT601-V13-016", "number": 16, "phase": "C", "priority": "P0", "title": "通知代际与格式原子性", "sourceStatus": "CODE_DONE", "staticStatus": "PASS", "unitStatus": "NOT_RUN", "consumerStatus": "NOT_RUN", "archiveStatus": "PENDING_JAX", "deviceStatus": "PENDING_JAX", "sourceEvidence": [], "testEvidence": [], "blockers": [] },
+    { "id": "PT601-V13-017", "number": 17, "phase": "C", "priority": "P0", "title": "typed参数/复数真实实现", "sourceStatus": "CODE_DONE", "staticStatus": "PASS", "unitStatus": "NOT_RUN", "consumerStatus": "NOT_RUN", "archiveStatus": "PENDING_JAX", "deviceStatus": "PENDING_JAX", "sourceEvidence": [], "testEvidence": [], "blockers": [] },
+    { "id": "PT601-V13-018", "number": 18, "phase": "C", "priority": "P1", "title": "残留13处static文案", "sourceStatus": "CODE_DONE", "staticStatus": "PASS", "unitStatus": "NOT_RUN", "consumerStatus": "NOT_RUN", "archiveStatus": "PENDING_JAX", "deviceStatus": "PENDING_JAX", "sourceEvidence": [], "testEvidence": [], "blockers": [] },
+    { "id": "PT601-V13-019", "number": 19, "phase": "C", "priority": "P1", "title": "剩余编辑器/媒体文案", "sourceStatus": "CODE_DONE", "staticStatus": "PASS", "unitStatus": "NOT_RUN", "consumerStatus": "NOT_RUN", "archiveStatus": "PENDING_JAX", "deviceStatus": "PENDING_JAX", "sourceEvidence": [], "testEvidence": [], "blockers": [] },
+    { "id": "PT601-V13-020", "number": 20, "phase": "D", "priority": "P0", "title": "完整Localization实际consumer注册", "sourceStatus": "CODE_DONE", "staticStatus": "PASS", "unitStatus": "NOT_RUN", "consumerStatus": "NOT_RUN", "archiveStatus": "PENDING_JAX", "deviceStatus": "PENDING_JAX", "sourceEvidence": [], "testEvidence": [], "blockers": [] },
+    { "id": "PT601-V13-021", "number": 21, "phase": "D", "priority": "P1", "title": "实际Demo而非说明文档", "sourceStatus": "CODE_DONE", "staticStatus": "PASS", "unitStatus": "NOT_RUN", "consumerStatus": "NOT_RUN", "archiveStatus": "PENDING_JAX", "deviceStatus": "PENDING_JAX", "sourceEvidence": [], "testEvidence": [], "blockers": [] },
+    { "id": "PT601-V13-022", "number": 22, "phase": "D", "priority": "P1", "title": "资源翻译质量审计与回归", "sourceStatus": "CODE_DONE", "staticStatus": "PASS", "unitStatus": "NOT_RUN", "consumerStatus": "NOT_RUN", "archiveStatus": "PENDING_JAX", "deviceStatus": "PENDING_JAX", "sourceEvidence": [], "testEvidence": [], "blockers": [] },
+    { "id": "PT601-V13-023", "number": 23, "phase": "D", "priority": "P1", "title": "全库余项有证据才改", "sourceStatus": "CODE_DONE", "staticStatus": "PASS", "unitStatus": "NOT_RUN", "consumerStatus": "NOT_RUN", "archiveStatus": "PENDING_JAX", "deviceStatus": "PENDING_JAX", "sourceEvidence": [], "testEvidence": [], "blockers": [] },
+    { "id": "PT601-V13-024", "number": 24, "phase": "E", "priority": "P0", "title": "恢复统一实际回归证据", "sourceStatus": "CODE_DONE", "staticStatus": "PASS", "unitStatus": "NOT_RUN", "consumerStatus": "NOT_RUN", "archiveStatus": "PENDING_JAX", "deviceStatus": "PENDING_JAX", "sourceEvidence": [], "testEvidence": [], "blockers": [] },
+    { "id": "PT601-V13-025", "number": 25, "phase": "E", "priority": "P0", "title": "同候选发布验收与tag决策", "sourceStatus": "CODE_DONE", "staticStatus": "PASS", "unitStatus": "NOT_RUN", "consumerStatus": "NOT_RUN", "archiveStatus": "PENDING_JAX", "deviceStatus": "PENDING_JAX", "sourceEvidence": [], "testEvidence": [], "blockers": [] }
+  ]
+}
