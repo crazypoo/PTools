@@ -225,27 +225,33 @@ public final class C7CollectorCamera: C7Collector {
             center.addObserver(forName: AVCaptureSession.wasInterruptedNotification,
                                object: captureSession,
                                queue: .main) { [weak self] _ in
-                self?.shouldResumeAfterInterruption = true
-                self?.lifecycleGate.invalidate()
+                PTMainActorBridge.perform { [weak self] in
+                    self?.shouldResumeAfterInterruption = true
+                    self?.lifecycleGate.invalidate()
+                }
             },
             center.addObserver(forName: AVCaptureSession.interruptionEndedNotification,
                                object: captureSession,
                                queue: .main) { [weak self] _ in
-                guard let self, self.shouldResumeAfterInterruption else { return }
-                self.shouldResumeAfterInterruption = false
-                self.startRunning()
+                PTMainActorBridge.perform { [weak self] in
+                    guard let self, self.shouldResumeAfterInterruption else { return }
+                    self.shouldResumeAfterInterruption = false
+                    self.startRunning()
+                }
             },
             center.addObserver(forName: AVCaptureSession.runtimeErrorNotification,
                                object: captureSession,
                                queue: .main) { [weak self] notification in
-                guard let self else { return }
-                let error = notification.userInfo?[AVCaptureSessionErrorKey] as? NSError
-                PTNSLogConsole("Camera session runtime error: \(error?.localizedDescription ?? "unknown")",
-                               levelType: .error,
-                               loggerType: .filter)
-                self.shouldResumeAfterInterruption = true
-                self.lifecycleGate.invalidate()
-                self.startRunning()
+                let errorDescription = (notification.userInfo?[AVCaptureSessionErrorKey] as? NSError)?.localizedDescription ?? "unknown"
+                PTMainActorBridge.perform { [weak self, errorDescription] in
+                    guard let self else { return }
+                    PTNSLogConsole("Camera session runtime error: \(errorDescription)",
+                                   levelType: .error,
+                                   loggerType: .filter)
+                    self.shouldResumeAfterInterruption = true
+                    self.lifecycleGate.invalidate()
+                    self.startRunning()
+                }
             }
         ]
     }

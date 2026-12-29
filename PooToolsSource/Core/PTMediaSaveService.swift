@@ -232,10 +232,12 @@ public enum PTMediaSaveService {
             case .image(let data):
                 let request = PHAssetCreationRequest.forAsset()
                 request.addResource(with: .photo, data: data, options: nil)
-                identifierStorage.withLock { $0 = request.placeholderForCreatedAsset?.localIdentifier }
+                let localIdentifier = request.placeholderForCreatedAsset?.localIdentifier
+                identifierStorage.withLock { $0 = localIdentifier }
             case .video(let url):
                 let request = PHAssetChangeRequest.creationRequestForAssetFromVideo(atFileURL: url)
-                identifierStorage.withLock { $0 = request?.placeholderForCreatedAsset?.localIdentifier }
+                let localIdentifier = request?.placeholderForCreatedAsset?.localIdentifier
+                identifierStorage.withLock { $0 = localIdentifier }
             }
         }
     }

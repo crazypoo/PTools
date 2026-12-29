@@ -1206,9 +1206,11 @@ extension PTTabBarView {
                 self.sharedMaskGlassView.transform = .identity
             }
         }, completion: { [weak self] _ in
-            guard let self, self.selectionAnimationGeneration == generation else { return }
-            self.selectionFeedbackActive = false
-            self.settleSelectionSurface(animated: true)
+            PTMainActorBridge.perform { [weak self, generation] in
+                guard let self, self.selectionAnimationGeneration == generation else { return }
+                self.selectionFeedbackActive = false
+                self.settleSelectionSurface(animated: true)
+            }
         })
     }
 
@@ -1876,7 +1878,7 @@ extension PTTabBarView {
         let handoffTrailCenter = selectionTrailView.center
         let handoffTrailVisible = !selectionTrailView.isHidden
         let contourStart: CGPath? = resolvedDragPhysicsStyle == .viscous && !selectionFluidLayer.isHidden
-            ? ((selectionFluidLayer.presentation() as? CAShapeLayer)?.path ?? selectionFluidLayer.path) : nil
+        ? ((selectionFluidLayer.presentation())?.path ?? selectionFluidLayer.path) : nil
         let contourState = selectionFluidState
         let contourSourceFrame = sharedSelectionMaskView.frame
         let contourEnd: CGPath? = contourStart.flatMap { _ in

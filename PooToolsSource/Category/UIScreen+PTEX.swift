@@ -47,10 +47,9 @@ public final class PTUIScreenCaptureSubscription: @unchecked Sendable {
             }
         observerTokens = [screenshotToken, captureToken]
 
-        if let scene, scene.screen.isCaptured {
-            PTMainActorBridge.perform { [weak self] in
-                self?.emit(.Video, screenIdentifier: ObjectIdentifier(scene.screen))
-            }
+        PTMainActorBridge.perform { [weak self] in
+            guard let self, let scene = self.scene, scene.screen.isCaptured else { return }
+            self.emit(.Video, screenIdentifier: ObjectIdentifier(scene.screen))
         }
     }
 
