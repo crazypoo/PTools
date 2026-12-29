@@ -69,19 +69,33 @@ public final class PTLocalizationService: @unchecked Sendable {
 
     private let lock = NSLock()
     private let persistence: any PTLocalizationPersistence
+    private let libraryLanguages: [String]
+    private let hostLanguages: [String]
     private var currentSnapshot: PTLocalizationSnapshot
     private var languageBundles: [String: Bundle] = [:]
 
     public init(
         persistence: any PTLocalizationPersistence = PTUserDefaultsLocalizationPersistence(),
         initialLanguage: String? = nil,
-        availableLanguages: [String] = PTLocalizationResourceBundle.supportedLanguages
+        availableLanguages: [String] = PTLocalizationResourceBundle.supportedLanguages,
+        hostAvailableLanguages: [String]? = nil
     ) {
         self.persistence = persistence
+        let normalizedLibraryLanguages = Self.normalizedLanguages(availableLanguages)
+        self.libraryLanguages = normalizedLibraryLanguages.isEmpty
+            ? PTLocalizationResourceBundle.supportedLanguages
+            : normalizedLibraryLanguages
+
+        let requestedHostLanguages = hostAvailableLanguages ?? Bundle.main.localizations
+        let normalizedHostLanguages = Self.normalizedLanguages(requestedHostLanguages)
+        self.hostLanguages = normalizedHostLanguages.isEmpty
+            ? self.libraryLanguages
+            : normalizedHostLanguages
+
         let storedLanguage = persistence.loadLanguage()
         let requested = storedLanguage ?? initialLanguage ?? PTLocalizationCore.defaultLanguage
-        let resolved = PTLocalizationCore.matchingLanguage(requested, available: availableLanguages)
-            ?? PTLocalizationCore.fallbackLanguage(available: availableLanguages)
+        let resolved = PTLocalizationCore.matchingLanguage(requested, available: self.hostLanguages)
+            ?? PTLocalizationCore.fallbackLanguage(available: self.hostLanguages)
         self.currentSnapshot = PTLocalizationSnapshot(language: resolved, revision: 0)
 
         // Normalize invalid historical storage once at ownership initialization;
@@ -90,6 +104,21 @@ public final class PTLocalizationService: @unchecked Sendable {
            PTLocalizationCore.normalized(storedLanguage ?? "") != resolved {
             persistence.saveLanguage(resolved)
         }
+    }
+
+    private static func normalizedLanguages(_ languages: [String]) -> [String] {
+        var result: [String] = []
+        var seen = Set<String>()
+        for language in languages {
+            let normalized = PTLocalizationCore.normalized(language)
+            guard !normalized.isEmpty,
+                  normalized.caseInsensitiveCompare("Base") != .orderedSame,
+                  seen.insert(normalized).inserted else {
+                continue
+            }
+            result.append(normalized)
+        }
+        return result
     }
 
     public var snapshot: PTLocalizationSnapshot {
@@ -106,11 +135,28 @@ public final class PTLocalizationService: @unchecked Sendable {
         language requested: String,
         available: [String] = PTLocalizationResourceBundle.supportedLanguages
     ) -> PTLocalizationSnapshot {
+        let normalizedAvailable = Self.normalizedLanguages(available)
+        let candidates = normalizedAvailable == libraryLanguages ? hostLanguages : normalizedAvailable
+        return commit(language: requested, hostAvailableLanguages: candidates)
+    }
+
+    /// Commit against the host application's language list while leaving the
+    /// PTools resource bundle's five translated locales unchanged.
+    @discardableResult
+    public func commit(
+        language requested: String,
+        hostAvailableLanguages: [String]
+    ) -> PTLocalizationSnapshot {
+        let candidates = Self.normalizedLanguages(hostAvailableLanguages)
+        return commitResolved(language: requested, candidates: candidates.isEmpty ? hostLanguages : candidates)
+    }
+
+    private func commitResolved(language requested: String, candidates: [String]) -> PTLocalizationSnapshot {
         lock.lock()
         defer { lock.unlock() }
 
-        let resolved = PTLocalizationCore.matchingLanguage(requested, available: available)
-            ?? PTLocalizationCore.fallbackLanguage(available: available)
+        let resolved = PTLocalizationCore.matchingLanguage(requested, available: candidates)
+            ?? PTLocalizationCore.fallbackLanguage(available: candidates)
         guard resolved != currentSnapshot.language else {
             return currentSnapshot
         }
@@ -293,7 +339,11 @@ public final class PTLocalizationService: @unchecked Sendable {
         lock.unlock()
 
         let available = bundle.localizations
-        let matched = PTLocalizationCore.matchingLanguage(normalized, available: available) ?? normalized
+        let matched = PTLocalizationCore.matchingLanguage(normalized, available: available)
+            ?? PTLocalizationCore.fallbackLanguage(
+                available: available,
+                developmentLanguage: bundle.developmentLocalization
+            )
         let resolved = bundle.path(forResource: matched, ofType: "lproj")
             .flatMap(Bundle.init(path:)) ?? bundle
 

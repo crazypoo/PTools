@@ -177,6 +177,24 @@ private enum PTLocalizationResolver {
         }
     }
 
+    /// Languages declared by the host application only. PTools' own resource
+    /// locales are intentionally excluded from this list so host-only values
+    /// such as `ja` or `km` are not normalized to a PTools fallback.
+    static func hostAvailableLanguages(excludeBase: Bool = true) -> [String] {
+        var result = [String]()
+        var seen = Set<String>()
+        for identifier in Bundle.main.localizations {
+            let normalizedIdentifier = normalized(identifier)
+            guard !normalizedIdentifier.isEmpty,
+                  !(excludeBase && isBase(normalizedIdentifier)),
+                  seen.insert(normalizedIdentifier).inserted else {
+                continue
+            }
+            result.append(normalizedIdentifier)
+        }
+        return result
+    }
+
     // The runtime catalog intentionally has five translations. PTLocale keeps
     // historical enum cases for source compatibility but they are not claimed
     // as translated resources here.
@@ -347,7 +365,10 @@ public final class PTLanguage: NSObject, Sendable {
         set {
 #if SWIFT_PACKAGE
             let before = PTLocalizationService.shared.snapshot
-            let after = PTLocalizationService.shared.commit(language: newValue)
+            let after = PTLocalizationService.shared.commit(
+                language: newValue,
+                hostAvailableLanguages: PTLocalizationResolver.hostAvailableLanguages()
+            )
             guard after.revision != before.revision else { return }
             Self.postLanguageDidChange(revision: after.revision)
 #else
@@ -436,7 +457,7 @@ public extension String {
         return PTLocalizationService.shared.localized(
             self,
             tableName: tableName,
-            bundle: bundle ?? PTLocalizationResourceBundle.bundle,
+            bundle: bundle ?? Bundle.main,
             fallback: self
         )
 #else
@@ -666,7 +687,7 @@ public extension String {
 #if SWIFT_PACKAGE
         return PTLocalizationService.shared.formattedArguments(
             self,
-            bundle: bundle ?? PTLocalizationResourceBundle.bundle,
+            bundle: bundle ?? Bundle.main,
             fallback: self,
             arguments: arguments
         )
@@ -693,7 +714,7 @@ public extension String {
             return PTLocalizationService.shared.localizedPlural(
                 self,
                 count: count,
-                bundle: bundle ?? PTLocalizationResourceBundle.bundle,
+                bundle: bundle ?? Bundle.main,
                 fallback: self
             )
         }
@@ -735,7 +756,7 @@ public extension String {
         return PTLocalizationService.shared.formattedArguments(
             self,
             tableName: tableName,
-            bundle: bundle ?? PTLocalizationResourceBundle.bundle,
+            bundle: bundle ?? Bundle.main,
             fallback: self,
             arguments: arguments
         )
@@ -766,7 +787,7 @@ public extension String {
                 self,
                 count: count,
                 tableName: tableName,
-                bundle: bundle ?? PTLocalizationResourceBundle.bundle,
+                bundle: bundle ?? Bundle.main,
                 fallback: self
             )
         }

@@ -46,6 +46,10 @@ def run_dependency_gate() -> None:
     )
     if result.stdout:
         print(result.stdout, end="")
+    if result.returncode == 78:
+        detail = (result.stderr or result.stdout).strip()
+        print(f"BLOCKED_ENV [PT601_V3_PHASE_B] dependency contract blocked: {detail}", file=sys.stderr)
+        raise SystemExit(78)
     if result.returncode:
         detail = (result.stderr or result.stdout).strip().splitlines()[-1:]
         fail(f"dependency contract failed: {' '.join(detail)}")
@@ -75,16 +79,20 @@ def main() -> int:
                 fail(f"{item.get('id')} references missing source {source}")
 
     workflow = read(".github/workflows/pt601-v3-safety.yml")
-    for phase in "abcdef":
+    for phase in "abcde":
         require(workflow, f"validate_pt601_v2_phase_{phase}.py", "pt601-v3-safety.yml")
+    if "- name: Validate PT601-V2 Phase F" in workflow or "run: python3 Scripts/CI/validate_pt601_v2_phase_f.py" in workflow:
+        fail("historical V2 Phase F is still an active Safety step")
     require(workflow, "validate_pt601_v3_phase_b.py", "pt601-v3-safety.yml")
+    require(workflow, "validate_pt601_release_gate.py --source-only", "pt601-v3-safety.yml")
     require(workflow, "paths:", "pt601-v3-safety.yml")
 
     quality_gate = read("Scripts/CI/quality_gate.sh")
     require(quality_gate, "pt601)", "quality_gate.sh")
-    require(quality_gate, "for phase in a b c d e f", "quality_gate.sh")
+    require(quality_gate, "for phase in a b c d e", "quality_gate.sh")
     require(quality_gate, "validate_pt601_v2_phase_${phase}.py", "quality_gate.sh")
     require(quality_gate, "validate_pt601_v3_phase_b.py", "quality_gate.sh")
+    require(quality_gate, "validate_pt601_release_gate.py --source-only", "quality_gate.sh")
     require(read("Scripts/CI/quality_gates.yml"), "PT601_V3", "quality_gates.yml")
 
     image = read("PooToolsSource/Category/UIImage+PTEX.swift")
@@ -109,7 +117,7 @@ def main() -> int:
         require_absent(legacy_sources, legacy, "active PTools/Demo Swift sources")
 
     run_dependency_gate()
-    print("PASS [PT601_V3_PHASE_B] items=4 workflow=v2-a-f-plus-v3-gate gif=injected optional-deps=host-owned")
+    print("PASS [PT601_V3_PHASE_B] items=4 workflow=v2-a-e-plus-v3-gate gif=injected optional-deps=host-owned")
     print("NOTE: SwiftPM consumer build, link, Archive, device and runtime evidence remain PENDING_JAX")
     return 0
 

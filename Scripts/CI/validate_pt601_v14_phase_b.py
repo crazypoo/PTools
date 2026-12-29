@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import json
 import re
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -85,13 +86,20 @@ def main() -> int:
         if marker not in tests:
             return fail(f"localization consumer regression fixture missing {marker!r}")
 
-    parse_result = subprocess.run(
-        ["swiftc", "-parse", "PooToolsSource/Language/PTLanguage.swift"],
-        cwd=ROOT,
-        capture_output=True,
-        text=True,
-        check=False,
-    )
+    if shutil.which("swiftc") is None:
+        print("BLOCKED_ENV [PT601_V14_PHASE_B] swiftc is unavailable", file=sys.stderr)
+        return 78
+    try:
+        parse_result = subprocess.run(
+            ["swiftc", "-parse", "PooToolsSource/Language/PTLanguage.swift"],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+    except OSError as error:
+        print(f"BLOCKED_ENV [PT601_V14_PHASE_B] swiftc invocation unavailable: {error}", file=sys.stderr)
+        return 78
     if parse_result.returncode:
         return fail("PTLanguage parser failed: " + (parse_result.stderr or parse_result.stdout).strip())
     print("PASS [PT601_V14_PHASE_B] tasks=5 stateOwner=PTLocalizationService persistence=injectable locale=script-aware notification=revision-guarded")

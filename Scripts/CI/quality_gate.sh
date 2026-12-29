@@ -196,12 +196,13 @@ run_named_gate() {
     pt601)
       run_gate PT601_V4 bash -c '
         set -euo pipefail
-        for phase in a b c d e f; do
+        for phase in a b c d e; do
           python3 "Scripts/CI/validate_pt601_v2_phase_${phase}.py"
         done
         python3 Scripts/CI/validate_pt601_v3_phase_b.py
         python3 Scripts/CI/validate_pt601_v4_contract.py --phase all
         python3 Scripts/CI/validate_pt601_v4_release_gate.py
+        python3 Scripts/CI/validate_pt601_release_gate.py --source-only
         git diff --check
       '
       ;;

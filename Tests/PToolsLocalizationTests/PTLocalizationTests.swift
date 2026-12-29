@@ -101,6 +101,42 @@ final class PTLocalizationTests: XCTestCase {
         XCTAssertEqual(service.snapshot.locale.identifier, "zh-Hant")
     }
 
+    func testHostLanguagesAreNotReplacedByLibraryLanguages() {
+        let service = PTLocalizationService(
+            persistence: MemoryPersistence(),
+            initialLanguage: "ja",
+            availableLanguages: PTLocalizationCore.supportedLanguages,
+            hostAvailableLanguages: ["en", "ja", "km"]
+        )
+
+        XCTAssertEqual(service.snapshot.language, "ja")
+
+        let committed = service.commit(
+            language: "km",
+            hostAvailableLanguages: ["en", "ja", "km"]
+        )
+        XCTAssertEqual(committed.language, "km")
+        XCTAssertEqual(service.snapshot.language, "km")
+    }
+
+    func testInvalidHostLanguageUsesTheHostFallbackPolicy() {
+        let service = PTLocalizationService(
+            persistence: MemoryPersistence(),
+            initialLanguage: "missing",
+            availableLanguages: PTLocalizationCore.supportedLanguages,
+            hostAvailableLanguages: ["ja", "km"]
+        )
+
+        XCTAssertEqual(service.snapshot.language, "ja")
+        XCTAssertEqual(
+            service.commit(
+                language: "missing",
+                hostAvailableLanguages: ["ja", "km"]
+            ).language,
+            "ja"
+        )
+    }
+
     func testServiceDoesNotTreatAKeyEqualTranslationAsMissing() {
         let service = PTLocalizationService(
             persistence: MemoryPersistence(value: "en"),

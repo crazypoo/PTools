@@ -12,6 +12,7 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -38,6 +39,11 @@ def fail(message: str, code: str = "PT601_V3_DEPENDENCY_CONTRACT") -> "NoReturn"
     raise SystemExit(1)
 
 
+def blocked(message: str) -> "NoReturn":
+    print(f"BLOCKED_ENV [PT601_V3_SPM_SETUP] {message}", file=sys.stderr)
+    raise SystemExit(78)
+
+
 def dependency_name(dependency: dict[str, Any]) -> str | None:
     if isinstance(dependency.get("byName"), list):
         return str(dependency["byName"][0])
@@ -47,8 +53,13 @@ def dependency_name(dependency: dict[str, Any]) -> str | None:
 
 
 def load_manifest() -> dict[str, Any]:
+    if shutil.which("swift") is None:
+        blocked("swift executable is unavailable")
     command = swift_package_command(ROOT, "dump-package")
-    result = subprocess.run(command, cwd=ROOT, capture_output=True, text=True, check=False)
+    try:
+        result = subprocess.run(command, cwd=ROOT, capture_output=True, text=True, check=False)
+    except OSError as error:
+        blocked(f"swift package invocation is unavailable: {error}")
     if result.returncode != 0:
         detail = (result.stderr or result.stdout).strip().splitlines()[-1:]
         fail(f"SPM_SETUP dump-package failed: {' '.join(detail)}", "PT601_V3_SPM_SETUP")

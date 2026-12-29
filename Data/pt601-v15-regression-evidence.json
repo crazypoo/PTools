@@ -1,0 +1,31 @@
+{
+  "schema": "PT601-V15-Regression-Evidence/1",
+  "plan": "PT601-V15-008",
+  "purpose": "Minimal final source-side handoff evidence; external validation remains user-owned.",
+  "sourceChecks": [
+    "Scripts/CI/validate_pt601_v15_phase_a.py",
+    "Scripts/CI/validate_pt601_v15_phase_b.py",
+    "Scripts/CI/validate_pt601_v15_phase_c.py",
+    "Scripts/CI/validate_pt601_v15_release_gate.py --source-only",
+    "Scripts/CI/capture_pt601_v15_live_manifest.py",
+    "Scripts/CI/validate_pt601_spm_graph.py",
+    "Scripts/CI/validate_pt6_api_diff_contract.py",
+    "Scripts/CI/validate_pt6_privacy_contract.py",
+    "Scripts/Example/validate_demo_coverage.py --check --verify-only",
+    "Scripts/Localization/validate_string_catalog.py",
+    "Scripts/Docs/audit_docs.py --check",
+    "git diff --check"
+  ],
+  "externalValidation": {
+    "consumer": "PENDING_JAX",
+    "archive": "PENDING_JAX",
+    "runtime": "PENDING_JAX",
+    "device": "PENDING_JAX"
+  },
+  "tagPolicy": "JAX_DECIDES",
+  "notes": [
+    "This file does not claim a consumer build, Archive, runtime or device PASS.",
+    "The release workflow accepts only PT601-V15-External-Evidence/1 bound to the exact candidate SHA/tree/digest.",
+    "The full SwiftPM XCTest build was not promoted to PASS because an external Harbeth Metal compile failed before the filtered localization tests ran."
+  ]
+}
