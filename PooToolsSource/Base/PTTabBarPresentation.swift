@@ -389,7 +389,7 @@ public struct PTTabBarLayoutSnapshot: Equatable, Sendable {
                                                y: safeViewport.minY,
                                                width: width,
                                                height: presentationHeight))
-            let hit = Self.finiteRect(CGRect(x: cursor,
+            _ = Self.finiteRect(CGRect(x: cursor,
                                              y: hitY,
                                              width: width,
                                              height: hitHeight))
