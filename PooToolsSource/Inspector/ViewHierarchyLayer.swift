@@ -91,7 +91,7 @@ public extension ViewHierarchyLayer {
     /// Highlights collection views
     static let collectionViews = Inspector.ViewHierarchyLayer(name: "Collection Views") { $0 is UICollectionView }
     /// Highlights all container views
-    static let containerViews = Inspector.ViewHierarchyLayer(name: "Containers", allowsInternalViews: true) { $0.className == "UIView" && $0.children.isEmpty == false }
+    static let containerViews = Inspector.ViewHierarchyLayer(name: "Containers", allowsInternalViews: true) { $0._className == "UIView" && $0.children.isEmpty == false }
     /// Highlights all controls
     static let controls = Inspector.ViewHierarchyLayer(name: "Controls", allowsInternalViews: true) { $0 is UIControl }
     /// Highlights all image views
@@ -107,7 +107,7 @@ public extension ViewHierarchyLayer {
     /// Highlights all segmented controls
     static let segmentedControls = Inspector.ViewHierarchyLayer(name: "Segmented Controls") { $0 is UISegmentedControl }
     /// Highlights all spacer views
-    static let spacerViews = Inspector.ViewHierarchyLayer(name: "Spacers") { $0.className == "UIView" && $0.children.isEmpty }
+    static let spacerViews = Inspector.ViewHierarchyLayer(name: "Spacers") { $0._className == "UIView" && $0.children.isEmpty }
     /// Highlights all stack views
     static let stackViews = Inspector.ViewHierarchyLayer(name: "Stacks", allowsInternalViews: true) { $0 is UIStackView }
     /// Highlights all table view cells

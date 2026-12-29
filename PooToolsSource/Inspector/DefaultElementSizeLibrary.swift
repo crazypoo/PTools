@@ -67,7 +67,8 @@ enum DefaultElementSizeLibrary: Swift.CaseIterable {
         case .layoutConstraints:
             guard let referenceView = object as? UIView else { return .empty }
 
-            let element = ViewHierarchyElement(with: referenceView, iconProvider: .default)
+            let iconProvider: ViewHierarchyElementIconProvider = .default
+            let element = ViewHierarchyElement(with: referenceView, iconProvider: iconProvider)
 
             let dataSources = element.constraintElements.map {
                 LayoutConstraintSizeSectionDataSource(constraint: $0)

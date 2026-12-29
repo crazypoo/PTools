@@ -433,6 +433,8 @@ public class PTMediaLibConfig:NSObject {
 public class PTMediaLibUIConfig:NSObject {
     public static let share = PTMediaLibUIConfig()
 
+    private var localizedTextOverrides: [String: String] = [:]
+
     // English: UI settings can be scoped to one picker instance while retaining shared compatibility.
     // Español: Los ajustes de UI pueden limitarse a una instancia del selector y mantener la compatibilidad compartida.
     // 中文：UI 配置可以按 Picker 实例隔离，同时保留 shared 兼容入口。
@@ -449,25 +451,73 @@ public class PTMediaLibUIConfig:NSObject {
     /*
      Lib
      */
-    public var alertTitle:String = "PT Alert Opps".localized()
-    public var alertDoingTitle:String = "PT Alert Doning".localized()
-    public var takePhotoError:String = "PT Photo picker can not take photo".localized()
-    public var cameraError:String = "PT Photo picker bad".localized()
-    public var saveImageError:String = "PT Photo picker save image error".localized()
-    public var saveVideoError:String = "PT Photo picker save video error".localized()
-    public var downloadTimeOutError:String = "PT Photo picker time out".localized()
-    public var mediaCoutError:String = "PT Photo picker select cout more than".localized()
-    public var videoTimeMoreError:String = "PT Photo picker video time more than".localized()
-    public var videoTimeLessError:String = "PT Photo picker video time less than".localized()
-    public var videoSizeMoreError:String = "PT Photo picker video size more than".localized()
-    public var videoSizeLessError:String = "PT Photo picker video size less than".localized()
-    public var mediaCount:String = "PT Photo picker selected count".localized()
-    public var mediaCountMax:String = "PT Photo picker video select more than max".localized()
-    public var mediaCountMin:String = "PT Photo picker video select less than min".localized()
+    public var alertTitle: String {
+        get { localizedText("PT Alert Opps") }
+        set { localizedTextOverrides["PT Alert Opps"] = newValue }
+    }
+    public var alertDoingTitle: String {
+        get { localizedText("PT Alert Doning") }
+        set { localizedTextOverrides["PT Alert Doning"] = newValue }
+    }
+    public var takePhotoError: String {
+        get { localizedText("PT Photo picker can not take photo") }
+        set { localizedTextOverrides["PT Photo picker can not take photo"] = newValue }
+    }
+    public var cameraError: String {
+        get { localizedText("PT Photo picker bad") }
+        set { localizedTextOverrides["PT Photo picker bad"] = newValue }
+    }
+    public var saveImageError: String {
+        get { localizedText("PT Photo picker save image error") }
+        set { localizedTextOverrides["PT Photo picker save image error"] = newValue }
+    }
+    public var saveVideoError: String {
+        get { localizedText("PT Photo picker save video error") }
+        set { localizedTextOverrides["PT Photo picker save video error"] = newValue }
+    }
+    public var downloadTimeOutError: String {
+        get { localizedText("PT Photo picker time out") }
+        set { localizedTextOverrides["PT Photo picker time out"] = newValue }
+    }
+    public var mediaCoutError: String {
+        get { localizedText("PT Photo picker select cout more than") }
+        set { localizedTextOverrides["PT Photo picker select cout more than"] = newValue }
+    }
+    public var videoTimeMoreError: String {
+        get { localizedText("PT Photo picker video time more than") }
+        set { localizedTextOverrides["PT Photo picker video time more than"] = newValue }
+    }
+    public var videoTimeLessError: String {
+        get { localizedText("PT Photo picker video time less than") }
+        set { localizedTextOverrides["PT Photo picker video time less than"] = newValue }
+    }
+    public var videoSizeMoreError: String {
+        get { localizedText("PT Photo picker video size more than") }
+        set { localizedTextOverrides["PT Photo picker video size more than"] = newValue }
+    }
+    public var videoSizeLessError: String {
+        get { localizedText("PT Photo picker video size less than") }
+        set { localizedTextOverrides["PT Photo picker video size less than"] = newValue }
+    }
+    public var mediaCount: String {
+        get { localizedText("PT Photo picker selected count") }
+        set { localizedTextOverrides["PT Photo picker selected count"] = newValue }
+    }
+    public var mediaCountMax: String {
+        get { localizedText("PT Photo picker video select more than max") }
+        set { localizedTextOverrides["PT Photo picker video select more than max"] = newValue }
+    }
+    public var mediaCountMin: String {
+        get { localizedText("PT Photo picker video select less than min") }
+        set { localizedTextOverrides["PT Photo picker video select less than min"] = newValue }
+    }
     public var backImage:UIImage = "❌".emojiToImage(emojiFont: .appfont(size: 20))
     public var submitImage:UIImage = "✅".emojiToImage(emojiFont: .appfont(size: 20))
     public var arrowDownImage:UIImage = "🔽".emojiToImage(emojiFont: .appfont(size: 10))
-    public var albumListNavName:String = "PT Photo picker album list title".localized()
+    public var albumListNavName: String {
+        get { localizedText("PT Photo picker album list title") }
+        set { localizedTextOverrides["PT Photo picker album list title"] = newValue }
+    }
     public var selectLibTitleFont:UIFont = .appfont(size: 15)
     public var selectLibSubTitleFont:UIFont = .appfont(size: 12)
     /// The theme color of framework.
@@ -494,8 +544,14 @@ public class PTMediaLibUIConfig:NSObject {
     public var albumEmptyImage:UIImage = UIImage(.exclamationmark.triangle)
     public var albumEmptyTitleFont:UIFont = .appfont(size: 20,bold: true)
     public var albumEmptyDescFont:UIFont = .appfont(size: 18)
-    public var albumEmptyTitle:String = "PT Alert Opps".localized()
-    public var albumEmptySubDesc:String = "PT Photo picker empty media".localized()
+    public var albumEmptyTitle: String {
+        get { localizedText("PT Alert Opps") }
+        set { localizedTextOverrides["PT Alert Opps"] = newValue }
+    }
+    public var albumEmptySubDesc: String {
+        get { localizedText("PT Photo picker empty media") }
+        set { localizedTextOverrides["PT Photo picker empty media"] = newValue }
+    }
 
     /*
      AlbumCell
@@ -503,6 +559,15 @@ public class PTMediaLibUIConfig:NSObject {
     public var albumSelectedImage:UIImage = "✅".emojiToImage(emojiFont: .appfont(size: 15))
     public var albumCellTitleFont:UIFont = .appfont(size: 18,bold: true)
     public var albumCellDescFont:UIFont = .appfont(size: 14)
+
+    /// Resets only localized defaults; non-text UI overrides are left intact.
+    public func resetLocalizedTextOverrides() {
+        localizedTextOverrides.removeAll(keepingCapacity: true)
+    }
+
+    private func localizedText(_ key: String) -> String {
+        localizedTextOverrides[key] ?? key.localized()
+    }
 }
 
 @MainActor

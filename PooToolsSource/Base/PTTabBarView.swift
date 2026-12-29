@@ -285,7 +285,7 @@ final public class PTTabBarView: UIView {
             centerTitleOverride = newValue
             centerNameLabel.text = newValue
             centerNameLabel.isHidden = newValue.isEmpty || adaptiveAxis == .verticalEdge || !hasCenterAction
-            centerButton.accessibilityLabel = newValue.isEmpty ? NSLocalizedString("Action", comment: "Tab bar center action") : newValue
+            centerButton.accessibilityLabel = newValue.isEmpty ? "PT TabBar action".localized() : newValue
             lastScrollGeometry = nil
             setNeedsLayout()
         }
@@ -700,7 +700,7 @@ final public class PTTabBarView: UIView {
         centerNameLabel.text = centerTitle
         centerNameLabel.textColor = appearance.layout.tabbarCenterNameColor
         PTUIAccessibility.applyDynamicType(to: centerNameLabel, font: appearance.layout.tabbarCenterNameFont)
-        centerButton.accessibilityLabel = centerTitle.isEmpty ? NSLocalizedString("Action", comment: "Tab bar center action") : centerTitle
+        centerButton.accessibilityLabel = centerTitle.isEmpty ? "PT TabBar action".localized() : centerTitle
         for item in items { item.applyAppearance(appearance, adoptMediaAppearance: adoptMediaAppearance) }
         if adoptMediaAppearance { centerContent?.applyTabBarAppearance(appearance) }
 
@@ -1485,7 +1485,7 @@ final public class PTTabBarView: UIView {
                 centerButton.isHidden = false
                 centerButton.isAccessibilityElement = true
                 centerButton.accessibilityTraits = .button
-                centerButton.accessibilityLabel = centerTitle.isEmpty ? NSLocalizedString("Action", comment: "Tab bar center action") : centerTitle
+                centerButton.accessibilityLabel = centerTitle.isEmpty ? "PT TabBar action".localized() : centerTitle
                 rightStackView.isHidden = false
             }
             if hasSelectionSurface {
@@ -1966,7 +1966,7 @@ final public class PTTabBarView: UIView {
                     make.height.equalTo(16)
                     make.width.greaterThanOrEqualTo(16)
                 }
-                item.accessibilityHint = "Opens more tabs"
+                item.accessibilityHint = "PT TabBar opens more tabs".localized()
             }
             dynamicStack.layoutIfNeeded()
             updateDynamicBadgePresentation()
@@ -2589,6 +2589,6 @@ private extension PTTabBarView {
         // actual owned label rather than searching unrelated direct subviews.
         centerNameLabel.accessibilityLabel = title
         dynamicSurface?.actionButton.accessibilityLabel = title.isEmpty
-            ? NSLocalizedString("Action", comment: "Tab bar center action") : title
+            ? "PT TabBar action".localized() : title
     }
 }

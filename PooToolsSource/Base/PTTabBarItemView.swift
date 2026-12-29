@@ -632,7 +632,7 @@ private final class PTTabBarDynamicMenuCell: UITableViewCell {
     required init?(coder: NSCoder) { nil }
 
     func apply(_ row: PTTabBarDynamicMenuRow) {
-        name.text = row.title.isEmpty ? NSLocalizedString("Tab", comment: "Overflow tab fallback") : row.title
+        name.text = row.title.isEmpty ? "Tab".localized() : row.title
         name.textColor = .label
         symbol.image = row.image ?? PTSymbolResolver.image(.circle)
         symbol.tintColor = .label
@@ -700,7 +700,7 @@ final class PTTabBarDynamicMenuView: UIView, UITableViewDataSource, UITableViewD
             ceil(($0 as NSString).size(withAttributes: [.font: badgeFont]).width) + 10
         } ?? 0
         let titleWidth = max(24, width - horizontalPadding * 2 - 24 - 24 - 16 - 20 - badgeWidth)
-        let title = row.title.isEmpty ? NSLocalizedString("Tab", comment: "Overflow tab fallback") : row.title
+        let title = row.title.isEmpty ? "Tab".localized() : row.title
         let textHeight = ceil((title as NSString).boundingRect(
             with: CGSize(width: titleWidth, height: .greatestFiniteMagnitude),
             options: [.usesLineFragmentOrigin, .usesFontLeading],

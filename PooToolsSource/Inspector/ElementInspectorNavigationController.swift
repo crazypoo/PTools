@@ -10,7 +10,7 @@ protocol ElementInspectorNavigationControllerDismissDelegate: AnyObject {
     func elementInspectorNavigationControllerDidFinish(_ navigationController: ElementInspectorNavigationController)
 }
 
-class ElementInspectorNavigationController: UINavigationController, InternalViewProtocol, UIPopoverPresentationControllerDelegate {
+class ElementInspectorNavigationController: UINavigationController, InternalViewProtocol {
     weak var dismissDelegate: ElementInspectorNavigationControllerDismissDelegate?
 
     var shouldAdaptModalPresentation: Bool = true {

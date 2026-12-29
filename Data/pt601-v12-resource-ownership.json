@@ -1,0 +1,18 @@
+{
+  "catalog": "PooToolsSource/PToolsLocalization/Resources/Localizable.xcstrings",
+  "legacyBaseline": [
+    "PooToolsSource/Resource/en.lproj/Localizable.strings",
+    "PooToolsSource/Resource/es.lproj/Localizable.strings",
+    "PooToolsSource/Resource/zh-Hans.lproj/Localizable.strings",
+    "PooToolsSource/Resource/zh-Hant.lproj/Localizable.strings",
+    "PooToolsSource/Resource/zh-HK.lproj/Localizable.strings"
+  ],
+  "nonTextOwner": "ptools Resource (images, assets, fonts, privacy)",
+  "packagingRule": "legacy Localizable.strings are parity inputs and are excluded from the ptools resource bundle",
+  "schema": "PT601-V12-Resource-Ownership/1",
+  "systemExceptions": [
+    "PooToolsSource/Resource/Settings.bundle/Root.strings",
+    "PooTools/*lproj/LaunchScreen.strings"
+  ],
+  "textOwner": "PToolsLocalization"
+}

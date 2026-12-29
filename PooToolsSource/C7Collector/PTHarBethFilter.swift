@@ -30,13 +30,31 @@ public class PTHarBethFilter:NSObject {
     
     public var tools:[PTHarBethFilter.FiltersTool] = PTHarBethFilter.FiltersTool.allCases
     
-    public var name:String
+    /// Stable catalog key for built-in filters; nil for consumer-created filters.
+    public let localizationKey: String?
+    private var nameOverride: String?
     public var type:FiltersTool
     
-    public init(name: String, type: FiltersTool) {
-        self.name = name
+    public init(name: String, type: FiltersTool, localizationKey: String? = nil) {
+        self.localizationKey = localizationKey
+        self.nameOverride = localizationKey == nil ? name : nil
         self.type = type
         super.init()
+    }
+
+    public convenience init(localizationKey: String, type: FiltersTool) {
+        self.init(name: "", type: type, localizationKey: localizationKey)
+    }
+
+    public var name: String {
+        get { nameOverride ?? localizationKey?.localized() ?? "" }
+        set { nameOverride = newValue }
+    }
+
+    /// Resolves the built-in display name against the current language while
+    /// preserving an explicitly assigned `name` as an override.
+    public var localizedName: String {
+        name
     }
     
     @available(*, unavailable)
@@ -346,32 +364,32 @@ public class PTHarBethFilter:NSObject {
 
 @MainActor
 public extension PTHarBethFilter {
-    @objc static let cigaussian = PTHarBethFilter(name: "PT Filter cam filter cigaussian".localized(), type: .cigaussian)
-    @objc static let hueBlend = PTHarBethFilter(name: "PT Filter cam filter hueblend".localized(), type: .hueblend)
-    @objc static let alphaBlend = PTHarBethFilter(name: "PT Filter cam filter alphablend".localized(), type: .alphablend)
-    @objc static let luminosityBlend = PTHarBethFilter(name: "PT Filter cam filter luminosityblend".localized(), type: .luminosityblend)
-    @objc static let zoomBlur = PTHarBethFilter(name: "PT Filter cam filter zoomblur".localized(), type: .zoomblur)
-    @objc static let vignette = PTHarBethFilter(name: "PT Filter cam filter vignette".localized(), type: .vignette)
-    @objc static let pixellated = PTHarBethFilter(name: "PT Filter cam filter pixellated".localized(), type: .pixellated)
-    @objc static let crosshatch = PTHarBethFilter(name: "PT Filter cam filter crosshatch".localized(), type: .crosshatch)
-    @objc static let polkadot = PTHarBethFilter(name: "PT Filter cam filter polkadot".localized(), type: .polkadot)
-    @objc static let posterize = PTHarBethFilter(name: "PT Filter cam filter posterize".localized(), type: .posterize)
-    @objc static let monochrome = PTHarBethFilter(name: "PT Filter cam filter monochrome".localized(), type: .monochrome)
-    @objc static let voronoioverlay = PTHarBethFilter(name: "PT Filter cam filter voronoioverlay".localized(), type: .voronoioverlay)
-    @objc static let monochromedilation = PTHarBethFilter(name: "PT Filter cam filter monochromedilation".localized(), type: .monochromedilation)
-    @objc static let motionblur = PTHarBethFilter(name: "PT Filter cam filter motionblur".localized(), type: .motionblur)
-    @objc static let meanblur = PTHarBethFilter(name: "PT Filter cam filter meanblur".localized(), type: .meanblur)
-    @objc static let gaussianblur = PTHarBethFilter(name: "PT Filter cam filter gaussianblur".localized(), type: .gaussianblur)
-    @objc static let bilateralblur = PTHarBethFilter(name: "PT Filter cam filter bilateralblur".localized(), type: .bilateralblur)
-    @objc static let mpsgaussian = PTHarBethFilter(name: "PT Filter cam filter mpsgaussian".localized(), type: .mpsgaussian)
-    @objc static let colormatrix4x4 = PTHarBethFilter(name: "PT Filter cam filter colormatrix4x4".localized(), type: .colormatrix4x4)
-    @objc static let convolution3x3 = PTHarBethFilter(name: "PT Filter cam filter convolution3x3".localized(), type: .convolution3x3)
-    @objc static let sharpen3x3 = PTHarBethFilter(name: "PT Filter cam filter sharpen3x3".localized(), type: .sharpen3x3)
-    @objc static let sepia = PTHarBethFilter(name: "PT Filter cam filter sepia".localized(), type: .sepia)
-    @objc static let granularity = PTHarBethFilter(name: "PT Filter cam filter granularity".localized(), type: .granularity)
-    @objc static let comicstrip = PTHarBethFilter(name: "PT Filter cam filter comicstrip".localized(), type: .comicstrip)
-    @objc static let oilpainting = PTHarBethFilter(name: "PT Filter cam filter oilpainting".localized(), type: .oilpainting)
-    @objc static let sketch = PTHarBethFilter(name: "PT Filter cam filter sketch".localized(), type: .sketch)
-    @objc static let storyboard = PTHarBethFilter(name: "PT Filter cam filter storyboard".localized(), type: .storyboard)
-    @objc static let none = PTHarBethFilter(name: "PT Filter cam filter none".localized(), type: .none)
+    @objc static let cigaussian = PTHarBethFilter(localizationKey: "PT Filter cam filter cigaussian", type: .cigaussian)
+    @objc static let hueBlend = PTHarBethFilter(localizationKey: "PT Filter cam filter hueblend", type: .hueblend)
+    @objc static let alphaBlend = PTHarBethFilter(localizationKey: "PT Filter cam filter alphablend", type: .alphablend)
+    @objc static let luminosityBlend = PTHarBethFilter(localizationKey: "PT Filter cam filter luminosityblend", type: .luminosityblend)
+    @objc static let zoomBlur = PTHarBethFilter(localizationKey: "PT Filter cam filter zoomblur", type: .zoomblur)
+    @objc static let vignette = PTHarBethFilter(localizationKey: "PT Filter cam filter vignette", type: .vignette)
+    @objc static let pixellated = PTHarBethFilter(localizationKey: "PT Filter cam filter pixellated", type: .pixellated)
+    @objc static let crosshatch = PTHarBethFilter(localizationKey: "PT Filter cam filter crosshatch", type: .crosshatch)
+    @objc static let polkadot = PTHarBethFilter(localizationKey: "PT Filter cam filter polkadot", type: .polkadot)
+    @objc static let posterize = PTHarBethFilter(localizationKey: "PT Filter cam filter posterize", type: .posterize)
+    @objc static let monochrome = PTHarBethFilter(localizationKey: "PT Filter cam filter monochrome", type: .monochrome)
+    @objc static let voronoioverlay = PTHarBethFilter(localizationKey: "PT Filter cam filter voronoioverlay", type: .voronoioverlay)
+    @objc static let monochromedilation = PTHarBethFilter(localizationKey: "PT Filter cam filter monochromedilation", type: .monochromedilation)
+    @objc static let motionblur = PTHarBethFilter(localizationKey: "PT Filter cam filter motionblur", type: .motionblur)
+    @objc static let meanblur = PTHarBethFilter(localizationKey: "PT Filter cam filter meanblur", type: .meanblur)
+    @objc static let gaussianblur = PTHarBethFilter(localizationKey: "PT Filter cam filter gaussianblur", type: .gaussianblur)
+    @objc static let bilateralblur = PTHarBethFilter(localizationKey: "PT Filter cam filter bilateralblur", type: .bilateralblur)
+    @objc static let mpsgaussian = PTHarBethFilter(localizationKey: "PT Filter cam filter mpsgaussian", type: .mpsgaussian)
+    @objc static let colormatrix4x4 = PTHarBethFilter(localizationKey: "PT Filter cam filter colormatrix4x4", type: .colormatrix4x4)
+    @objc static let convolution3x3 = PTHarBethFilter(localizationKey: "PT Filter cam filter convolution3x3", type: .convolution3x3)
+    @objc static let sharpen3x3 = PTHarBethFilter(localizationKey: "PT Filter cam filter sharpen3x3", type: .sharpen3x3)
+    @objc static let sepia = PTHarBethFilter(localizationKey: "PT Filter cam filter sepia", type: .sepia)
+    @objc static let granularity = PTHarBethFilter(localizationKey: "PT Filter cam filter granularity", type: .granularity)
+    @objc static let comicstrip = PTHarBethFilter(localizationKey: "PT Filter cam filter comicstrip", type: .comicstrip)
+    @objc static let oilpainting = PTHarBethFilter(localizationKey: "PT Filter cam filter oilpainting", type: .oilpainting)
+    @objc static let sketch = PTHarBethFilter(localizationKey: "PT Filter cam filter sketch", type: .sketch)
+    @objc static let storyboard = PTHarBethFilter(localizationKey: "PT Filter cam filter storyboard", type: .storyboard)
+    @objc static let none = PTHarBethFilter(localizationKey: "PT Filter cam filter none", type: .none)
 }

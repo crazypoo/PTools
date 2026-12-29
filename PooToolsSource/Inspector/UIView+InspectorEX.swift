@@ -10,6 +10,7 @@ import UIKit
 import SnapKit
 #if SWIFT_PACKAGE
 import PToolsUIFoundation
+import ptools
 #endif
 
 extension UIView {
@@ -680,10 +681,6 @@ extension UIView: @MainActor ViewHierarchyElementRepresentable {
         _isSystemContainer
     }
 
-    var className: String {
-        _className
-    }
-
     var classNameWithoutQualifiers: String {
         _classNameWithoutQualifiers
     }
@@ -720,9 +717,9 @@ extension UIView: @MainActor ViewHierarchyElementRepresentable {
     var canHostContextMenuInteraction: Bool {
         canHostInspectorView &&
             self is UIWindow == false &&
-            className != "UITransitionView" &&
-            className != "UIDropShadowView" &&
-            className != "_UIModernBarButton"
+            _className != "UITransitionView" &&
+            _className != "UIDropShadowView" &&
+            _className != "_UIModernBarButton"
     }
 
     var canHostInspectorView: Bool {

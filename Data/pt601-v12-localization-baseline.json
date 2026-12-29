@@ -1,0 +1,4855 @@
+{
+  "catalog": "PooToolsSource/PToolsLocalization/Resources/Localizable.xcstrings",
+  "catalogSHA256": "0721a56675b23948884326517b0ebb21d5fb66aa5c811bfaff883cd13c9edab4",
+  "entries": {
+    "Cancel": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Cancel",
+        "es": "Cancelar",
+        "zh-HK": "取消",
+        "zh-Hans": "取消",
+        "zh-Hant": "取消"
+      }
+    },
+    "Error": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Error",
+        "es": "Error",
+        "zh-HK": "錯誤",
+        "zh-Hans": "错误",
+        "zh-Hant": "錯誤"
+      }
+    },
+    "Found %d results": {
+      "placeholderSignatures": {
+        "en": [
+          "%d"
+        ],
+        "es": [
+          "%d"
+        ],
+        "zh-HK": [
+          "%d"
+        ],
+        "zh-Hans": [
+          "%d"
+        ],
+        "zh-Hant": [
+          "%d"
+        ]
+      },
+      "values": {
+        "en": "Found %d results",
+        "es": "Se encontraron %d resultados",
+        "zh-HK": "找到 %d 個結果",
+        "zh-Hans": "找到 %d 个结果",
+        "zh-Hant": "找到 %d 個結果"
+      }
+    },
+    "Loading": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Loading",
+        "es": "Cargando",
+        "zh-HK": "載入中",
+        "zh-Hans": "加载中",
+        "zh-Hant": "載入中"
+      }
+    },
+    "No Results": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "No Results",
+        "es": "Sin resultados",
+        "zh-HK": "沒有結果",
+        "zh-Hans": "暂无结果",
+        "zh-Hant": "沒有結果"
+      }
+    },
+    "PT Alert Doning": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "In process",
+        "es": "En proceso",
+        "zh-HK": "幫緊你,幫緊你",
+        "zh-Hans": "正在处理",
+        "zh-Hant": "正在處理"
+      }
+    },
+    "PT Alert Opps": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "OPPS!",
+        "es": "¡OPPS!",
+        "zh-HK": "哎呀!",
+        "zh-Hans": "我的天",
+        "zh-Hant": "我的天"
+      }
+    },
+    "PT App current mode": {
+      "placeholderSignatures": {
+        "en": [
+          "%@",
+          "%@"
+        ],
+        "es": [
+          "%@",
+          "%@"
+        ],
+        "zh-HK": [
+          "%@",
+          "%@"
+        ],
+        "zh-Hans": [
+          "%@",
+          "%@"
+        ],
+        "zh-Hant": [
+          "%@",
+          "%@"
+        ]
+      },
+      "values": {
+        "en": "The current network environment is -> %@ \n The current running environment is -> %@",
+        "es": "El entorno de red actual es -> %@ \n El entorno en ejecución actual es -> %@",
+        "zh-HK": "當前網絡環境是-> %@ \n當前運行環境是-> %@",
+        "zh-Hans": "当前网络环境为-> %@ \n当前运行环境为-> %@",
+        "zh-Hant": "当前網絡環境为-> %@ \n当前運行環境为-> %@"
+      }
+    },
+    "PT App network environment custom": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Personalized environment",
+        "es": "Entorno personalizado",
+        "zh-HK": "自定義環境",
+        "zh-Hans": "自定义环境",
+        "zh-Hant": "自定義環境"
+      }
+    },
+    "PT App network environment distribution": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Distribution environment",
+        "es": "Entorno de distribución",
+        "zh-HK": "生產環境",
+        "zh-Hans": "生产环境",
+        "zh-Hant": "生產環境"
+      }
+    },
+    "PT App network environment test": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Test environment",
+        "es": "Entorno de prueba",
+        "zh-HK": "測試環境",
+        "zh-Hans": "测试环境",
+        "zh-Hant": "測試環境"
+      }
+    },
+    "PT App network status disconnect": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "No network connection",
+        "es": "Sin conexión de red",
+        "zh-HK": "網絡無連接",
+        "zh-Hans": "网络无连接",
+        "zh-Hant": "網絡無連接"
+      }
+    },
+    "PT App network status unknow": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Unknown network",
+        "es": "Red desconocida",
+        "zh-HK": "未知網絡",
+        "zh-Hans": "未知网络",
+        "zh-Hant": "未知網絡"
+      }
+    },
+    "PT Application upgrade": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Application upgrade",
+        "es": "Actualización de la aplicación",
+        "zh-HK": "更新App",
+        "zh-Hans": "更新App",
+        "zh-Hant": "更新App"
+      }
+    },
+    "PT Bank card not support": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Bank card not support",
+        "es": "La tarjeta bancaria no es compatible",
+        "zh-HK": "不支持的銀行卡類型",
+        "zh-Hans": "不支持的银行卡类型",
+        "zh-Hant": "不支持的銀行卡類型"
+      }
+    },
+    "PT Button cancel": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Cancel",
+        "es": "Cancelar",
+        "zh-HK": "取消",
+        "zh-Hans": "取消",
+        "zh-Hant": "取消"
+      }
+    },
+    "PT Button comfirm": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Comfirm",
+        "es": "Confirmar",
+        "zh-HK": "確定",
+        "zh-Hans": "确定",
+        "zh-Hant": "確定"
+      }
+    },
+    "PT Button delete": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Delete",
+        "es": "Eliminar",
+        "zh-HK": "刪除",
+        "zh-Hans": "删除",
+        "zh-Hant": "刪除"
+      }
+    },
+    "PT Button save": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Save",
+        "es": "Guardar",
+        "zh-HK": "保存",
+        "zh-Hans": "保存",
+        "zh-Hant": "保存"
+      }
+    },
+    "PT Button skip": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Skip",
+        "es": "Paso",
+        "zh-HK": "略過",
+        "zh-Hans": "跳过",
+        "zh-Hant": "跳過"
+      }
+    },
+    "PT Camera focus error": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "The focal length could not be adjusted",
+        "es": "No se pudo ajustar la distancia focal",
+        "zh-HK": "調整焦距失敗",
+        "zh-Hans": "调整焦距失败",
+        "zh-Hant": "調整焦距失敗"
+      }
+    },
+    "PT Cancel upgrade": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Cancel upgrade",
+        "es": "Cancelar actualización",
+        "zh-HK": "取消升級",
+        "zh-Hans": "取消升级",
+        "zh-Hant": "取消升級"
+      }
+    },
+    "PT Clean cache check": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Please check your file path!",
+        "es": "¡Compruebe la ruta de su archivo!",
+        "zh-HK": "請檢查你的文件路徑!",
+        "zh-Hans": "请检查你的文件路径!",
+        "zh-Hant": "請檢查你的文件路徑!"
+      }
+    },
+    "PT Clean cache title": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Document error",
+        "es": "Error del documento",
+        "zh-HK": "文件錯誤",
+        "zh-Hans": "文件错误",
+        "zh-Hant": "文件錯誤"
+      }
+    },
+    "PT Clean log": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Clean log",
+        "es": "Registro limpio",
+        "zh-HK": "消除Log",
+        "zh-Hans": "清除Log",
+        "zh-Hant": "清除Log"
+      }
+    },
+    "PT Console font": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Font Size:",
+        "es": "Tamaño de fuente:",
+        "zh-HK": "字體大小:",
+        "zh-Hans": "字体大小:",
+        "zh-Hant": "字體大小:"
+      }
+    },
+    "PT Console subtitle": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Use the grabbers to resize the console.",
+        "es": "Usa los grabbers para cambiar el tamaño de la consola.",
+        "zh-HK": "使用抓取器來更改Log框大小.",
+        "zh-Hans": "使用抓取器更改Log框大小.",
+        "zh-Hant": "使用抓取器來更改Log框大小."
+      }
+    },
+    "PT Console title": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Resize Console",
+        "es": "Cambiar el tamaño de la consola",
+        "zh-HK": "調整調試Log框大小",
+        "zh-Hans": "调整调试Log框大小",
+        "zh-Hant": "調整調試Log框大小"
+      }
+    },
+    "PT Copy log": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Copy log",
+        "es": "Copiar registro",
+        "zh-HK": "複製Log",
+        "zh-Hans": "复制Log",
+        "zh-Hant": "複製Log"
+      }
+    },
+    "PT Crypt change error": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Character conversion failed",
+        "es": "Error en la conversión del personaje",
+        "zh-HK": "字符轉換失敗",
+        "zh-Hans": "字符转换失败",
+        "zh-Hant": "字符轉換失敗"
+      }
+    },
+    "PT Crypt had encode": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "The data has been encrypted",
+        "es": "Los datos han sido encriptados",
+        "zh-HK": "數據已加密",
+        "zh-Hans": "数据已加密",
+        "zh-Hant": "數據已加密"
+      }
+    },
+    "PT Current version": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Current version",
+        "es": "Versión actual",
+        "zh-HK": "當前版本",
+        "zh-Hans": "当前版本",
+        "zh-Hant": "當前版本"
+      }
+    },
+    "PT Date friday": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Friday",
+        "es": "Viernes",
+        "zh-HK": "星期五",
+        "zh-Hans": "星期五",
+        "zh-Hant": "星期五"
+      }
+    },
+    "PT Date monday": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Monday",
+        "es": "Lunes",
+        "zh-HK": "星期一",
+        "zh-Hans": "星期一",
+        "zh-Hant": "星期一"
+      }
+    },
+    "PT Date saturday": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Saturday",
+        "es": "Sábado",
+        "zh-HK": "星期六",
+        "zh-Hans": "星期六",
+        "zh-Hant": "星期六"
+      }
+    },
+    "PT Date sunday": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Sunday",
+        "es": "Domingo",
+        "zh-HK": "星期日",
+        "zh-Hans": "星期天",
+        "zh-Hant": "星期天"
+      }
+    },
+    "PT Date thursday": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Thursday",
+        "es": "Jueves",
+        "zh-HK": "星期四",
+        "zh-Hans": "星期四",
+        "zh-Hant": "星期四"
+      }
+    },
+    "PT Date tuesday": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Tuesday",
+        "es": "Martes",
+        "zh-HK": "星期二",
+        "zh-Hans": "星期二",
+        "zh-Hant": "星期二"
+      }
+    },
+    "PT Date wednesday": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Wednesday",
+        "es": "Miércoles",
+        "zh-HK": "星期三",
+        "zh-Hans": "星期三",
+        "zh-Hant": "星期三"
+      }
+    },
+    "PT Debug eye switch": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Eye tracking switch",
+        "es": "Interruptor de seguimiento ocular",
+        "zh-HK": "眼球追蹤開關",
+        "zh-Hans": "眼球追踪开关",
+        "zh-Hant": "眼球追蹤開關"
+      }
+    },
+    "PT Debug eys track": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Does eye tracking synchronize click events?",
+        "es": "¿El seguimiento ocular sincroniza los eventos de clic?",
+        "zh-HK": "眼球追蹤是否同步點擊事件",
+        "zh-Hans": "眼球追踪是否同步点击事件",
+        "zh-Hant": "眼球追蹤是否同步點擊事件"
+      }
+    },
+    "PT Debug function": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Debug function",
+        "es": "Función de depuración",
+        "zh-HK": "調試工具",
+        "zh-Hans": "调试工具",
+        "zh-Hant": "調試工具"
+      }
+    },
+    "PT Debug mode": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Debug mode",
+        "es": "Modo de depuración",
+        "zh-HK": "測試模式",
+        "zh-Hans": "调试模式",
+        "zh-Hant": "測試模式"
+      }
+    },
+    "PT Debug mode custom address": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Personalized address",
+        "es": "Dirección personalizada",
+        "zh-HK": "自定義地址",
+        "zh-Hans": "自定义地址",
+        "zh-Hant": "自定義地址"
+      }
+    },
+    "PT Debug mode select": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "(The default formal environment)",
+        "es": "(El entorno formal predeterminado)",
+        "zh-HK": "(默認正式環境)",
+        "zh-Hans": "(默认是正式环境)",
+        "zh-Hant": "(默認正式環境)"
+      }
+    },
+    "PT Debug network input placeholder": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Enter the address of the server.",
+        "es": "Introduzca la dirección del servidor.",
+        "zh-HK": "請輸入服務器地址",
+        "zh-Hans": "请输入服务器地址",
+        "zh-Hant": "請輸入服務器地址"
+      }
+    },
+    "PT Debug network input title": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Enter the address of the server",
+        "es": "Introduzca la dirección del servidor",
+        "zh-HK": "輸入服務器地址",
+        "zh-Hans": "输入服务器地址",
+        "zh-Hant": "輸入服務器地址"
+      }
+    },
+    "PT Debug network select": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Select the APP network request environment",
+        "es": "Seleccione el entorno de solicitud de red de APP",
+        "zh-HK": "選擇APP網絡請求環境",
+        "zh-Hans": "选择APP网络请求环境",
+        "zh-Hant": "選擇APP網絡請求環境"
+      }
+    },
+    "PT Debug setting": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Debug setting",
+        "es": "Configuración de depuración",
+        "zh-HK": "調試模式",
+        "zh-Hans": "调试模式",
+        "zh-Hant": "調試模式"
+      }
+    },
+    "PT Feedback input content": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Please enter the content of the comments",
+        "es": "Por favor, introduzca el contenido de los comentarios",
+        "zh-HK": "請輸入反饋內容",
+        "zh-Hans": "请输入反馈内容",
+        "zh-Hant": "請輸入反饋內容"
+      }
+    },
+    "PT Feedback input title": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Please enter the title of the comments",
+        "es": "Por favor, introduzca el título de los comentarios",
+        "zh-HK": "請輸入反饋標題",
+        "zh-Hans": "请输入反馈标题",
+        "zh-Hant": "請輸入反饋標題"
+      }
+    },
+    "PT File copy": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Copy",
+        "es": "Copia",
+        "zh-HK": "複製",
+        "zh-Hans": "复制",
+        "zh-Hant": "复制"
+      }
+    },
+    "PT File hash": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "hash value",
+        "es": "hash value",
+        "zh-HK": "hash值",
+        "zh-Hans": "hash值",
+        "zh-Hant": "hash值"
+      }
+    },
+    "PT File move": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Move",
+        "es": "Traslado",
+        "zh-HK": "移動",
+        "zh-Hans": "移动",
+        "zh-Hant": "移动"
+      }
+    },
+    "PT FileManager copy fail": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Copy fail",
+        "es": "Copia falló",
+        "zh-HK": "拷貝失敗",
+        "zh-Hans": "拷贝失败",
+        "zh-Hant": "拷贝失败"
+      }
+    },
+    "PT FileManager copy no forward path": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "The folder before the path does not exist after copying.",
+        "es": "La carpeta antes de la ruta no existe después de copiar.",
+        "zh-HK": "拷貝後路徑前一個文件夾不存在",
+        "zh-Hans": "拷贝后路径前一个文件夹不存在",
+        "zh-Hant": "拷贝后路径前一个文件夹不存在"
+      }
+    },
+    "PT FileManager copy no path": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "The copied (folder/file) path does not exist.",
+        "es": "La ruta copiada (carpeta/archivo) no existe.",
+        "zh-HK": "被拷貝的(文件夾/文件)路徑不存在",
+        "zh-Hans": "被拷贝的(文件夹/文件)路径不存在",
+        "zh-Hant": "被拷贝的(文件夹/文件)路径不存在"
+      }
+    },
+    "PT FileManager copy success": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Copy success",
+        "es": "Éxito de copia",
+        "zh-HK": "拷貝成功",
+        "zh-Hans": "拷贝成功",
+        "zh-Hant": "拷贝成功"
+      }
+    },
+    "PT FileManager create fail": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Create fail",
+        "es": "Crear fallo",
+        "zh-HK": "創建失敗",
+        "zh-Hans": "创建失败",
+        "zh-Hant": "创建失败"
+      }
+    },
+    "PT FileManager delete fail": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Delete fail",
+        "es": "Eliminar falla",
+        "zh-HK": "刪除失敗",
+        "zh-Hans": "删除失败",
+        "zh-Hant": "删除失败"
+      }
+    },
+    "PT FileManager move fail": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Move fail",
+        "es": "Movimiento fallido",
+        "zh-HK": "移動失敗",
+        "zh-Hans": "移动失败",
+        "zh-Hant": "移动失败"
+      }
+    },
+    "PT FileManager move no forward path": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "There is no folder before moving the thick road.",
+        "es": "No existe una carpeta antes de mover el camino grueso.",
+        "zh-HK": "移動厚路徑前一個文件夾不存在",
+        "zh-Hans": "移动后路径前一个文件夹不存在",
+        "zh-Hant": "移动后路径前一个文件夹不存在"
+      }
+    },
+    "PT FileManager move no path": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "The moved route (document/document folder) does not exist",
+        "es": "La ruta movida (carpeta de documentos/documento) no existe",
+        "zh-HK": "被移動的(文件夾/文件)路徑不存在",
+        "zh-Hans": "被移动的(文件夹/文件)路径不存在",
+        "zh-Hant": "被移动的(文件夹/文件)路径不存在"
+      }
+    },
+    "PT FileManager move success": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Move success",
+        "es": "Mover el éxito",
+        "zh-HK": "移動成功",
+        "zh-Hans": "移动成功",
+        "zh-Hant": "移动成功"
+      }
+    },
+    "PT FileManager no document path": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Non-existent document route",
+        "es": "Ruta de documentos inexistente",
+        "zh-HK": "不存在的文件路徑",
+        "zh-Hans": "不存在的文件路径",
+        "zh-Hant": "不存在的文件路径"
+      }
+    },
+    "PT FileManager read fail": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Read fail",
+        "es": "Leer falla",
+        "zh-HK": "讀取失敗",
+        "zh-Hans": "读取失败",
+        "zh-Hant": "读取失败"
+      }
+    },
+    "PT FileManager transaction destination exists": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "The destination already exists.",
+        "es": "El destino ya existe.",
+        "zh-HK": "目標路徑已存在。",
+        "zh-Hans": "目标路径已存在。",
+        "zh-Hant": "目標路徑已存在。"
+      }
+    },
+    "PT FileManager transaction invalid topology": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "The source and destination paths are invalid.",
+        "es": "Las rutas de origen y destino no son válidas.",
+        "zh-HK": "來源路徑和目標路徑無效。",
+        "zh-Hans": "源路径和目标路径无效。",
+        "zh-Hant": "源路徑和目標路徑無效。"
+      }
+    },
+    "PT FileManager transaction needs recovery": {
+      "placeholderSignatures": {
+        "en": [
+          "%@"
+        ],
+        "es": [
+          "%@"
+        ],
+        "zh-HK": [
+          "%@"
+        ],
+        "zh-Hans": [
+          "%@"
+        ],
+        "zh-Hant": [
+          "%@"
+        ]
+      },
+      "values": {
+        "en": "File operation needs recovery: %@",
+        "es": "La operación de archivos necesita recuperación: %@",
+        "zh-HK": "檔案操作需要恢復：%@",
+        "zh-Hans": "文件操作需要恢复：%@",
+        "zh-Hant": "文件操作需要恢復：%@"
+      }
+    },
+    "PT FileManager transaction partially committed": {
+      "placeholderSignatures": {
+        "en": [
+          "%@",
+          "%@"
+        ],
+        "es": [
+          "%@",
+          "%@"
+        ],
+        "zh-HK": [
+          "%@",
+          "%@"
+        ],
+        "zh-Hans": [
+          "%@",
+          "%@"
+        ],
+        "zh-Hant": [
+          "%@",
+          "%@"
+        ]
+      },
+      "values": {
+        "en": "File operation partially committed: %@ -> %@",
+        "es": "La operación de archivos se confirmó parcialmente: %@ -> %@",
+        "zh-HK": "檔案操作部分提交：%@ -> %@",
+        "zh-Hans": "文件操作部分提交：%@ -> %@",
+        "zh-Hant": "文件操作部分提交：%@ -> %@"
+      }
+    },
+    "PT FileManager transaction same path": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "The source and destination are the same.",
+        "es": "El origen y el destino son iguales.",
+        "zh-HK": "來源路徑和目標路徑相同。",
+        "zh-Hans": "源路径和目标路径相同。",
+        "zh-Hant": "源路徑和目標路徑相同。"
+      }
+    },
+    "PT FileManager write fail": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Write fail",
+        "es": "Escribir falla",
+        "zh-HK": "寫入失敗",
+        "zh-Hans": "写入失败",
+        "zh-Hant": "写入失败"
+      }
+    },
+    "PT Filter cam change failed": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "The camera could not be changed.",
+        "es": "No se pudo cambiar la cámara.",
+        "zh-HK": "切換攝像頭失敗.",
+        "zh-Hans": "切换摄像头失败.",
+        "zh-Hant": "切换摄像头失败."
+      }
+    },
+    "PT Filter cam filter alphablend": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Alpha blend",
+        "es": "Alpha blend",
+        "zh-HK": "透明度融合",
+        "zh-Hans": "透明度融合",
+        "zh-Hant": "透明度融合"
+      }
+    },
+    "PT Filter cam filter bilateralblur": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Bilateral blur",
+        "es": "Bilateral blur",
+        "zh-HK": "雙邊模糊",
+        "zh-Hans": "双边模糊",
+        "zh-Hant": "双边模糊"
+      }
+    },
+    "PT Filter cam filter cigaussian": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "CI Gaussian",
+        "es": "CI Gaussian",
+        "zh-HK": "CI高斯模糊",
+        "zh-Hans": "CI高斯模糊",
+        "zh-Hant": "CI高斯模糊"
+      }
+    },
+    "PT Filter cam filter colormatrix4x4": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Color matrix 4x4",
+        "es": "Color matrix 4x4",
+        "zh-HK": "4x4矩陣",
+        "zh-Hans": "4x4矩阵",
+        "zh-Hant": "4x4矩阵"
+      }
+    },
+    "PT Filter cam filter comicstrip": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Comic strip",
+        "es": "Comic strip",
+        "zh-HK": "連環畫",
+        "zh-Hans": "连环画",
+        "zh-Hant": "连环画"
+      }
+    },
+    "PT Filter cam filter convolution3x3": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Convolution 3x3",
+        "es": "Convolution 3x3",
+        "zh-HK": "3x3卷積運算",
+        "zh-Hans": "3x3卷积运算",
+        "zh-Hant": "3x3卷积运算"
+      }
+    },
+    "PT Filter cam filter crosshatch": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Cross hatch",
+        "es": "Cross hatch",
+        "zh-HK": "交叉陰影線",
+        "zh-Hans": "绘制阴影线",
+        "zh-Hant": "绘制阴影线"
+      }
+    },
+    "PT Filter cam filter gaussianblur": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Gaussian blur",
+        "es": "Gaussian blur",
+        "zh-HK": "高斯模糊",
+        "zh-Hans": "高斯模糊",
+        "zh-Hant": "高斯模糊"
+      }
+    },
+    "PT Filter cam filter granularity": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Granularity",
+        "es": "Granularity",
+        "zh-HK": "顆粒感",
+        "zh-Hans": "颗粒感",
+        "zh-Hant": "颗粒感"
+      }
+    },
+    "PT Filter cam filter hueblend": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Hue blend",
+        "es": "Hue blend",
+        "zh-HK": "色相融合",
+        "zh-Hans": "色相融合",
+        "zh-Hant": "色相融合"
+      }
+    },
+    "PT Filter cam filter luminosityblend": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Luminosity blend",
+        "es": "Luminosity blend",
+        "zh-HK": "亮度融合",
+        "zh-Hans": "亮度融合",
+        "zh-Hant": "亮度融合"
+      }
+    },
+    "PT Filter cam filter meanblur": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Mean blur",
+        "es": "Mean blur",
+        "zh-HK": "均值模糊",
+        "zh-Hans": "均值模糊",
+        "zh-Hant": "均值模糊"
+      }
+    },
+    "PT Filter cam filter monochrome": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Monochrome",
+        "es": "Monochrome",
+        "zh-HK": "黑白照片",
+        "zh-Hans": "黑白照片",
+        "zh-Hant": "黑白照片"
+      }
+    },
+    "PT Filter cam filter monochromedilation": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Monochrome dilation",
+        "es": "Monochrome dilation",
+        "zh-HK": "黑白模糊",
+        "zh-Hans": "黑白模糊",
+        "zh-Hant": "黑白模糊"
+      }
+    },
+    "PT Filter cam filter motionblur": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Motion blur",
+        "es": "Motion blur",
+        "zh-HK": "移動模糊",
+        "zh-Hans": "移动模糊",
+        "zh-Hant": "移动模糊"
+      }
+    },
+    "PT Filter cam filter mpsgaussian": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "MPS Gaussian",
+        "es": "MPS Gaussian",
+        "zh-HK": "MPS高斯模糊",
+        "zh-Hans": "MPS高斯模糊",
+        "zh-Hant": "MPS高斯模糊"
+      }
+    },
+    "PT Filter cam filter none": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Original",
+        "es": "Original",
+        "zh-HK": "原相機",
+        "zh-Hans": "原相机",
+        "zh-Hant": "原相机"
+      }
+    },
+    "PT Filter cam filter oilpainting": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Oil painting",
+        "es": "Oil painting",
+        "zh-HK": "油畫",
+        "zh-Hans": "油画",
+        "zh-Hant": "油画"
+      }
+    },
+    "PT Filter cam filter pixellated": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Pixellated",
+        "es": "Pixellated",
+        "zh-HK": "馬賽克",
+        "zh-Hans": "马赛克",
+        "zh-Hant": "马赛克"
+      }
+    },
+    "PT Filter cam filter polkadot": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Polka dot",
+        "es": "Polka dot",
+        "zh-HK": "波點",
+        "zh-Hans": "波点",
+        "zh-Hant": "波点"
+      }
+    },
+    "PT Filter cam filter posterize": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Posterize",
+        "es": "Posterize",
+        "zh-HK": "色調分離",
+        "zh-Hans": "色调分离",
+        "zh-Hant": "色调分离"
+      }
+    },
+    "PT Filter cam filter sepia": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Sepia",
+        "es": "Sepia",
+        "zh-HK": "老照片",
+        "zh-Hans": "老照片",
+        "zh-Hant": "老照片"
+      }
+    },
+    "PT Filter cam filter sharpen3x3": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Sharpen 3x3",
+        "es": "Sharpen 3x3",
+        "zh-HK": "銳化卷積",
+        "zh-Hans": "锐化卷积",
+        "zh-Hant": "锐化卷积"
+      }
+    },
+    "PT Filter cam filter sketch": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Sketch",
+        "es": "Sketch",
+        "zh-HK": "掃描",
+        "zh-Hans": "扫描",
+        "zh-Hant": "扫描"
+      }
+    },
+    "PT Filter cam filter storyboard": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Storyboard",
+        "es": "Storyboard",
+        "zh-HK": "分鏡",
+        "zh-Hans": "分镜",
+        "zh-Hant": "分镜"
+      }
+    },
+    "PT Filter cam filter vignette": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Vignette",
+        "es": "Vignette",
+        "zh-HK": "漸進效果",
+        "zh-Hans": "渐进效果",
+        "zh-Hant": "渐进效果"
+      }
+    },
+    "PT Filter cam filter voronoioverlay": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Voronoi overlay",
+        "es": "Voronoi overlay",
+        "zh-HK": "教堂",
+        "zh-Hans": "教堂",
+        "zh-Hant": "教堂"
+      }
+    },
+    "PT Filter cam filter zoomblur": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Zoom blur",
+        "es": "Zoom blur",
+        "zh-HK": "中心點縮放模糊",
+        "zh-Hans": "中心点缩放模糊",
+        "zh-Hant": "中心点缩放模糊"
+      }
+    },
+    "PT Filter cam take photo failed": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "It has not been possible to take pictures",
+        "es": "No se han podido tomar fotos",
+        "zh-HK": "拍照失敗",
+        "zh-Hans": "拍照失败",
+        "zh-Hant": "拍照失败"
+      }
+    },
+    "PT Found new version": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Found new version",
+        "es": "Encontré una nueva versión",
+        "zh-HK": "發現新版本",
+        "zh-Hans": "发现新版本",
+        "zh-Hant": "发现新版本"
+      }
+    },
+    "PT Guide start": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Let's start",
+        "es": "Empecemos",
+        "zh-HK": "開始體驗",
+        "zh-Hans": "开始体验",
+        "zh-Hant": "开始体验"
+      }
+    },
+    "PT HeartRate loading": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "I'm doing it. Please wait patiently. Please don't keep your fingers away!",
+        "es": "Lo estoy enciéndolo. Por favor, espera pacientemente. ¡Por favor, no alejes los dedos!",
+        "zh-HK": "正在獲取,請耐心等待,請唔好將手指拎開!",
+        "zh-Hans": "正在获取,请耐心等待,请不要把手指移开！",
+        "zh-Hant": "正在获取,请耐心等待,请不要把手指移开！"
+      }
+    },
+    "PT HeartRate touch": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Please put your finger in the position of the flash.",
+        "es": "Por favor, ponga el dedo en la posición del flash.",
+        "zh-HK": "請將手指放在閃光燈位置",
+        "zh-Hans": "请将手指放在闪光灯在位置",
+        "zh-Hant": "请将手指放在闪光灯在位置"
+      }
+    },
+    "PT Image load fail": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Failed to upload the picture, click to try again",
+        "es": "No se pudo cargar la imagen, haga clic para intentarlo de nuevo",
+        "zh-HK": "圖片加載失敗,點擊重試",
+        "zh-Hans": "图片加载失败,点击重试",
+        "zh-Hant": "图片加载失败,点击重试"
+      }
+    },
+    "PT Input text": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Please enter text",
+        "es": "Por favor, introduzca texto",
+        "zh-HK": "請輸入文字",
+        "zh-Hans": "请输入文字",
+        "zh-Hant": "请输入文字"
+      }
+    },
+    "PT Location change": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "The system detects that your current region does not match your selected region. Do you want to switch?",
+        "es": "El sistema detecta que su región actual no coincide con la región seleccionada. ¿Quieres cambiar?",
+        "zh-HK": "系統檢測到你當前地區與您所選的地區不相符,是否切換?",
+        "zh-Hans": "系统检测到你当前地区与您所选的地区不相符,是否切换?",
+        "zh-Hant": "系统检测到你当前地区与您所选的地区不相符,是否切换?"
+      }
+    },
+    "PT Location change to": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Change to ",
+        "es": "Cambiar a ",
+        "zh-HK": "切換到",
+        "zh-Hans": "切换到",
+        "zh-Hant": "切换到"
+      }
+    },
+    "PT Location continue select": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Continue to choose ",
+        "es": "Continúa eligiendo ",
+        "zh-HK": "繼續選擇",
+        "zh-Hans": "继续选择",
+        "zh-Hant": "继续选择"
+      }
+    },
+    "PT Location fail": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "⟳Failed to locate",
+        "es": "⟳Error al localizar",
+        "zh-HK": "⟳定位失敗",
+        "zh-Hans": "⟳定位失败",
+        "zh-Hant": "⟳定位失败"
+      }
+    },
+    "PT Map avi": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "A map",
+        "es": "A map",
+        "zh-HK": "高德地圖",
+        "zh-Hans": "高德地图",
+        "zh-Hant": "高德地图"
+      }
+    },
+    "PT Map baidu": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Baidu map",
+        "es": "Baidu map",
+        "zh-HK": "百度地圖",
+        "zh-Hans": "百度地图",
+        "zh-Hant": "百度地图"
+      }
+    },
+    "PT Map google": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Google map",
+        "es": "Google map",
+        "zh-HK": "谷歌地圖",
+        "zh-Hans": "谷歌地图",
+        "zh-Hant": "谷歌地图"
+      }
+    },
+    "PT Map qq": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "QQ map",
+        "es": "QQ map",
+        "zh-HK": "騰訊地圖",
+        "zh-Hans": "腾讯地图",
+        "zh-Hant": "腾讯地图"
+      }
+    },
+    "PT Media delete": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Delete the media",
+        "es": "Eliminar los medios",
+        "zh-HK": "刪除媒體",
+        "zh-Hans": "删除媒体",
+        "zh-Hant": "删除媒体"
+      }
+    },
+    "PT Media option": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Options",
+        "es": "Opciones",
+        "zh-HK": "更多操作",
+        "zh-Hans": "更多操作",
+        "zh-Hant": "更多操作"
+      }
+    },
+    "PT Media save": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Save the media",
+        "es": "Guarda los medios",
+        "zh-HK": "保存媒體",
+        "zh-Hans": "保存媒体",
+        "zh-Hant": "保存媒体"
+      }
+    },
+    "PT More": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "More",
+        "es": "Más",
+        "zh-HK": "更多",
+        "zh-Hans": "更多",
+        "zh-Hant": "更多"
+      }
+    },
+    "PT Nav back": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Back",
+        "es": "Espalda",
+        "zh-HK": "返回",
+        "zh-Hans": "返回",
+        "zh-Hant": "返回"
+      }
+    },
+    "PT Network download fail": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "The document could not be downloaded",
+        "es": "No se pudo descargar el documento",
+        "zh-HK": "文件下載失敗",
+        "zh-Hans": "文件下载失败",
+        "zh-Hant": "文件下载失败"
+      }
+    },
+    "PT Network json fail": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Error when analyzing JSON",
+        "es": "Error al analizar JSON",
+        "zh-HK": "JSON解析失敗",
+        "zh-Hans": "JSON解析失败",
+        "zh-Hant": "JSON解析失败"
+      }
+    },
+    "PT Network model fail": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Failure in the analysis of the basic model",
+        "es": "Fallo en el análisis del modelo básico",
+        "zh-HK": "基礎模型解析失敗",
+        "zh-Hans": "基础模型解析失败",
+        "zh-Hant": "基础模型解析失败"
+      }
+    },
+    "PT Network no network": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "No network connection",
+        "es": "Sin conexión de red",
+        "zh-HK": "沒有網絡連接",
+        "zh-Hans": "没有网络连接",
+        "zh-Hant": "没有网络连接"
+      }
+    },
+    "PT New version": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "New version",
+        "es": "Nueva versión",
+        "zh-HK": "新版本",
+        "zh-Hans": "新版本",
+        "zh-Hant": "新版本"
+      }
+    },
+    "PT Normal mode": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Normal mode",
+        "es": "Modo normal",
+        "zh-HK": "正常模式",
+        "zh-Hans": "正常模式",
+        "zh-Hant": "正常模式"
+      }
+    },
+    "PT OSS audio engine error": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Audio Engine conversion error: ",
+        "es": "Error de conversión del motor de audio: ",
+        "zh-HK": "音訊引擎轉換錯誤：",
+        "zh-Hans": "音频引擎转换错误：",
+        "zh-Hant": "音频引擎转换错误："
+      }
+    },
+    "PT OSS messageAuthorized": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "The user granted your app's request to perform speech recognition.",
+        "es": "El usuario concedió la solicitud de su aplicación para realizar el reconocimiento de voz.",
+        "zh-HK": "使用者批准了您的應用程式執行語音識別的請求。",
+        "zh-Hans": "用户批准了您的应用程序执行语音识别的请求。",
+        "zh-Hant": "用户批准了您的应用程序执行语音识别的请求。"
+      }
+    },
+    "PT OSS messageDenied": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "The user denied your app's request to perform speech recognition.",
+        "es": "El usuario denegó la solicitud de su aplicación para realizar el reconocimiento de voz.",
+        "zh-HK": "使用者拒絕了您的應用程式執行語音識別的請求。",
+        "zh-Hans": "用户拒绝了您的应用程序执行语音识别的请求。",
+        "zh-Hant": "用户拒绝了您的应用程序执行语音识别的请求。"
+      }
+    },
+    "PT OSS messageInvalidAudioEngine": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "The audio engine is unavailable. Please try again soon.",
+        "es": "El motor de audio no está disponible. Inténtelo de nuevo pronto.",
+        "zh-HK": "音訊引擎不可用。 請儘快再試一次。",
+        "zh-Hans": "音频引擎不可用。请尽快再试一次。",
+        "zh-Hant": "音频引擎不可用。请尽快再试一次。"
+      }
+    },
+    "PT OSS messageInvalidDeleteVoiceFilePath": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "The user voice file path can not delete.",
+        "es": "La ruta del archivo de voz del usuario no se puede eliminar.",
+        "zh-HK": "使用者語音檔案路徑無法刪除。",
+        "zh-Hans": "用户语音文件路径无法删除。",
+        "zh-Hant": "用户语音文件路径无法删除。"
+      }
+    },
+    "PT OSS messageInvalidRecordVoice": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "The user voice recoeder service is not working.",
+        "es": "El servicio de voz del usuario no funciona.",
+        "zh-HK": "使用者語音服務不起作用。",
+        "zh-Hans": "用户的语音服务不起作用。",
+        "zh-Hant": "用户的语音服务不起作用。"
+      }
+    },
+    "PT OSS messageInvalidSpeechRequest": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "The speech request is invalid. Please ensure the string provided contains text.",
+        "es": "La solicitud de voz no es válida. Por favor, asegúrese de que la cadena proporcionada contenga texto.",
+        "zh-HK": "語音請求無效。 請確保提供的字串包含文字。",
+        "zh-Hans": "语音请求无效。请确保提供的字符串包含文本。",
+        "zh-Hant": "语音请求无效。请确保提供的字符串包含文本。"
+      }
+    },
+    "PT OSS messageInvalidText": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "The text provided to the utterance is either empty or has not been set.",
+        "es": "El texto proporcionado a la expresión está vacío o no se ha establecido.",
+        "zh-HK": "提供給話語的文字要麼是空的，要麼尚未設定。",
+        "zh-Hans": "提供给话语的文本要么是空的，要么尚未设置。",
+        "zh-Hant": "提供给话语的文本要么是空的，要么尚未设置。"
+      }
+    },
+    "PT OSS messageInvalidTranscriptionFilePath": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Voice record file path can not transcription.",
+        "es": "La ruta del archivo de grabación de voz no se puede transcripción.",
+        "zh-HK": "語音記錄檔案路徑無法轉錄.",
+        "zh-Hans": "语音记录文件路径无法转录.",
+        "zh-Hant": "语音记录文件路径无法转录."
+      }
+    },
+    "PT OSS messageInvalidUtterance": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "The utterance is invalid. Please ensure you have created one or passed in valid text to speak.",
+        "es": "La expresión no es válida. Por favor, asegúrese de haber creado uno o de haber aprobado un texto válido para hablar.",
+        "zh-HK": "這句話是無效的. 請確保您已建立或傳遞有效文字以說話.",
+        "zh-Hans": "这句话是无效的.请确保您已经创建了一个或传递了有效的文本来说话.",
+        "zh-Hant": "这句话是无效的.请确保您已经创建了一个或传递了有效的文本来说话."
+      }
+    },
+    "PT OSS messageInvalidVoice": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "In order to speak text, a valid voice is required.",
+        "es": "Para hablar el texto, se requiere una voz válida.",
+        "zh-HK": "為了說文字，需要有效的聲音。",
+        "zh-Hans": "为了说文本，需要有效的声音。",
+        "zh-Hant": "为了说文本，需要有效的声音。"
+      }
+    },
+    "PT OSS messageInvalidVoiceFolePath": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "The user voice file path can not create.",
+        "es": "La ruta del archivo de voz del usuario no se puede crear.",
+        "zh-HK": "無法建立使用者語音檔案路徑.",
+        "zh-Hans": "无法创建用户语音文件路径.",
+        "zh-Hant": "无法创建用户语音文件路径."
+      }
+    },
+    "PT OSS messageNoMicAccess": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Access to the microphone is unavailable.",
+        "es": "No hay acceso al micrófono.",
+        "zh-HK": "無法訪問麥克風.",
+        "zh-Hans": "无法访问麦克风.",
+        "zh-Hant": "无法访问麦克风."
+      }
+    },
+    "PT OSS messageNotDetermined": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "The app's authorization status has not yet been determined.",
+        "es": "Todavía no se ha determinado el estado de autorización de la aplicación.",
+        "zh-HK": "該應用程式的授權狀態尚未確定。",
+        "zh-Hans": "该应用程序的授权状态尚未确定。",
+        "zh-Hant": "该应用程序的授权状态尚未确定。"
+      }
+    },
+    "PT OSS messageRecogniserUnavailable": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "The Speech Recognition service is currently unavailable.",
+        "es": "El servicio de reconocimiento de voz no está disponible en este momento.",
+        "zh-HK": "語音識別服務目前不可用.",
+        "zh-Hans": "语音识别服务目前不可用.",
+        "zh-Hant": "语音识别服务目前不可用."
+      }
+    },
+    "PT OSS messageRestricted": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "The device prevents your app from performing speech recognition.",
+        "es": "El dispositivo impide que su aplicación realice el reconocimiento de voz.",
+        "zh-HK": "該裝置阻止您的應用程式執行語音識別。",
+        "zh-Hans": "该设备阻止您的应用程序执行语音识别。",
+        "zh-Hant": "该设备阻止您的应用程序执行语音识别。"
+      }
+    },
+    "PT OSS no utterance": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "No valid utterance.",
+        "es": "Ninguna expresión válida.",
+        "zh-HK": "没有有效的話術.",
+        "zh-Hans": "没有有效的话语.",
+        "zh-Hant": "没有有效的话语."
+      }
+    },
+    "PT OSS requestTypeInvalidFilePath": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "File",
+        "es": "Ficha",
+        "zh-HK": "文件",
+        "zh-Hans": "文件",
+        "zh-Hant": "文件"
+      }
+    },
+    "PT OSS requestTypeInvalidSpeech": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Speech",
+        "es": "Discurso ",
+        "zh-HK": "語音",
+        "zh-Hans": "语音",
+        "zh-Hant": "语音"
+      }
+    },
+    "PT OSS requestTypeInvalidTranscriptionFilePath": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Transcription",
+        "es": "Transcripción",
+        "zh-HK": "抄录",
+        "zh-Hans": "抄录",
+        "zh-Hant": "抄录"
+      }
+    },
+    "PT OSS requestTypeInvalidUtterance": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Speech or Recording",
+        "es": "Discurso o grabación",
+        "zh-HK": "語音或录音中",
+        "zh-Hans": "语音或录音中",
+        "zh-Hant": "语音或录音中"
+      }
+    },
+    "PT OSS requestTypeNoMicAccess": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Recording",
+        "es": "Grabación",
+        "zh-HK": "錄音中",
+        "zh-Hans": "录音中",
+        "zh-Hant": "录音中"
+      }
+    },
+    "PT OSS text is empty": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Text is empty or nil. Please confirm text has been passed in.",
+        "es": "El texto está vacío o nulo. Por favor, confirme que se ha enviado el texto.",
+        "zh-HK": "文字為空。 請確認文字已傳入。",
+        "zh-Hans": "文本为空。请确认文本已通过。",
+        "zh-Hant": "文本为空。请确认文本已通过。"
+      }
+    },
+    "PT Open setting": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Please set up Scheme in Xcode",
+        "es": "Por favor, configure el esquema en Xcode",
+        "zh-HK": "請在Xcode設置Scheme",
+        "zh-Hans": "请在Xcode设置Scheme",
+        "zh-Hant": "请在Xcode设置Scheme"
+      }
+    },
+    "PT Open setting aid": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Please fill in the AppID",
+        "es": "Por favor, rellene el AppID",
+        "zh-HK": "請填寫AppID",
+        "zh-Hans": "请填写AppID",
+        "zh-Hant": "请填写AppID"
+      }
+    },
+    "PT Open setting email": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Please fill in the email.",
+        "es": "Por favor, rellene el correo electrónico.",
+        "zh-HK": "請填寫郵箱",
+        "zh-Hans": "请填写邮箱",
+        "zh-Hant": "请填写邮箱"
+      }
+    },
+    "PT Open setting phone": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Please fill in the phone number.",
+        "es": "Por favor, rellene el número de teléfono.",
+        "zh-HK": "請填寫電話號碼.",
+        "zh-Hans": "请填写电话号码",
+        "zh-Hant": "请填写电话号码"
+      }
+    },
+    "PT Open setting url": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Please fill in the website.",
+        "es": "Por favor, rellene el sitio web.",
+        "zh-HK": "請填寫網址",
+        "zh-Hans": "请填写网址",
+        "zh-Hant": "请填写网址"
+      }
+    },
+    "PT Permission Authorize title": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Authorize",
+        "es": "Autorizar",
+        "zh-HK": "授權",
+        "zh-Hans": "授权",
+        "zh-Hant": "授权"
+      }
+    },
+    "PT Permission Go setting": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Go to the settings",
+        "es": "Ir a la configuración",
+        "zh-HK": "去設置",
+        "zh-Hans": "去设置",
+        "zh-Hant": "去设置"
+      }
+    },
+    "PT Permission Not determined": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Waiting for authorization",
+        "es": "Esperando autorización",
+        "zh-HK": "等待授權",
+        "zh-Hans": "等待授权",
+        "zh-Hant": "等待授权"
+      }
+    },
+    "PT Permission Not support": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Not support",
+        "es": "No es compatible",
+        "zh-HK": "不支持",
+        "zh-Hans": "不支持",
+        "zh-Hant": "不支持"
+      }
+    },
+    "PT Permission Status title": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Status:",
+        "es": "Estado:",
+        "zh-HK": "狀態:",
+        "zh-Hans": "状态:",
+        "zh-Hant": "状态:"
+      }
+    },
+    "PT Permission authorized": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Authorized",
+        "es": "Autorizado",
+        "zh-HK": "已授權",
+        "zh-Hans": "已授权",
+        "zh-Hant": "已授权"
+      }
+    },
+    "PT Permission bluetooth": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Bluetooth",
+        "es": "Bluetooth",
+        "zh-HK": "藍牙",
+        "zh-Hans": "蓝牙",
+        "zh-Hant": "蓝牙"
+      }
+    },
+    "PT Permission calendar": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Calendar",
+        "es": "Calendario",
+        "zh-HK": "日曆",
+        "zh-Hans": "日历",
+        "zh-Hant": "日历"
+      }
+    },
+    "PT Permission camera": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Camera",
+        "es": "Habitación",
+        "zh-HK": "相機",
+        "zh-Hans": "相机",
+        "zh-Hant": "相机"
+      }
+    },
+    "PT Permission contacts": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Contacts",
+        "es": "Contactos",
+        "zh-HK": "通訊錄",
+        "zh-Hans": "通信录",
+        "zh-Hant": "通信录"
+      }
+    },
+    "PT Permission faceid": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": " Face ID",
+        "es": " Face ID",
+        "zh-HK": " Face ID",
+        "zh-Hans": " Face ID",
+        "zh-Hant": " Face ID"
+      }
+    },
+    "PT Permission health": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Health",
+        "es": "Salud",
+        "zh-HK": "健康",
+        "zh-Hans": "健康",
+        "zh-Hant": "健康"
+      }
+    },
+    "PT Permission location always": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Location always",
+        "es": "Mantener un posicionamiento continuo",
+        "zh-HK": "保持持續定位",
+        "zh-Hans": "保持持续定位",
+        "zh-Hant": "保持持续定位"
+      }
+    },
+    "PT Permission location when in use": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Location when in use",
+        "es": "Ubicación cuando está en uso",
+        "zh-HK": "使用時的位置",
+        "zh-Hans": "使用时的位置",
+        "zh-Hant": "使用时的位置"
+      }
+    },
+    "PT Permission media library": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Media library",
+        "es": "Biblioteca multimedia",
+        "zh-HK": "多媒體庫",
+        "zh-Hans": "多媒体库",
+        "zh-Hant": "多媒体库"
+      }
+    },
+    "PT Permission microphone": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Mic",
+        "es": "Mic",
+        "zh-HK": "Mic",
+        "zh-Hans": "麦克风",
+        "zh-Hant": "麦克风"
+      }
+    },
+    "PT Permission motion": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Motion",
+        "es": "Movimiento",
+        "zh-HK": "運動",
+        "zh-Hans": "运动",
+        "zh-Hant": "运动"
+      }
+    },
+    "PT Permission notification": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Notification",
+        "es": "Notificación",
+        "zh-HK": "通知",
+        "zh-Hans": "通知",
+        "zh-Hant": "通知"
+      }
+    },
+    "PT Permission photoLibrary": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Photo Library",
+        "es": "Fototeca",
+        "zh-HK": "相冊",
+        "zh-Hans": "相册",
+        "zh-Hant": "相册"
+      }
+    },
+    "PT Permission rejected": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Rejected",
+        "es": "Rechazado",
+        "zh-HK": "已拒絕",
+        "zh-Hans": "已拒绝",
+        "zh-Hant": "已拒绝"
+      }
+    },
+    "PT Permission reminders": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Reminders",
+        "es": "Recordatorios",
+        "zh-HK": "提醒",
+        "zh-Hans": "提醒",
+        "zh-Hant": "提醒"
+      }
+    },
+    "PT Permission siri": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Siri",
+        "es": "Siri",
+        "zh-HK": "Siri",
+        "zh-Hans": "Siri",
+        "zh-Hant": "Siri"
+      }
+    },
+    "PT Permission speech": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Speech",
+        "es": "Discurso",
+        "zh-HK": "語音",
+        "zh-Hans": "语音",
+        "zh-Hant": "语音"
+      }
+    },
+    "PT Permission tracking": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Tracking",
+        "es": "Seguimiento",
+        "zh-HK": "追蹤",
+        "zh-Hans": "追踪",
+        "zh-Hant": "追踪"
+      }
+    },
+    "PT Photo picker album list title": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "List of albums",
+        "es": "Lista de álbumes",
+        "zh-HK": "相冊列表",
+        "zh-Hans": "相册列表",
+        "zh-Hant": "相册列表"
+      }
+    },
+    "PT Photo picker bad": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "The camera doesn't work",
+        "es": "La cámara no funciona",
+        "zh-HK": "相機壞咗啦",
+        "zh-Hans": "相机无法工作",
+        "zh-Hant": "相机无法工作"
+      }
+    },
+    "PT Photo picker brightness": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Brightness",
+        "es": "Luminosidad",
+        "zh-HK": "亮度",
+        "zh-Hans": "亮度",
+        "zh-Hant": "亮度"
+      }
+    },
+    "PT Photo picker can not take photo": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "You can't take pictures",
+        "es": "No se pueden tomar fotos",
+        "zh-HK": "影唔到相",
+        "zh-Hans": "无法拍照",
+        "zh-Hant": "无法拍照"
+      }
+    },
+    "PT Photo picker contrast": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Contrast",
+        "es": "Contraste",
+        "zh-HK": "對比度",
+        "zh-Hans": "对比度",
+        "zh-Hant": "对比度"
+      }
+    },
+    "PT Photo picker drop delete": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Drop here to delete",
+        "es": "Deja aquí para eliminar",
+        "zh-HK": "把它留在這裡來消除",
+        "zh-Hans": "拖到此处删除",
+        "zh-Hant": "拖到此处删除"
+      }
+    },
+    "PT Photo picker empty media": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "I didn't find your multimedia content.",
+        "es": "No encontré tu contenido multimedia.",
+        "zh-HK": "沒有發現你嘅媒體內容",
+        "zh-Hans": "没有发现你的媒体内容",
+        "zh-Hant": "没有发现你的媒体内容"
+      }
+    },
+    "PT Photo picker error": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "There is an error when getting the image.",
+        "es": "Hay un error al obtener la imagen",
+        "zh-HK": "獲取圖片出現錯誤",
+        "zh-Hans": "获取图片出现错误",
+        "zh-Hant": "获取图片出现错误"
+      }
+    },
+    "PT Photo picker saturation": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Saturation",
+        "es": "Impregnación",
+        "zh-HK": "飽和度",
+        "zh-Hans": "饱和度",
+        "zh-Hant": "饱和度"
+      }
+    },
+    "PT Photo picker save image error": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "The image could not be saved.",
+        "es": "No se pudo guardar la imagen",
+        "zh-HK": "保存圖片失敗",
+        "zh-Hans": "保存图片失败",
+        "zh-Hant": "保存图片失败"
+      }
+    },
+    "PT Photo picker save video error": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "The video could not be saved.",
+        "es": "No se pudo guardar el vídeo",
+        "zh-HK": "保存視頻失敗",
+        "zh-Hans": "保存视频失败",
+        "zh-Hant": "保存视频失败"
+      }
+    },
+    "PT Photo picker select cout more than": {
+      "placeholderSignatures": {
+        "en": [
+          "%@"
+        ],
+        "es": [
+          "%@"
+        ],
+        "zh-HK": [
+          "%@"
+        ],
+        "zh-Hans": [
+          "%@"
+        ],
+        "zh-Hant": [
+          "%@"
+        ]
+      },
+      "values": {
+        "en": "The number of options is greater than %@",
+        "es": "El número de opciones es mayor que %@",
+        "zh-HK": "選擇數量大於%@個",
+        "zh-Hans": "选择数量大于%@个",
+        "zh-Hant": "选择数量大于%@个"
+      }
+    },
+    "PT Photo picker selected count": {
+      "placeholderSignatures": {
+        "en": [
+          "%@"
+        ],
+        "es": [
+          "%@"
+        ],
+        "zh-HK": [
+          "%@"
+        ],
+        "zh-Hans": [
+          "%@"
+        ],
+        "zh-Hant": [
+          "%@"
+        ]
+      },
+      "values": {
+        "en": "Selected %@.",
+        "es": "Seleccionado %@",
+        "zh-HK": "選擇咗%@張",
+        "zh-Hans": "选择了%@张",
+        "zh-Hant": "选择了%@张"
+      }
+    },
+    "PT Photo picker time out": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Get the waiting time",
+        "es": "Consigue el tiempo de espera",
+        "zh-HK": "獲取超時",
+        "zh-Hans": "获取超时",
+        "zh-Hant": "获取超时"
+      }
+    },
+    "PT Photo picker video select less than min": {
+      "placeholderSignatures": {
+        "en": [
+          "%@"
+        ],
+        "es": [
+          "%@"
+        ],
+        "zh-HK": [
+          "%@"
+        ],
+        "zh-Hans": [
+          "%@"
+        ],
+        "zh-Hant": [
+          "%@"
+        ]
+      },
+      "values": {
+        "en": "The number of video options is less than %@",
+        "es": "El número de opciones de vídeo es inferior a %@",
+        "zh-HK": "視頻選擇數量小於%@個",
+        "zh-Hans": "视频选择数量小于%@个",
+        "zh-Hant": "视频选择数量小于%@个"
+      }
+    },
+    "PT Photo picker video select more than max": {
+      "placeholderSignatures": {
+        "en": [
+          "%@"
+        ],
+        "es": [
+          "%@"
+        ],
+        "zh-HK": [
+          "%@"
+        ],
+        "zh-Hans": [
+          "%@"
+        ],
+        "zh-Hant": [
+          "%@"
+        ]
+      },
+      "values": {
+        "en": "The number of video options is greater than %@",
+        "es": "El número de opciones de vídeo es superior a %@",
+        "zh-HK": "視頻選擇數量大於%@個",
+        "zh-Hans": "视频选择数量大于%@个",
+        "zh-Hant": "视频选择数量大于%@个"
+      }
+    },
+    "PT Photo picker video size less than": {
+      "placeholderSignatures": {
+        "en": [
+          "%@"
+        ],
+        "es": [
+          "%@"
+        ],
+        "zh-HK": [
+          "%@"
+        ],
+        "zh-Hans": [
+          "%@"
+        ],
+        "zh-Hant": [
+          "%@"
+        ]
+      },
+      "values": {
+        "en": "The video size is less than %@ MB",
+        "es": "El tamaño del vídeo es inferior a %@ MB",
+        "zh-HK": "視頻大小小於%@MB",
+        "zh-Hans": "视频大小小于%@MB",
+        "zh-Hant": "视频大小小于%@MB"
+      }
+    },
+    "PT Photo picker video size more than": {
+      "placeholderSignatures": {
+        "en": [
+          "%@"
+        ],
+        "es": [
+          "%@"
+        ],
+        "zh-HK": [
+          "%@"
+        ],
+        "zh-Hans": [
+          "%@"
+        ],
+        "zh-Hant": [
+          "%@"
+        ]
+      },
+      "values": {
+        "en": "The size of the video is greater than %@ MB",
+        "es": "El tamaño del vídeo es mayor que %@ MB",
+        "zh-HK": "視頻大小大於%@MB",
+        "zh-Hans": "视频大小大于%@MB",
+        "zh-Hant": "视频大小大于%@MB"
+      }
+    },
+    "PT Photo picker video time less than": {
+      "placeholderSignatures": {
+        "en": [
+          "%@"
+        ],
+        "es": [
+          "%@"
+        ],
+        "zh-HK": [
+          "%@"
+        ],
+        "zh-Hans": [
+          "%@"
+        ],
+        "zh-Hant": [
+          "%@"
+        ]
+      },
+      "values": {
+        "en": "The video time is less than %@ seconds",
+        "es": "El tiempo de vídeo es inferior a %@ segundos",
+        "zh-HK": "視頻時間小於%@秒",
+        "zh-Hans": "视频时间小于%@秒",
+        "zh-Hant": "视频时间小于%@秒"
+      }
+    },
+    "PT Photo picker video time more than": {
+      "placeholderSignatures": {
+        "en": [
+          "%@"
+        ],
+        "es": [
+          "%@"
+        ],
+        "zh-HK": [
+          "%@"
+        ],
+        "zh-Hans": [
+          "%@"
+        ],
+        "zh-Hant": [
+          "%@"
+        ]
+      },
+      "values": {
+        "en": "The video time is greater than %@ seconds",
+        "es": "El tiempo de vídeo es mayor que %@ segundos",
+        "zh-HK": "視頻時間大於%@秒",
+        "zh-Hans": "视频时间大于%@秒",
+        "zh-Hant": "视频时间大于%@秒"
+      }
+    },
+    "PT Picker cancel": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Cancel",
+        "es": "Cancelar",
+        "zh-HK": "取消",
+        "zh-Hans": "取消",
+        "zh-Hant": "取消"
+      }
+    },
+    "PT Picker confirm": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Confirm",
+        "es": "Confirmar",
+        "zh-HK": "確認",
+        "zh-Hans": "确认",
+        "zh-Hant": "確認"
+      }
+    },
+    "PT Privacy": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Privacy",
+        "es": "Intimidad",
+        "zh-HK": "隱私政策",
+        "zh-Hans": "隐私政策",
+        "zh-Hant": "隐私政策"
+      }
+    },
+    "PT Reset userdefault": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Reset UserDefault",
+        "es": "Restablecer UserDefault",
+        "zh-HK": "重置UserDefault",
+        "zh-Hans": "重置UserDefault",
+        "zh-Hant": "重置UserDefault"
+      }
+    },
+    "PT Respring": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Respring",
+        "es": "Reinicie la interfaz del teléfono móvil",
+        "zh-HK": "重啟手機界面",
+        "zh-Hans": "重启手机界面",
+        "zh-Hant": "重启手机界面"
+      }
+    },
+    "PT Ruler": {
+      "placeholderSignatures": {
+        "en": [
+          "%@",
+          "%@",
+          "%@",
+          "%@"
+        ],
+        "es": [
+          "%@",
+          "%@",
+          "%@",
+          "%@"
+        ],
+        "zh-HK": [
+          "%@",
+          "%@",
+          "%@",
+          "%@"
+        ],
+        "zh-Hans": [
+          "%@",
+          "%@",
+          "%@",
+          "%@"
+        ],
+        "zh-Hant": [
+          "%@",
+          "%@",
+          "%@",
+          "%@"
+        ]
+      },
+      "values": {
+        "en": "Point: Up%@ Left%@ Down%@ Right%@",
+        "es": "Punto: Arriba%@ Izquierda%@ Abajo%@ Derecha%@",
+        "zh-HK": "位置: 上%@ 左%@ 下%@ 右%@",
+        "zh-Hans": "位置: 上%@ 左%@ 下%@ 右%@",
+        "zh-Hant": "位置: 上%@ 左%@ 下%@ 右%@"
+      }
+    },
+    "PT Scan code": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Scan the barcode",
+        "es": "Escanea el código de barras",
+        "zh-HK": "掃描條形碼",
+        "zh-Hans": "扫描条形码",
+        "zh-Hant": "扫描条形码"
+      }
+    },
+    "PT Scan no code": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Unable to find the QR code",
+        "es": "No se puede encontrar el código QR",
+        "zh-HK": "無法查找二維碼",
+        "zh-Hans": "无法查找二维码",
+        "zh-Hant": "无法查找二维码"
+      }
+    },
+    "PT Scan tap": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Touch the small blue dot and select the QR code to identify.",
+        "es": "Toca el pequeño punto azul y selecciona el código QR para identificarlo.",
+        "zh-HK": "輕觸小藍點,選中識別二維碼",
+        "zh-Hans": "轻触小蓝点，选中识别二维码",
+        "zh-Hant": "轻触小蓝点，选中识别二维码"
+      }
+    },
+    "PT Screen Size": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Set screen size",
+        "es": "Establecer el tamaño de la pantalla",
+        "zh-HK": "設置視窗大小",
+        "zh-Hans": "设置视窗大小",
+        "zh-Hant": "设置视窗大小"
+      }
+    },
+    "PT Screen feedback": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Feedback",
+        "es": "Realimentación",
+        "zh-HK": "意見反饋",
+        "zh-Hans": "意见反馈",
+        "zh-Hant": "意见反馈"
+      }
+    },
+    "PT Screen share": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Share",
+        "es": "Parte",
+        "zh-HK": "分享",
+        "zh-Hans": "分享",
+        "zh-Hant": "分享"
+      }
+    },
+    "PT Select nav": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Select navigation map",
+        "es": "Seleccionar software de navegación",
+        "zh-HK": "選擇導航軟件",
+        "zh-Hans": "选择导航软件",
+        "zh-Hant": "选择导航软件"
+      }
+    },
+    "PT Setting": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Setting",
+        "es": "Escenario",
+        "zh-HK": "設置",
+        "zh-Hans": "设置",
+        "zh-Hant": "设置"
+      }
+    },
+    "PT Setting allow": {
+      "placeholderSignatures": {
+        "en": [
+          "%@"
+        ],
+        "es": [
+          "%@"
+        ],
+        "zh-HK": [
+          "%@"
+        ],
+        "zh-Hans": [
+          "%@"
+        ],
+        "zh-Hant": [
+          "%@"
+        ]
+      },
+      "values": {
+        "en": "Allow access to %@",
+        "es": "Permitir el acceso a %@",
+        "zh-HK": "允許訪問%@",
+        "zh-Hans": "允许访问%@",
+        "zh-Hant": "允许访问%@"
+      }
+    },
+    "PT Setting camera fail": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Camera access is limited",
+        "es": "El acceso a la cámara es limitado",
+        "zh-HK": "相機訪問受限",
+        "zh-Hans": "相机访问受限",
+        "zh-Hant": "相机访问受限"
+      }
+    },
+    "PT Setting camera no": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "The camera has not been detected, so it needs to be tested on the real machine.",
+        "es": "La cámara no ha sido detectada, por lo que es necesario probarla en la máquina real.",
+        "zh-HK": "未檢測到攝像頭,要在真機上測試",
+        "zh-Hans": "未检测到摄像头,要在真机上测试",
+        "zh-Hant": "未检测到摄像头,要在真机上测试"
+      }
+    },
+    "PT Setting go to": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "On the iPhone",
+        "es": "En el iPhone",
+        "zh-HK": "在iPhone的",
+        "zh-Hans": "在iPhone的",
+        "zh-Hant": "在iPhone的"
+      }
+    },
+    "PT Setting location": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Location",
+        "es": "Lugar",
+        "zh-HK": "位置",
+        "zh-Hans": "位置",
+        "zh-Hant": "位置"
+      }
+    },
+    "PT Setting location fail": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Location access is limited",
+        "es": "El acceso a la ubicación es limitado",
+        "zh-HK": "定位訪問受限",
+        "zh-Hans": "定位访问受限",
+        "zh-Hant": "定位访问受限"
+      }
+    },
+    "PT Setting mic fail": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Mic access is limited",
+        "es": "El acceso al micrófono es limitado",
+        "zh-HK": "Mic訪問受限",
+        "zh-Hans": "麦克风访问受限",
+        "zh-Hant": "麦克风访问受限"
+      }
+    },
+    "PT Setting photo fail": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Access to the album is limited",
+        "es": "El acceso al álbum es limitado",
+        "zh-HK": "相冊訪問受限",
+        "zh-Hans": "相册访问受限",
+        "zh-Hant": "相册访问受限"
+      }
+    },
+    "PT Setting reject camera": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Users refuse to use the camera",
+        "es": "Los usuarios se niegan a usar la cámara",
+        "zh-HK": "用戶拒絕使用相機",
+        "zh-Hans": "用户拒绝使用相机",
+        "zh-Hant": "用户拒绝使用相机"
+      }
+    },
+    "PT Share log": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Share log",
+        "es": "Compartir registro",
+        "zh-HK": "分享Log",
+        "zh-Hans": "分享Log",
+        "zh-Hant": "分享Log"
+      }
+    },
+    "PT Sheet change size": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Change presentation size",
+        "es": "Cambiar el tamaño de la presentación",
+        "zh-HK": "切換面板尺寸",
+        "zh-Hans": "切换面板尺寸",
+        "zh-Hant": "切換面板尺寸"
+      }
+    },
+    "PT Sheet dismiss": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Dismiss presentation",
+        "es": "Cerrar la presentación",
+        "zh-HK": "關閉面板",
+        "zh-Hans": "关闭面板",
+        "zh-Hant": "關閉面板"
+      }
+    },
+    "PT Show layout": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Show layout",
+        "es": "Mostrar diseño",
+        "zh-HK": "顯示佈局",
+        "zh-Hans": "显示布局",
+        "zh-Hant": "显示布局"
+      }
+    },
+    "PT SideMenu close": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Close side menu",
+        "es": "Cerrar menú lateral",
+        "zh-HK": "關閉側邊選單",
+        "zh-Hans": "关闭侧边菜单",
+        "zh-Hant": "關閉側邊選單"
+      }
+    },
+    "PT Sign font": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Regular script, neat writing",
+        "es": "Guión normal, escritura ordenada",
+        "zh-HK": "正楷,工整書寫",
+        "zh-Hans": "正楷,工整书写",
+        "zh-Hant": "正楷,工整书写"
+      }
+    },
+    "PT Sign placeholder": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Please sign by hand in the white area.",
+        "es": "Por favor, firme a mano en el área blanca.",
+        "zh-HK": "請在白色區域手寫簽名",
+        "zh-Hans": "请在白色区域手写签名",
+        "zh-Hant": "请在白色区域手写签名"
+      }
+    },
+    "PT Speech denied": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "The user's voice cannot be recognized",
+        "es": "No se puede reconocer la voz del usuario",
+        "zh-HK": "識別不出用戶語音",
+        "zh-Hans": "识别不出用户语音",
+        "zh-Hant": "识别不出用户语音"
+      }
+    },
+    "PT Speech not support": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "The current language environment is not supported.",
+        "es": "El entorno de idioma actual no es compatible",
+        "zh-HK": "不支持當前語言環境",
+        "zh-Hans": "不支持当前语言环境",
+        "zh-Hant": "不支持当前语言环境"
+      }
+    },
+    "PT Speech recognition failed": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Speech recognition failed",
+        "es": "Falló el reconocimiento de voz",
+        "zh-HK": "語音辨識失敗",
+        "zh-Hans": "语音识别失败",
+        "zh-Hant": "語音辨識失敗"
+      }
+    },
+    "PT Speech speeching": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Identification",
+        "es": "Identificación",
+        "zh-HK": "識別中",
+        "zh-Hans": "识别中",
+        "zh-Hant": "识别中"
+      }
+    },
+    "PT System info": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "System info",
+        "es": "Información del sistema",
+        "zh-HK": "系統信息",
+        "zh-Hans": "系统信息",
+        "zh-Hant": "系统信息"
+      }
+    },
+    "PT TabBar action": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Tab bar action",
+        "es": "Acción de la barra de pestañas",
+        "zh-HK": "分頁列操作",
+        "zh-Hans": "标签栏操作",
+        "zh-Hant": "分頁列操作"
+      }
+    },
+    "PT TabBar closes more tabs": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Closes the list of tabs",
+        "es": "Cierra la lista de pestañas",
+        "zh-HK": "關閉分頁清單",
+        "zh-Hans": "关闭标签列表",
+        "zh-Hant": "關閉分頁清單"
+      }
+    },
+    "PT TabBar collapsed": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Collapsed",
+        "es": "Contraído",
+        "zh-HK": "已摺疊",
+        "zh-Hans": "已折叠",
+        "zh-Hant": "已摺疊"
+      }
+    },
+    "PT TabBar expanded": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Expanded",
+        "es": "Expandido",
+        "zh-HK": "已展開",
+        "zh-Hans": "已展开",
+        "zh-Hant": "已展開"
+      }
+    },
+    "PT TabBar more tabs": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "More tabs",
+        "es": "Más pestañas",
+        "zh-HK": "更多分頁",
+        "zh-Hans": "更多标签",
+        "zh-Hant": "更多分頁"
+      }
+    },
+    "PT TabBar opens more tabs": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Opens the list of tabs",
+        "es": "Abre la lista de pestañas",
+        "zh-HK": "開啟分頁清單",
+        "zh-Hans": "打开标签列表",
+        "zh-Hant": "開啟分頁清單"
+      }
+    },
+    "PT Theme black": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Charm Black",
+        "es": "Charm Black",
+        "zh-HK": "魅力黑",
+        "zh-Hans": "魅力黑",
+        "zh-Hant": "魅力黑"
+      }
+    },
+    "PT Theme follow system": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Follow system",
+        "es": "Seguir el sistema",
+        "zh-HK": "跟隨系統",
+        "zh-Hans": "跟随系统",
+        "zh-Hant": "跟随系统"
+      }
+    },
+    "PT Theme mt": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Manual setting",
+        "es": "Configuración manual",
+        "zh-HK": "手動設置",
+        "zh-Hans": "手动设置",
+        "zh-Hant": "手动设置"
+      }
+    },
+    "PT Theme night": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Night theme",
+        "es": "Tema nocturno",
+        "zh-HK": "夜間主題",
+        "zh-Hans": "夜间主题",
+        "zh-Hant": "夜间主题"
+      }
+    },
+    "PT Theme smart": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Smart",
+        "es": "Inteligente",
+        "zh-HK": "智能",
+        "zh-Hans": "智能",
+        "zh-Hant": "智能"
+      }
+    },
+    "PT Theme smart info": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "After entering the set period, the App will automatically switch to the night theme of Charm Black, and switch to the original theme when the theme time is over",
+        "es": "Después de entrar en el período establecido, la aplicación cambiará automáticamente al tema nocturno de Charm Black, y cambiará al tema original cuando termine la hora del tema",
+        "zh-HK": "進入設置時段後,App將自動切換至魅力黑夜間主題,主題時間結束,切換為原始主題",
+        "zh-Hans": "进入设置时段后，App将自动切换至魅力黑夜间主题，主题时间结束，切换为原始主题",
+        "zh-Hant": "进入设置时段后，App将自动切换至魅力黑夜间主题，主题时间结束，切换为原始主题"
+      }
+    },
+    "PT Theme system info": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "When enabled, it will follow the system to open or close the night theme",
+        "es": "Cuando se habilita, seguirá el sistema para abrir o cerrar el tema nocturno",
+        "zh-HK": "開啟後將跟隨系統打開或關閉夜間主題",
+        "zh-Hans": "开启后将跟随系统打开或关闭夜间主题",
+        "zh-Hant": "开启后将跟随系统打开或关闭夜间主题"
+      }
+    },
+    "PT Theme time": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Theme time",
+        "es": "Timpo del tema",
+        "zh-HK": "主題時間",
+        "zh-Hans": "主题时间",
+        "zh-Hant": "主题时间"
+      }
+    },
+    "PT Theme time set error": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "The start time should not be the same as the end time.",
+        "es": "La hora de inicio no debe ser igual a la hora de finalización.",
+        "zh-HK": "開始時間必須不等於結束時間",
+        "zh-Hans": "开始时间必须不等于结束时间",
+        "zh-Hant": "开始时间必须不等于结束时间"
+      }
+    },
+    "PT Theme title": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Theme setting",
+        "es": "Configuración del tema",
+        "zh-HK": "主題設置",
+        "zh-Hans": "主题设置",
+        "zh-Hant": "主题设置"
+      }
+    },
+    "PT Theme white": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Simple White",
+        "es": "Simple White",
+        "zh-HK": "簡潔白",
+        "zh-Hans": "简洁白",
+        "zh-Hant": "简洁白"
+      }
+    },
+    "PT TreePicker Close": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Close",
+        "es": "Cerrar",
+        "zh-HK": "關閉",
+        "zh-Hans": "关闭",
+        "zh-Hant": "關閉"
+      }
+    },
+    "PT TreePicker Full Name": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "View full name",
+        "es": "Ver nombre completo",
+        "zh-HK": "查看完整名稱",
+        "zh-Hans": "查看完整名称",
+        "zh-Hant": "查看完整名稱"
+      }
+    },
+    "PT TreePicker Full Name Title": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Full name",
+        "es": "Nombre completo",
+        "zh-HK": "完整名稱",
+        "zh-Hans": "完整名称",
+        "zh-Hant": "完整名稱"
+      }
+    },
+    "PT Upgrade": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Upgrade",
+        "es": "Actualización",
+        "zh-HK": "升級",
+        "zh-Hans": "升级",
+        "zh-Hant": "升级"
+      }
+    },
+    "PT Upgrade later": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Later",
+        "es": "Más tarde",
+        "zh-HK": "下次先",
+        "zh-Hans": "稍候再说",
+        "zh-Hant": "稍候再说"
+      }
+    },
+    "PT Upgrade question mark": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Upgrade?",
+        "es": "¿Actualización?",
+        "zh-HK": "升級?",
+        "zh-Hans": "升级?",
+        "zh-Hant": "升级?"
+      }
+    },
+    "PT UserDefault delete": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Do you want to delete all the data except the generation of the system?",
+        "es": "¿Quieres eliminar todos los datos excepto la generación del sistema?",
+        "zh-HK": "是否刪除所有除系統生成外的數據?",
+        "zh-Hans": "是否删除所有除系统生成外的数据?",
+        "zh-Hant": "是否删除所有除系统生成外的数据?"
+      }
+    },
+    "PT Version info": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Version infomation",
+        "es": "Versión infomation",
+        "zh-HK": "版本信息",
+        "zh-Hans": "版本信息",
+        "zh-Hant": "版本信息"
+      }
+    },
+    "PT Video editor convetering": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "In conversion",
+        "es": "En conversión",
+        "zh-HK": "轉換中",
+        "zh-Hans": "转换中",
+        "zh-Hant": "转换中"
+      }
+    },
+    "PT Video editor crop instagram": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Ins",
+        "es": "Ins",
+        "zh-HK": "Ins風格",
+        "zh-Hans": "Ins风格",
+        "zh-Hant": "Ins风格"
+      }
+    },
+    "PT Video editor crop landscape": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Landscape",
+        "es": "Paisaje",
+        "zh-HK": "橫向",
+        "zh-Hans": "橫向",
+        "zh-Hant": "橫向"
+      }
+    },
+    "PT Video editor crop portrait": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Portrait",
+        "es": "Retrato",
+        "zh-HK": "肖像",
+        "zh-Hans": "肖像",
+        "zh-Hant": "肖像"
+      }
+    },
+    "PT Video editor crop square": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Square",
+        "es": "Cuadrado",
+        "zh-HK": "大視野",
+        "zh-Hans": "大视野",
+        "zh-Hant": "大视野"
+      }
+    },
+    "PT Video editor crop standar": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Standard",
+        "es": "Parámetro",
+        "zh-HK": "標準",
+        "zh-Hans": "标准",
+        "zh-Hant": "标准"
+      }
+    },
+    "PT Video editor crop vertical": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Vertical",
+        "es": "Vertical",
+        "zh-HK": "垂直",
+        "zh-Hans": "垂直",
+        "zh-Hant": "垂直"
+      }
+    },
+    "PT Video editor function crop": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Crop",
+        "es": "Cultivo",
+        "zh-HK": "裁剪",
+        "zh-Hans": "裁剪",
+        "zh-Hant": "裁剪"
+      }
+    },
+    "PT Video editor function export preset": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Image quality",
+        "es": "Calidad de imagen",
+        "zh-HK": "畫質",
+        "zh-Hans": "画质",
+        "zh-Hant": "画质"
+      }
+    },
+    "PT Video editor function export preset select": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Please select the image quality.",
+        "es": "Por favor, seleccione la calidad de la imagen.",
+        "zh-HK": "請選擇畫質",
+        "zh-Hans": "请选择画质",
+        "zh-Hant": "请选择画质"
+      }
+    },
+    "PT Video editor function export preset select current": {
+      "placeholderSignatures": {
+        "en": [
+          "%@"
+        ],
+        "es": [
+          "%@"
+        ],
+        "zh-HK": [
+          "%@"
+        ],
+        "zh-Hans": [
+          "%@"
+        ],
+        "zh-Hant": [
+          "%@"
+        ]
+      },
+      "values": {
+        "en": "Current: %@",
+        "es": "Actual: %@",
+        "zh-HK": "當前:%@",
+        "zh-Hans": "当前:%@",
+        "zh-Hant": "当前:%@"
+      }
+    },
+    "PT Video editor function filter": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Filter",
+        "es": "Filtro",
+        "zh-HK": "濾鏡",
+        "zh-Hans": "滤镜",
+        "zh-Hant": "滤镜"
+      }
+    },
+    "PT Video editor function mute": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Mute",
+        "es": "Sordina",
+        "zh-HK": "靜音",
+        "zh-Hans": "静音",
+        "zh-Hant": "静音"
+      }
+    },
+    "PT Video editor function rewrite": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Rewrite",
+        "es": "Volver a escribir",
+        "zh-HK": "覆蓋",
+        "zh-Hans": "覆盖",
+        "zh-Hant": "覆盖"
+      }
+    },
+    "PT Video editor function rotate": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Rotate",
+        "es": "Rotar",
+        "zh-HK": "旋轉",
+        "zh-Hans": "旋转",
+        "zh-Hant": "旋转"
+      }
+    },
+    "PT Video editor function save done": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Job done!",
+        "es": "¡Trabajo hecho!",
+        "zh-HK": "成功",
+        "zh-Hans": "成功",
+        "zh-Hant": "成功"
+      }
+    },
+    "PT Video editor function speed": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Speed",
+        "es": "Velocidad",
+        "zh-HK": "速度",
+        "zh-Hans": "速度",
+        "zh-Hant": "速度"
+      }
+    },
+    "PT Video editor function trim": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Trim",
+        "es": "Recorte",
+        "zh-HK": "時間線",
+        "zh-Hans": "时间线",
+        "zh-Hant": "时间线"
+      }
+    },
+    "PT Video editor get video error": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "The video could not be obtained.",
+        "es": "No se pudo obtener el vídeo",
+        "zh-HK": "獲取視頻失敗",
+        "zh-Hans": "获取视频失败",
+        "zh-Hant": "获取视频失败"
+      }
+    },
+    "PT Video editor leave": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "It will not be saved after leaving.",
+        "es": "No se guardará después de salir.",
+        "zh-HK": "離開後將不會保存",
+        "zh-Hans": "离开后将不会保存",
+        "zh-Hant": "离开后将不会保存"
+      }
+    },
+    "PT Video editor ouputing": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Derivation",
+        "es": "Derivación",
+        "zh-HK": "導出中",
+        "zh-Hans": "导出中",
+        "zh-Hant": "导出中"
+      }
+    },
+    "PT Video editor output type": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Output format",
+        "es": "Formato de salida",
+        "zh-HK": "輸出格式",
+        "zh-Hans": "输出格式",
+        "zh-Hant": "输出格式"
+      }
+    },
+    "Please try again": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Please try again",
+        "es": "Inténtalo de nuevo",
+        "zh-HK": "請再試一次",
+        "zh-Hans": "请重试",
+        "zh-Hant": "請再試一次"
+      }
+    },
+    "Retry": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Retry",
+        "es": "Reintentar",
+        "zh-HK": "重試",
+        "zh-Hans": "重试",
+        "zh-Hant": "重試"
+      }
+    },
+    "Search": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Search",
+        "es": "Buscar",
+        "zh-HK": "搜尋",
+        "zh-Hans": "搜索",
+        "zh-Hant": "搜尋"
+      }
+    },
+    "Search Failed": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Search Failed",
+        "es": "Búsqueda fallida",
+        "zh-HK": "搜尋失敗",
+        "zh-Hans": "搜索失败",
+        "zh-Hant": "搜尋失敗"
+      }
+    },
+    "Tab": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Tab",
+        "es": "Pestaña",
+        "zh-HK": "分頁",
+        "zh-Hans": "标签",
+        "zh-Hant": "分頁"
+      }
+    },
+    "Test": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Test",
+        "es": "Texo",
+        "zh-HK": "測試",
+        "zh-Hans": "测试",
+        "zh-Hant": "测试"
+      }
+    },
+    "Try another keyword": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Try another keyword",
+        "es": "Prueba otra palabra clave",
+        "zh-HK": "請嘗試其他關鍵字",
+        "zh-Hans": "请尝试其他关键词",
+        "zh-Hant": "請嘗試其他關鍵字"
+      }
+    },
+    "logs": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Logs",
+        "es": "Registros",
+        "zh-HK": "日誌",
+        "zh-Hans": "日志",
+        "zh-Hant": "日誌"
+      }
+    },
+    "network-details-title": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Details",
+        "es": "Detalles",
+        "zh-HK": "詳情",
+        "zh-Hans": "详情",
+        "zh-Hant": "詳情"
+      }
+    },
+    "screenshot": {
+      "placeholderSignatures": {
+        "en": [],
+        "es": [],
+        "zh-HK": [],
+        "zh-Hans": [],
+        "zh-Hant": []
+      },
+      "values": {
+        "en": "Screenshot",
+        "es": "Captura de pantalla",
+        "zh-HK": "截圖",
+        "zh-Hans": "截图",
+        "zh-Hant": "截圖"
+      }
+    }
+  },
+  "keyCount": 291,
+  "locales": [
+    "en",
+    "es",
+    "zh-Hans",
+    "zh-Hant",
+    "zh-HK"
+  ],
+  "schema": "PT601-V12-Localization-Baseline/1",
+  "sourceFiles": [
+    "PooToolsSource/Resource/en.lproj/Localizable.strings",
+    "PooToolsSource/Resource/es.lproj/Localizable.strings",
+    "PooToolsSource/Resource/zh-Hans.lproj/Localizable.strings",
+    "PooToolsSource/Resource/zh-Hant.lproj/Localizable.strings",
+    "PooToolsSource/Resource/zh-HK.lproj/Localizable.strings"
+  ],
+  "sourceLanguage": "en",
+  "table": "Localizable"
+}

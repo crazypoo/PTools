@@ -1,0 +1,13 @@
+{
+  "activeOwners": {
+    "inspectorFontRuntime": "PooToolsSource/Font/PTFontRuntime.swift",
+    "instruments": "PooToolsSource/PToolsDebugRuntime/PTInstruments.swift",
+    "localization": "PooToolsSource/PToolsLocalization/Resources/Localizable.xcstrings"
+  },
+  "candidateLockReused": false,
+  "consumerFixture": "Tests/PToolsLocalizationTests/PTLocalizationTests.swift",
+  "deviceValidation": "PENDING_JAX",
+  "schema": "PT601-V12-Phase-F-Report/1",
+  "sourceTasksClosed": 50,
+  "v11PhaseEEvidence": "PASS"
+}

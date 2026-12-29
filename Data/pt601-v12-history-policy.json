@@ -1,0 +1,18 @@
+{
+  "schema": "PT601-V12-History-Policy/1",
+  "immutable": [
+    "Data/pt601-v10-task-ledger.json",
+    "Data/pt601-v11-task-ledger.json",
+    "docs/PT601/PT601_V10_IMPLEMENTATION_STATUS.md",
+    "docs/PT601/PT601_V11_IMPLEMENTATION_STATUS.md"
+  ],
+  "activeOwners": {
+    "instruments": "PooToolsSource/PToolsDebugRuntime/PTInstruments.swift",
+    "inspectorFontRuntime": "PooToolsSource/Font/PTFontRuntime.swift",
+    "localization": "PooToolsSource/PToolsLocalization/Resources/Localizable.xcstrings"
+  },
+  "historicalPathRules": [
+    "Historical inventories may mention old Debug/PTInstruments.swift paths; active source and new validators must resolve PToolsDebugRuntime.",
+    "Historical ledgers are evidence and must not be rewritten to make a V12 check pass."
+  ]
+}

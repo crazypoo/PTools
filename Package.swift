@@ -73,6 +73,10 @@ let package = Package(
         // Español: Publica por separado el adaptador UIKit de fuentes del runtime y el catálogo Foundation-only.
         // 中文：将 UIKit Runtime 字体发现适配器与 Foundation-only 字体目录独立发布。
         .library(name: "PToolsInspectorFontRuntime", targets: ["PToolsInspectorFontRuntime"]),
+        // English: Keep runtime text in one Foundation-only SwiftPM resource owner.
+        // Español: Mantiene el texto de runtime en un único owner de recursos SwiftPM basado solo en Foundation.
+        // 中文：运行时文本由一个仅依赖 Foundation 的 SwiftPM 资源 owner 统一管理。
+        .library(name: "PToolsLocalization", targets: ["PToolsLocalization"]),
         // English: Keep UIKit and Combine model adapters optional and out of the Foundation-only core.
         // Español: Mantiene opcionales los adaptadores de UIKit y Combine, fuera del núcleo Foundation-only.
         // 中文：将 UIKit 和 Combine 模型适配器保持为可选产品，不进入 Foundation-only Core。
@@ -957,7 +961,7 @@ let package = Package(
             // The shared source root also contains privacy manifests owned by
             // PToolsDevice and the umbrella ptools target. Keep them out of
             // this Foundation-only catalog target.
-            exclude: ["Resource/PrivacyInfo.xcprivacy", "PToolsDevice/PrivacyInfo.xcprivacy"],
+            exclude: ["Resource", "PToolsDevice/PrivacyInfo.xcprivacy"],
             sources: [
                 "PToolsFontCore/PTFontMetadata.swift",
                 "Font/PTFontCatalog.swift",
@@ -970,8 +974,13 @@ let package = Package(
             name: "PToolsInspectorFontRuntime",
             dependencies: ["PToolsFontCatalogCore"],
             path: "PooToolsSource",
-            exclude: ["Resource/PrivacyInfo.xcprivacy", "PToolsDevice/PrivacyInfo.xcprivacy"],
+            exclude: ["Resource", "PToolsDevice/PrivacyInfo.xcprivacy"],
             sources: ["Font/PTFontDescriptor.swift", "Font/PTFontRuntime.swift"]
+        ),
+        .target(
+            name: "PToolsLocalization",
+            path: "PooToolsSource/PToolsLocalization",
+            resources: [.process("Resources")]
         ),
         .target(
             name: "ptools",
@@ -988,6 +997,7 @@ let package = Package(
                 "PToolsSecurityCore",
                 "PToolsDevice",
                 "PToolsFontCatalogCore",
+                "PToolsLocalization",
                 "SnapKit",
                 "Kingfisher",
                 "PToolsSymbols",
@@ -995,7 +1005,14 @@ let package = Package(
                 
             ],
             path: "PooToolsSource",
-            exclude: ["PToolsDevice/PrivacyInfo.xcprivacy"],
+            exclude: [
+                "PToolsDevice/PrivacyInfo.xcprivacy",
+                "Resource/en.lproj/Localizable.strings",
+                "Resource/es.lproj/Localizable.strings",
+                "Resource/zh-Hans.lproj/Localizable.strings",
+                "Resource/zh-Hant.lproj/Localizable.strings",
+                "Resource/zh-HK.lproj/Localizable.strings"
+            ],
             sources: [
                 "Core", "Blur", "ActionsheetAndAlert", "Base", "AppStore",
                 "ApplicationFunction", "BlackMagic", "Button", "Category",
@@ -1062,7 +1079,7 @@ let package = Package(
             name: "PToolsNetworkModelCore",
             dependencies: ["PToolsCore", "PToolsModelCore"],
             path: "PooToolsSource",
-            exclude: ["Resource/PrivacyInfo.xcprivacy", "PToolsDevice/PrivacyInfo.xcprivacy"],
+            exclude: ["Resource", "PToolsDevice/PrivacyInfo.xcprivacy"],
             sources: ["NetWork/PTNetworkModelBridge.swift", "NetWork/PTNetworkResponseSelection.swift", "NetWorkModelCore/PTNetworkResponseSnapshot.swift"]
         ),
         .target(
@@ -1099,12 +1116,12 @@ let package = Package(
         // 高级业务模块
         // ==========================================
         .target(name: "PooToolsImagePicker", dependencies: ["ptools", "PTCameraPermission", "SnapKit"], path: "PooToolsSource/ImagePicker", swiftSettings: [.define("POOTOOLS_IMAGEPICKER")]),
-        .target(name: "PooToolsPhotoPicker", dependencies: ["ptools", "PToolsCore", "PToolsSymbols", "PToolsUIFoundation", "PooToolsMediaCore", "PooToolsImagePicker", "PTCameraPermission", "PooToolsLoading", "SnapKit"], path: "PooToolsSource", exclude: ["Resource/PrivacyInfo.xcprivacy", "PToolsDevice/PrivacyInfo.xcprivacy"], sources: ["PhotoPicker"], swiftSettings: [.define("POOTOOLS_PHOTOPICKER")]),
+        .target(name: "PooToolsPhotoPicker", dependencies: ["ptools", "PToolsCore", "PToolsSymbols", "PToolsUIFoundation", "PooToolsMediaCore", "PooToolsImagePicker", "PTCameraPermission", "PooToolsLoading", "SnapKit"], path: "PooToolsSource", exclude: ["Resource", "PToolsDevice/PrivacyInfo.xcprivacy"], sources: ["PhotoPicker"], swiftSettings: [.define("POOTOOLS_PHOTOPICKER")]),
         .target(name: "PooToolsHarbethKit", dependencies: ["ptools", "PToolsSymbols", "Harbeth", "PTCameraPermission", "PooToolsMediaViewer", "PooToolsHud", "PooToolsLoading", "SnapKit"], path: "PooToolsSource/C7Collector", sources: ["C7CameraConfig.swift", "C7Collector.swift", "C7CollectorCamera.swift", "C7CollectorVideo.swift", "PTC7VideoExportService.swift", "PTCameraAnimationUtils.swift", "PTCameraFilterConfig.swift", "PTFilterImageCell.swift", "PTHarBethFilter.swift", "PTTakePictureReviewer.swift"], swiftSettings: [.define("POOTOOLS_HARBETHKIT")]),
         // English: Re-export the existing implementation targets without compiling FilterCamera source a second time.
         // Español: Reexporta los targets de implementación existentes sin compilar dos veces el código de FilterCamera.
         // 中文：重新导出已有实现 target，不重复编译 FilterCamera 源码。
-        .target(name: "PooToolsFilterCamera", dependencies: ["ptools", "PToolsSymbols", "PooToolsHarbethKit", "PooToolsMediaViewer", "PooToolsImageEditor", "PTCameraPermission", "SnapKit"], path: "PooToolsSource", exclude: ["Resource/PrivacyInfo.xcprivacy", "PToolsDevice/PrivacyInfo.xcprivacy"], sources: ["C7Collector/PTFilterCameraViewController.swift", "FilterCamera/PTFilterCameraCompatibility.swift"], swiftSettings: [.define("POOTOOLS_FILTERCAMERA")]),
+        .target(name: "PooToolsFilterCamera", dependencies: ["ptools", "PToolsSymbols", "PooToolsHarbethKit", "PooToolsMediaViewer", "PooToolsImageEditor", "PTCameraPermission", "SnapKit"], path: "PooToolsSource", exclude: ["Resource", "PToolsDevice/PrivacyInfo.xcprivacy"], sources: ["C7Collector/PTFilterCameraViewController.swift", "FilterCamera/PTFilterCameraCompatibility.swift"], swiftSettings: [.define("POOTOOLS_FILTERCAMERA")]),
         .target(name: "PooToolsImageEditor", dependencies: ["ptools", "PToolsCore", "PToolsSymbols", "PooToolsMediaCore", "Harbeth", "PooToolsHarbethKit", "PooToolsPhotoPicker", "SnapKit"], path: "PooToolsSource/ImageEditor", swiftSettings: [.define("POOTOOLS_IMAGEEDITOR")]),
         .target(name: "PooToolsVideoEditor", dependencies: ["ptools", "PToolsCore", "PToolsSymbols", "PooToolsMediaCore", "Harbeth", "PooToolsHarbethKit", "PooToolsProgressBar", "PooToolsLoading", "SnapKit"], path: "PooToolsSource/VideoEditor", swiftSettings: [.define("POOTOOLS_VIDEOEDITOR")]),
         .target(name: "PooToolsSVG", dependencies: ["ptools", "Kingfisher", "PocketSVG"], path: "PooToolsSource/KingfisherSVG", swiftSettings: [.define("POOTOOLS_SVG")]),
@@ -1181,7 +1198,7 @@ let package = Package(
             name: "PooToolsDEBUG",
             dependencies: ["PToolsDebugInspectorUI", "PToolsDebugConsoleUI", "PToolsDebugMetricsUI", "PToolsDebugNetworkCore", "PToolsDebugCore", "PToolsDebugMetricsCore", "PToolsDebugInventoryCore", "PToolsDebugRuntime", "PToolsDebugStorageCore", "ptools", "PooToolsNetwork", "PooToolsShare", "PooToolsSearchBar", "PooToolsPDF", "PToolsSymbols", "PToolsOverlay", "PToolsConnectivity", "PToolsStorage", "PToolsRouteCore", "PToolsDeepLink", "PToolsNotifications", "PToolsBackgroundTasks", "SnapKit"],
             path: "PooToolsSource",
-            exclude: ["DebugNetwork/PTNetworkCaptureModels.swift", "DebugNetwork/PTNetworkCaptureStore.swift", "DebugNetwork/PTNetworkRedactor.swift", "Resource/PrivacyInfo.xcprivacy", "PToolsDevice/PrivacyInfo.xcprivacy"],
+            exclude: ["DebugNetwork/PTNetworkCaptureModels.swift", "DebugNetwork/PTNetworkCaptureStore.swift", "DebugNetwork/PTNetworkRedactor.swift", "Resource", "PToolsDevice/PrivacyInfo.xcprivacy"],
             sources: [
                 "Debug", "LocalConsole", "DevMask", "TouchInspector", "DEBUGLocation",
                 "DebugLibs", "DebugCrash", "DebugFile", "DebugColor",
@@ -1234,15 +1251,14 @@ let package = Package(
         // The iOS highlight overlay is a presentation-only Inspector leaf.
         .target(
             name: "PToolsDebugInspectorUI",
-            dependencies: ["PToolsCore", "PToolsUIFoundation", "PToolsSymbols", "PToolsOverlay", "PToolsInspectorFontRuntime", "PToolsDebugInspectorCore", "PToolsDebugInspectorRuntime", "SnapKit"],
-            path: "PooToolsSource",
-            // The shared source root also contains PToolsDevice's privacy
-            // manifest. InspectorUI owns the canonical Resource manifest;
-            // exclude the device-owned duplicate to avoid two resources with
-            // the same PrivacyInfo.xcprivacy basename in one bundle.
-            exclude: ["PToolsDevice/PrivacyInfo.xcprivacy"],
-            sources: ["Inspector"],
-            resources: [.process("Resource")],
+            dependencies: ["PToolsCore", "PToolsUIFoundation", "PToolsSymbols", "PToolsOverlay", "PToolsInspectorFontRuntime", "PToolsDebugInspectorCore", "PToolsDebugInspectorRuntime", "ptools", "SnapKit"],
+            // Keep the target root aligned with its own resource directory.
+            // Processing `Resources` from the target root flattens the resource
+            // files into the bundle, while processing `Inspector/Resources`
+            // from the shared source root creates an invalid nested
+            // `bundle/Resources` layout for Xcode codesign.
+            path: "PooToolsSource/Inspector",
+            resources: [.process("Resources")],
             swiftSettings: [.define("POOTOOLS_DEBUG")]
         ),
         .target(
@@ -1267,7 +1283,7 @@ let package = Package(
         .target(
             name: "PToolsDebugNetworkCore",
             path: "PooToolsSource",
-            exclude: ["Resource/PrivacyInfo.xcprivacy", "PToolsDevice/PrivacyInfo.xcprivacy"],
+            exclude: ["Resource", "PToolsDevice/PrivacyInfo.xcprivacy"],
             sources: [
                 "DebugNetwork/PTNetworkCaptureModels.swift",
                 "DebugNetwork/PTNetworkCaptureStore.swift",
@@ -1410,6 +1426,14 @@ let package = Package(
             name: "PToolsApplicationLinksTests",
             dependencies: ["PToolsApplicationLinks"],
             path: "Tests/PToolsApplicationLinksTests"
+        ),
+        // English: Verify the Foundation-only localization owner as an independent consumer.
+        // Español: Verifica el owner de localización Foundation-only como consumidor independiente.
+        // 中文：以独立 consumer 验证 Foundation-only 本地化资源 owner。
+        .testTarget(
+            name: "PToolsLocalizationTests",
+            dependencies: ["PToolsLocalization"],
+            path: "Tests/PToolsLocalizationTests"
         ),
         .testTarget(
             name: "PToolsMessageKitTests",

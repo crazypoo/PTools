@@ -9,6 +9,9 @@
 import Foundation
 import os.lock
 import UIKit
+#if SWIFT_PACKAGE
+import PToolsLocalization
+#endif
 
 /**
  English: Add languages in the target's Localization settings. Use either a legacy
@@ -39,6 +42,8 @@ import UIKit
 public let PTDefaultLanguage = "zh-Hans"
 /// 语言切换的通知 Key
 public let LanguageDidChangedKey = Notification.Name("LanguageDidChanged")
+/// The monotonically increasing language revision included in change notifications.
+public let PTLanguageRevisionKey = "PTLanguageRevision"
 /// 语言切换回调闭包
 public typealias ChangedBlock = () -> Void
 public let PTBaseBundle = "Base"
@@ -123,7 +128,11 @@ public enum PTLocale: String, CaseIterable, Sendable {
 // MARK: - 2. 本地化解析器
 private enum PTLocalizationResolver {
     static let coreBundle: Bundle = {
+#if SWIFT_PACKAGE
+        PTLocalizationResourceBundle.bundle
+#else
         PTResourceResolver.bundle
+#endif
     }()
 
     static let coreLanguageBundles: [String: Bundle] = {
@@ -141,10 +150,17 @@ private enum PTLocalizationResolver {
     static func availableLanguages(excludeBase: Bool) -> [String] {
         var result = [String]()
         var seen = Set<String>()
-        let bundles = [Bundle.main, coreBundle]
+        let bundles = [coreBundle, Bundle.main]
 
-        for bundle in bundles {
-            for identifier in bundle.localizations {
+        for (index, bundle) in bundles.enumerated() {
+#if SWIFT_PACKAGE
+            let identifiers = index == 0
+                ? PTLocalizationResourceBundle.supportedLanguages
+                : bundle.localizations
+#else
+            let identifiers = bundle.localizations
+#endif
+            for identifier in identifiers {
                 let normalizedIdentifier = normalized(identifier)
                 guard !normalizedIdentifier.isEmpty,
                       !(excludeBase && isBase(normalizedIdentifier)),
@@ -154,12 +170,25 @@ private enum PTLocalizationResolver {
                 result.append(normalizedIdentifier)
             }
         }
-        return result
+        return result.sorted { lhs, rhs in
+            let leftRank = supportedLanguageOrder.firstIndex(of: lhs) ?? supportedLanguageOrder.count
+            let rightRank = supportedLanguageOrder.firstIndex(of: rhs) ?? supportedLanguageOrder.count
+            return leftRank == rightRank ? lhs < rhs : leftRank < rightRank
+        }
     }
 
+    // The runtime catalog intentionally has five translations. PTLocale keeps
+    // historical enum cases for source compatibility but they are not claimed
+    // as translated resources here.
+    static let supportedLanguageOrder = ["en", "es", "zh-Hans", "zh-Hant", "zh-HK"]
+
     static func normalized(_ identifier: String) -> String {
+#if SWIFT_PACKAGE
+        PTLocalizationCore.normalized(identifier)
+#else
         identifier.trimmingCharacters(in: .whitespacesAndNewlines)
             .replacingOccurrences(of: "_", with: "-")
+#endif
     }
 
     static func matchingLanguage(_ requested: String, available: [String]) -> String? {
@@ -170,18 +199,25 @@ private enum PTLocalizationResolver {
             return normalized(exactMatch)
         }
 
-        guard let requestedLanguageCode = languageCode(for: normalizedRequested) else {
+#if SWIFT_PACKAGE
+        return PTLocalizationCore.matchingLanguage(normalizedRequested, available: available)
+#else
+        guard let requestedLanguageCode = Locale(identifier: normalizedRequested).language.languageCode?.identifier.lowercased() else {
             return nil
         }
-
         let preferred = Bundle.preferredLocalizations(from: available,
                                                        forPreferences: [normalizedRequested])
         return preferred.first(where: {
-            languageCode(for: normalized($0)) == requestedLanguageCode
+            Locale(identifier: normalized($0)).language.languageCode?.identifier.lowercased() == requestedLanguageCode
         }).map(normalized)
+#endif
     }
 
     static func fallbackLanguage(available: [String]) -> String {
+#if SWIFT_PACKAGE
+        PTLocalizationCore.fallbackLanguage(available: available,
+                                            developmentLanguage: Bundle.main.developmentLocalization)
+#else
         if let defaultLanguage = matchingLanguage(PTDefaultLanguage, available: available) {
             return defaultLanguage
         }
@@ -189,10 +225,8 @@ private enum PTLocalizationResolver {
            let matchedDevelopmentLanguage = matchingLanguage(developmentLanguage, available: available) {
             return matchedDevelopmentLanguage
         }
-        if let english = matchingLanguage("en", available: available) {
-            return english
-        }
-        return normalized(available.first ?? PTDefaultLanguage)
+        return matchingLanguage("en", available: available) ?? normalized(available.first ?? PTDefaultLanguage)
+#endif
     }
 
     static func localized(key: String,
@@ -272,10 +306,6 @@ private enum PTLocalizationResolver {
         return Bundle(path: path)
     }
 
-    private static func languageCode(for identifier: String) -> String? {
-        Locale(identifier: identifier).language.languageCode?.identifier.lowercased()
-    }
-
     private static func isBase(_ identifier: String) -> Bool {
         normalized(identifier).caseInsensitiveCompare(PTBaseBundle) == .orderedSame
     }
@@ -285,6 +315,12 @@ private enum PTLocalizationResolver {
 public final class PTLanguage: NSObject, Sendable {
     public static let share = PTLanguage()
     private static let languageLock = OSAllocatedUnfairLock<Void>(initialState: ())
+    private static let revisionLock = OSAllocatedUnfairLock<UInt64>(initialState: 0)
+
+    /// Changes only after the persisted language value has been committed.
+    public static var revision: UInt64 {
+        revisionLock.withLock { $0 }
+    }
 
     /// 当前App语言，修改此属性会自动触发全App的UI刷新
     public var language: String {
@@ -311,7 +347,11 @@ public final class PTLanguage: NSObject, Sendable {
                 return true
             }
             if didChange {
-                Self.postLanguageDidChange()
+                let revision = Self.revisionLock.withLock { value in
+                    value &+= 1
+                    return value
+                }
+                Self.postLanguageDidChange(revision: revision)
             }
         }
     }
@@ -350,13 +390,14 @@ public final class PTLanguage: NSObject, Sendable {
             ?? PTLocalizationResolver.fallbackLanguage(available: availableLanguages)
     }
 
-    private static func postLanguageDidChange() {
+    private static func postLanguageDidChange(revision: UInt64) {
+        let userInfo = [PTLanguageRevisionKey: revision]
         if Thread.isMainThread {
-            NotificationCenter.default.post(name: LanguageDidChangedKey, object: nil)
+            NotificationCenter.default.post(name: LanguageDidChangedKey, object: nil, userInfo: userInfo)
         } else {
             Task { @MainActor in
                 guard !Task.isCancelled else { return }
-                NotificationCenter.default.post(name: LanguageDidChangedKey, object: nil)
+                NotificationCenter.default.post(name: LanguageDidChangedKey, object: nil, userInfo: userInfo)
             }
         }
     }
@@ -389,9 +430,28 @@ public extension String {
     }
 }
 
+#if SWIFT_PACKAGE
+/// Typed-key facade layered on top of the legacy String API.
+public extension PTLocalizationKey {
+    func localized() -> String {
+        rawValue.localized()
+    }
+
+    func localizedFormat(_ arguments: CVarArg...) -> String {
+        String(format: rawValue.localized(), locale: PTLanguage.share.locale, arguments: arguments)
+    }
+}
+#endif
+
 public func Localized(_ string: String) -> String {
     return string.localized()
 }
+
+#if SWIFT_PACKAGE
+public func Localized(_ key: PTLocalizationKey) -> String {
+    key.localized()
+}
+#endif
 
 public func Localized(_ string: String, arguments: CVarArg...) -> String {
     return String(format: string.localized(), locale: PTLanguage.share.locale, arguments: arguments)

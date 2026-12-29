@@ -1,0 +1,37 @@
+{
+  "externalValidation": "PENDING_JAX",
+  "pendingExternalChecks": 100,
+  "provenance": {
+    "basedOn": {
+      "sha": "bdf02218aad21954beed56bf22cfeffc3287d62a",
+      "tree": "75372e0aef556a379e9e3871cf09694469cdc48e"
+    },
+    "boundFiles": [
+      "Package.swift",
+      "PooToolsSource/Language/PTLanguage.swift",
+      "PooToolsSource/PToolsLocalization/Resources/Localizable.xcstrings",
+      "Data/pt601-v12-task-ledger.json",
+      "Data/pt601-v12-resource-ownership.json",
+      "Data/pt601-v12-user-visible-string-classification.json",
+      "Data/pt601-v12-localization-fixtures.json",
+      "Scripts/CI/validate_pt601_v12_contract.py",
+      "Scripts/CI/validate_pt601_v12_phase_e.py",
+      "Scripts/CI/validate_pt601_v12_phase_f.py",
+      "Scripts/CI/pt601_v12_provenance.py"
+    ],
+    "candidate": {
+      "digest": "f75de3da71eb0258fbfe7c1db5ee8873f71bc1d29e4899ed3ad6a037239c61c5",
+      "sha": "bdf02218aad21954beed56bf22cfeffc3287d62a",
+      "tree": "75372e0aef556a379e9e3871cf09694469cdc48e",
+      "workingTree": "DIRTY"
+    },
+    "protectedTag": "4eb621ff583cb9ffb6f12a5a605ef81a31e18888",
+    "releaseStatus": "BLOCKED_ENV",
+    "schema": "PT601-V12-Candidate-Attestation/1",
+    "selfReference": true,
+    "version": "6.0.1"
+  },
+  "schema": "PT601-V12-Release-Gate-Report/1",
+  "sourceClosed": true,
+  "sourceTasks": 50
+}

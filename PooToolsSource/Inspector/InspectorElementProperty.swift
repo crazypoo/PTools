@@ -14,7 +14,7 @@ public enum InspectorElementProperty {
         internal let reference: ViewHierarchyElement
 
         @MainActor public init(view: UIView) {
-            reference = ViewHierarchyElement(with: view, iconProvider: .default)
+            reference = ViewHierarchyElement(with: view, iconProvider: ViewHierarchyElementIconProvider.default)
         }
     }
 
@@ -252,12 +252,9 @@ public extension InspectorElementProperty {
         let currentValue: () -> String = {
             valueProvider?() ?? descriptor.value
         }
-        let title = NSLocalizedString(
+        let title = Texts.localized(
             descriptor.localizationKey,
-            tableName: nil,
-            bundle: .main,
-            value: descriptor.key.replacingOccurrences(of: "_", with: " ").localizedCapitalized,
-            comment: "Inspector property title")
+            fallback: descriptor.key.replacingOccurrences(of: "_", with: " ").localizedCapitalized)
 
         switch descriptor.kind {
         case .boolean where descriptor.isEditable:

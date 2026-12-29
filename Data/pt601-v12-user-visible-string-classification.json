@@ -1,0 +1,71 @@
+{
+  "schema": "PT601-V12-User-Visible-String-Classification/1",
+  "catalogOwner": "PToolsLocalization",
+  "entries": [
+    {
+      "path": "PooToolsSource/Category/FileManager+PTEX.swift",
+      "category": "runtime-user-visible",
+      "contract": "stable-key-and-redacted-format-arguments"
+    },
+    {
+      "path": "PooToolsSource/Speech/PTSpeech.swift",
+      "category": "runtime-user-visible",
+      "contract": "stable-key"
+    },
+    {
+      "path": "PooToolsSource/Inspector/Texts.swift",
+      "category": "module-owned-user-visible",
+      "owner": "PToolsDebugInspectorUI",
+      "table": "Inspector"
+    },
+    {
+      "path": "PooToolsSource/Base/PTTabBarDynamicLifecycle.swift",
+      "category": "runtime-user-visible",
+      "contract": "stable-accessibility-key"
+    },
+    {
+      "path": "PooToolsSource/Base/PTTabBarView.swift",
+      "category": "runtime-user-visible",
+      "contract": "stable-accessibility-key"
+    },
+    {
+      "path": "PooToolsSource/Base/PTTabBarItemView.swift",
+      "category": "runtime-user-visible",
+      "contract": "stable-accessibility-key"
+    },
+    {
+      "path": "PooToolsSource/Picker/PTBasePickerView.swift",
+      "category": "runtime-user-visible",
+      "contract": "stable-default-key"
+    },
+    {
+      "path": "PooToolsSource/PermissionCore/PTPermissionText.swift",
+      "category": "runtime-user-visible",
+      "contract": "stable-key"
+    },
+    {
+      "path": "PooToolsSource/C7Collector/PTHarBethFilter.swift",
+      "category": "runtime-user-visible",
+      "contract": "stable-key-and-current-language-display-name"
+    },
+    {
+      "path": "PooToolsSource/PToolsMap/PTMap.swift",
+      "category": "typed-error-diagnostic",
+      "contract": "not-a-direct-ui-label;-consumer-localizes-at-presentation-boundary"
+    },
+    {
+      "path": "PooToolsSource/DarkMode/PTDrakModeOption.swift",
+      "category": "runtime-user-visible",
+      "contract": "localized-default-with-explicit-override-and-reset"
+    },
+    {
+      "path": "PooToolsSource/PhotoPicker/PTMediaLibConfig.swift",
+      "category": "runtime-user-visible",
+      "contract": "localized-default-with-explicit-override-and-reset"
+    }
+  ],
+  "systemExceptions": [
+    "PooToolsSource/Resource/Settings.bundle/Root.strings",
+    "PooTools/*lproj/LaunchScreen.strings"
+  ]
+}

@@ -5,6 +5,10 @@ set -euo pipefail
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$repo_root"
 
+mkdir -p report/localization
+python3 Scripts/Localization/migrate_localizations.py --check \
+    --report report/localization/pt601-v12-localization-report.json
+
 resource_root="$repo_root/PooToolsSource/Resource"
 reference_file="$resource_root/en.lproj/Localizable.strings"
 temporary_root="$(mktemp -d "${TMPDIR:-/tmp}/ptools-localizations.XXXXXX")"

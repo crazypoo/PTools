@@ -104,11 +104,13 @@ def main() -> int:
             return fail(f"MessageKit transaction/resource contract missing one of {needles!r}")
 
     for value, needles in (
-        (growing, ("lastMeasuredWidth", "traitCollectionDidChange", "effectiveMinHeight")),
+        (growing, ("lastMeasuredWidth", "registerForTraitChanges", "effectiveMinHeight")),
         (picker, ("treePickerTextOverflowPolicy", "textKey", "layoutDirection", "showFullName")),
     ):
         if any(needle not in value for needle in needles):
             return fail(f"input/localization contract missing one of {needles!r}")
+    if "traitCollectionDidChange(" in growing:
+        return fail("PTGrowingText still uses the deprecated traitCollectionDidChange override")
 
     if "@_exported import PooToolsHarbethKit" not in compatibility_filter:
         return fail("FilterCamera compatibility bridge changed unexpectedly")

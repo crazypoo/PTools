@@ -1,0 +1,17 @@
+{
+  "catalogKeyCount": 291,
+  "externalRuntimeValidation": "PENDING_JAX",
+  "formatFixture": true,
+  "inspectorKeyCount": 35,
+  "locales": [
+    "en",
+    "es",
+    "zh-HK",
+    "zh-Hans",
+    "zh-Hant"
+  ],
+  "placeholderParity": true,
+  "resourceOwner": "PToolsLocalization",
+  "rtlFixture": true,
+  "schema": "PT601-V12-Phase-E-Report/1"
+}

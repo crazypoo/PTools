@@ -1,0 +1,32 @@
+{
+  "schema": "PT601-V12-Localization-Fixtures/1",
+  "purpose": "static-layout-and-fallback-fixtures-for-Jax-host-validation",
+  "cases": [
+    {
+      "id": "long-ltr-en",
+      "locale": "en",
+      "direction": "ltr",
+      "text": "This is an intentionally long accessibility label used to verify wrapping and truncation behavior."
+    },
+    {
+      "id": "long-ltr-zh-Hans",
+      "locale": "zh-Hans",
+      "direction": "ltr",
+      "text": "这是一段用于检查自动换行、压缩和截断行为的较长辅助功能文案。"
+    },
+    {
+      "id": "rtl-fallback-ar",
+      "locale": "ar",
+      "direction": "rtl",
+      "expectedFallback": "zh-Hans",
+      "text": "نص طويل لاختبار اتجاه الكتابة من اليمين إلى اليسار"
+    },
+    {
+      "id": "format-placeholders",
+      "locale": "en",
+      "direction": "ltr",
+      "key": "PT FileManager transaction partially committed",
+      "arguments": ["~/source", "~/destination"]
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "schema": "PT601-V12-Toolchain-Warning-Policy/1",
+  "exitCodes": {
+    "PASS": 0,
+    "FAIL": 1,
+    "BLOCKED_ENV": 78
+  },
+  "classifications": {
+    "missingSwiftCompiler": "BLOCKED_ENV",
+    "missingXcodeSDK": "BLOCKED_ENV",
+    "swiftCompilerDiagnostic": "FAIL",
+    "strictConcurrencyDiagnostic": "FAIL",
+    "metalRuntimeOrDeviceValidation": "PENDING_JAX"
+  },
+  "rules": [
+    "Never convert compiler diagnostics to PASS by swallowing stderr.",
+    "Do not modify system mounts or disable Metal/Swift features to hide a warning.",
+    "Device, archive, and runtime Metal behavior remain external validation owned by Jax."
+  ]
+}

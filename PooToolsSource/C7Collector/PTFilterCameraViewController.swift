@@ -281,7 +281,7 @@ public class PTFilterCameraViewController: PTBaseViewController {
             if let itemRow = sectionModel.rows?[indexPath.row],let cell = collection.dequeueReusableCell(withReuseIdentifier: itemRow.ID, for: indexPath) as? PTFilterImageCell,let cellTools = itemRow.dataModel as? UIImage {
                 let cellFilter = self.cameraConfig.filters[indexPath.row]
                 cell.imageView.image = cellTools
-                cell.nameLabel.text = cellFilter.name
+                cell.nameLabel.text = cellFilter.localizedName
                 
                 if self.currentFilter == cellFilter {
                     cell.nameLabel.textColor = config.themeColor

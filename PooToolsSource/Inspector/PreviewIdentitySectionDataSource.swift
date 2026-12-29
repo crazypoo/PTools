@@ -17,7 +17,7 @@ extension DefaultElementIdentityLibrary {
         private var isHighlightingViews: Bool { element.containsVisibleHighlightViews }
 
         init(with view: UIView) {
-            element = .init(with: view, iconProvider: .default)
+            element = .init(with: view, iconProvider: ViewHierarchyElementIconProvider.default)
         }
 
         private enum Property: String, Swift.CaseIterable {

@@ -238,13 +238,13 @@ final class PTTabBarDynamicLifecycle {
     }
 
     private func updateAccessibility(open: Bool) {
-        overflowControl?.accessibilityLabel = NSLocalizedString("More tabs", comment: "Overflow tab control")
+        overflowControl?.accessibilityLabel = "PT TabBar more tabs".localized()
         overflowControl?.accessibilityValue = open
-            ? NSLocalizedString("Expanded", comment: "Overflow state")
-            : NSLocalizedString("Collapsed", comment: "Overflow state")
+            ? "PT TabBar expanded".localized()
+            : "PT TabBar collapsed".localized()
         overflowControl?.accessibilityHint = open
-            ? NSLocalizedString("Closes the list of tabs", comment: "Overflow hint")
-            : NSLocalizedString("Opens the list of tabs", comment: "Overflow hint")
+            ? "PT TabBar closes more tabs".localized()
+            : "PT TabBar opens more tabs".localized()
         surface?.menuView.accessibilityViewIsModal = open
     }
 

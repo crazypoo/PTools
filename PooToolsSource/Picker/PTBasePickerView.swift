@@ -126,12 +126,12 @@ public struct PTPickerStyle: Sendable {
     public var containerBackgroundColor: UIColor = .clear
     
     // MARK: - Cancel Button (取消按钮)
-    public var cancelText: String = "取消"
+    public var cancelText: String = "PT Picker cancel".localized()
     public var cancelTextColor: UIColor = .systemGray
     public var cancelTextFont: UIFont = .systemFont(ofSize: 16)
     
     // MARK: - Confirm Button (确定按钮)
-    public var confirmText: String = "確認"
+    public var confirmText: String = "PT Picker confirm".localized()
     public var confirmTextColor: UIColor = .systemBlue
     public var confirmTextFont: UIFont = .systemFont(ofSize: 16)
     
@@ -158,18 +158,9 @@ public struct PTPickerStyle: Sendable {
     public var treePickerMetricSampleLimit: Int = 12
     public var treePickerMaximumDepth: Int = 64
     public var treePickerMaximumRowHeight: CGFloat = 96
-    public var treePickerFullNameButtonTitle: String = NSLocalizedString(
-        "PT TreePicker Full Name",
-        value: "查看完整名称",
-        comment: "Tree picker full-name accessory")
-    public var treePickerFullNameAlertTitle: String = NSLocalizedString(
-        "PT TreePicker Full Name Title",
-        value: "完整名称",
-        comment: "Tree picker full-name alert title")
-    public var treePickerCloseButtonTitle: String = NSLocalizedString(
-        "PT TreePicker Close",
-        value: "关闭",
-        comment: "Tree picker close button")
+    public var treePickerFullNameButtonTitle: String = "PT TreePicker Full Name".localized()
+    public var treePickerFullNameAlertTitle: String = "PT TreePicker Full Name Title".localized()
+    public var treePickerCloseButtonTitle: String = "PT TreePicker Close".localized()
     
     public var pickerBackgroundColor: UIColor = .systemBackground
 

@@ -69,7 +69,7 @@ public enum PTPDFManager {
                 context.beginPage()
                 
                 // 绘制“截图”标题
-                let imgTitleText = NSLocalizedString("screenshot", comment: "")
+                let imgTitleText = "screenshot".localized()
                 let imgTitle = NSAttributedString(string: imgTitleText, attributes: titleAttributes)
                 imgTitle.draw(at: CGPoint(x: (pdfSize.width - imgTitle.size().width) / 2, y: 30))
                 
@@ -91,7 +91,7 @@ public enum PTPDFManager {
                 context.beginPage()
                 
                 // 绘制“日志”标题
-                let logTitleText = NSLocalizedString("logs", comment: "")
+                let logTitleText = "logs".localized()
                 let logTitle = NSAttributedString(string: logTitleText, attributes: titleAttributes)
                 logTitle.draw(at: CGPoint(x: (pdfSize.width - logTitle.size().width) / 2, y: 30))
                 

@@ -35,7 +35,7 @@ class PTVideoEditorFilterControl: PTVideoEditorBaseFloatingViewController {
             if let itemRow = sectionModel.rows?[indexPath.row],let cell = collection.dequeueReusableCell(withReuseIdentifier: itemRow.ID, for: indexPath) as? PTFilterImageCell {
                 let cellFilter = PTVideoEditorConfig.share.filters[indexPath.row]
                 cell.imageView.loadImage(contentData: itemRow.dataModel as Any,borderWidth: 0,borderColor: .clear)
-                cell.nameLabel.text = cellFilter.name
+                cell.nameLabel.text = cellFilter.localizedName
                 if self.currentFilter == cellFilter {
                     cell.nameLabel.textColor = config.themeColor
                 } else {

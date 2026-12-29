@@ -1865,6 +1865,21 @@
   canonical_slug: "ptools-font-catalog-core"
   aliases: []
 -
+  id: "ptools-localization"
+  name: "PToolsLocalization"
+  swiftpm_product: "PToolsLocalization"
+  cocoapods_subspec: ""
+  source: "PooToolsSource/PToolsLocalization"
+  category: "localization-foundation"
+  status: "stable"
+  minimum_ios: "17.0"
+  swift: "6+"
+  dependencies: []
+  owner: "PTools maintainers"
+  docs: true
+  canonical_slug: "ptools-localization"
+  aliases: []
+-
   id: "ptools-form"
   name: "PToolsForm"
   swiftpm_product: "PToolsForm"

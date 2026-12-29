@@ -5,59 +5,74 @@
 //
 
 import Foundation
+#if SWIFT_PACKAGE
+import ptools
+#endif
 
 enum Texts {
-    static let expandCollapseHint = NSLocalizedString(
-        "inspector.section.expandCollapseHint",
-        comment: "VoiceOver hint for an Inspector section header")
-    static let collapsed = NSLocalizedString(
-        "inspector.section.collapsed",
-        comment: "Accessibility value for a collapsed Inspector section")
-    static let expanded = NSLocalizedString(
-        "inspector.section.expanded",
-        comment: "Accessibility value for an expanded Inspector section")
-    static let sensitivePreviewUnavailable = NSLocalizedString(
-        "inspector.preview.sensitiveUnavailable",
-        comment: "Preview status shown for sensitive content")
-    static let `default` = "Default"
-    static let actions = "Actions"
-    static let allHighlights = "All Highlights"
-    static let cancel = "Cancel"
-    static let children = "Children"
-    static let clearImage = "Clear image"
-    static let collapse = "Collapse"
-    static let copy = "Copy"
-    static let dismissView = "Dismiss View"
-    static let expand = "Expand"
-    static let importImage = "Import image..."
-    static let lostConnectionToView = "Lost connection to view"
-    static let noElementInspector = "No Element Inspector"
-    static let open = "Open"
-    static let presentInspector = "Open Inspector..."
-    static let preview = "Preview"
-    static let searchViews = "Search Hierarchy"
+    static func localized(_ key: String, fallback: String) -> String {
+#if SWIFT_PACKAGE
+        let value = key.localized(tableName: "Inspector", bundle: .module)
+        return value == key ? fallback : value
+#else
+        return NSLocalizedString(key, tableName: "Inspector", bundle: .main, value: fallback, comment: "Inspector text")
+#endif
+    }
+
+    static func formatted(_ key: String, fallback: String, _ arguments: CVarArg...) -> String {
+#if SWIFT_PACKAGE
+        let locale = PTLanguage.share.locale
+#else
+        let locale = Locale.current
+#endif
+        return String(format: localized(key, fallback: fallback),
+               locale: locale,
+               arguments: arguments)
+    }
+
+    static var expandCollapseHint: String { localized("inspector.section.expandCollapseHint", fallback: "Expand or collapse this section") }
+    static var collapsed: String { localized("inspector.section.collapsed", fallback: "Collapsed") }
+    static var expanded: String { localized("inspector.section.expanded", fallback: "Expanded") }
+    static var sensitivePreviewUnavailable: String { localized("inspector.preview.sensitiveUnavailable", fallback: "Sensitive preview unavailable") }
+    static var `default`: String { localized("inspector.default", fallback: "Default") }
+    static var actions: String { localized("inspector.actions", fallback: "Actions") }
+    static var allHighlights: String { localized("inspector.allHighlights", fallback: "All Highlights") }
+    static var cancel: String { localized("inspector.cancel", fallback: "Cancel") }
+    static var children: String { localized("inspector.children", fallback: "Children") }
+    static var clearImage: String { localized("inspector.clearImage", fallback: "Clear image") }
+    static var collapse: String { localized("inspector.collapse", fallback: "Collapse") }
+    static var copy: String { localized("inspector.copy", fallback: "Copy") }
+    static var dismissView: String { localized("inspector.dismissView", fallback: "Dismiss View") }
+    static var expand: String { localized("inspector.expand", fallback: "Expand") }
+    static var importImage: String { localized("inspector.importImage", fallback: "Import image...") }
+    static var lostConnectionToView: String { localized("inspector.lostConnectionToView", fallback: "Lost connection to view") }
+    static var noElementInspector: String { localized("inspector.noElementInspector", fallback: "No Element Inspector") }
+    static var open: String { localized("inspector.open", fallback: "Open") }
+    static var presentInspector: String { localized("inspector.presentInspector", fallback: "Open Inspector...") }
+    static var preview: String { localized("inspector.preview", fallback: "Preview") }
+    static var searchViews: String { localized("inspector.searchViews", fallback: "Search Hierarchy") }
 
     static func inspect(_ name: Any) -> String {
-        "Inspect \(String(describing: name))..."
+        formatted("inspector.inspect", fallback: "Inspect %@...", String(describing: name))
     }
 
     static func inspectableViews(_ viewCount: Int, in className: String) -> String {
         switch viewCount {
         case 1:
-            return "\(viewCount) inspectable view in \(className)"
+            return formatted("inspector.inspectableView.single", fallback: "%d inspectable view in %@", viewCount, className)
 
         default:
-            return "\(viewCount) inspectable views in \(className)"
+            return formatted("inspector.inspectableView.plural", fallback: "%d inspectable views in %@", viewCount, className)
         }
     }
 
     static func allResults(count: Int, in elementName: String) -> String {
         switch count {
         case 1:
-            return "\(count) Search result in \(elementName)"
+            return formatted("inspector.searchResult.single", fallback: "%d Search result in %@", count, elementName)
 
         default:
-            return "\(count) Search results in \(elementName)"
+            return formatted("inspector.searchResult.plural", fallback: "%d Search results in %@", count, elementName)
         }
     }
 
@@ -66,38 +81,38 @@ enum Texts {
     }
 
     static func highlight(_ something: String) -> String {
-        "Highlight \(something)"
+        formatted("inspector.highlight", fallback: "Highlight %@", something)
     }
 
     static func enable(_ something: String) -> String {
-        "Enable \(something)"
+        formatted("inspector.enable", fallback: "Enable %@", something)
     }
 
     static func select(_ something: String) -> String {
-        "Select \(something)"
+        formatted("inspector.select", fallback: "Select %@", something)
     }
 
     static func disable(_ something: String) -> String {
-        "Disable \(something)"
+        formatted("inspector.disable", fallback: "Disable %@", something)
     }
 
     static func hide(_ something: String) -> String {
-        "Hide \(something)"
+        formatted("inspector.hide", fallback: "Hide %@", something)
     }
 
     static func show(_ something: String) -> String {
-        "Show \(something)"
+        formatted("inspector.show", fallback: "Show %@", something)
     }
 
     static func highlighting(_ something: String) -> String {
-        "Highlighting \(something)"
+        formatted("inspector.highlighting", fallback: "Highlighting %@", something)
     }
 
     static func open(_ something: String) -> String {
-        "Open \(something)"
+        formatted("inspector.openItem", fallback: "Open %@", something)
     }
 
     static func copy(_ something: String) -> String {
-        "Copy \(something)"
+        formatted("inspector.copyItem", fallback: "Copy %@", something)
     }
 }

@@ -992,6 +992,20 @@
       ],
       "resources": [],
       "category": "compatibility"
+    },
+    {
+      "name": "PToolsLocalization",
+      "module_id": "ptools-localization",
+      "canonical_slug": "ptools-localization",
+      "aliases": [],
+      "spm_product": "PToolsLocalization",
+      "spm_target": "PToolsLocalization",
+      "pod_subspec": "",
+      "source_path": "PooToolsSource/PToolsLocalization",
+      "dependencies": [],
+      "compile_flags": [],
+      "resources": ["Resources/Localizable.xcstrings"],
+      "category": "localization-foundation"
     }
   ],
   "known_module_only": [

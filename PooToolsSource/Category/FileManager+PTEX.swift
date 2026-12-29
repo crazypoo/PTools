@@ -661,25 +661,43 @@ public extension PTPOP where Base: FileManager {
 
     private static func fileTransactionResult(_ code: PTFileTransactionService.Code?,
                                               operation: String) -> (isSuccess: Bool, error: String) {
+        let isCopy = operation == "copy"
+        let successKey = isCopy ? "PT FileManager copy success" : "PT FileManager move success"
+        let noPathKey = isCopy ? "PT FileManager copy no path" : "PT FileManager move no path"
+        let failureKey = isCopy ? "PT FileManager copy fail" : "PT FileManager move fail"
         guard let code else {
-            return (true, "PT FileManager \(operation) success".localized())
+            return (true, successKey.localized())
         }
         switch code {
         case .sourceMissing:
-            return (false, "PT FileManager \(operation) no path".localized())
+            return (false, noPathKey.localized())
         case .destinationExists:
-            return (false, "PT FileManager \(operation) destination exists".localized())
+            return (false, "PT FileManager transaction destination exists".localized())
         case .samePath:
-            return (false, "PT FileManager \(operation) same path".localized())
+            return (false, "PT FileManager transaction same path".localized())
         case .invalidTopology:
-            return (false, "PT FileManager \(operation) invalid path topology".localized())
+            return (false, "PT FileManager transaction invalid topology".localized())
         case .recoveryRequired(let stagingPath):
-            return (false, "PT FileManager \(operation) needs recovery: \(stagingPath)".localized())
+            return (false, "PT FileManager transaction needs recovery".localizedFormat(sanitizedFilePath(stagingPath)))
         case .partialCommit(let source, let destination):
-            return (false, "PT FileManager \(operation) partially committed: \(source) -> \(destination)".localized())
+            return (false, "PT FileManager transaction partially committed".localizedFormat(sanitizedFilePath(source), sanitizedFilePath(destination)))
         case .failed:
-            return (false, "PT FileManager \(operation) fail".localized())
+            return (false, failureKey.localized())
         }
+    }
+
+    /// Keep user-visible paths stable and avoid exposing the absolute home
+    /// directory in a localized diagnostic message.
+    private static func sanitizedFilePath(_ path: String) -> String {
+        let normalized = URL(fileURLWithPath: path).standardizedFileURL.path
+        let home = URL(fileURLWithPath: NSHomeDirectory()).standardizedFileURL.path
+        if normalized == home {
+            return "~"
+        }
+        if normalized.hasPrefix(home + "/") {
+            return "~" + normalized.dropFirst(home.count)
+        }
+        return normalized
     }
     
     //MARK: 判断 (文件夹/文件) 是否存在

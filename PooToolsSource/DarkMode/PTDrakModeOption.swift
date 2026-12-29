@@ -194,6 +194,7 @@ public class PTDarkModeOption {
     private static var lastEffectiveLightValue: Bool?
     private static var cachedTimeRangeValue: String?
     private static var cachedTimeRange: PTDarkTimeRange?
+    private static var localizedTextOverrides: [String: String] = [:]
 
     /// 是否浅色。
     public static var isLight: Bool {
@@ -244,27 +245,78 @@ public class PTDarkModeOption {
     /// 没有选中。
     public static var tradeValidperiod = PTResourceResolver.image(named: "icon_cycle_unselected@3x")
 
-    public static var smartCellName = "PT Theme smart".localized()
-    public static var followSystemCellName = "PT Theme follow system".localized()
-    public static var timeSetErrorMsg = "PT Theme time set error".localized()
-    public static var titleSting = "PT Theme title".localized()
+    // Localized defaults are resolved when read, so a language change does not
+    // freeze the text at the time the type is first touched. A setter is an
+    // explicit consumer override and therefore remains stable until reset.
+    public static var smartCellName: String {
+        get { localizedText("PT Theme smart") }
+        set { localizedTextOverrides["PT Theme smart"] = newValue }
+    }
+    public static var followSystemCellName: String {
+        get { localizedText("PT Theme follow system") }
+        set { localizedTextOverrides["PT Theme follow system"] = newValue }
+    }
+    public static var timeSetErrorMsg: String {
+        get { localizedText("PT Theme time set error") }
+        set { localizedTextOverrides["PT Theme time set error"] = newValue }
+    }
+    public static var titleSting: String {
+        get { localizedText("PT Theme title") }
+        set { localizedTextOverrides["PT Theme title"] = newValue }
+    }
     public static var cellFont: UIFont = .appfont(size: 16)
-    public static var footerDesc: String = "PT Theme system info".localized()
-    public static var mtTitle: String = "PT Theme mt".localized()
+    public static var footerDesc: String {
+        get { localizedText("PT Theme system info") }
+        set { localizedTextOverrides["PT Theme system info"] = newValue }
+    }
+    public static var mtTitle: String {
+        get { localizedText("PT Theme mt") }
+        set { localizedTextOverrides["PT Theme mt"] = newValue }
+    }
     public static var mtTitleFont: UIFont = .appfont(size: 16)
-    public static var whiteThemeString: String = "PT Theme white".localized()
-    public static var blackThemeString: String = "PT Theme black".localized()
+    public static var whiteThemeString: String {
+        get { localizedText("PT Theme white") }
+        set { localizedTextOverrides["PT Theme white"] = newValue }
+    }
+    public static var blackThemeString: String {
+        get { localizedText("PT Theme black") }
+        set { localizedTextOverrides["PT Theme black"] = newValue }
+    }
     public static var themeSelectFont: UIFont = .appfont(size: 13)
-    public static var pickerCancel: String = "PT Button cancel".localized()
-    public static var pickerDone: String = "PT Button comfirm".localized()
+    public static var pickerCancel: String {
+        get { localizedText("PT Button cancel") }
+        set { localizedTextOverrides["PT Button cancel"] = newValue }
+    }
+    public static var pickerDone: String {
+        get { localizedText("PT Button comfirm") }
+        set { localizedTextOverrides["PT Button comfirm"] = newValue }
+    }
     public static var pickerFont: UIFont = .appfont(size: 16)
     public static var pickerLabelFont: UIFont = .appfont(size: 18)
-    public static var themeSmartInfo: String = "PT Theme smart info".localized()
-    public static var themeSubNightTitle: String = "PT Theme night".localized()
-    public static var themeSubTimeTitle: String = "PT Theme time".localized()
+    public static var themeSmartInfo: String {
+        get { localizedText("PT Theme smart info") }
+        set { localizedTextOverrides["PT Theme smart info"] = newValue }
+    }
+    public static var themeSubNightTitle: String {
+        get { localizedText("PT Theme night") }
+        set { localizedTextOverrides["PT Theme night"] = newValue }
+    }
+    public static var themeSubTimeTitle: String {
+        get { localizedText("PT Theme time") }
+        set { localizedTextOverrides["PT Theme time"] = newValue }
+    }
     public static var themeSubFont: UIFont = .appfont(size: 16)
     public static var themeSubDescFont: UIFont = .appfont(size: 16)
     public static var themeSubTimeArrow: UIImage = "▶️".emojiToImage(emojiFont: .appfont(size: 14))
+
+    /// Clears only text overrides; the next read uses the active language.
+    public static func resetLocalizedTextOverrides() {
+        localizedTextOverrides.removeAll(keepingCapacity: true)
+    }
+
+    private static func localizedText(_ key: String) -> String {
+        localizedTextOverrides[key] ?? key.localized()
+    }
 
     private enum Mode {
         case system

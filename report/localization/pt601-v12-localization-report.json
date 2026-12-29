@@ -1,0 +1,15 @@
+{
+  "catalogChecked": true,
+  "keyCount": 291,
+  "locales": [
+    "en",
+    "es",
+    "zh-Hans",
+    "zh-Hant",
+    "zh-HK"
+  ],
+  "missingKeys": [],
+  "placeholderChecked": true,
+  "schema": "PT601-V12-Localization-Report/1",
+  "usedLiteralKeyCount": 194
+}
