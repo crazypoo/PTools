@@ -179,8 +179,9 @@ def main() -> None:
     live_photo = read("PooToolsSource/LivePhoto/PTLivePhoto.swift")
     for needle in ("assetDuration.isNumeric", "duration.isNumeric", "Double(exportSession.progress)", "progress.isFinite"):
         require(video, needle, "VideoConverter.swift")
-    for needle in ("estimatedValue.isFinite", "estimatedValue <= Double(Int.max)", "duration.isNumeric"):
+    for needle in ("estimatedValue.isFinite", "estimatedValue.rounded(.down)", "Int(exactly:", "duration.isNumeric"):
         require(live_photo, needle, "PTLivePhoto.swift")
+    require_absent(live_photo, "estimatedValue <= Double(Int.max)", "PTLivePhoto.swift")
 
     media = read("PooToolsSource/MediaViewer/PTMediaBrowserController.swift")
     voice = read("PooToolsSource/MessageKit/PTChatVoiceCell.swift")

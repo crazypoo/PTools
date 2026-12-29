@@ -2968,7 +2968,8 @@ private final class PTLocalizationCatalogDemoViewController: PTBaseViewControlle
     private func updateLabels() {
         let languages = ["en", "es", "zh-Hans", "zh-Hant", "zh-HK"]
         let requested = languages[languageControl.selectedSegmentIndex]
-        let snapshot = PTLocalizationService.shared.commit(language: requested)
+        PTLanguage.share.language = requested
+        let snapshot = PTLocalizationService.shared.snapshot
         languageLabel.text = "language = \(snapshot.language)"
         revisionLabel.text = "revision = \(snapshot.revision)"
         localizedLabel.text = PTLocalizationService.shared.localized(

@@ -719,11 +719,22 @@ modules:
   canonical_module_id: null
   demos:
 -
+  module_id: "ptools-inspector-font-runtime"
+  coverage: "documentation"
+  canonical_module_id: null
+  demos:
+-
   module_id: "ptools-logging"
   coverage: "runnable"
   canonical_module_id: null
   demos:
     - "debug.logging-lab"
+-
+  module_id: "ptools-localization"
+  coverage: "runnable"
+  canonical_module_id: null
+  demos:
+    - "theme.localization-catalog"
 -
   module_id: "ptools-map"
   coverage: "runnable"

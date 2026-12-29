@@ -1,0 +1,33 @@
+{
+  "schema": "PT601-V14-Regression-Evidence/1",
+  "plan": "PT601-V14-011..012",
+  "purpose": "Source-side final regression evidence; external validation remains user-owned.",
+  "sourceChecks": [
+    "Scripts/CI/validate_pt601_v14_phase_a.py",
+    "Scripts/CI/validate_pt601_v14_phase_b.py",
+    "Scripts/CI/validate_pt601_v14_phase_c.py",
+    "Scripts/CI/validate_pt601_v13_phase_a.py",
+    "Scripts/CI/validate_pt601_v13_phase_b.py",
+    "Scripts/CI/validate_pt601_v13_phase_c.py",
+    "Scripts/CI/validate_pt601_v13_phase_d.py",
+    "Scripts/CI/validate_pt601_v2_phase_e.py",
+    "Scripts/Example/validate_demo_coverage.py --check --verify-only",
+    "Scripts/Localization/validate_string_catalog.py",
+    "Scripts/Docs/audit_docs.py --check",
+    "Scripts/CI/validate_pt601_spm_graph.py",
+    "Scripts/CI/validate_pt6_api_diff_contract.py",
+    "Scripts/CI/validate_pt6_privacy_contract.py",
+    "git diff --check"
+  ],
+  "externalValidation": {
+    "consumer": "PENDING_JAX",
+    "archive": "PENDING_JAX",
+    "runtime": "PENDING_JAX",
+    "device": "PENDING_JAX"
+  },
+  "tagPolicy": "JAX_DECIDES",
+  "notes": [
+    "This file does not claim a consumer build, Archive, runtime or device PASS.",
+    "Release workflow requires a separate PT601-V14-External-Evidence/1 artifact bound to the exact candidate SHA/tree/digest."
+  ]
+}

@@ -184,9 +184,9 @@ private enum PTLocalizationResolver {
 
     static func normalized(_ identifier: String) -> String {
 #if SWIFT_PACKAGE
-        PTLocalizationCore.normalized(identifier)
+        return PTLocalizationCore.normalized(identifier)
 #else
-        identifier.trimmingCharacters(in: .whitespacesAndNewlines)
+        return identifier.trimmingCharacters(in: .whitespacesAndNewlines)
             .replacingOccurrences(of: "_", with: "-")
 #endif
     }
@@ -215,8 +215,8 @@ private enum PTLocalizationResolver {
 
     static func fallbackLanguage(available: [String]) -> String {
 #if SWIFT_PACKAGE
-        PTLocalizationCore.fallbackLanguage(available: available,
-                                            developmentLanguage: Bundle.main.developmentLocalization)
+        return PTLocalizationCore.fallbackLanguage(available: available,
+                                                   developmentLanguage: Bundle.main.developmentLocalization)
 #else
         if let defaultLanguage = matchingLanguage(PTDefaultLanguage, available: available) {
             return defaultLanguage
@@ -314,35 +314,43 @@ private enum PTLocalizationResolver {
 // MARK: - 3. 核心语言管理类
 public final class PTLanguage: NSObject, Sendable {
     public static let share = PTLanguage()
-    private static let languageLock = OSAllocatedUnfairLock<Void>(initialState: ())
 #if !SWIFT_PACKAGE
+    private static let languageLock = OSAllocatedUnfairLock<Void>(initialState: ())
     private static let revisionLock = OSAllocatedUnfairLock<UInt64>(initialState: 0)
 #endif
 
     /// Changes only after the persisted language value has been committed.
     public static var revision: UInt64 {
 #if SWIFT_PACKAGE
-        PTLocalizationService.shared.snapshot.revision
+        return PTLocalizationService.shared.snapshot.revision
 #else
-        revisionLock.withLock { $0 }
+        return revisionLock.withLock { $0 }
 #endif
     }
 
     /// 当前App语言，修改此属性会自动触发全App的UI刷新
     public var language: String {
         get {
-            Self.languageLock.withLock {
+#if SWIFT_PACKAGE
+            return PTLocalizationService.shared.snapshot.language
+#else
+            return Self.languageLock.withLock {
                 let storedLanguage = PTCoreUserDefaultsWrapper.shared.AppLanguage
                 let selectedLanguage = Self.resolvedLanguage(for: storedLanguage)
                 if storedLanguage != selectedLanguage {
                     PTCoreUserDefaultsWrapper.shared.AppLanguage = selectedLanguage
                 }
-#if SWIFT_PACKAGE
-                PTLocalizationService.shared.synchronize(language: selectedLanguage)
-#endif
                 return selectedLanguage
             }
-        } set {
+#endif
+        }
+        set {
+#if SWIFT_PACKAGE
+            let before = PTLocalizationService.shared.snapshot
+            let after = PTLocalizationService.shared.commit(language: newValue)
+            guard after.revision != before.revision else { return }
+            Self.postLanguageDidChange(revision: after.revision)
+#else
             let selectedLanguage = Self.resolvedLanguage(for: newValue)
             let didChange = Self.languageLock.withLock {
                 let storedLanguage = PTCoreUserDefaultsWrapper.shared.AppLanguage
@@ -356,26 +364,22 @@ public final class PTLanguage: NSObject, Sendable {
                 return true
             }
             if didChange {
-#if SWIFT_PACKAGE
-                let snapshot = PTLocalizationService.shared.commit(language: selectedLanguage)
-                Self.postLanguageDidChange(revision: snapshot.revision)
-#else
                 let revision = Self.revisionLock.withLock { value in
                     value &+= 1
                     return value
                 }
                 Self.postLanguageDidChange(revision: revision)
-#endif
             }
+#endif
         }
     }
 
     /// 当前选中语言对应的 Locale。
     public var locale: Locale {
 #if SWIFT_PACKAGE
-        PTLocalizationService.shared.snapshot.locale
+        return PTLocalizationService.shared.snapshot.locale
 #else
-        Locale(identifier: language)
+        return Locale(identifier: language)
 #endif
     }
 
@@ -386,12 +390,12 @@ public final class PTLanguage: NSObject, Sendable {
     
     /// 获取支持的语言列表
     public class func availableLanguages(_ excludeBase: Bool = false) -> [String] {
-        PTLocalizationResolver.availableLanguages(excludeBase: excludeBase)
+        return PTLocalizationResolver.availableLanguages(excludeBase: excludeBase)
     }
     
     /// 获取默认语言
     public class func defaultLanguage() -> String {
-        resolvedLanguage(for: PTDefaultLanguage)
+        return resolvedLanguage(for: PTDefaultLanguage)
     }
     
     /// 获取某种语言的本地化显示名称 (例如在英文环境下显示 "English", 中文环境下显示 "英语")
@@ -408,15 +412,18 @@ public final class PTLanguage: NSObject, Sendable {
             ?? PTLocalizationResolver.fallbackLanguage(available: availableLanguages)
     }
 
+    @MainActor
+    private static var latestPostedRevision: UInt64 = 0
+
     private static func postLanguageDidChange(revision: UInt64) {
-        let userInfo = [PTLanguageRevisionKey: revision]
-        if Thread.isMainThread {
-            NotificationCenter.default.post(name: LanguageDidChangedKey, object: nil, userInfo: userInfo)
-        } else {
-            Task { @MainActor in
-                guard !Task.isCancelled else { return }
-                NotificationCenter.default.post(name: LanguageDidChangedKey, object: nil, userInfo: userInfo)
-            }
+        Task { @MainActor in
+            guard !Task.isCancelled, revision > Self.latestPostedRevision else { return }
+            Self.latestPostedRevision = revision
+            NotificationCenter.default.post(
+                name: LanguageDidChangedKey,
+                object: nil,
+                userInfo: [PTLanguageRevisionKey: revision]
+            )
         }
     }
 }
@@ -425,25 +432,53 @@ public extension String {
     
     /// 核心的底层翻译方法。
     func localized(tableName: String? = nil, bundle: Bundle?) -> String {
+#if SWIFT_PACKAGE
+        return PTLocalizationService.shared.localized(
+            self,
+            tableName: tableName,
+            bundle: bundle ?? PTLocalizationResourceBundle.bundle,
+            fallback: self
+        )
+#else
         let targetBundle = bundle ?? Bundle.main
         return PTLocalizationResolver.localized(key: self,
                                                 tableName: tableName,
                                                 bundle: targetBundle,
                                                 language: PTLanguage.share.language)
+#endif
     }
 
     /// 基础本地化
     func localized() -> String {
-        localized(tableName: nil, bundle: PTLocalizationResolver.coreBundle)
+        return localized(tableName: nil, bundle: PTLocalizationResolver.coreBundle)
     }
 
     /// 带格式化参数的本地化
     func localizedFormat(_ arguments: CVarArg...) -> String {
-        String(format: localized(), locale: PTLanguage.share.locale, arguments: arguments)
+#if SWIFT_PACKAGE
+        return PTLocalizationService.shared.formattedArguments(
+            self,
+            bundle: PTLocalizationResourceBundle.bundle,
+            fallback: self,
+            arguments: arguments
+        )
+#else
+        return String(format: localized(), locale: PTLanguage.share.locale, arguments: arguments)
+#endif
     }
     
     /// 复数形式的本地化
     func localizedPlural(_ argument: CVarArg) -> String {
+#if SWIFT_PACKAGE
+        if let count = argument as? Int {
+            return PTLocalizationService.shared.localizedPlural(
+                self,
+                count: count,
+                bundle: PTLocalizationResourceBundle.bundle,
+                fallback: self
+            )
+        }
+#endif
         return String.localizedStringWithFormat(localized(), argument)
     }
 }
@@ -452,11 +487,16 @@ public extension String {
 /// Typed-key facade layered on top of the legacy String API.
 public extension PTLocalizationKey {
     func localized() -> String {
-        rawValue.localized()
+        return rawValue.localized()
     }
 
     func localizedFormat(_ arguments: CVarArg...) -> String {
-        String(format: rawValue.localized(), locale: PTLanguage.share.locale, arguments: arguments)
+        return PTLocalizationService.shared.formattedArguments(
+            rawValue,
+            bundle: PTLocalizationResourceBundle.bundle,
+            fallback: rawValue,
+            arguments: arguments
+        )
     }
 }
 #endif
@@ -467,12 +507,21 @@ public func Localized(_ string: String) -> String {
 
 #if SWIFT_PACKAGE
 public func Localized(_ key: PTLocalizationKey) -> String {
-    key.localized()
+    return key.localized()
 }
 #endif
 
 public func Localized(_ string: String, arguments: CVarArg...) -> String {
+#if SWIFT_PACKAGE
+    return PTLocalizationService.shared.formattedArguments(
+        string,
+        bundle: PTLocalizationResourceBundle.bundle,
+        fallback: string,
+        arguments: arguments
+    )
+#else
     return String(format: string.localized(), locale: PTLanguage.share.locale, arguments: arguments)
+#endif
 }
 
 public func LocalizedPlural(_ string: String, argument: CVarArg) -> String {
@@ -497,6 +546,7 @@ private enum AssociatedKeys {
 private final class PTLanguageChangeObservation: NSObject {
     private let action: ChangedBlock
     private var token: NSObjectProtocol?
+    private var lastRevision: UInt64 = PTLanguage.revision
 
     init(action: @escaping ChangedBlock) {
         self.action = action
@@ -515,9 +565,16 @@ private final class PTLanguageChangeObservation: NSObject {
         guard token == nil else { return }
         token = NotificationCenter.default.addObserver(forName: LanguageDidChangedKey,
                                                        object: nil,
-                                                       queue: .main) { [weak self] _ in
+                                                       queue: .main) { [weak self] notification in
+            let revision = (notification.userInfo?[PTLanguageRevisionKey] as? UInt64)
+                ?? (notification.userInfo?[PTLanguageRevisionKey] as? NSNumber)?.uint64Value
             MainActor.assumeIsolated {
-                self?.action()
+                guard let self else { return }
+                if let revision {
+                    guard revision > self.lastRevision else { return }
+                    self.lastRevision = revision
+                }
+                self.action()
             }
         }
     }
@@ -592,7 +649,7 @@ public extension String {
      - returns: The localized string.
      */
     func localized(in bundle: Bundle?) -> String {
-        localized(using: nil, in: bundle)
+        return localized(using: nil, in: bundle)
     }
     
     /**
@@ -606,9 +663,18 @@ public extension String {
      - returns: The formatted localized string with arguments.
      */
     func localizedFormat(arguments: CVarArg..., in bundle: Bundle?) -> String {
-        String(format: localized(in: bundle),
-               locale: PTLanguage.share.locale,
-               arguments: arguments)
+#if SWIFT_PACKAGE
+        return PTLocalizationService.shared.formattedArguments(
+            self,
+            bundle: bundle ?? PTLocalizationResourceBundle.bundle,
+            fallback: self,
+            arguments: arguments
+        )
+#else
+        return String(format: localized(in: bundle),
+                      locale: PTLanguage.share.locale,
+                      arguments: arguments)
+#endif
     }
     
     /**
@@ -622,7 +688,17 @@ public extension String {
      - returns: Pluralized localized string.
      */
     func localizedPlural(argument: CVarArg, in bundle: Bundle?) -> String {
-        NSString.localizedStringWithFormat(localized(in: bundle) as NSString, argument) as String
+#if SWIFT_PACKAGE
+        if let count = argument as? Int {
+            return PTLocalizationService.shared.localizedPlural(
+                self,
+                count: count,
+                bundle: bundle ?? PTLocalizationResourceBundle.bundle,
+                fallback: self
+            )
+        }
+#endif
+        return NSString.localizedStringWithFormat(localized(in: bundle) as NSString, argument) as String
     }
 
     //MARK: bundle & tableName friendly extension
@@ -638,7 +714,7 @@ public extension String {
      - returns: The localized string.
      */
     func localized(using tableName: String?, in bundle: Bundle?) -> String {
-        localized(tableName: tableName, bundle: bundle)
+        return localized(tableName: tableName, bundle: bundle)
     }
     
     /**
@@ -655,9 +731,19 @@ public extension String {
      - returns: The formatted localized string with arguments.
      */
     func localizedFormat(arguments: CVarArg..., using tableName: String?, in bundle: Bundle?) -> String {
-        String(format: localized(using: tableName, in: bundle),
-               locale: PTLanguage.share.locale,
-               arguments: arguments)
+#if SWIFT_PACKAGE
+        return PTLocalizationService.shared.formattedArguments(
+            self,
+            tableName: tableName,
+            bundle: bundle ?? PTLocalizationResourceBundle.bundle,
+            fallback: self,
+            arguments: arguments
+        )
+#else
+        return String(format: localized(using: tableName, in: bundle),
+                      locale: PTLanguage.share.locale,
+                      arguments: arguments)
+#endif
     }
     
     /**
@@ -674,7 +760,18 @@ public extension String {
      - returns: Pluralized localized string.
      */
     func localizedPlural(argument: CVarArg, using tableName: String?, in bundle: Bundle?) -> String {
-        NSString.localizedStringWithFormat(localized(using: tableName, in: bundle) as NSString, argument) as String
+#if SWIFT_PACKAGE
+        if let count = argument as? Int {
+            return PTLocalizationService.shared.localizedPlural(
+                self,
+                count: count,
+                tableName: tableName,
+                bundle: bundle ?? PTLocalizationResourceBundle.bundle,
+                fallback: self
+            )
+        }
+#endif
+        return NSString.localizedStringWithFormat(localized(using: tableName, in: bundle) as NSString, argument) as String
     }
 
     //MARK: tableName friendly extension
@@ -687,7 +784,7 @@ public extension String {
      - returns: The localized string.
      */
     func localized(using tableName: String?) -> String {
-        localized(using: tableName, in: .main)
+        return localized(using: tableName, in: .main)
     }
     
     /**
@@ -701,9 +798,19 @@ public extension String {
      - returns: The formatted localized string with arguments.
      */
     func localizedFormat(arguments: CVarArg..., using tableName: String?) -> String {
-        String(format: localized(using: tableName),
-               locale: PTLanguage.share.locale,
-               arguments: arguments)
+#if SWIFT_PACKAGE
+        return PTLocalizationService.shared.formattedArguments(
+            self,
+            tableName: tableName,
+            bundle: PTLocalizationResourceBundle.bundle,
+            fallback: self,
+            arguments: arguments
+        )
+#else
+        return String(format: localized(using: tableName),
+                      locale: PTLanguage.share.locale,
+                      arguments: arguments)
+#endif
     }
     
     /**
@@ -717,6 +824,17 @@ public extension String {
      - returns: Pluralized localized string.
      */
     func localizedPlural(argument: CVarArg, using tableName: String?) -> String {
-        NSString.localizedStringWithFormat(localized(using: tableName) as NSString, argument) as String
+#if SWIFT_PACKAGE
+        if let count = argument as? Int {
+            return PTLocalizationService.shared.localizedPlural(
+                self,
+                count: count,
+                tableName: tableName,
+                bundle: PTLocalizationResourceBundle.bundle,
+                fallback: self
+            )
+        }
+#endif
+        return NSString.localizedStringWithFormat(localized(using: tableName) as NSString, argument) as String
     }
 }

@@ -195,6 +195,19 @@
     "statusReason": "independent iOS consumer build required"
   },
   {
+    "product": "PToolsLocalization",
+    "targets": [
+      "PToolsLocalization"
+    ],
+    "modules": [
+      "PToolsLocalization"
+    ],
+    "kind": "library",
+    "targetName": "SPMConsumer_PToolsLocalization",
+    "status": "not_run",
+    "statusReason": "independent iOS consumer build required"
+  },
+  {
     "product": "PToolsModelUIKit",
     "targets": [
       "PToolsModelUIKit"

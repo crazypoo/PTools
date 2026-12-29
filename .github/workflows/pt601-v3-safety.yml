@@ -12,6 +12,8 @@ on:
       - "Scripts/CI/validate_pt601_v2_phase_*.py"
       - "Scripts/CI/validate_pt601_v3_*.py"
       - "Scripts/CI/validate_pt601_v11_*.py"
+      - "Scripts/CI/validate_pt601_v14_*.py"
+      - "Scripts/CI/pt601_v14_provenance.py"
       - "Scripts/CI/generate_pt601_v11_*.py"
       - "Scripts/CI/validate_pt601_release_gate.py"
       - "Scripts/CI/validate_pt601_v10_release_gate.py"
@@ -20,6 +22,7 @@ on:
       - "Data/pt601-v2-*.json"
       - "Data/pt601-v3-*.json"
       - "Data/pt601-v11-*.json"
+      - "Data/pt601-v14-*.json"
       - ".github/workflows/pt601-v3-safety.yml"
   pull_request:
     paths:
@@ -31,6 +34,8 @@ on:
       - "Scripts/CI/validate_pt601_v2_phase_*.py"
       - "Scripts/CI/validate_pt601_v3_*.py"
       - "Scripts/CI/validate_pt601_v11_*.py"
+      - "Scripts/CI/validate_pt601_v14_*.py"
+      - "Scripts/CI/pt601_v14_provenance.py"
       - "Scripts/CI/generate_pt601_v11_*.py"
       - "Scripts/CI/validate_pt601_release_gate.py"
       - "Scripts/CI/validate_pt601_v10_release_gate.py"
@@ -39,6 +44,7 @@ on:
       - "Data/pt601-v2-*.json"
       - "Data/pt601-v3-*.json"
       - "Data/pt601-v11-*.json"
+      - "Data/pt601-v14-*.json"
       - ".github/workflows/pt601-v3-safety.yml"
   workflow_dispatch:
 
@@ -89,3 +95,5 @@ jobs:
         run: python3 Scripts/CI/validate_pt601_v3_phase_b.py
       - name: Validate current PT601-V11 static release gate
         run: python3 Scripts/CI/validate_pt601_v11_release_gate.py
+      - name: Validate current PT601-V14 source release gate
+        run: python3 Scripts/CI/validate_pt601_release_gate.py --allow-dirty

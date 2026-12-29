@@ -9,6 +9,27 @@ import XCTest
 @testable import PToolsLocalization
 
 final class PTLocalizationTests: XCTestCase {
+    private final class MemoryPersistence: PTLocalizationPersistence, @unchecked Sendable {
+        private let lock = NSLock()
+        private var value: String?
+
+        init(value: String? = nil) {
+            self.value = value
+        }
+
+        func loadLanguage() -> String? {
+            lock.lock()
+            defer { lock.unlock() }
+            return value
+        }
+
+        func saveLanguage(_ language: String) {
+            lock.lock()
+            defer { lock.unlock() }
+            value = language
+        }
+    }
+
     func testSupportedLanguagesAreStableAndOrdered() {
         XCTAssertEqual(
             PTLocalizationCore.supportedLanguages,
@@ -18,7 +39,10 @@ final class PTLocalizationTests: XCTestCase {
 
     func testChineseFallbackIsExplicit() {
         let available = PTLocalizationCore.supportedLanguages
-        XCTAssertEqual(PTLocalizationCore.matchingLanguage("zh-TW", available: available), "zh-HK")
+        XCTAssertEqual(PTLocalizationCore.matchingLanguage("zh-TW", available: available), "zh-Hant")
+        XCTAssertEqual(PTLocalizationCore.matchingLanguage("zh-Hant-TW", available: available), "zh-Hant")
+        XCTAssertEqual(PTLocalizationCore.matchingLanguage("zh-HK", available: available), "zh-HK")
+        XCTAssertEqual(PTLocalizationCore.matchingLanguage("zh-Hans-CN", available: available), "zh-Hans")
         XCTAssertEqual(PTLocalizationCore.matchingLanguage("zh-CN", available: available), "zh-Hans")
         XCTAssertEqual(PTLocalizationCore.matchingLanguage("zh", available: available), "zh-Hans")
     }
@@ -47,7 +71,7 @@ final class PTLocalizationTests: XCTestCase {
     func testServiceResolvesRegionalFallbackAndTypedFormatting() {
         let service = PTLocalizationService.shared
         _ = service.commit(language: "zh-TW")
-        XCTAssertEqual(service.snapshot.language, "zh-HK")
+        XCTAssertEqual(service.snapshot.language, "zh-Hant")
 
         let key: PTLocalizationKey = "Found %d results"
         let value = service.formatted(key, fallback: "Found %d results", arguments: 3)
@@ -59,5 +83,31 @@ final class PTLocalizationTests: XCTestCase {
         _ = service.commit(language: "en")
         let key: PTLocalizationKey = "Found %d results"
         XCTAssertEqual(service.localizedPlural(key, count: 2, fallback: "Found %d results"), "Found 2 results")
+    }
+
+    func testInjectedPersistenceIsLoadedAndCommittedWithSnapshot() {
+        let persistence = MemoryPersistence(value: "es")
+        let service = PTLocalizationService(
+            persistence: persistence,
+            initialLanguage: "en"
+        )
+
+        XCTAssertEqual(service.snapshot.language, "es")
+        let first = service.snapshot
+        let changed = service.commit(language: "zh-TW")
+        XCTAssertEqual(changed.language, "zh-Hant")
+        XCTAssertEqual(persistence.loadLanguage(), "zh-Hant")
+        XCTAssertEqual(changed.revision, first.revision + 1)
+        XCTAssertEqual(service.snapshot.locale.identifier, "zh-Hant")
+    }
+
+    func testServiceDoesNotTreatAKeyEqualTranslationAsMissing() {
+        let service = PTLocalizationService(
+            persistence: MemoryPersistence(value: "en"),
+            initialLanguage: "en"
+        )
+
+        XCTAssertEqual(service.localized("Cancel", fallback: "fallback-value"), "Cancel")
+        XCTAssertEqual(service.localized("Missing PT601 key", fallback: "fallback-value"), "fallback-value")
     }
 }

@@ -1,0 +1,17 @@
+{
+  "blockedChecks": [],
+  "candidate": {
+    "digest": "8cae698e06debac6f1d7b4473b748ab6e95a89ec99e4fad7bdbbdd5bb724f13f",
+    "sha": "77adc1426e58630375cf1b437de894d144f923ad",
+    "tree": "f838f7df7cb45426b703a37dbefe98690e044099",
+    "workingTree": "DIRTY"
+  },
+  "evidenceMessage": "consumer/archive/runtime/device evidence remains PENDING_JAX",
+  "externalValidation": "PENDING_JAX",
+  "failedChecks": [],
+  "protectedTag": "4eb621ff583cb9ffb6f12a5a605ef81a31e18888",
+  "schema": "PT601-V14-Release-Gate-Report/1",
+  "sourceClosed": true,
+  "sourceTasks": 12,
+  "tagPolicy": "JAX_DECIDES"
+}

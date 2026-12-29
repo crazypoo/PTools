@@ -5,9 +5,19 @@ on:
     tags:
       - '[0-9]+.[0-9]+.[0-9]+'
   workflow_dispatch:
+    inputs:
+      evidence_run_id:
+        description: 'Run ID containing the manually approved same-candidate evidence artifact'
+        required: true
+        type: string
+      evidence_artifact_name:
+        description: 'Exact artifact name containing pt601-v14-external-evidence.json'
+        required: true
+        type: string
 
 permissions:
   contents: read
+  actions: read
 
 jobs:
   release-validation:
@@ -16,5 +26,26 @@ jobs:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
+      - name: Require manually approved evidence source
+        env:
+          EVIDENCE_RUN_ID: ${{ inputs.evidence_run_id }}
+          EVIDENCE_ARTIFACT_NAME: ${{ inputs.evidence_artifact_name }}
+        run: |
+          if [ -z "$EVIDENCE_RUN_ID" ] || [ -z "$EVIDENCE_ARTIFACT_NAME" ]; then
+            echo "FAIL: release validation requires an explicit same-candidate evidence run and artifact"
+            exit 1
+          fi
+      - name: Download manually approved evidence artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVIDENCE_RUN_ID: ${{ inputs.evidence_run_id }}
+          EVIDENCE_ARTIFACT_NAME: ${{ inputs.evidence_artifact_name }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/pt601-v14-evidence"
+          gh run download "$EVIDENCE_RUN_ID" \
+            --repo "$GITHUB_REPOSITORY" \
+            --name "$EVIDENCE_ARTIFACT_NAME" \
+            --dir "$RUNNER_TEMP/pt601-v14-evidence"
+          test -s "$RUNNER_TEMP/pt601-v14-evidence/pt601-v14-external-evidence.json"
       - name: Validate PT601 6.0.1 release hand-off
-        run: python3 Scripts/CI/validate_pt601_release_gate.py --require-complete --evidence "$RUNNER_TEMP/pt601-v13-external-evidence.json"
+        run: python3 Scripts/CI/validate_pt601_release_gate.py --require-complete --evidence "$RUNNER_TEMP/pt601-v14-evidence/pt601-v14-external-evidence.json"

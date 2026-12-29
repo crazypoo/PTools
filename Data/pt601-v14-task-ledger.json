@@ -1,0 +1,44 @@
+{
+  "schema": "PT601-V14-Task-Ledger/1",
+  "plan": "PT601-V14-001..012",
+  "version": "6.0.1",
+  "protectedTag": "4eb621ff583cb9ffb6f12a5a605ef81a31e18888",
+  "basedOn": {
+    "sha": "77adc1426e58630375cf1b437de894d144f923ad",
+    "tree": "f838f7df7cb45426b703a37dbefe98690e044099",
+    "version": "6.0.1",
+    "workingTreeAtBaseline": "CLEAN",
+    "source": "PT601-V13 current candidate"
+  },
+  "candidatePolicy": {
+    "attestation": "Scripts/CI/pt601_v14_provenance.py",
+    "requireCleanWorkingTreeForRelease": true,
+    "requireSameCandidateExternalEvidence": true,
+    "historicalLedgersImmutable": true,
+    "tagPolicy": "JAX_DECIDES"
+  },
+  "history": {
+    "v13Ledger": "Data/pt601-v13-task-ledger.json",
+    "v12Ledger": "Data/pt601-v12-task-ledger.json",
+    "protectedTag": "6.0.0 is immutable; historical ledgers are not rewritten"
+  },
+  "phases": {
+    "A": { "range": "001..005", "total": 5 },
+    "B": { "range": "006..010", "total": 5 },
+    "C": { "range": "011..012", "total": 2 }
+  },
+  "tasks": [
+    { "id": "PT601-V14-001", "number": 1, "phase": "A", "priority": "P0", "title": "严格同候选外部证据校验", "sourceStatus": "CODE_DONE", "staticStatus": "PASS", "unitStatus": "NOT_RUN", "consumerStatus": "PENDING_JAX", "archiveStatus": "PENDING_JAX", "runtimeStatus": "PENDING_JAX", "deviceStatus": "PENDING_JAX", "sourceEvidence": ["Scripts/CI/validate_pt601_v13_release_gate.py", "Scripts/CI/validate_pt601_v14_phase_a.py"], "testEvidence": ["legacy PASS-only fixture rejected", "candidate mismatch fixture rejected", "artifact/log SHA-256 fixture accepted"], "blockers": [] },
+    { "id": "PT601-V14-002", "number": 2, "phase": "A", "priority": "P0", "title": "发布工作流明确证据来源并fail-closed", "sourceStatus": "CODE_DONE", "staticStatus": "PASS", "unitStatus": "NOT_RUN", "consumerStatus": "PENDING_JAX", "archiveStatus": "PENDING_JAX", "runtimeStatus": "PENDING_JAX", "deviceStatus": "PENDING_JAX", "sourceEvidence": [".github/workflows/release-validation.yml", "Scripts/CI/validate_pt601_v14_phase_a.py"], "testEvidence": ["manual workflow requires evidence_run_id and evidence_artifact_name"], "blockers": [] },
+    { "id": "PT601-V14-003", "number": 3, "phase": "A", "priority": "P0", "title": "修正真实Safety数值安全契约", "sourceStatus": "CODE_DONE", "staticStatus": "PASS", "unitStatus": "NOT_RUN", "consumerStatus": "PENDING_JAX", "archiveStatus": "PENDING_JAX", "runtimeStatus": "PENDING_JAX", "deviceStatus": "PENDING_JAX", "sourceEvidence": ["PooToolsSource/LivePhoto/PTLivePhoto.swift", "Scripts/CI/validate_pt601_v2_phase_e.py"], "testEvidence": ["Int(exactly:) and finite-value markers verified"], "blockers": [] },
+    { "id": "PT601-V14-004", "number": 4, "phase": "A", "priority": "P0", "title": "当前统一gate覆盖真实source与manifest检查", "sourceStatus": "CODE_DONE", "staticStatus": "PASS", "unitStatus": "NOT_RUN", "consumerStatus": "PENDING_JAX", "archiveStatus": "PENDING_JAX", "runtimeStatus": "PENDING_JAX", "deviceStatus": "PENDING_JAX", "sourceEvidence": ["Scripts/CI/validate_pt601_release_gate.py", "Scripts/CI/validate_pt601_v14_release_gate.py", ".github/workflows/pt601-v3-safety.yml"], "testEvidence": ["current gate routes source checks and classifies exit 78 as BLOCKED_ENV"], "blockers": [] },
+    { "id": "PT601-V14-005", "number": 5, "phase": "A", "priority": "P1", "title": "Demo与独立consumer覆盖闭环", "sourceStatus": "CODE_DONE", "staticStatus": "PASS", "unitStatus": "NOT_RUN", "consumerStatus": "PENDING_JAX", "archiveStatus": "PENDING_JAX", "runtimeStatus": "PENDING_JAX", "deviceStatus": "PENDING_JAX", "sourceEvidence": ["Data/demo-registry.yml", "PooTools/PTDemoCatalog.swift", "Scripts/Example/validate_demo_coverage.py"], "testEvidence": ["Demo registry 171 modules / descriptor coverage PASS"], "blockers": [] },
+    { "id": "PT601-V14-006", "number": 6, "phase": "B", "priority": "P0", "title": "本地化持久化注入与单一状态所有权", "sourceStatus": "CODE_DONE", "staticStatus": "PASS", "unitStatus": "NOT_RUN", "consumerStatus": "PENDING_JAX", "archiveStatus": "PENDING_JAX", "runtimeStatus": "PENDING_JAX", "deviceStatus": "PENDING_JAX", "sourceEvidence": ["PooToolsSource/PToolsLocalization/PTLocalizationService.swift", "PooToolsSource/Language/PTLanguage.swift"], "testEvidence": ["injectable persistence fixture added"], "blockers": [] },
+    { "id": "PT601-V14-007", "number": 7, "phase": "B", "priority": "P0", "title": "语言locale revision与持久化原子提交", "sourceStatus": "CODE_DONE", "staticStatus": "PASS", "unitStatus": "NOT_RUN", "consumerStatus": "PENDING_JAX", "archiveStatus": "PENDING_JAX", "runtimeStatus": "PENDING_JAX", "deviceStatus": "PENDING_JAX", "sourceEvidence": ["PooToolsSource/PToolsLocalization/PTLocalizationService.swift"], "testEvidence": ["persist-first snapshot commit path added"], "blockers": [] },
+    { "id": "PT601-V14-008", "number": 8, "phase": "B", "priority": "P0", "title": "繁简地区fallback与真实missing语义", "sourceStatus": "CODE_DONE", "staticStatus": "PASS", "unitStatus": "NOT_RUN", "consumerStatus": "PENDING_JAX", "archiveStatus": "PENDING_JAX", "runtimeStatus": "PENDING_JAX", "deviceStatus": "PENDING_JAX", "sourceEvidence": ["PooToolsSource/PToolsLocalization/PTLocalizationCore.swift", "PooToolsSource/PToolsLocalization/PTLocalizationService.swift"], "testEvidence": ["zh-TW/zh-Hant-TW/zh-HK/zh-Hans-CN and same-key fixtures added"], "blockers": [] },
+    { "id": "PT601-V14-009", "number": 9, "phase": "B", "priority": "P0", "title": "通知代际与格式化绑定同一snapshot", "sourceStatus": "CODE_DONE", "staticStatus": "PASS", "unitStatus": "NOT_RUN", "consumerStatus": "PENDING_JAX", "archiveStatus": "PENDING_JAX", "runtimeStatus": "PENDING_JAX", "deviceStatus": "PENDING_JAX", "sourceEvidence": ["PooToolsSource/Language/PTLanguage.swift", "PooToolsSource/PToolsLocalization/PTLocalizationService.swift"], "testEvidence": ["revision guards and formattedArguments snapshot boundary added"], "blockers": [] },
+    { "id": "PT601-V14-010", "number": 10, "phase": "B", "priority": "P1", "title": "typed与plural facade统一并保持host可注入", "sourceStatus": "CODE_DONE", "staticStatus": "PASS", "unitStatus": "NOT_RUN", "consumerStatus": "PENDING_JAX", "archiveStatus": "PENDING_JAX", "runtimeStatus": "PENDING_JAX", "deviceStatus": "PENDING_JAX", "sourceEvidence": ["PooToolsSource/Language/PTLanguage.swift", "PooToolsSource/PToolsLocalization/PTLocalizationService.swift", "PooTools/PTDemoCatalog.swift"], "testEvidence": ["typed/plural facade and Demo canonical write path verified"], "blockers": [] },
+    { "id": "PT601-V14-011", "number": 11, "phase": "C", "priority": "P0", "title": "全库回归与历史ledger不可变确认", "sourceStatus": "CODE_DONE", "staticStatus": "PASS", "unitStatus": "NOT_RUN", "consumerStatus": "PENDING_JAX", "archiveStatus": "PENDING_JAX", "runtimeStatus": "PENDING_JAX", "deviceStatus": "PENDING_JAX", "sourceEvidence": ["Scripts/CI/validate_pt601_v14_phase_c.py", "Data/pt601-v14-regression-evidence.json"], "testEvidence": ["historical V12/V13 ledgers are compared against HEAD"], "blockers": [] },
+    { "id": "PT601-V14-012", "number": 12, "phase": "C", "priority": "P0", "title": "最小最终发布交接与tag决策", "sourceStatus": "CODE_DONE", "staticStatus": "PASS", "unitStatus": "NOT_RUN", "consumerStatus": "PENDING_JAX", "archiveStatus": "PENDING_JAX", "runtimeStatus": "PENDING_JAX", "deviceStatus": "PENDING_JAX", "sourceEvidence": ["Scripts/CI/validate_pt601_v14_release_gate.py", ".github/workflows/release-validation.yml"], "testEvidence": ["external evidence and tag policy remain JAX-owned"], "blockers": [] }
+  ]
+}

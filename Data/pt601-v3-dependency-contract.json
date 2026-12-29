@@ -49,10 +49,10 @@
   },
   "targetClosureCounts": {
     "PToolsConstraintLayout": 0,
-    "PooToolsImageEditor": 25,
-    "PooToolsPhotoPicker": 18,
-    "ptools": 13
+    "PooToolsImageEditor": 26,
+    "PooToolsPhotoPicker": 19,
+    "ptools": 14
   },
-  "targetCount": 214,
+  "targetCount": 216,
   "targetCycles": []
 }

@@ -44,16 +44,28 @@ public enum PTLocalizationCore {
     }
 
     private static func chineseFallback(for requested: String, available: [String]) -> String? {
-        let lowered = normalized(requested).lowercased()
+        let components = normalized(requested)
+            .lowercased()
+            .split(separator: "-")
+            .map(String.init)
+        guard components.first == "zh" else { return nil }
+
+        let script = components.dropFirst().first(where: { $0.count == 4 })
+        let region = components.dropFirst()
+            .first(where: { $0.count == 2 || $0.count == 3 })?
+            .uppercased()
         let preferred: [String]
-        switch lowered {
-        case "zh-hk", "zh-tw", "zh-hant":
-            preferred = ["zh-HK", "zh-Hant"]
-        case "zh-cn", "zh-sg", "zh-hans":
+        if script == "hans" || region == "CN" || region == "SG" {
             preferred = ["zh-Hans"]
-        case "zh":
+        } else if script == "hant" {
+            preferred = ["zh-Hant", "zh-HK"]
+        } else if region == "HK" {
+            preferred = ["zh-HK", "zh-Hant"]
+        } else if region == "TW" {
+            preferred = ["zh-Hant", "zh-HK"]
+        } else if components.count == 1 {
             preferred = [defaultLanguage, "zh-Hant", "zh-HK"]
-        default:
+        } else {
             return nil
         }
         return preferred.compactMap { preferredLanguage in
