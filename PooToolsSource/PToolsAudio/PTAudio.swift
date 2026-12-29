@@ -294,7 +294,7 @@ public enum PTAudioRecordingFormat: String, Codable, Hashable, Sendable {
 }
 
 @MainActor
-public final class PTAudioRecorder {
+public final class PTAudioRecorder: NSObject {
     public private(set) var isRecording = false
     private var recorder: AVAudioRecorder?
     private var amplitudes: [Float] = []
@@ -302,7 +302,8 @@ public final class PTAudioRecorder {
     private var wasRecordingBeforeInterruption = false
     private var sessionOwner: UUID?
 
-    public init() {
+    public override init() {
+        super.init()
         sessionEventsTask = Task { @MainActor [weak self] in
             let stream = PTAudioSessionCoordinator.shared.events()
             for await event in stream {
@@ -315,6 +316,13 @@ public final class PTAudioRecorder {
     deinit {
         sessionEventsTask?.cancel()
         recorder?.delegate = nil
+#if !os(macOS)
+        if let sessionOwner {
+            Task { @MainActor in
+                PTAudioSessionCoordinator.shared.endUse(sessionOwner)
+            }
+        }
+#endif
     }
 
     @discardableResult
@@ -483,14 +491,15 @@ public struct PTAudioPlaybackSnapshot: Codable, Hashable, Sendable {
 }
 
 @MainActor
-public final class PTAudioPlayer {
+public final class PTAudioPlayer: NSObject {
     public private(set) var state: PTAudioPlaybackState = .idle
     private var player: AVAudioPlayer?
     private var sessionEventsTask: Task<Void, Never>?
     private var wasPlayingBeforeInterruption = false
     private var sessionOwner: UUID?
 
-    public init() {
+    public override init() {
+        super.init()
         sessionEventsTask = Task { @MainActor [weak self] in
             let stream = PTAudioSessionCoordinator.shared.events()
             for await event in stream {
@@ -503,6 +512,13 @@ public final class PTAudioPlayer {
     deinit {
         sessionEventsTask?.cancel()
         player?.delegate = nil
+#if !os(macOS)
+        if let sessionOwner {
+            Task { @MainActor in
+                PTAudioSessionCoordinator.shared.endUse(sessionOwner)
+            }
+        }
+#endif
     }
 
     public func load(fileURL: URL) throws {

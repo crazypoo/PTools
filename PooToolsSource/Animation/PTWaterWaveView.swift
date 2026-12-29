@@ -8,10 +8,27 @@
 
 import UIKit
 
+private final class PTWaterWaveDisplayLinkProxy: NSObject {
+    weak var owner: PTWaterWaveView?
+
+    @objc func tick(_ link: CADisplayLink) {
+        guard let owner else {
+            link.invalidate()
+            return
+        }
+        owner.getCurrentWave()
+    }
+}
+
 @objcMembers
 public class PTWaterWaveView: UIView {
 
     private var displayLink: CADisplayLink?
+    private lazy var displayLinkProxy: PTWaterWaveDisplayLinkProxy = {
+        let proxy = PTWaterWaveDisplayLinkProxy()
+        proxy.owner = self
+        return proxy
+    }()
     
     lazy var shapeLayer1 : CAShapeLayer = {
         let sLayer = CAShapeLayer()
@@ -104,7 +121,8 @@ public class PTWaterWaveView: UIView {
             return
         }
         guard window != nil, waveWidth.isFinite, waveWidth > 0 else { return }
-        let link = CADisplayLink(target: self, selector: #selector(self.getCurrentWave))
+        let link = CADisplayLink(target: displayLinkProxy,
+                                 selector: #selector(PTWaterWaveDisplayLinkProxy.tick(_:)))
         link.add(to: .main, forMode: .common)
         displayLink = link
     }
@@ -116,6 +134,11 @@ public class PTWaterWaveView: UIView {
         } else {
             updateWaveMotion()
         }
+    }
+
+    public override func willMove(toWindow newWindow: UIWindow?) {
+        if newWindow == nil { stopDisplayLink() }
+        super.willMove(toWindow: newWindow)
     }
     
     func configParam() {

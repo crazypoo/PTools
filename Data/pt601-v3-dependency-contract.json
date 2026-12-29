@@ -19,7 +19,7 @@
   "demoSource": "PooTools.xcodeproj + PooTools/**/*.swift",
   "directEdgeCounts": {
     "SnapKit": 44,
-    "ptools": 74
+    "ptools": 73
   },
   "manifestSource": "Package.swift via swift package dump-package",
   "optionalRootDependencies": {
@@ -49,10 +49,10 @@
   },
   "targetClosureCounts": {
     "PToolsConstraintLayout": 0,
-    "PooToolsImageEditor": 23,
-    "PooToolsPhotoPicker": 16,
-    "ptools": 11
+    "PooToolsImageEditor": 25,
+    "PooToolsPhotoPicker": 18,
+    "ptools": 13
   },
-  "targetCount": 212,
+  "targetCount": 214,
   "targetCycles": []
 }

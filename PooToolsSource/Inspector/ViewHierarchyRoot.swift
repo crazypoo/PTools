@@ -14,10 +14,25 @@ import PToolsDebugInspectorRuntime
 final class ViewHierarchyRoot {
     weak var parent: ViewHierarchyElementReference?
 
-    lazy var children = windows
-        .filter { !$0.isHidden }
-        .sorted { $0.windowLevel < $1.windowLevel }
-        .map { window -> ViewHierarchyElementReference in
+    lazy var children: [ViewHierarchyElementReference] = makeChildren()
+
+    private func makeChildren() -> [ViewHierarchyElementReference] {
+        #if SWIFT_PACKAGE
+        if let runtimeSnapshot {
+            // Runtime is the bounded source of truth.  The local Inspector
+            // only adapts those already-collected IDs into its UIKit tree;
+            // it never performs a second unbounded subview traversal.
+            return makeChildren(from: runtimeSnapshot)
+        }
+        #endif
+        return makeChildrenFromUIKit()
+    }
+
+    private func makeChildrenFromUIKit() -> [ViewHierarchyElementReference] {
+        return windows
+            .filter { !$0.isHidden }
+            .sorted { $0.windowLevel < $1.windowLevel }
+            .map { window -> ViewHierarchyElementReference in
             let windowReference = catalog.makeElement(from: window)
             windowReference.parent = self
             windowReference.isCollapsed = true
@@ -34,6 +49,53 @@ final class ViewHierarchyRoot {
 
             return windowReference
         }
+    }
+
+    #if SWIFT_PACKAGE
+    private func makeChildren(from snapshot: PTDebugInspectorSnapshot) -> [ViewHierarchyElementReference] {
+        guard !snapshot.nodes.isEmpty, snapshot.isValid else { return [] }
+        let runtime = PTDebugInspectorRuntime.shared
+        var elements: [String: ViewHierarchyElement] = [:]
+        elements.reserveCapacity(snapshot.nodes.count)
+
+        for node in snapshot.nodes {
+            guard let view = runtime.registry.view(for: node.id) else { continue }
+            let element = ViewHierarchyElement(
+                with: view,
+                iconProvider: catalog.iconProvider,
+                depth: node.depth,
+                isCollapsed: true
+            )
+            // Prevent the adapter from recursively rediscovering UIKit
+            // subviews. Children are linked solely from snapshot parent IDs.
+            element.children = []
+            elements[node.id] = element
+        }
+
+        var roots: [ViewHierarchyElement] = []
+        for node in snapshot.nodes {
+            guard let element = elements[node.id] else { continue }
+            if let parentID = node.parentID, let parent = elements[parentID] {
+                element.parent = parent
+                parent.children.append(element)
+            } else if node.parentID == nil {
+                element.parent = self
+                roots.append(element)
+            }
+        }
+
+        return roots.compactMap { root in
+            guard let window = root.underlyingView as? UIWindow,
+                  let viewController = window.rootViewController else {
+                return root as ViewHierarchyElementReference
+            }
+            let controllers = allViewControllers(with: viewController).map {
+                catalog.makeElement(from: $0)
+            }
+            return Self.connect(viewControllers: controllers, with: root).first
+        }
+    }
+    #endif
 
     var depth: Int = -1
 

@@ -629,9 +629,33 @@ public class PTChatView: UIView {
     }
 
     @objc private func chatKeyboardChanged(_ notification: Notification) {
+        // Keyboard notifications are process-wide. In a multi-scene app an
+        // unrelated scene must not change this chat's visible-message region.
+        // UIKit does not expose a public keyboard-scene userInfo key. The
+        // keyboard notification object is the UIScreen containing the
+        // keyboard; use that public contract instead of a private/nonexistent
+        // UIResponder member.
+        guard keyboardNotificationAffectsChatWindow(notification) else { return }
         keyboardScreenFrame = notification.name == UIResponder.keyboardWillHideNotification ? nil
             : (notification.userInfo?[UIResponder.keyboardFrameEndUserInfoKey] as? NSValue)?.cgRectValue
         requestVisibilityRefresh()
+    }
+
+    private func keyboardNotificationAffectsChatWindow(_ notification: Notification) -> Bool {
+        guard let chatWindow = window else { return false }
+        guard let chatScreen = chatWindow.windowScene?.screen else { return true }
+        if let keyboardScreen = notification.object as? UIScreen {
+            return keyboardScreen === chatScreen
+        }
+        guard let value = notification.userInfo?[UIResponder.keyboardFrameEndUserInfoKey] as? NSValue else {
+            return true
+        }
+
+        let keyboardFrame = value.cgRectValue
+        guard !keyboardFrame.isNull, !keyboardFrame.isEmpty else { return true }
+        let chatFrame = chatWindow.convert(chatWindow.bounds, to: chatScreen.coordinateSpace)
+        let keyboardCenter = CGPoint(x: keyboardFrame.midX, y: keyboardFrame.midY)
+        return chatFrame.intersects(keyboardFrame) || chatFrame.contains(keyboardCenter)
     }
 
     @objc private func chatContentSizeChanged(_ notification: Notification) {

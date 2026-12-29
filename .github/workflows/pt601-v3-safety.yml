@@ -11,10 +11,15 @@ on:
       - "PooTools.xcodeproj/project.pbxproj"
       - "Scripts/CI/validate_pt601_v2_phase_*.py"
       - "Scripts/CI/validate_pt601_v3_*.py"
+      - "Scripts/CI/validate_pt601_v11_*.py"
+      - "Scripts/CI/generate_pt601_v11_*.py"
+      - "Scripts/CI/validate_pt601_release_gate.py"
+      - "Scripts/CI/validate_pt601_v10_release_gate.py"
       - "Scripts/CI/quality_gate.sh"
       - "Scripts/CI/quality_gates.yml"
       - "Data/pt601-v2-*.json"
       - "Data/pt601-v3-*.json"
+      - "Data/pt601-v11-*.json"
       - ".github/workflows/pt601-v3-safety.yml"
   pull_request:
     paths:
@@ -25,10 +30,15 @@ on:
       - "PooTools.xcodeproj/project.pbxproj"
       - "Scripts/CI/validate_pt601_v2_phase_*.py"
       - "Scripts/CI/validate_pt601_v3_*.py"
+      - "Scripts/CI/validate_pt601_v11_*.py"
+      - "Scripts/CI/generate_pt601_v11_*.py"
+      - "Scripts/CI/validate_pt601_release_gate.py"
+      - "Scripts/CI/validate_pt601_v10_release_gate.py"
       - "Scripts/CI/quality_gate.sh"
       - "Scripts/CI/quality_gates.yml"
       - "Data/pt601-v2-*.json"
       - "Data/pt601-v3-*.json"
+      - "Data/pt601-v11-*.json"
       - ".github/workflows/pt601-v3-safety.yml"
   workflow_dispatch:
 
@@ -77,3 +87,5 @@ jobs:
         run: python3 Scripts/CI/validate_pt601_v2_phase_f.py
       - name: Validate PT601-V3 Phase B 027-030
         run: python3 Scripts/CI/validate_pt601_v3_phase_b.py
+      - name: Validate current PT601-V11 static release gate
+        run: python3 Scripts/CI/validate_pt601_v11_release_gate.py

@@ -137,6 +137,7 @@ public actor PTTransferQueue: PTTransferService {
     private var continuations: [UUID: AsyncStream<PTTransferEvent>.Continuation] = [:]
     private let resumeStore: PTTransferResumeStoreCoordinator?
     private var progressStartedAt: [PTTransferID: Date] = [:]
+    private var lastEventStreamError: PTTransferEventStreamError?
     private let terminalResultCapacity = 256
     private var terminalResultOrder: [PTTransferID] = []
     private var waiterCounts: [PTTransferID: Int] = [:]
@@ -614,12 +615,20 @@ public actor PTTransferQueue: PTTransferService {
 
     public func events() async -> AsyncStream<PTTransferEvent> {
         let id = UUID()
-        return AsyncStream(bufferingPolicy: .bufferingOldest(256)) { continuation in
+        lastEventStreamError = nil
+        // Progress is a snapshot and can be reconstructed from runtimeSnapshot;
+        // the bounded stream therefore uses newest-wins and exposes a named
+        // terminal gap instead of silently finishing after an overflow.
+        return AsyncStream(bufferingPolicy: .bufferingNewest(256)) { continuation in
             continuations[id] = continuation
             continuation.onTermination = { @Sendable [weak self] _ in
                 Task { await self?.removeContinuation(id) }
             }
         }
+    }
+
+    public func eventStreamError() -> PTTransferEventStreamError? {
+        lastEventStreamError
     }
 
     private func publish(_ event: PTTransferEvent) {
@@ -628,7 +637,9 @@ public actor PTTransferQueue: PTTransferService {
             if case .dropped = continuation.yield(event) {
                 // Progress may be coalesced by the caller through runtimeSnapshot,
                 // but an event gap must still be observable. End this subscription
-                // so the caller can resubscribe and read the terminal snapshot.
+                // and expose a named stream error; the transfer terminal result
+                // remains queryable independently of this subscription.
+                lastEventStreamError = .gap
                 continuation.finish()
                 terminated.append(id)
             }

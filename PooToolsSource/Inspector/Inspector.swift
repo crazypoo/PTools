@@ -52,12 +52,22 @@ public final class Inspector {
     private let highlightOwnerID = UUID()
 
     func start(swiftUI swiftUIHost: InspectorSwiftUIHost) {
+        if state == .started {
+            return
+        }
         self.swiftUIHost = swiftUIHost
         restart()
     }
 
     func start() {
+        guard state == .idle else { return }
+        #if !DEBUG
+        // Inspector is a developer opt-in surface. Release products retain
+        // the symbols for source compatibility but never install its hooks.
+        return
+        #endif
         let selectedScene = ViewHierarchy.shared.keyWindow?.windowScene
+        guard let selectedScene else { return }
         ViewHierarchy.shared.selectScene(selectedScene)
         let runtime = PTDebugInspectorRuntime.shared
         runtime.start(scene: selectedScene)

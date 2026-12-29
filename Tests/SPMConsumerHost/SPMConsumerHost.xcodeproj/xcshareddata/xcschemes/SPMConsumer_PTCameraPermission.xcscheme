@@ -14,7 +14,7 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "CFBC5198C3D3C7E68D7A55E0"
+               BlueprintIdentifier = "EAB352ACBB4F6CAD27E7DF55"
                BuildableName = "SPMConsumer_PTCameraPermission.app"
                BlueprintName = "SPMConsumer_PTCameraPermission"
                ReferencedContainer = "container:SPMConsumerHost.xcodeproj">
@@ -30,7 +30,7 @@
       <MacroExpansion>
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "CFBC5198C3D3C7E68D7A55E0"
+            BlueprintIdentifier = "EAB352ACBB4F6CAD27E7DF55"
             BuildableName = "SPMConsumer_PTCameraPermission.app"
             BlueprintName = "SPMConsumer_PTCameraPermission"
             ReferencedContainer = "container:SPMConsumerHost.xcodeproj">
@@ -53,7 +53,7 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "CFBC5198C3D3C7E68D7A55E0"
+            BlueprintIdentifier = "EAB352ACBB4F6CAD27E7DF55"
             BuildableName = "SPMConsumer_PTCameraPermission.app"
             BlueprintName = "SPMConsumer_PTCameraPermission"
             ReferencedContainer = "container:SPMConsumerHost.xcodeproj">
@@ -70,7 +70,7 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "CFBC5198C3D3C7E68D7A55E0"
+            BlueprintIdentifier = "EAB352ACBB4F6CAD27E7DF55"
             BuildableName = "SPMConsumer_PTCameraPermission.app"
             BlueprintName = "SPMConsumer_PTCameraPermission"
             ReferencedContainer = "container:SPMConsumerHost.xcodeproj">

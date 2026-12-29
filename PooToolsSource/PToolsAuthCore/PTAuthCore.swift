@@ -224,6 +224,30 @@ public protocol PTAuthNetworkAdapter: Sendable {
     func send(_ request: PTAuthNetworkRequest) async throws -> PTAuthNetworkResponse
 }
 
+// English: A credential snapshot is the atomic authorization boundary used by
+// a request. Providers with actor-owned state can implement this without
+// yielding between token, identity, and epoch reads; the default keeps older
+// providers source-compatible.
+// Español: El snapshot de credenciales es el límite de autorización atómico
+// de una solicitud. Los proveedores con estado propio de actor pueden
+// implementarlo sin ceder entre token, identidad y época; el valor por defecto
+// mantiene compatibles los proveedores existentes.
+// 中文：凭据快照是请求使用的原子授权边界。拥有 actor 状态的 provider 可以在读取
+// token、identity、epoch 之间不让出执行权；默认实现保持旧 provider 源码兼容。
+public struct PTNetworkCredentialSnapshot: Sendable, Equatable {
+    public let token: PTAuthToken?
+    public let sessionIdentity: String?
+    public let epoch: UInt64?
+
+    public init(token: PTAuthToken?,
+                sessionIdentity: String?,
+                epoch: UInt64? = nil) {
+        self.token = token
+        self.sessionIdentity = sessionIdentity
+        self.epoch = epoch
+    }
+}
+
 // English: Network owns transport; this credential contract owns only token lookup and refresh.
 // Español: Network posee el transporte; este contrato de credenciales solo posee la lectura y renovación del token.
 // 中文：Network 只负责传输；这个凭据契约只负责读取和刷新令牌。
@@ -231,6 +255,7 @@ public protocol PTNetworkCredentialProvider: Sendable {
     func currentToken() async throws -> PTAuthToken?
     func refreshToken() async throws -> PTAuthToken
     func authorizationDidExpire() async
+    func credentialSnapshot() async throws -> PTNetworkCredentialSnapshot
     /// Stable account/session identity used to fence a 401 replay across an
     /// account switch. The default keeps existing providers source-compatible
     /// by deriving an identity from the current access token.
@@ -238,6 +263,12 @@ public protocol PTNetworkCredentialProvider: Sendable {
 }
 
 public extension PTNetworkCredentialProvider {
+    func credentialSnapshot() async throws -> PTNetworkCredentialSnapshot {
+        let token = try await currentToken()
+        return PTNetworkCredentialSnapshot(token: token,
+                                           sessionIdentity: try await sessionIdentity())
+    }
+
     func sessionIdentity() async throws -> String? {
         try await currentToken()?.accessToken
     }

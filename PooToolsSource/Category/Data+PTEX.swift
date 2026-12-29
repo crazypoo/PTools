@@ -34,44 +34,40 @@ public extension Data {
         return ""
     }
     
-    // English: Inspect only the required header bytes so valid short image data is not rejected.
-    // Español: Inspecciona solo los bytes de cabecera necesarios para no rechazar imágenes válidas y cortas.
-    // 中文：只检查必要的文件头字节，避免误判有效的短图片数据。
+    // English: Validate complete minimal signatures and never classify a file
+    // from a single leading byte. The URL overload is intentionally local-only
+    // so a synchronous helper cannot perform unbounded network I/O.
+    // Español: Valida firmas mínimas completas y nunca clasifica por un solo
+    // byte inicial. La sobrecarga URL solo acepta archivos locales para que el
+    // helper síncrono no haga I/O de red sin límites.
+    // 中文：校验完整的最小文件签名，不能只凭首字节判断；同步 URL 入口只接受
+    // 本地文件，避免在主线程进行无界网络读取。
     //MARK: 根據Data來獲取圖片的格式(底層方法)
     ///根據Data來獲取圖片的格式(底層方法)
     func detectImageType() -> PTAboutImageType {
-        guard let firstByte = self.first else { return .UNKNOW }
+        guard count >= 4 else { return .UNKNOW }
+        let bytes = Array(prefix(64))
+        func matches(_ signature: [UInt8], at offset: Int = 0) -> Bool {
+            guard offset >= 0, offset + signature.count <= bytes.count else { return false }
+            return Array(bytes[offset..<(offset + signature.count)]) == signature
+        }
 
-        switch firstByte {
-        case 0x4D, 0x49:
-            return .TIFF
-        case 0x00:
-            guard self.count >= 12 else { return .UNKNOW }
-            let heicHeader = Data(self.dropFirst(4).prefix(8))
-            if let heicString = String(data: heicHeader, encoding: .ascii)?.lowercased(),
-               ["ftypheic", "ftypheix", "ftypmif1", "ftypmsf1"].contains(heicString) {
+        if matches([0xFF, 0xD8, 0xFF]) { return .JPEG }
+        if matches([0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A]) { return .PNG }
+        if matches(Array("GIF87a".utf8)) || matches(Array("GIF89a".utf8)) { return .GIF }
+        if matches([0x49, 0x49, 0x2A, 0x00]) || matches([0x4D, 0x4D, 0x00, 0x2A]) { return .TIFF }
+        if matches([0x42, 0x4D]) { return .BMP }
+        if matches([0x00, 0x00, 0x01, 0x00]) { return .ICO }
+        if matches(Array("icns".utf8)) { return .ICNS }
+        if matches([0x00, 0x00, 0x00, 0x0C, 0x6A, 0x50, 0x20, 0x20, 0x0D, 0x0A, 0x87, 0x0A]) {
+            return .JPEG2000
+        }
+        if matches(Array("RIFF".utf8)), matches(Array("WEBP".utf8), at: 8) { return .WEBP }
+        if matches(Array("ftyp".utf8), at: 4), bytes.count >= 12 {
+            let brand = String(decoding: bytes[8..<12], as: UTF8.self).lowercased()
+            if ["heic", "heix", "hevc", "hevx", "mif1", "msf1"].contains(brand) {
                 return .HEIC
             }
-            return .ICO
-        case 0x69:
-            return .ICNS
-        case 0x47:
-            return .GIF
-        case 0x89:
-            return .PNG
-        case 0xFF:
-            return .JPEG
-        case 0x42:
-            return .BMP
-        case 0x52:
-            guard self.count >= 12 else { return .UNKNOW }
-            let subData = Data(self.prefix(12))
-            if let infoString = String(data: subData, encoding: .ascii),
-               infoString.hasPrefix("RIFF") && infoString.hasSuffix("WEBP") {
-                return .WEBP
-            }
-        default:
-            return .UNKNOW
         }
         return .UNKNOW
     }
@@ -85,22 +81,20 @@ public extension Data {
     //MARK: 根據圖片URL轉換成Data來獲取圖片的格式
     ///根據圖片URL轉換成Data來獲取圖片的格式
     static func detectImageType(with url: URL) -> PTAboutImageType {
-        if let data = try? Data(contentsOf: url) {
-            return data.detectImageType()
-        } else {
+        guard url.isFileURL,
+              let handle = try? FileHandle(forReadingFrom: url) else {
             return .UNKNOW
         }
+        defer { try? handle.close() }
+        guard let data = try? handle.read(upToCount: 64), !data.isEmpty else { return .UNKNOW }
+        return data.detectImageType()
     }
     
     //MARK: 根據圖片FileUrl轉換成Data來獲取圖片的格式
     ///根據圖片FileUrl轉換成Data來獲取圖片的格式
     static func detectImageType(with filePath: String) -> PTAboutImageType {
         let pathUrl = URL(fileURLWithPath: filePath)
-        if let data = try? Data(contentsOf: pathUrl) {
-            return data.detectImageType()
-        } else {
-            return .UNKNOW
-        }
+        return detectImageType(with: pathUrl)
     }
     
     //MARK: 根據圖片名字先獲取圖片然後轉換成Data來獲取圖片的格式
@@ -109,12 +103,7 @@ public extension Data {
                                 bundle: Bundle = Bundle.main) -> PTAboutImageType {
         
         guard let path = bundle.path(forResource: imageName, ofType: "") else { return .UNKNOW }
-        let pathUrl = URL(fileURLWithPath: path)
-        if let data = try? Data(contentsOf: pathUrl) {
-            return data.detectImageType()
-        } else {
-            return .UNKNOW
-        }
+        return detectImageType(with: URL(fileURLWithPath: path))
     }
 }
 

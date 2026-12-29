@@ -200,6 +200,17 @@ public protocol PTAppIntegrityKeyStore: Sendable {
     func keyID() async throws -> String?
     func save(keyID: String) async throws
     func removeKey() async throws
+    /// Remove only the pointer owned by the caller's key epoch. Implementors
+    /// with synchronous storage should override this atomically; the default
+    /// preserves source compatibility for older stores.
+    func removeKey(ifEquals keyID: String?) async throws
+}
+
+public extension PTAppIntegrityKeyStore {
+    func removeKey(ifEquals keyID: String?) async throws {
+        guard try await self.keyID() == keyID else { return }
+        try await removeKey()
+    }
 }
 
 // English: Store only the non-secret App Attest key identifier in UserDefaults; the key stays in the system service.
@@ -221,6 +232,11 @@ public actor PTUserDefaultsAppIntegrityKeyStore: PTAppIntegrityKeyStore {
     }
 
     public func removeKey() async throws {
+        UserDefaults.standard.removeObject(forKey: storageKey)
+    }
+
+    public func removeKey(ifEquals keyID: String?) async throws {
+        guard UserDefaults.standard.string(forKey: storageKey) == keyID else { return }
         UserDefaults.standard.removeObject(forKey: storageKey)
     }
 }
@@ -327,11 +343,12 @@ public actor PTAppIntegrityService {
     }
 
     public func resetKey() async throws {
+        let previousKeyID = try await keyStore.keyID()
         keyGenerationEpoch &+= 1
         keyGenerationTask?.cancel()
         keyGenerationTask = nil
         keyGenerationID = nil
-        try await keyStore.removeKey()
+        try await keyStore.removeKey(ifEquals: previousKeyID)
         await challengeLedger.reset()
     }
 
@@ -373,10 +390,7 @@ public actor PTAppIntegrityService {
         guard epoch == keyGenerationEpoch else {
             // Reset may have raced the durable save. Remove only the key this
             // generation wrote; never delete a newer generation's pointer.
-            let currentKeyID = try? await keyStore.keyID()
-            if currentKeyID == keyID {
-                try? await keyStore.removeKey()
-            }
+            try? await keyStore.removeKey(ifEquals: keyID)
             throw PTAppIntegrityError.unavailable
         }
         return keyID
@@ -472,6 +486,7 @@ public actor PTAppIntegrityService {
     public func assert(challenge: PTAppIntegrityChallenge,
                        artifact: Data,
                        keyID: String? = nil) async throws -> PTAppIntegrityPayload {
+        let epoch = keyGenerationEpoch
         let resolvedKeyID: String?
         if let keyID {
             resolvedKeyID = keyID
@@ -481,9 +496,17 @@ public actor PTAppIntegrityService {
         guard let keyID = resolvedKeyID else {
             throw PTAppIntegrityError.keyUnavailable
         }
+        guard epoch == keyGenerationEpoch,
+              try await keyStore.keyID() == keyID else {
+            throw PTAppIntegrityError.unavailable
+        }
         // Resolve the key before consuming the nonce. A transient key-store
         // failure must be retryable and must not burn a valid challenge.
         try await challengeLedger.consume(challenge)
+        guard epoch == keyGenerationEpoch,
+              try await keyStore.keyID() == keyID else {
+            throw PTAppIntegrityError.unavailable
+        }
         return PTAppIntegrityPayload(keyID: keyID, challenge: challenge, artifact: artifact)
     }
 }

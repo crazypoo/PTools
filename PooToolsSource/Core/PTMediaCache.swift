@@ -76,7 +76,13 @@ public actor PTMediaCache {
     private var evictionCount: UInt64 = 0
     private var expiredCount: UInt64 = 0
     private var lastEvictionReason: PTCacheEvictionReason?
-    private let leaseStore = PTTemporaryResourceLeaseStore()
+    // Cache-owned leases and deletion reservations live in this actor. Keeping
+    // both decisions in one isolation domain closes the await-then-delete
+    // window that existed when leaseStore was queried and the file was removed
+    // later by a re-entrant actor call.
+    private var leases: [UUID: PTTemporaryResourceLease] = [:]
+    private var deletionReservations: [URL: UInt64] = [:]
+    private var fileGenerations: [URL: UInt64] = [:]
 
     public init(directory: URL? = nil,
                 maximumDiskSize: Int64 = 150 * 1024 * 1024,
@@ -99,7 +105,7 @@ public actor PTMediaCache {
     public func data(for key: PTMediaCacheKey) async -> Data? {
         if isExpired(key) {
             let url = fileURL(for: key)
-            if !(await leaseStore.isLeased(url)) {
+            if !isLeased(url) {
                 removeValue(for: key, reason: .expired)
                 expiredCount += 1
                 missCount += 1
@@ -123,13 +129,18 @@ public actor PTMediaCache {
 
     public func insert(_ data: Data, for key: PTMediaCacheKey) {
         guard !data.isEmpty else { return }
+        let url = fileURL(for: key)
+        // A new write owns the current file generation. Any stale deletion
+        // candidate for this URL is invalidated before the atomic write.
+        deletionReservations[url] = nil
+        fileGenerations[url, default: 0] &+= 1
         storeInMemory(data, for: key)
         insertionCount += 1
         if let expiration = policy.expiration {
             expirationDates[key] = Date().addingTimeInterval(expiration)
         }
         try? FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-        try? data.write(to: fileURL(for: key), options: .atomic)
+        try? data.write(to: url, options: .atomic)
         // Keep the legacy synchronous insert signature. Quota maintenance is
         // scheduled after the atomic write and still consults active leases.
         Task { [weak self] in
@@ -146,36 +157,58 @@ public actor PTMediaCache {
                              ownerID: UUID,
                              ttl: TimeInterval = 10 * 60,
                              now: Date = .now) async -> PTTemporaryResourceLease? {
-        await leaseStore.acquire(url: fileURL(for: key),
-                                 ownerID: ownerID,
-                                 ttl: ttl,
-                                 now: now)
+        guard ttl.isFinite, ttl > 0 else { return nil }
+        let url = fileURL(for: key)
+        let lease = PTTemporaryResourceLease(url: url,
+                                              ownerID: ownerID,
+                                              expiresAt: now.addingTimeInterval(ttl))
+        leases[lease.id] = lease
+        return lease
     }
 
     public func renewLease(_ lease: PTTemporaryResourceLease,
                            ttl: TimeInterval = 10 * 60,
                            now: Date = .now) async -> PTTemporaryResourceLease? {
-        await leaseStore.renew(lease.id, ttl: ttl, now: now)
+        guard ttl.isFinite, ttl > 0,
+              let current = leases[lease.id] else { return nil }
+        let renewed = PTTemporaryResourceLease(id: current.id,
+                                                url: current.url,
+                                                ownerID: current.ownerID,
+                                                expiresAt: now.addingTimeInterval(ttl))
+        leases[lease.id] = renewed
+        return renewed
     }
 
     public func releaseLease(_ lease: PTTemporaryResourceLease) async {
-        await leaseStore.release(lease.id)
+        leases[lease.id] = nil
     }
 
     @discardableResult
     public func reapExpiredLeases(now: Date = .now) async -> [URL] {
-        await leaseStore.reapExpired(now: now)
+        reapExpiredLeaseURLs(now: now)
     }
 
     // Deletes only lease-expired orphan entries. Active leases are filtered by
     // the actor before this method receives the candidates.
     @discardableResult
     public func cleanupExpiredLeases(now: Date = .now) async -> [URL] {
-        let candidates = await leaseStore.reapExpired(now: now)
+        let candidates = reapExpiredLeaseURLs(now: now)
         var deleted: [URL] = []
-        for url in candidates where FileManager.default.fileExists(atPath: url.path) {
-            guard (try? FileManager.default.removeItem(at: url)) != nil else { continue }
-            deleted.append(url)
+        for url in candidates {
+            guard reserveDeletion(of: url) else { continue }
+            guard FileManager.default.fileExists(atPath: url.path) else {
+                deletionReservations[url] = nil
+                continue
+            }
+            let reservation = deletionReservations[url]
+            let isCurrent = reservation == fileGenerations[url, default: 0]
+            let isStillUnleased = !isLeased(url, now: now)
+            if isCurrent, isStillUnleased,
+               (try? FileManager.default.removeItem(at: url)) != nil {
+                fileGenerations[url, default: 0] &+= 1
+                deleted.append(url)
+            }
+            deletionReservations[url] = nil
         }
         return deleted
     }
@@ -213,9 +246,15 @@ public actor PTMediaCache {
     }
 
     private func removeValue(for key: PTMediaCacheKey, reason: PTCacheEvictionReason) {
+        let url = fileURL(for: key)
+        guard !isLeased(url) else { return }
+        guard reserveDeletion(of: url) else { return }
         removeFromMemory(key)
         expirationDates.removeValue(forKey: key)
-        try? FileManager.default.removeItem(at: fileURL(for: key))
+        if (try? FileManager.default.removeItem(at: url)) != nil {
+            fileGenerations[url, default: 0] &+= 1
+        }
+        deletionReservations[url] = nil
         if reason != .manual {
             evictionCount += 1
             lastEvictionReason = reason
@@ -223,13 +262,38 @@ public actor PTMediaCache {
     }
 
     public func removeAll() {
-        memoryValues.removeAll(keepingCapacity: false)
-        expirationDates.removeAll(keepingCapacity: false)
-        memorySize = 0
-        guard let files = try? FileManager.default.contentsOfDirectory(at: directory, includingPropertiesForKeys: nil) else { return }
-        for url in files {
-            try? FileManager.default.removeItem(at: url)
+        _ = removeAllUnleased()
+    }
+
+    /// Cache-owner entry point used by cleanup coordinators that need to know
+    /// whether an actual unleased file was removed. The legacy removeAll()
+    /// signature remains source-compatible for existing callers.
+    public func clearUnleasedEntries() -> Int {
+        removeAllUnleased()
+    }
+
+    private func removeAllUnleased() -> Int {
+        var removedCount = 0
+        for key in Array(memoryValues.keys) {
+            if !isLeased(fileURL(for: key)) {
+                removeFromMemory(key)
+            }
         }
+        for key in Array(expirationDates.keys) {
+            if !isLeased(fileURL(for: key)) {
+                expirationDates.removeValue(forKey: key)
+            }
+        }
+        guard let files = try? FileManager.default.contentsOfDirectory(at: directory, includingPropertiesForKeys: nil) else { return removedCount }
+        for url in files {
+            guard !isLeased(url), reserveDeletion(of: url) else { continue }
+            if (try? FileManager.default.removeItem(at: url)) != nil {
+                fileGenerations[url, default: 0] &+= 1
+                removedCount += 1
+            }
+            deletionReservations[url] = nil
+        }
+        return removedCount
     }
 
     private func fileURL(for key: PTMediaCacheKey) -> URL {
@@ -278,13 +342,37 @@ public actor PTMediaCache {
         guard totalSize > maximumDiskSize else { return }
         entries.sort { $0.date < $1.date }
         for entry in entries {
-            guard !(await leaseStore.isLeased(entry.url)) else { continue }
-            try? FileManager.default.removeItem(at: entry.url)
-            totalSize -= entry.size
-            evictionCount += 1
-            lastEvictionReason = reason
+            guard !isLeased(entry.url), reserveDeletion(of: entry.url) else { continue }
+            if (try? FileManager.default.removeItem(at: entry.url)) != nil {
+                fileGenerations[entry.url, default: 0] &+= 1
+                totalSize -= entry.size
+                evictionCount += 1
+                lastEvictionReason = reason
+            }
+            deletionReservations[entry.url] = nil
             if totalSize <= targetDiskSize { break }
         }
+    }
+
+    private func isLeased(_ url: URL, now: Date = .now) -> Bool {
+        leases.values.contains { $0.url == url && $0.expiresAt > now }
+    }
+
+    private func reapExpiredLeaseURLs(now: Date) -> [URL] {
+        let expired = leases.values.filter { $0.expiresAt <= now }
+        expired.forEach { leases.removeValue(forKey: $0.id) }
+        let activeURLs = Set(leases.values.filter { $0.expiresAt > now }.map(\.url))
+        var result = Set<URL>()
+        for lease in expired where !activeURLs.contains(lease.url) {
+            result.insert(lease.url)
+        }
+        return result.sorted { $0.absoluteString < $1.absoluteString }
+    }
+
+    private func reserveDeletion(of url: URL) -> Bool {
+        guard !isLeased(url), deletionReservations[url] == nil else { return false }
+        deletionReservations[url] = fileGenerations[url, default: 0]
+        return true
     }
 
     private func isExpired(_ key: PTMediaCacheKey) -> Bool {

@@ -7,6 +7,7 @@
 //
 
 import UIKit
+import os.lock
 
 // English: Import the umbrella Core target explicitly for standalone SwiftPM builds.
 // Español: Importa explícitamente el target Core para las compilaciones SwiftPM independientes.
@@ -70,30 +71,64 @@ public class PTContact: NSObject {
     /// 获取通讯录的信息
     /// - Parameter keys: 获取Fetch,并且指定之后要获取联系人中的什么属性
     ///   - completion: 结果闭包
-    private static func selectContactsData(keys: [String] = [CNContactFamilyNameKey, CNContactGivenNameKey, CNContactOrganizationNameKey, CNContactPhoneNumbersKey, CNContactNicknameKey], completion: @escaping @Sendable ([PTContactSnapshot], Error?) -> Void) {
+    private static func selectContactsData(keys: [String] = [CNContactFamilyNameKey,
+                                                              CNContactGivenNameKey,
+                                                              CNContactOrganizationNameKey,
+                                                              CNContactPhoneNumbersKey,
+                                                              CNContactNicknameKey,
+                                                              CNContactImageDataAvailableKey,
+                                                              CNContactThumbnailImageDataKey],
+                                           completion: @escaping @Sendable ([PTContactSnapshot], Error?) -> Void) {
         // 创建通讯录对象
         let store = CNContactStore()
+        let gate = OSAllocatedUnfairLock(initialState: false)
+        func finish(_ contacts: [PTContactSnapshot], _ error: Error?) {
+            let shouldFinish = gate.withLock { didFinish in
+                guard !didFinish else { return false }
+                didFinish = true
+                return true
+            }
+            guard shouldFinish else { return }
+            completion(contacts, error)
+        }
         store.requestAccess(for: .contacts) {(granted, error) in
-            if (granted) && (error == nil) {
+            if granted, error == nil {
                 // 创建请求对象 需要传入一个(keysToFetch: [CNKeyDescriptor]) 包含'CNKeyDescriptor'类型的数组
-                let request = CNContactFetchRequest(keysToFetch: keys as [CNKeyDescriptor])
+                var uniqueKeys: [String] = []
+                uniqueKeys.reserveCapacity(keys.count)
+                for key in keys where !uniqueKeys.contains(key) {
+                    uniqueKeys.append(key)
+                }
+                let request = CNContactFetchRequest(keysToFetch: uniqueKeys as [CNKeyDescriptor])
                 do {
                     var contacts: [PTContactSnapshot] = []
                     // 需要传入一个CNContactFetchRequest
                     try store.enumerateContacts(with: request, usingBlock: {(contact : CNContact, stop : UnsafeMutablePointer) -> Void in
-                        contacts.append(PTContactSnapshot(
-                            givenName: contact.givenName,
-                            familyName: contact.familyName,
-                            phoneNumbers: contact.phoneNumbers.map { $0.value.stringValue },
-                            thumbnailImageData: contact.imageDataAvailable ? contact.thumbnailImageData : nil
-                        ))
+                        let phoneNumbers = contact.isKeyAvailable(CNContactPhoneNumbersKey)
+                            ? contact.phoneNumbers.map { $0.value.stringValue }
+                            : []
+                        let thumbnailImageData: Data?
+                        if contact.isKeyAvailable(CNContactImageDataAvailableKey),
+                           contact.imageDataAvailable,
+                           contact.isKeyAvailable(CNContactThumbnailImageDataKey) {
+                            thumbnailImageData = contact.thumbnailImageData
+                        } else {
+                            thumbnailImageData = nil
+                        }
+                        contacts.append(PTContactSnapshot(givenName: contact.givenName,
+                                                         familyName: contact.familyName,
+                                                         phoneNumbers: phoneNumbers,
+                                                         thumbnailImageData: thumbnailImageData))
                     })
-                    completion(contacts, nil)
+                    finish(contacts, nil)
                 } catch {
-                    completion([], error)
+                    finish([], error)
                 }
             } else {
-                completion([], error)
+                let denied = error ?? NSError(domain: "PTContact",
+                                              code: 2,
+                                              userInfo: [NSLocalizedDescriptionKey: "Contacts access was denied or restricted."])
+                finish([], denied)
             }
         }
     }
@@ -180,7 +215,9 @@ public class PTContact: NSObject {
                     completion(false, error)
                 }
             } else {
-                completion(false, error)
+                completion(false, error ?? NSError(domain: "PTContact",
+                                                   code: 2,
+                                                   userInfo: [NSLocalizedDescriptionKey: "Contacts access was denied or restricted."]))
             }
         }
     }
@@ -200,6 +237,9 @@ public class PTContact: NSObject {
         store.requestAccess(for: .contacts) {(granted, error) in
             if (granted) && (error == nil) {
                 guard let itemContact = try? store.unifiedContact(withIdentifier: identifier, keysToFetch: keys as [CNKeyDescriptor]) else {
+                    completion(false, NSError(domain: "PTContact",
+                                              code: 3,
+                                              userInfo: [NSLocalizedDescriptionKey: "Contact was not found."]))
                     return
                 }
                 guard let mutableContact = itemContact.mutableCopy() as? CNMutableContact else {

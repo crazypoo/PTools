@@ -1,0 +1,131 @@
+{
+  "schema": "PT601-V11-Phase-F-Regression-Matrix/1",
+  "plan": "PT601-V11-055..060",
+  "version": "6.0.1",
+  "executionPolicy": "Source and static checks may close a source boundary; unit, consumer, Archive, runtime and device evidence remain separate and are never inferred from a registered fixture.",
+  "v10Crosswalk": {
+    "source": "Data/pt601-v10-task-ledger.json",
+    "expectedTaskCount": 64,
+    "validator": "Scripts/CI/validate_pt601_v10_contract.py",
+    "historicalLedgerIsImmutable": true
+  },
+  "rows": [
+    {
+      "id": "PT601-V11-055",
+      "owner": "legacy-runtime-regression",
+      "sourcePaths": [
+        "PooToolsSource/Calendar/PTEventOnCalendar.swift",
+        "PooToolsSource/NFC/PTNFCToolKit.swift",
+        "PooToolsSource/Ping/PTPingTool.swift",
+        "PooToolsSource/Category/PHAsset+PTEX.swift",
+        "PooToolsSource/Category/TimeInterval+PTEX.swift"
+      ],
+      "scenarios": [
+        "calendar/reminder permission refusal reaches a terminal Bool result",
+        "NFC session A cannot finish or clear session B",
+        "ping response duration uses monotonic uptime and generation fencing",
+        "LivePhoto degraded callback is ignored and final callback completes once",
+        "non-finite timestamp and duration values fail safe without integer traps"
+      ],
+      "externalDeviceEvidence": ["NFC", "Camera/PhotoKit"]
+    },
+    {
+      "id": "PT601-V11-056",
+      "owner": "tabbar-gallery-layout",
+      "sourcePaths": [
+        "PooTools/PTDemoCatalog.swift",
+        "PooToolsSource/Base/PTTabBarPresentation.swift",
+        "PooToolsSource/Base/PTTabBarState.swift",
+        "PooToolsSource/Base/PTTabBarDynamicPanDriver.swift",
+        "PooToolsSource/PToolsConstraintLayout/PTLayoutEngine.swift",
+        "PooToolsSource/Picker/PTTreePickerLayoutMetrics.swift"
+      ],
+      "requiredModes": 11,
+      "requiredInteractions": ["drag", "veto", "cancel", "RTL", "narrow-width", "water", "viscous", "reduce-motion"],
+      "testPaths": [
+        "Tests/PToolsUIFoundationTests/PTTabBarV7PresentationTests.swift",
+        "Tests/PToolsUIFoundationTests/PTTabBarSelectionIntegrationTests.swift",
+        "Tests/PToolsUIFoundationTests/PTTabBarAndGradientTests.swift",
+        "Tests/PToolsUIFoundationTests/PTTabBarOverflowProjectionTests.swift",
+        "Tests/PToolsPickerTests/PTTreePickerLayoutMetricsTests.swift"
+      ],
+      "externalDeviceEvidence": ["TabBar Gallery", "TabBar Item Insets", "TreePicker"]
+    },
+    {
+      "id": "PT601-V11-057",
+      "owner": "spm-consumer-boundary",
+      "sourcePaths": [
+        "Package.swift",
+        "Podfile",
+        "PooTools.xcodeproj/project.pbxproj",
+        "Scripts/CI/generate_spm_consumer_fixtures.py",
+        "Scripts/CI/generate_spm_consumer_host.rb",
+        "Scripts/CI/build_spm_consumer_matrix.sh"
+      ],
+      "rules": [
+        "PTools remains SwiftPM-only in the root Podfile",
+        "non-overlapping Demo host pods remain allowed",
+        "live dump-package product names are the source of consumer fixtures",
+        "SnapKit and Alamofire have one dependency source each in the PTools package"
+      ],
+      "externalDeviceEvidence": ["Demo host", "minimum independent consumer"]
+    },
+    {
+      "id": "PT601-V11-058",
+      "owner": "release-privacy",
+      "sourcePaths": [
+        "PooToolsSource/Resource/PrivacyInfo.xcprivacy",
+        "PooToolsSource/PToolsDevice/PrivacyInfo.xcprivacy",
+        "Package.swift",
+        "PooToolsSource/DebugStudioBridge/PTStudioBridge.swift",
+        "PooToolsSource/DebugStudioBridge/PTStudioBonjourDiscovery.swift",
+        "PooToolsSource/DebugStudioBridge/PTStudioDiagnosticHTTPSClient.swift",
+        "PooToolsSource/DebugStudioBridge/PTStudioPrivacyGate.swift",
+        "Scripts/CI/validate_pt6_privacy_contract.py"
+      ],
+      "rules": [
+        "privacy categories and reasons are checked against source evidence",
+        "remote Studio/Bonjour entry points are disabled outside DEBUG",
+        "network diagnostics cross the redaction gate before serialization",
+        "grep/static source checks do not substitute for Archive contents"
+      ],
+      "externalDeviceEvidence": ["Release Archive", "privacy report", "Release launch"]
+    },
+    {
+      "id": "PT601-V11-059",
+      "owner": "host-matrix-handoff",
+      "sourcePaths": [
+        "Tests/SPMConsumerHost/SPMConsumerHost.xcodeproj",
+        "Tests/SPMConsumerFixtures/ProductImportMatrix.json",
+        "Scripts/CI/build_spm_consumer_matrix.sh",
+        "Scripts/CI/validate_pt6_consumer_release_contract.py"
+      ],
+      "hosts": ["PTools", "YD1688", "NeonOcean_iOS"],
+      "requiredEvidence": ["Debug", "Release", "Archive", "host-flow", "log", "hash"],
+      "externalDeviceEvidence": ["YD1688 independent host", "NeonOcean scene/network/BLE/permissions"]
+    },
+    {
+      "id": "PT601-V11-060",
+      "owner": "final-handoff",
+      "sourcePaths": [
+        "Data/pt601-v11-task-ledger.json",
+        "docs/PT601/PT601_V11_IMPLEMENTATION_STATUS.md",
+        "VERSION",
+        "Scripts/CI/validate_pt601_v11_release_gate.py"
+      ],
+      "rules": [
+        "all 60 source/static rows are closed independently of external evidence",
+        "P0 risks have no open source-status row",
+        "candidate SHA/tree and protected 6.0.0 tag remain explicit",
+        "Jax decides whether to create the 6.0.1 tag"
+      ],
+      "externalDeviceEvidence": ["all external evidence supplied by Jax"]
+    }
+  ],
+  "externalEvidence": {
+    "consumerMatrix": "PENDING_JAX",
+    "archive": "PENDING_JAX",
+    "runtime": "PENDING_JAX",
+    "device": "PENDING_JAX"
+  }
+}

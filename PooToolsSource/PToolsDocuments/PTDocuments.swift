@@ -274,6 +274,10 @@ public enum PTDocumentShareBridge {
                                sourceRect: CGRect? = nil,
                                barButtonItem: UIBarButtonItem? = nil,
                                completion: (@MainActor @Sendable (PTDocumentShareResult) -> Void)? = nil) {
+        guard presenter.viewIfLoaded?.window != nil else {
+            completion?(.failed("分享宿主尚未进入窗口层级"))
+            return
+        }
         let controller = UIActivityViewController(activityItems: items, applicationActivities: nil)
         if let popover = controller.popoverPresentationController {
             popover.barButtonItem = barButtonItem
@@ -303,7 +307,12 @@ public enum PTDocumentShareBridge {
                                sourceRect: CGRect? = nil,
                                barButtonItem: UIBarButtonItem? = nil,
                                completion: (@MainActor @Sendable (PTDocumentShareResult) -> Void)? = nil) {
+        guard presenter.viewIfLoaded?.window != nil else {
+            completion?(.failed("分享宿主尚未进入窗口层级"))
+            return
+        }
         let leases = documents.map { PTDocumentAccessLease(url: $0.url) }
+        leases.forEach { _ = $0.start() }
         let controller = UIActivityViewController(activityItems: documents.map(\.url), applicationActivities: nil)
         if let popover = controller.popoverPresentationController {
             popover.barButtonItem = barButtonItem

@@ -13,6 +13,21 @@ import ptools
 #endif
 
 public class PTViewToPDF: NSObject {
+
+    /// Removes a PDF previously returned by `generatePDF`.
+    /// The guard intentionally limits deletion to this process' temporary PDF
+    /// directory so a caller cannot accidentally pass an arbitrary path.
+    @discardableResult
+    public static func removeGeneratedPDF(at path: String) -> Bool {
+        let url = URL(fileURLWithPath: path)
+        let temporaryDirectory = FileManager.default.temporaryDirectory.standardizedFileURL
+        guard url.isFileURL,
+              url.pathExtension.caseInsensitiveCompare("pdf") == .orderedSame,
+              url.deletingLastPathComponent().standardizedFileURL == temporaryDirectory else {
+            return false
+        }
+        return (try? FileManager.default.removeItem(at: url)) != nil
+    }
     
     /// 将 UIView 数组转换为 PDF 文件
     /// - Parameter pages: 要转换为 PDF 的 UIView 数组（每个 View 代表一页）
@@ -52,6 +67,7 @@ public class PTViewToPDF: NSObject {
             return fileURL.path
             
         } catch {
+            try? FileManager.default.removeItem(at: fileURL)
             PTNSLogConsole("PDF 生成失败: \(error.localizedDescription)")
             return nil
         }

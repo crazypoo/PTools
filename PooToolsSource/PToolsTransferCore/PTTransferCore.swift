@@ -232,6 +232,13 @@ public enum PTTransferEvent: Sendable, Equatable {
     case progress(PTTransferID, PTTransferProgress)
 }
 
+/// A stream-level terminal condition. It is deliberately separate from a
+/// transfer's business state: a dropped progress/event stream does not mean
+/// that the transfer itself failed.
+public enum PTTransferEventStreamError: Error, Sendable, Equatable {
+    case gap
+}
+
 public enum PTTransferError: Error, Sendable, Equatable {
     case invalidRequest
     case destinationUnavailable

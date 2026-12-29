@@ -154,6 +154,8 @@ final class PTDebugInspectorCoreTests: XCTestCase {
         XCTAssertEqual(options.maxDepth, 128)
         XCTAssertEqual(options.maxPreviewBytes, 512_000)
         XCTAssertEqual(options.maxPreviewPixels, 16_777_216)
+        XCTAssertEqual(options.maxConstraints, 4_000)
+        XCTAssertEqual(options.maxTraversalMilliseconds, 50)
 
         let invalid = Data(#"{"sessionID":"00000000-0000-0000-0000-000000000001","sceneCount":1,"nodes":[{"id":"child","parentID":"missing","kind":"UIView","name":"Child","depth":0}],"wasTruncated":false}"#.utf8)
         XCTAssertThrowsError(try JSONDecoder().decode(PTDebugInspectorSnapshot.self, from: invalid))
@@ -170,6 +172,17 @@ final class PTDebugInspectorCoreTests: XCTestCase {
         XCTAssertEqual(options.maxPreviewCount, 4)
         XCTAssertEqual(options.maxPreviewBytes, 512_000)
         XCTAssertEqual(options.maxPreviewPixels, 16_777_216)
+        XCTAssertEqual(options.maxConstraints, 50_000)
+        XCTAssertEqual(options.maxTraversalMilliseconds, 2_000)
+    }
+
+    func testSnapshotEnvelopeBindsRevisionAndSceneScope() {
+        let snapshot = PTDebugInspectorSnapshot(sessionID: UUID(), sceneCount: 1)
+        let envelope = PTDebugInspectorSnapshotEnvelope(
+            snapshot: snapshot, revision: 42, sceneIdentifier: "scene-a")
+        XCTAssertEqual(envelope.snapshot.sessionID, snapshot.sessionID)
+        XCTAssertEqual(envelope.revision, 42)
+        XCTAssertEqual(envelope.sceneIdentifier, "scene-a")
     }
 
 }

@@ -52,8 +52,13 @@ public actor PTKeychainAuthCredentialStore: PTAuthCredentialStore {
 
 public actor PTAuthRefreshCoordinator {
     private var inFlight: (token: PTAuthToken, id: UUID, task: Task<PTAuthToken, Error>)?
+    private var ownerGeneration: UInt64 = 0
 
     public init() {}
+
+    public func begin(generation: UInt64) {
+        ownerGeneration = generation
+    }
 
     public func refresh(token: PTAuthToken, using provider: any PTAuthRemoteProvider) async throws -> PTAuthToken {
         if let inFlight, inFlight.token == token { return try await inFlight.task.value }
@@ -67,7 +72,8 @@ public actor PTAuthRefreshCoordinator {
         return try await task.value
     }
 
-    public func cancel() {
+    public func cancel(expectedGeneration: UInt64) {
+        guard ownerGeneration == expectedGeneration else { return }
         let task = inFlight?.task
         inFlight = nil
         task?.cancel()
@@ -199,9 +205,15 @@ public actor PTAuthService {
             throw PTAuthError.sessionChanged
         }
         let generation = beginSessionOperation()
-        await credentialStore.advanceEpoch(generation)
-        await refreshCoordinator.cancel()
+        // Publish the new operation before the first suspension. A previous
+        // restore/sign-in must never be able to publish its old state after a
+        // newer operation has taken ownership of the session.
         transition(.anonymous)
+        await refreshCoordinator.begin(generation: generation)
+        await credentialStore.advanceEpoch(generation)
+        guard generation == sessionGeneration else { throw PTAuthError.sessionChanged }
+        await refreshCoordinator.cancel(expectedGeneration: generation)
+        guard generation == sessionGeneration else { throw PTAuthError.sessionChanged }
         guard let envelope = try await credentialStore.loadCredentialEnvelope() else {
             guard generation == sessionGeneration else { throw PTAuthError.sessionChanged }
             session = nil
@@ -228,17 +240,23 @@ public actor PTAuthService {
 
     public func signIn(_ session: PTAuthSession) async throws {
         let generation = beginSessionOperation()
-        await credentialStore.advanceEpoch(generation)
-        await refreshCoordinator.cancel()
         transition(.authenticating)
+        await refreshCoordinator.begin(generation: generation)
+        await credentialStore.advanceEpoch(generation)
+        guard generation == sessionGeneration else { throw PTAuthError.sessionChanged }
+        await refreshCoordinator.cancel(expectedGeneration: generation)
+        guard generation == sessionGeneration else { throw PTAuthError.sessionChanged }
         try await commitSignIn(session, generation: generation)
     }
 
     public func signOut() async throws {
         let generation = beginSessionOperation()
-        await credentialStore.advanceEpoch(generation)
-        await refreshCoordinator.cancel()
         transition(.signedOut)
+        await refreshCoordinator.begin(generation: generation)
+        await credentialStore.advanceEpoch(generation)
+        guard generation == sessionGeneration else { throw PTAuthError.sessionChanged }
+        await refreshCoordinator.cancel(expectedGeneration: generation)
+        guard generation == sessionGeneration else { throw PTAuthError.sessionChanged }
         try await credentialStore.removeToken(epoch: generation)
         guard generation == sessionGeneration else { throw PTAuthError.sessionChanged }
     }
@@ -259,9 +277,12 @@ public actor PTAuthService {
     public func authenticate(using provider: any PTAuthProvider,
                              request: PTAuthAuthorizationRequest) async throws -> PTAuthSession {
         let generation = beginSessionOperation()
-        await credentialStore.advanceEpoch(generation)
-        await refreshCoordinator.cancel()
         transition(.authenticating)
+        await refreshCoordinator.begin(generation: generation)
+        await credentialStore.advanceEpoch(generation)
+        guard generation == sessionGeneration else { throw PTAuthError.sessionChanged }
+        await refreshCoordinator.cancel(expectedGeneration: generation)
+        guard generation == sessionGeneration else { throw PTAuthError.sessionChanged }
         do {
             let authenticated = try await provider.authenticate(using: request)
             guard generation == sessionGeneration else { throw PTAuthError.sessionChanged }
@@ -410,6 +431,24 @@ extension PTAuthService: PTNetworkCredentialProvider {
         guard let session else { return nil }
         return "\(session.userID)#\(sessionGeneration)"
     }
+
+    public func credentialSnapshot() async throws -> PTNetworkCredentialSnapshot {
+        guard let session else {
+            return PTNetworkCredentialSnapshot(token: nil,
+                                               sessionIdentity: nil,
+                                               epoch: sessionGeneration)
+        }
+        switch currentState {
+        case .authenticated, .expired, .refreshing, .signedIn:
+            return PTNetworkCredentialSnapshot(token: session.token,
+                                               sessionIdentity: "\(session.userID)#\(sessionGeneration)",
+                                               epoch: sessionGeneration)
+        case .unknown, .anonymous, .authenticating, .signedOut:
+            return PTNetworkCredentialSnapshot(token: nil,
+                                               sessionIdentity: nil,
+                                               epoch: sessionGeneration)
+        }
+    }
 }
 
 // English: URLSession adapter keeps authorization transport typed and independent from the network module.
@@ -528,7 +567,7 @@ public actor PTAuthUnauthorizedReplayCoordinator {
 public actor PTNetworkAuthorizationAdapter {
     private let credentials: any PTNetworkCredentialProvider
     private let policy: PTAuthRetryPolicy
-    private var refreshTask: (token: PTAuthToken?, sessionIdentity: String?, id: UUID, task: Task<PTAuthToken, Error>)?
+    private var refreshTask: (snapshot: PTNetworkCredentialSnapshot, id: UUID, task: Task<PTAuthToken, Error>)?
 
     public init(credentials: any PTNetworkCredentialProvider,
                 policy: PTAuthRetryPolicy = .init()) {
@@ -543,9 +582,14 @@ public actor PTNetworkAuthorizationAdapter {
 
     public func sendWithDecision(_ request: PTAuthNetworkRequest,
                                  using transport: any PTAuthNetworkAdapter) async throws -> (response: PTAuthNetworkResponse, decision: PTNetworkAuthorizationDecision) {
-        let token = try await credentials.currentToken()
-        let sessionIdentity = try await credentials.sessionIdentity()
-        let firstResponse = try await transport.send(Self.authorized(request, token: token))
+        let initial = try await credentials.credentialSnapshot()
+        let firstResponse = try await transport.send(Self.authorized(request, token: initial.token))
+        // A successful response is still scoped to the credential snapshot
+        // that authorized it. Do not hand an old account's response to a new
+        // account when the transport was suspended during the request.
+        guard try await credentials.credentialSnapshot() == initial else {
+            throw PTAuthError.sessionChanged
+        }
         guard firstResponse.statusCode == 401,
               !request.isRefreshRequest,
               request.allowsUnauthorizedReplay,
@@ -555,33 +599,35 @@ public actor PTNetworkAuthorizationAdapter {
 
         // A 401 may outlive an account switch. Never refresh or replay an
         // old account's request after the credential provider has changed.
-        guard try await credentials.currentToken() == token,
-              try await credentials.sessionIdentity() == sessionIdentity else {
+        guard try await credentials.credentialSnapshot() == initial else {
             throw PTAuthError.sessionChanged
         }
 
         let refreshed: PTAuthToken
         do {
-            refreshed = try await refresh(for: token, sessionIdentity: sessionIdentity)
+            refreshed = try await refresh(for: initial)
         } catch is CancellationError {
             throw CancellationError()
         } catch let error as PTAuthError where error == .sessionChanged {
             throw error
         } catch {
-            if try await credentials.currentToken() == token,
-               try await credentials.sessionIdentity() == sessionIdentity {
+            if try await credentials.credentialSnapshot() == initial {
                 await credentials.authorizationDidExpire()
             }
             throw error
         }
-        guard try await credentials.currentToken() == refreshed,
-              try await credentials.sessionIdentity() == sessionIdentity else {
+        let refreshedSnapshot = try await credentials.credentialSnapshot()
+        guard refreshedSnapshot.token == refreshed,
+              refreshedSnapshot.sessionIdentity == initial.sessionIdentity,
+              refreshedSnapshot.epoch == initial.epoch else {
             throw PTAuthError.sessionChanged
         }
         let replayedResponse = try await transport.send(Self.authorized(request, token: refreshed))
+        guard try await credentials.credentialSnapshot() == refreshedSnapshot else {
+            throw PTAuthError.sessionChanged
+        }
         guard replayedResponse.statusCode != 401 else {
-            if try await credentials.currentToken() == refreshed,
-               try await credentials.sessionIdentity() == sessionIdentity {
+            if try await credentials.credentialSnapshot() == refreshedSnapshot {
                 await credentials.authorizationDidExpire()
             }
             return (replayedResponse, .expired)
@@ -589,16 +635,15 @@ public actor PTNetworkAuthorizationAdapter {
         return (replayedResponse, .replayed)
     }
 
-    private func refresh(for token: PTAuthToken?, sessionIdentity: String?) async throws -> PTAuthToken {
+    private func refresh(for snapshot: PTNetworkCredentialSnapshot) async throws -> PTAuthToken {
         if let refreshTask,
-           refreshTask.token == token,
-           refreshTask.sessionIdentity == sessionIdentity {
+           refreshTask.snapshot == snapshot {
             return try await refreshTask.task.value
         }
         refreshTask?.task.cancel()
         let id = UUID()
         let task = Task { try await credentials.refreshToken() }
-        refreshTask = (token: token, sessionIdentity: sessionIdentity, id: id, task: task)
+        refreshTask = (snapshot: snapshot, id: id, task: task)
         defer {
             if self.refreshTask?.id == id { self.refreshTask = nil }
         }

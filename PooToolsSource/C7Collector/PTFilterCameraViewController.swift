@@ -736,7 +736,7 @@ public class PTFilterCameraViewController: PTBaseViewController {
     }
     
     @objc private func recordVideoPlayFinished() {
-        camera.avPlayer?.player.seek(to: .zero)
+        camera.avPlayer?.player?.seek(to: .zero)
         camera.avPlayer?.play()
     }
 }

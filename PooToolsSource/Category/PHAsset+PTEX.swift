@@ -23,6 +23,87 @@ extension PHAsset {
     }
 }
 
+// PhotoKit can deliver the export-session request on a non-main queue while
+// AVAssetExportSession finishes on another queue. Keep every mutable export
+// owner on MainActor and identify it by request UUID so a later export cannot
+// cancel, complete, or report progress for an earlier one.
+@MainActor
+private final class PTPHAssetExportRegistry {
+    private(set) var operations: [UUID: PTPHAssetExportOperation] = [:]
+    private(set) var currentID: UUID?
+
+    func insert(_ operation: PTPHAssetExportOperation) {
+        operations[operation.id] = operation
+        currentID = operation.id
+    }
+
+    func operation(for id: UUID) -> PTPHAssetExportOperation? {
+        operations[id]
+    }
+
+    func currentOperation() -> PTPHAssetExportOperation? {
+        guard let currentID else { return nil }
+        return operations[currentID]
+    }
+
+    func complete(_ id: UUID, result: PHAsset.PTSendableAVAsset?) {
+        guard let operation = operations[id], !operation.didFinish else { return }
+        operation.finish(result)
+        operations.removeValue(forKey: id)
+        if currentID == id {
+            currentID = nil
+        }
+    }
+
+    func cancelCurrent() {
+        guard let operation = currentOperation() else { return }
+        operation.session?.cancelExport()
+        operation.progressTask?.cancel()
+        complete(operation.id, result: nil)
+    }
+}
+
+@MainActor
+private final class PTPHAssetExportOperation {
+    let id: UUID
+    let progressHandler: @Sendable (Float) -> Void
+    let completion: @Sendable (PHAsset.PTSendableAVAsset?) -> Void
+    var session: AVAssetExportSession?
+    var progressTask: Task<Void, Never>?
+    var didFinish = false
+
+    init(id: UUID = UUID(),
+         progressHandler: @escaping @Sendable (Float) -> Void,
+         completion: @escaping @Sendable (PHAsset.PTSendableAVAsset?) -> Void) {
+        self.id = id
+        self.progressHandler = progressHandler
+        self.completion = completion
+    }
+
+    func startMonitoring() {
+        progressTask?.cancel()
+        progressTask = Task { @MainActor [weak self] in
+            while !Task.isCancelled {
+                guard let self, let session = self.session, !self.didFinish else { return }
+                let progress = session.progress
+                self.progressHandler(progress)
+                if progress >= 1.0 || session.status == .completed || session.status == .failed || session.status == .cancelled {
+                    return
+                }
+                try? await Task.sleep(nanoseconds: 100_000_000)
+            }
+        }
+    }
+
+    func finish(_ result: PHAsset.PTSendableAVAsset?) {
+        guard !didFinish else { return }
+        didFinish = true
+        progressTask?.cancel()
+        progressTask = nil
+        completion(result)
+    }
+}
+
 // English: This lock protects the PhotoKit request ID and continuation until either result or cancellation wins.
 // Español: Este bloqueo protege el ID de PhotoKit y la continuación hasta que gane el resultado o la cancelación.
 // 中文：这个锁保护 PhotoKit 请求 ID 和 continuation，确保结果与取消只有一个能够完成请求。
@@ -49,9 +130,7 @@ public extension PHAsset {
     @MainActor
     private struct AssociatedKeys {
         static var requestID = 1
-        static var exportSession = 2
-        // 🌟 修复 1：将 Timer 替换为 Task，完美契合 Swift 6 且不受 RunLoop 限制
-        static var exportTask = 3
+        static var exportRegistry = 4
     }
     
     private struct PTSendableExportSession: @unchecked Sendable {
@@ -60,28 +139,27 @@ public extension PHAsset {
 
     // 🌟 修改：接收 PTSendableExportSession 包装器
     @MainActor private func startExportProgressMonitoring(sendableSession: PTSendableExportSession, progressHandler: @escaping @Sendable (Float) -> Void) {
-        exportTask?.cancel() // 停止之前的任务
-        
-        exportTask = Task {
-            // 在 Task 内部安全地解包拿出 session
-            let session = sendableSession.session
-            
-            // 只要任务未被取消，就不断轮询进度
+        // Kept as a source-compatible helper for older callers. New exports
+        // are owned by PTPHAssetExportOperation and do not share this task.
+        exportTask = Task { @MainActor in
             while !Task.isCancelled {
-                let progress = session.progress
-                PTNSLogConsole("当前下载进度：\(progress * 100)%")
+                let progress = sendableSession.session.progress
                 progressHandler(progress)
-
-                // 达到完成状态即刻退出循环
-                if progress >= 1.0 || session.status == .completed || session.status == .failed || session.status == .cancelled {
-                    PTNSLogConsole("下载监控结束")
-                    break
+                if progress >= 1.0 || sendableSession.session.status == .completed || sendableSession.session.status == .failed || sendableSession.session.status == .cancelled {
+                    return
                 }
-                
-                // 暂停 0.1 秒 (100,000,000 纳秒) 后继续下一次检查
                 try? await Task.sleep(nanoseconds: 100_000_000)
             }
         }
+    }
+
+    @MainActor private var exportRegistry: PTPHAssetExportRegistry {
+        if let registry = objc_getAssociatedObject(self, &AssociatedKeys.exportRegistry) as? PTPHAssetExportRegistry {
+            return registry
+        }
+        let registry = PTPHAssetExportRegistry()
+        objc_setAssociatedObject(self, &AssociatedKeys.exportRegistry, registry, .OBJC_ASSOCIATION_RETAIN_NONATOMIC)
+        return registry
     }
     
     @MainActor var requestID: PHImageRequestID? {
@@ -95,20 +173,20 @@ public extension PHAsset {
     
     @MainActor var exportSession: AVAssetExportSession? {
         get {
-            return objc_getAssociatedObject(self, &AssociatedKeys.exportSession) as? AVAssetExportSession
+            return exportRegistry.currentOperation()?.session
         }
         set {
-            objc_setAssociatedObject(self, &AssociatedKeys.exportSession, newValue, .OBJC_ASSOCIATION_RETAIN_NONATOMIC)
+            exportRegistry.currentOperation()?.session = newValue
         }
     }
 
     // 🌟 将原本的 exportTimer 改为 exportTask
     @MainActor var exportTask: Task<Void, Never>? {
         get {
-            return objc_getAssociatedObject(self, &AssociatedKeys.exportTask) as? Task<Void, Never>
+            return exportRegistry.currentOperation()?.progressTask
         }
         set {
-            objc_setAssociatedObject(self, &AssociatedKeys.exportTask, newValue, .OBJC_ASSOCIATION_RETAIN_NONATOMIC)
+            exportRegistry.currentOperation()?.progressTask = newValue
         }
     }
     
@@ -134,70 +212,66 @@ public extension PHAsset {
     // 🌟 修改：将 completion 的参数改为我们新建的安全包装器 PTSendableAVAsset?
     @MainActor func convertPHAssetToAVAsset(progress: @escaping @Sendable (Float) -> Void,
                                  completion: @escaping @Sendable (PTSendableAVAsset?) -> Void) {
+        let registry = exportRegistry
+        let operation = PTPHAssetExportOperation(progressHandler: progress, completion: completion)
+        registry.insert(operation)
         
         let options = PHVideoRequestOptions()
         options.version = .original
         options.isNetworkAccessAllowed = true
         
-        PHImageManager.default().requestExportSession(forVideo: self, options: options, exportPreset: AVAssetExportPresetHighestQuality) { [weak self] exportSession, info in
-            guard let self = self, let exportSession = exportSession else {
-                PTNSLogConsole("导出会话创建失败")
-                completion(nil)
-                return
-            }
+        PHImageManager.default().requestExportSession(forVideo: self, options: options, exportPreset: AVAssetExportPresetHighestQuality) { [weak self] exportSession, _ in
+            Task { @MainActor [weak self] in
+                guard let self, let current = registry.operation(for: operation.id), !current.didFinish else {
+                    exportSession?.cancelExport()
+                    return
+                }
+                guard let exportSession else {
+                    PTNSLogConsole("导出会话创建失败")
+                    registry.complete(operation.id, result: nil)
+                    return
+                }
 
-            let outputURL = URL(fileURLWithPath: NSTemporaryDirectory())
-                .appendingPathComponent("\(Date().timeIntervalSince1970).mov")
+                let outputURL = FileManager.default.temporaryDirectory
+                    .appendingPathComponent("\(UUID().uuidString).mov")
+                exportSession.outputURL = outputURL
+                exportSession.outputFileType = .mov
+                current.session = exportSession
+                current.startMonitoring()
 
-            exportSession.outputURL = outputURL
-            exportSession.outputFileType = .mov
-            self.exportSession = exportSession
-            
-            let safeSession = PTSendableExportSession(session: exportSession)
-
-            exportSession.exportAsynchronously {
-                DispatchQueue.main.async {
-                    switch safeSession.session.status {
-                    case .completed:
-                        PTNSLogConsole("导出完成，路径: \(outputURL)")
-                        let asset = AVAsset(url: outputURL)
-                        // 🌟 核心修复点：将 asset 包装成安全类型后再通过闭包传递！
-                        completion(PTSendableAVAsset(asset: asset))
-                    case .failed, .cancelled:
-                        completion(nil)
-                    default:
-                        break
+                let safeSession = PTSendableExportSession(session: exportSession)
+                exportSession.exportAsynchronously {
+                    Task { @MainActor in
+                        guard let current = registry.operation(for: operation.id), !current.didFinish else { return }
+                        switch safeSession.session.status {
+                        case .completed:
+                            let asset = AVAsset(url: outputURL)
+                            registry.complete(operation.id, result: PTSendableAVAsset(asset: asset))
+                        case .failed, .cancelled:
+                            try? FileManager.default.removeItem(at: outputURL)
+                            registry.complete(operation.id, result: nil)
+                        default:
+                            break
+                        }
                     }
                 }
             }
-
-            self.startExportProgressMonitoring(sendableSession: safeSession, progressHandler: progress)
         }
     }
 
     // 🌟 修复 3：使用 Swift 并发中的 Task 替代 Timer，彻底解决后台线程无法触发定时器的问题
     @MainActor private func startExportProgressMonitoring(exportSession: AVAssetExportSession, progressHandler: @escaping @Sendable (Float) -> Void) {
-        exportTask?.cancel() // 停止之前的任务
-        
-        exportTask = Task { [weak exportSession] in
-            guard let session = exportSession else { return }
-            
-            // 只要任务未被取消且导出还在进行中，就不断轮询进度
+        let task = Task { @MainActor [weak exportSession] in
             while !Task.isCancelled {
-                let progress = session.progress
-                PTNSLogConsole("当前下载进度：\(progress * 100)%")
-                progressHandler(progress)
-
-                // 达到完成状态即刻退出循环
-                if progress >= 1.0 || session.status == .completed || session.status == .failed || session.status == .cancelled {
-                    PTNSLogConsole("下载监控结束")
-                    break
+                guard let session = exportSession else { return }
+                progressHandler(session.progress)
+                if session.progress >= 1.0 || session.status == .completed || session.status == .failed || session.status == .cancelled {
+                    return
                 }
-                
-                // 暂停 0.1 秒 (100,000,000 纳秒) 后继续下一次检查
                 try? await Task.sleep(nanoseconds: 100_000_000)
             }
         }
+        exportRegistry.currentOperation()?.progressTask = task
     }
 
     // MARK: - PHAsset 转换为 AVURLAsset
@@ -287,11 +361,7 @@ public extension PHAsset {
     
     // 🌟 修复 4：适配新的 Task 取消机制
     @MainActor func calcelExport() {
-        if let exportSession = self.exportSession {
-            exportSession.cancelExport()
-        }
-        self.exportTask?.cancel()
-        self.exportTask = nil
+        exportRegistry.cancelCurrent()
     }
     
     // MARK: - LivePhoto 转换 Image
@@ -466,12 +536,17 @@ public extension PTPOP where Base: PHAsset {
 
         let options = PHLivePhotoRequestOptions()
         options.isNetworkAccessAllowed = true
+        let completionGate = PTCompletionGate()
 
         PHImageManager.default().requestLivePhoto(for: base, targetSize: PHImageManagerMaximumSize, contentMode: .aspectFit, options: options) { livePhoto, info in
-            if let isDegraded = info?[PHImageResultIsDegradedKey] as? Bool, !isDegraded {
-                completion(livePhoto)
-            } else {
-                completion(nil)
+            let isCancelled = info?[PHImageCancelledKey] as? Bool ?? false
+            let isDegraded = info?[PHImageResultIsDegradedKey] as? Bool ?? false
+            // PhotoKit may deliver a degraded preview before the final asset.
+            // Ignore the preview; only the terminal callback may complete the
+            // source-compatible callback API, and it must do so once.
+            guard !isDegraded else { return }
+            completionGate.complete {
+                completion(isCancelled ? nil : livePhoto)
             }
         }
     }

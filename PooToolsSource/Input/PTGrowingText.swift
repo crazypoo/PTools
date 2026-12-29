@@ -58,6 +58,16 @@ open class PTGrowingTextView: UITextView {
     // MARK: - Private
     private var currentHeight: CGFloat = 0
     private var isCalculatingHeight = false   // 防止重入
+    private var lastMeasuredWidth: CGFloat = 0
+
+    private var effectiveMinHeight: CGFloat {
+        minHeight.isFinite ? max(0, minHeight) : 44
+    }
+
+    private var effectiveMaxHeight: CGFloat {
+        let requested = maxHeight.isFinite ? max(0, maxHeight) : effectiveMinHeight
+        return max(effectiveMinHeight, requested)
+    }
 
     // MARK: - Init
     public override init(frame: CGRect, textContainer: NSTextContainer?) {
@@ -79,7 +89,7 @@ open class PTGrowingTextView: UITextView {
         // contentMode = .redraw 会在 bounds size 改变时自动调用 drawRect
         contentMode = .redraw
         setupObservers()
-        currentHeight = minHeight
+        currentHeight = effectiveMinHeight
     }
 
     // MARK: - Observers
@@ -102,10 +112,20 @@ open class PTGrowingTextView: UITextView {
     // MARK: - Layout
     open override func layoutSubviews() {
         super.layoutSubviews()
-        // ❌ 已经移除了 setNeedsDisplay()
-        // 解释：layoutSubviews 在滚动、光标闪烁时会频繁调用。
-        // 因为 init 里已经设置了 contentMode = .redraw，
-        // size 变化会自动重绘，此处再调用会导致严重的性能消耗。
+        // Width changes are common in split view/rotation and must trigger a
+        // fresh intrinsic height. Keep the redraw-free layout path, but do not
+        // leave a multi-line value with the height measured for the old width.
+        let width = bounds.width
+        if width.isFinite, width > 0, abs(width - lastMeasuredWidth) > 0.5 {
+            lastMeasuredWidth = width
+            recalcHeightAsync()
+        }
+    }
+
+    open override func traitCollectionDidChange(_ previousTraitCollection: UITraitCollection?) {
+        super.traitCollectionDidChange(previousTraitCollection)
+        guard previousTraitCollection?.preferredContentSizeCategory != traitCollection.preferredContentSizeCategory else { return }
+        recalcHeightAsync()
     }
 
     // MARK: - Height
@@ -121,7 +141,7 @@ open class PTGrowingTextView: UITextView {
     }
 
     private func recalcHeight() {
-        guard bounds.width > 0 else { return }
+        guard bounds.width.isFinite, bounds.width > 0 else { return }
 
         let fittingSize = CGSize(
             width: bounds.width,
@@ -135,14 +155,14 @@ open class PTGrowingTextView: UITextView {
             + textContainerInset.top
             + textContainerInset.bottom
 
-        contentHeight = max(contentHeight, minContentHeight)
-        contentHeight = max(contentHeight, minHeight)
+        contentHeight = max(contentHeight, minContentHeight.isFinite ? minContentHeight : 0)
+        contentHeight = max(contentHeight, effectiveMinHeight)
 
         let finalHeight: CGFloat
         let shouldScroll: Bool
 
-        if contentHeight > maxHeight {
-            finalHeight = maxHeight
+        if contentHeight > effectiveMaxHeight {
+            finalHeight = effectiveMaxHeight
             shouldScroll = true
         } else {
             finalHeight = contentHeight
@@ -173,14 +193,14 @@ open class PTGrowingTextView: UITextView {
 
     open override var intrinsicContentSize: CGSize {
         CGSize(width: UIView.noIntrinsicMetric,
-               height: max(currentHeight, minHeight))
+               height: max(currentHeight, effectiveMinHeight))
     }
 
     // MARK: - Draw Placeholder
     // MARK: - Draw Placeholder
     open override func draw(_ rect: CGRect) {
         super.draw(rect)
-        guard text.isEmpty else { return }
+        guard !(text ?? "").isEmpty else { return }
 
         let font = self.font ?? .systemFont(ofSize: 16)
         
@@ -192,7 +212,7 @@ open class PTGrowingTextView: UITextView {
         let y = textContainerInset.top
         
         // 宽度也根据真实的 inset 和 padding 扣减
-        let width = rect.width - x - textContainerInset.right - textContainer.lineFragmentPadding
+        let width = max(0, rect.width - x - textContainerInset.right - textContainer.lineFragmentPadding)
         
         let placeholderRect = CGRect(x: x, y: y, width: width, height: font.lineHeight)
 

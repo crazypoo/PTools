@@ -24,6 +24,8 @@ public final class PTStudioDiagnosticAgent {
     private var worker: Task<Void, Never>?
     private var client: PTStudioDiagnosticHTTPSClient?
     private var activePeerID: String?
+    private var activeSessionID: UUID?
+    private var lifecycleGeneration: UInt64 = 0
     private let inspectorRuntime = PTDebugInspectorRuntime()
     private var highlightOwnerID = UUID()
     private var edits: [Edit] = []
@@ -44,17 +46,25 @@ public final class PTStudioDiagnosticAgent {
     /// Enables only after the developer has opted in and paired this exact Mac.
     /// Call after onBridgeStarted and when the Debug consent switch changes.
     public func startIfAuthorized() async {
+        lifecycleGeneration &+= 1
+        let generation = lifecycleGeneration
         guard UserDefaults.standard.bool(forKey: "PTStudio.diagnosticsEnabled"),
               let peer = PTStudioAutoConnectionManager.shared.currentPeer,
               let credentials = PTStudioPairingKeychain.load(account: peer.id),
               let endpoint = peer.endpoint,
               let sessionID = await PTStudioBridge.shared.diagnosticSessionID() else {
-            await stop()
+            guard generation == lifecycleGeneration else { return }
+            await stopResources()
             return
         }
-        if activePeerID == peer.id, worker != nil { return }
-        await stop()
-        inspectorRuntime.start()
+        guard generation == lifecycleGeneration else { return }
+        if activePeerID == peer.id, activeSessionID == sessionID, worker != nil { return }
+        await stopResources()
+        guard generation == lifecycleGeneration,
+              let scene = authorizedScene() else {
+            return
+        }
+        inspectorRuntime.start(scene: scene)
         highlightOwnerID = UUID()
         inspectorRuntime.highlightHandler = { [weak self] view in
             guard let self else { return }
@@ -64,20 +74,28 @@ public final class PTStudioDiagnosticAgent {
             let client = try PTStudioDiagnosticHTTPSClient(endpoint: endpoint, credentials: credentials)
             self.client = client
             activePeerID = peer.id
+            activeSessionID = sessionID
             worker = Task { [weak self] in
                 guard let self else { return }
                 var failures = 0
                 while !Task.isCancelled {
+                    guard await self.isCurrent(generation: generation, peerID: peer.id,
+                                               sessionID: sessionID, client: client) else { return }
                     if UIApplication.shared.applicationState != .active {
                         do { try await Task.sleep(for: .seconds(2)) } catch { return }
                         continue
                     }
                     do {
                         let commands = try await client.poll(sessionID: sessionID)
+                        guard await self.isCurrent(generation: generation, peerID: peer.id,
+                                                   sessionID: sessionID, client: client) else { return }
                         failures = 0
                         for command in commands {
                             if Task.isCancelled { return }
-                            let response = await self.execute(command, sessionID: sessionID)
+                            let response = await self.execute(command, sessionID: sessionID,
+                                                              generation: generation)
+                            guard await self.isCurrent(generation: generation, peerID: peer.id,
+                                                       sessionID: sessionID, client: client) else { return }
                             try await client.reply(response)
                         }
                     } catch {
@@ -91,16 +109,23 @@ public final class PTStudioDiagnosticAgent {
                 }
             }
         } catch {
-            await stop()
+            guard generation == lifecycleGeneration else { return }
+            await stopResources()
         }
     }
 
     public func stop() async {
+        lifecycleGeneration &+= 1
+        await stopResources()
+    }
+
+    private func stopResources() async {
         worker?.cancel()
         worker = nil
         let previous = client
         client = nil
         activePeerID = nil
+        activeSessionID = nil
         inspectorRuntime.highlightHandler = nil
         inspectorRuntime.stop()
         PTDebugInspectorHighlight.stop(ownerID: highlightOwnerID)
@@ -113,6 +138,26 @@ public final class PTStudioDiagnosticAgent {
         await previous?.close()
     }
 
+    private func authorizedScene() -> UIWindowScene? {
+        let scenes = UIApplication.shared.connectedScenes
+            .compactMap { $0 as? UIWindowScene }
+            .filter {
+                $0.activationState == .foregroundActive ||
+                $0.activationState == .foregroundInactive
+            }
+        // A remote session is not allowed to guess between two foreground
+        // scenes. The host must first present exactly one explicit scope.
+        return scenes.count == 1 ? scenes[0] : nil
+    }
+
+    private func isCurrent(generation: UInt64, peerID: String,
+                           sessionID: UUID,
+                           client: PTStudioDiagnosticHTTPSClient) -> Bool {
+        lifecycleGeneration == generation && activePeerID == peerID &&
+        activeSessionID == sessionID && self.client === client &&
+        inspectorRuntime.isRunning
+    }
+
     /// Explicit logging integration point; no intercept of NSLog or os_log.
     public func recordLog(_ message: String) {
         guard UserDefaults.standard.bool(forKey: "PTStudio.diagnosticsEnabled") else { return }
@@ -123,7 +168,11 @@ public final class PTStudioDiagnosticAgent {
     }
 
     private func execute(_ command: PTStudioDiagnosticCommand,
-                         sessionID: UUID) async -> PTStudioDiagnosticReply {
+                         sessionID: UUID,
+                         generation: UInt64) async -> PTStudioDiagnosticReply {
+        guard lifecycleGeneration == generation, activeSessionID == sessionID else {
+            return reply(command, sessionID: sessionID, success: false, message: "Session superseded")
+        }
         guard command.schemaVersion == 2, command.sessionID == sessionID,
               isAllowed(.diagnostics) else {
             return reply(command, sessionID: sessionID, success: false, message: "Not authorized")
@@ -139,16 +188,17 @@ public final class PTStudioDiagnosticAgent {
             if canReuse {
                 snapshot = lastRemoteSnapshot
             } else {
-                snapshot = await inspectorRuntime.snapshotLatest(options: .init(
+                let envelope = await inspectorRuntime.snapshotLatestEnvelope(options: .init(
                     maxNodes: 900,
                     maxDepth: 20,
                     maxPreviewCount: previewEnabled ? 1 : 0,
                     maxPreviewBytes: 120_000))
-                if let snapshot {
-                    lastRemoteSnapshot = snapshot
+                snapshot = envelope?.snapshot
+                if let envelope {
+                    lastRemoteSnapshot = envelope.snapshot
                     lastRemoteSnapshotTime = now
                     lastRemoteSnapshotIncludedPreview = previewEnabled
-                    lastRemoteSnapshotRevision = inspectorRuntime.snapshotRevision
+                    lastRemoteSnapshotRevision = envelope.revision
                 }
             }
             guard let snapshot else {
@@ -185,6 +235,9 @@ public final class PTStudioDiagnosticAgent {
             }
             guard let view = inspectorRuntime.registry.view(for: command.targetID ?? "") else {
                 return reply(command, sessionID: sessionID, success: false, message: "View expired")
+            }
+            guard inspectorRuntime.registry.isMemberOfLatestSnapshot(command.targetID ?? "") else {
+                return reply(command, sessionID: sessionID, success: false, message: "View is outside the latest snapshot")
             }
             highlight(view)
             return reply(command, sessionID: sessionID, message: "Highlighted")
@@ -295,7 +348,9 @@ public final class PTStudioDiagnosticAgent {
         // local-only Inspector permission.
         guard defaults.bool(forKey: "PTStudio.diagnosticsEnabled"),
               activePeerID != nil,
-              client != nil else { return false }
+              activeSessionID != nil,
+              client != nil,
+              inspectorRuntime.isRunning else { return false }
         switch capability {
         case .diagnostics:
             return true

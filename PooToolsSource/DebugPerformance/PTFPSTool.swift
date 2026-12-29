@@ -12,6 +12,19 @@ import ptools
 #endif
 
 @MainActor
+private final class PTFPSDisplayLinkProxy: NSObject {
+    weak var owner: PTFPSTool?
+
+    @objc func tick(_ link: CADisplayLink) {
+        guard let owner else {
+            link.invalidate()
+            return
+        }
+        owner.displayLinkTick(link: link)
+    }
+}
+
+@MainActor
 @objcMembers
 public class PTFPSTool: NSObject {
     public static let shared = PTFPSTool.init()
@@ -21,14 +34,16 @@ public class PTFPSTool: NSObject {
     open var closed:Bool = true
     
     private var displayLink : CADisplayLink?
+    private lazy var displayLinkProxy: PTFPSDisplayLinkProxy = {
+        let proxy = PTFPSDisplayLinkProxy()
+        proxy.owner = self
+        return proxy
+    }()
     private var lastTime: TimeInterval = 0
     private var count: NSInteger = 0
     
     deinit {
         NotificationCenter.default.removeObserver(self)
-//        displayLink?.isPaused = true
-//        displayLink?.remove(from:  RunLoop.main, forMode: .common)
-//        displayLink?.invalidate()
     }
     
     public override init() {
@@ -39,7 +54,8 @@ public class PTFPSTool: NSObject {
     
     func createUI() {
         if displayLink == nil {
-            displayLink = CADisplayLink(target: self, selector: #selector(displayLinkTick(link:)))
+            displayLink = CADisplayLink(target: displayLinkProxy,
+                                        selector: #selector(PTFPSDisplayLinkProxy.tick(_:)))
             displayLink?.isPaused = false
             displayLink?.add(to: RunLoop.main, forMode: .common)
         }
@@ -76,7 +92,8 @@ public class PTFPSTool: NSObject {
     
     ///关闭
     public func close() {
-        displayLink?.isPaused = true
+        displayLink?.invalidate()
+        displayLink = nil
         closed = true
         lastTime = 0
         count = 0

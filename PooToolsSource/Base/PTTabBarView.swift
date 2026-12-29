@@ -228,6 +228,7 @@ final public class PTTabBarView: UIView {
     private var dynamicBadges = PTTabBarDynamicBadgeStore()
     private var dynamicSurface: PTTabBarDynamicSurface?
     private var isUninstallingDynamicSurface = false
+    private var lastDynamicIdentityDiagnostic: String?
     private var lastSelectionHostSize: CGSize?
     private let dynamicStack = UIStackView()
     private let dynamicChevron = UIImageView(image: PTSymbolResolver.image(PTSymbol(rawValue: "chevron.up")))
@@ -1821,12 +1822,12 @@ final public class PTTabBarView: UIView {
         input.actionGap = 8
         input.minimumTouchTarget = Double(effectiveTouchTarget)
         let previous = tabBarState.dynamicSelection?.state.projection
+        guard let byID = validatedDynamicIndices() else {
+            if dynamicSurface != nil { uninstallDynamicSurface() }
+            return
+        }
+        let ids = dynamicConfigs.map(\.dynamicIdentity)
         do {
-            let ids = dynamicConfigs.map(\.dynamicIdentity)
-            guard ids.allSatisfy({ !$0.isEmpty }), Set(ids).count == ids.count else {
-                if dynamicSurface != nil { uninstallDynamicSurface() }
-                return
-            }
             if tabBarState.dynamicSelection?.state.ids != ids || tabBarState.dynamicSelection?.state.input != input {
                 try stageDynamicSelection(configs: dynamicConfigs, input: input)
             }
@@ -1844,7 +1845,6 @@ final public class PTTabBarView: UIView {
             if dynamicSurface != nil { uninstallDynamicSurface() }
             return
         }
-        let byID = Dictionary(uniqueKeysWithValues: dynamicConfigs.enumerated().map { ($0.element.dynamicIdentity, $0.offset) })
         let indices = projection.visibleIDs.compactMap { byID[$0] }
         let representative = projection.representativeID.flatMap { byID[$0] }
         if previous != projection || (dynamicMenuOpen && transaction.state.menu == .closed) {
@@ -1975,6 +1975,37 @@ final public class PTTabBarView: UIView {
            dynamicIndicatorLayoutDirection != item.effectiveUserInterfaceLayoutDirection {
             updateOverflowIndicatorAppearance(updateGeometry: true)
         }
+    }
+
+    /// Validates the public dynamic-item identity boundary before any lookup
+    /// table is built. A duplicate ID used to be rejected by the guard above,
+    /// but the failure was silent and the projection simply disappeared. Keep
+    /// the fail-closed behavior while exposing a once-per-shape diagnostic.
+    private func validatedDynamicIndices() -> [String: Int]? {
+        var result: [String: Int] = [:]
+        result.reserveCapacity(dynamicConfigs.count)
+        for (index, config) in dynamicConfigs.enumerated() {
+            let id = config.dynamicIdentity
+            guard !id.isEmpty else {
+                reportDynamicIdentityIssue("empty")
+                return nil
+            }
+            guard result.updateValue(index, forKey: id) == nil else {
+                reportDynamicIdentityIssue("duplicate")
+                return nil
+            }
+        }
+        lastDynamicIdentityDiagnostic = nil
+        return result
+    }
+
+    private func reportDynamicIdentityIssue(_ reason: String) {
+        let signature = "\(reason):\(dynamicConfigs.count)"
+        guard lastDynamicIdentityDiagnostic != signature else { return }
+        lastDynamicIdentityDiagnostic = signature
+        PTNSLogConsole("[PTTabBar] dynamic item identity rejected (\(reason)); projection disabled.",
+                       levelType: .error,
+                       loggerType: .other)
     }
 
     private func updateOverflowIndicatorAppearance(updateGeometry: Bool = false) {

@@ -95,6 +95,9 @@ CANONICAL_ROOTS = (
     "report/pt601-v8",
     "Data/pt601-v9-",
     "Data/pt601-v10-",
+    "Data/pt601-v11-",
+    "Scripts/Example",
+    "Example",
 )
 
 
@@ -108,6 +111,8 @@ def is_ignored_relative(path: str) -> bool:
         return True
     if Path(path).suffix in IGNORED_SUFFIXES:
         return True
+    if path == "report" or path.startswith("report/"):
+        return True
     return path in GENERATED_PATHS
 
 
@@ -116,6 +121,16 @@ def _git(*args: str) -> str:
         ["git", *args], cwd=ROOT, capture_output=True, text=True, check=False
     )
     return result.stdout
+
+
+def git_identity() -> tuple[str, str]:
+    """Return the exact candidate revision and tree, failing closed."""
+
+    revision = _git("rev-parse", "HEAD").strip()
+    tree = _git("rev-parse", "HEAD^{tree}").strip()
+    if not revision or not tree:
+        raise RuntimeError("git candidate identity is unavailable")
+    return revision, tree
 
 
 def _candidate_paths() -> list[str]:
@@ -140,6 +155,12 @@ def _is_canonical_path(path: str) -> bool:
     if path.startswith("Data/pt601-v7-"):
         return True
     if path.startswith("Data/pt601-v8-"):
+        return True
+    if path.startswith("Data/pt601-v9-"):
+        return True
+    if path.startswith("Data/pt601-v10-"):
+        return True
+    if path.startswith("Data/pt601-v11-"):
         return True
     return any(path == root or path.startswith(root + "/") for root in CANONICAL_ROOTS)
 

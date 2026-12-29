@@ -8,6 +8,15 @@ import PToolsOverlay
 #endif
 
 @MainActor
+private final class PTInstructionDisplayLinkProxy: NSObject {
+    weak var owner: PTInstructionCoordinator?
+
+    @objc func tick() {
+        owner?.trackTarget()
+    }
+}
+
+@MainActor
 public final class PTInstructionCoordinator: NSObject {
     public private(set) var state: PTInstructionState = .idle
     public private(set) var currentStepID: PTInstructionID?
@@ -36,6 +45,11 @@ public final class PTInstructionCoordinator: NSObject {
     private var currentStepContext: PTInstructionStepContext?
     private var currentResolved: [PTAnchorResolver.Resolved] = []
     private var displayLink: CADisplayLink?
+    private lazy var displayLinkProxy: PTInstructionDisplayLinkProxy = {
+        let proxy = PTInstructionDisplayLinkProxy()
+        proxy.owner = self
+        return proxy
+    }()
     private var tourID: PTInstructionID?
     private var lastTargetFrames: [CGRect] = []
 
@@ -477,7 +491,9 @@ public final class PTInstructionCoordinator: NSObject {
 
     private func startTracking(step: PTInstructionStep, host: PTOverlayHost) {
         guard !step.target.anchors.isEmpty else { return }
-        let link = CADisplayLink(target: self, selector: #selector(trackTarget))
+        displayLink?.invalidate()
+        let link = CADisplayLink(target: displayLinkProxy,
+                                 selector: #selector(PTInstructionDisplayLinkProxy.tick))
         link.add(to: .main, forMode: .common)
         displayLink = link
         lastTargetFrames = targetFrames(for: currentResolved, in: host.containerView)
@@ -588,6 +604,7 @@ public final class PTInstructionCoordinator: NSObject {
                              container: container)
             }
         case .didDisconnect:
+            stopTracking()
             if configuration.dismissOnSceneDisconnect {
                 resumeCommand(.cancel)
             }

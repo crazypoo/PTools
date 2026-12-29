@@ -14,7 +14,7 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "414A01C82AA7C9969A9F9E69"
+               BlueprintIdentifier = "091B02D92A8FFB4F9A1A76AB"
                BuildableName = "SPMConsumer_PToolsAudio.app"
                BlueprintName = "SPMConsumer_PToolsAudio"
                ReferencedContainer = "container:SPMConsumerHost.xcodeproj">
@@ -30,7 +30,7 @@
       <MacroExpansion>
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "414A01C82AA7C9969A9F9E69"
+            BlueprintIdentifier = "091B02D92A8FFB4F9A1A76AB"
             BuildableName = "SPMConsumer_PToolsAudio.app"
             BlueprintName = "SPMConsumer_PToolsAudio"
             ReferencedContainer = "container:SPMConsumerHost.xcodeproj">
@@ -53,7 +53,7 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "414A01C82AA7C9969A9F9E69"
+            BlueprintIdentifier = "091B02D92A8FFB4F9A1A76AB"
             BuildableName = "SPMConsumer_PToolsAudio.app"
             BlueprintName = "SPMConsumer_PToolsAudio"
             ReferencedContainer = "container:SPMConsumerHost.xcodeproj">
@@ -70,7 +70,7 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "414A01C82AA7C9969A9F9E69"
+            BlueprintIdentifier = "091B02D92A8FFB4F9A1A76AB"
             BuildableName = "SPMConsumer_PToolsAudio.app"
             BlueprintName = "SPMConsumer_PToolsAudio"
             ReferencedContainer = "container:SPMConsumerHost.xcodeproj">

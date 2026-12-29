@@ -506,7 +506,10 @@ public actor PTDatabase {
 
     public func changes() -> AsyncStream<PTDatabaseChange> {
         let id = UUID()
-        return AsyncStream(bufferingPolicy: .bufferingOldest(256)) { continuation in
+        // Keep a terminal resync marker deliverable after the bounded business
+        // queue fills. bufferingOldest rejects the marker when the queue is
+        // full, which made an overflow look like a quiet EOF.
+        return AsyncStream(bufferingPolicy: .bufferingNewest(256)) { continuation in
             observers[id] = continuation
             continuation.onTermination = { @Sendable [weak self] _ in
                 Task { await self?.removeObserver(id) }
@@ -516,7 +519,10 @@ public actor PTDatabase {
 
     public func observe(table: String? = nil) -> AsyncStream<PTDatabaseObservation> {
         let id = UUID()
-        return AsyncStream(bufferingPolicy: .bufferingOldest(256)) { continuation in
+        // The observation stream has the same terminal-gap guarantee as the
+        // unfiltered change stream. The table filter only affects business
+        // events; resyncRequired is always emitted for its own subscriber.
+        return AsyncStream(bufferingPolicy: .bufferingNewest(256)) { continuation in
             observationObservers[id] = (table, continuation)
             continuation.onTermination = { @Sendable [weak self] _ in
                 Task { await self?.removeObservation(id) }
@@ -796,9 +802,24 @@ public actor PTDatabase {
               let value = row.values.values.first else { return 0 }
         switch value {
         case .integer(let value): return value
-        case .real(let value): return Int64(value)
-        case .text(let value): return Int64(value) ?? 0
-        default: return 0
+        case .real(let value):
+            // Int64(Double) traps for non-finite or out-of-range values. The
+            // upper bound is written as 2^63 because Double(Int64.max) rounds
+            // to that value; it is therefore not representable as Int64.
+            let upperExclusive = 9_223_372_036_854_775_808.0
+            guard value.isFinite,
+                  value >= Double(Int64.min),
+                  value < upperExclusive else {
+                throw PTDatabaseError.invalidValue
+            }
+            return Int64(value.rounded(.towardZero))
+        case .text(let value):
+            guard let integer = Int64(value.trimmingCharacters(in: .whitespacesAndNewlines)) else {
+                throw PTDatabaseError.invalidValue
+            }
+            return integer
+        default:
+            throw PTDatabaseError.invalidValue
         }
     }
 

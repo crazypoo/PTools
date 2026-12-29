@@ -175,6 +175,12 @@ public enum PTSyncEvent: Sendable, Equatable {
     case storageFailed(String)
 }
 
+/// Stream terminal conditions are not mutation failures. A consumer that sees
+/// this error must reload the queue/checkpoint before trusting later events.
+public enum PTSyncEventStreamError: Error, Sendable, Equatable {
+    case gap
+}
+
 public protocol PTSyncRemoteAdapter: Sendable {
     func push(_ mutation: PTSyncMutation) async throws
     func pull(cursor: String?) async throws -> PTSyncPullPage

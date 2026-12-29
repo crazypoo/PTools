@@ -428,11 +428,49 @@ open class PTSearchViewController<Item: Sendable>: PTListViewController {
         throw PTSearchError.paginationUnavailable
     }
 
+    /// Returns the stable identity used by the result diff. The default is
+    /// suitable for value-like items; reference-backed models should override
+    /// this with their server/local ID instead of relying on an index path.
+    /// `occurrence` disambiguates an input that intentionally contains the same
+    /// item more than once.
+    open func resultIdentifier(for item: Item, occurrence: Int) -> String {
+        String(reflecting: item)
+    }
+
+    /// Returns the content revision used to reconfigure an existing row while
+    /// keeping its identity. Override this when a model has a cheaper semantic
+    /// revision than its reflected value.
+    open func resultContentHash(for item: Item) -> Int {
+        var hasher = Hasher()
+        hasher.combine(String(reflecting: item))
+        return hasher.finalize()
+    }
+
     open func makeResultSections(for items: [Item]) -> [PTSection] {
-        let rows = items.enumerated().map { index, item in
+        var reflectionOccurrences: [String: Int] = [:]
+        var identityOccurrences: [String: Int] = [:]
+        var usedIDs = Set<String>()
+        usedIDs.reserveCapacity(items.count)
+        let rows = items.map { item in
+            let reflection = String(reflecting: item)
+            let reflectionOccurrence = reflectionOccurrences[reflection, default: 0]
+            reflectionOccurrences[reflection] = reflectionOccurrence + 1
+            let proposed = resultIdentifier(for: item,
+                                            occurrence: reflectionOccurrence)
+                .trimmingCharacters(in: .whitespacesAndNewlines)
+            let base = proposed.isEmpty ? "item" : proposed
+            let occurrence = identityOccurrences[base, default: 0]
+            identityOccurrences[base] = occurrence + 1
+            var suffix = occurrence
+            var diffID = "PTSearch.result.\(base)\(suffix == 0 ? "" : ".\(suffix)")"
+            while !usedIDs.insert(diffID).inserted {
+                suffix += 1
+                diffID = "PTSearch.result.\(base).\(suffix)"
+            }
             let row = PTRows(title: String(describing: item),
                              ID: String(describing: PTSearchDefaultCell.self),
-                             diffId: "PTSearch.result.\(index)",
+                             diffId: diffID,
+                             diffHash: resultContentHash(for: item),
                              dataModel: PTSearchItemBox(value: item))
             row.cellClass = PTSearchDefaultCell.self
             return row

@@ -43,7 +43,7 @@ extension DefaultElementIdentityLibrary {
                     PTDebugInspectorPropertyDescriptor(
                         key: "isHidden", value: String(view.isHidden), kind: .boolean, isEditable: true),
                     PTDebugInspectorPropertyDescriptor(
-                        key: "alpha", value: String(format: "%.2f", Double(view.alpha)), kind: .number, isEditable: true)
+                        key: "alpha", value: String(Double(view.alpha)), kind: .number, isEditable: true)
                 ]
                 typedProperties = descriptors.map { descriptor -> InspectorElementProperty in
                     InspectorElementProperty.inspectorProperty(
@@ -52,7 +52,7 @@ extension DefaultElementIdentityLibrary {
                             guard let view else { return descriptor.value }
                             switch descriptor.key {
                             case "isHidden": return String(view.isHidden)
-                            case "alpha": return String(format: "%.2f", Double(view.alpha))
+                            case "alpha": return String(Double(view.alpha))
                             default: return descriptor.value
                             }
                         },
@@ -62,23 +62,18 @@ extension DefaultElementIdentityLibrary {
                             case "isHidden":
                                 switch value.lowercased() {
                                 case "true", "1":
-                                    if !PTDebugInspectorRuntime.shared.applyLocalMutation(to: view, property: .isHidden, value: "true") {
-                                        view.isHidden = true
-                                    }
+                                    _ = PTDebugInspectorRuntime.shared.applyLocalMutation(
+                                        to: view, property: .isHidden, value: "true")
                                 case "false", "0":
-                                    if !PTDebugInspectorRuntime.shared.applyLocalMutation(to: view, property: .isHidden, value: "false") {
-                                        view.isHidden = false
-                                    }
+                                    _ = PTDebugInspectorRuntime.shared.applyLocalMutation(
+                                        to: view, property: .isHidden, value: "false")
                                 default: break
                                 }
                             case "alpha":
                                 guard let alpha = Double(value), alpha.isFinite,
-                                      (0.1...1).contains(alpha) else { return }
-                                if !PTDebugInspectorRuntime.shared.applyLocalMutation(to: view,
-                                                                                         property: .alpha,
-                                                                                         value: String(alpha)) {
-                                    view.alpha = CGFloat(alpha)
-                                }
+                                      (0...1).contains(alpha) else { return }
+                                _ = PTDebugInspectorRuntime.shared.applyLocalMutation(
+                                    to: view, property: .alpha, value: String(alpha))
                             default:
                                 break
                             }

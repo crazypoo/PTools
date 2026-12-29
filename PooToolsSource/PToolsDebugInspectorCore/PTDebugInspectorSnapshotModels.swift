@@ -37,21 +37,28 @@ public struct PTDebugInspectorSnapshotOptions: Codable, Equatable, Sendable {
     public let maxPreviewCount: Int
     public let maxPreviewBytes: Int
     public let maxPreviewPixels: Int
+    public let maxConstraints: Int
+    public let maxTraversalMilliseconds: Int
 
     public init(maxNodes: Int = 900,
                 maxDepth: Int = 20,
                 maxPreviewCount: Int = 1,
                 maxPreviewBytes: Int = 120_000,
-                maxPreviewPixels: Int = 16_777_216) {
+                maxPreviewPixels: Int = 16_777_216,
+                maxConstraints: Int = 4_000,
+                maxTraversalMilliseconds: Int = 50) {
         self.maxNodes = min(max(1, maxNodes), 10_000)
         self.maxDepth = min(max(1, maxDepth), 128)
         self.maxPreviewCount = min(max(0, maxPreviewCount), 4)
         self.maxPreviewBytes = min(max(0, maxPreviewBytes), 512_000)
         self.maxPreviewPixels = min(max(1, maxPreviewPixels), 16_777_216)
+        self.maxConstraints = min(max(1, maxConstraints), 50_000)
+        self.maxTraversalMilliseconds = min(max(1, maxTraversalMilliseconds), 2_000)
     }
 
     private enum CodingKeys: String, CodingKey {
-        case maxNodes, maxDepth, maxPreviewCount, maxPreviewBytes, maxPreviewPixels
+        case maxNodes, maxDepth, maxPreviewCount, maxPreviewBytes, maxPreviewPixels,
+             maxConstraints, maxTraversalMilliseconds
     }
 
     public init(from decoder: Decoder) throws {
@@ -61,8 +68,26 @@ public struct PTDebugInspectorSnapshotOptions: Codable, Equatable, Sendable {
             maxDepth: try container.decodeIfPresent(Int.self, forKey: .maxDepth) ?? 20,
             maxPreviewCount: try container.decodeIfPresent(Int.self, forKey: .maxPreviewCount) ?? 1,
             maxPreviewBytes: try container.decodeIfPresent(Int.self, forKey: .maxPreviewBytes) ?? 120_000,
-            maxPreviewPixels: try container.decodeIfPresent(Int.self, forKey: .maxPreviewPixels) ?? 16_777_216
+            maxPreviewPixels: try container.decodeIfPresent(Int.self, forKey: .maxPreviewPixels) ?? 16_777_216,
+            maxConstraints: try container.decodeIfPresent(Int.self, forKey: .maxConstraints) ?? 4_000,
+            maxTraversalMilliseconds: try container.decodeIfPresent(Int.self, forKey: .maxTraversalMilliseconds) ?? 50
         )
+    }
+}
+
+/// Atomic result returned by the asynchronous Runtime collector.  Consumers
+/// must use this revision/scope pair instead of reading `snapshotRevision`
+/// after an await, where a newer request may already have won.
+public struct PTDebugInspectorSnapshotEnvelope: Sendable, Equatable {
+    public let snapshot: PTDebugInspectorSnapshot
+    public let revision: UInt64
+    public let sceneIdentifier: String?
+
+    public init(snapshot: PTDebugInspectorSnapshot, revision: UInt64,
+                sceneIdentifier: String?) {
+        self.snapshot = snapshot
+        self.revision = revision
+        self.sceneIdentifier = sceneIdentifier
     }
 }
 

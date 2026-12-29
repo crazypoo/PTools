@@ -14,7 +14,7 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "73C2F0FB028166932EFF9630"
+               BlueprintIdentifier = "C102D1ABED3094006CED215C"
                BuildableName = "SPMConsumer_PooToolsBankCard.app"
                BlueprintName = "SPMConsumer_PooToolsBankCard"
                ReferencedContainer = "container:SPMConsumerHost.xcodeproj">
@@ -30,7 +30,7 @@
       <MacroExpansion>
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "73C2F0FB028166932EFF9630"
+            BlueprintIdentifier = "C102D1ABED3094006CED215C"
             BuildableName = "SPMConsumer_PooToolsBankCard.app"
             BlueprintName = "SPMConsumer_PooToolsBankCard"
             ReferencedContainer = "container:SPMConsumerHost.xcodeproj">
@@ -53,7 +53,7 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "73C2F0FB028166932EFF9630"
+            BlueprintIdentifier = "C102D1ABED3094006CED215C"
             BuildableName = "SPMConsumer_PooToolsBankCard.app"
             BlueprintName = "SPMConsumer_PooToolsBankCard"
             ReferencedContainer = "container:SPMConsumerHost.xcodeproj">
@@ -70,7 +70,7 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "73C2F0FB028166932EFF9630"
+            BlueprintIdentifier = "C102D1ABED3094006CED215C"
             BuildableName = "SPMConsumer_PooToolsBankCard.app"
             BlueprintName = "SPMConsumer_PooToolsBankCard"
             ReferencedContainer = "container:SPMConsumerHost.xcodeproj">

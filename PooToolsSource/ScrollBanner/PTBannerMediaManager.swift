@@ -62,6 +62,8 @@ public final class PTBannerPlayerManager {
     public var playEndCallback: PTActionTask?
 
     private var currentURL: String?
+    private var playbackGeneration: UInt64 = 0
+    private weak var currentItem: AVPlayerItem?
 
     // MARK: 播放
     func play(url: String, in view: UIView) {
@@ -74,6 +76,7 @@ public final class PTBannerPlayerManager {
         }
 
         stop()
+        let generation = playbackGeneration
 
         guard var videoURL = URL(string: url) else { return }
 
@@ -88,32 +91,41 @@ public final class PTBannerPlayerManager {
         self.player = player
         self.playerLayer = layer
         self.currentURL = url
+        self.currentItem = player.currentItem
 
         attach(layer: layer, to: view)
 
         player.play()
         player.isMuted = true
         // 播放结束
+        let item = player.currentItem
         playbackEndObserver = NotificationCenter.default.addObserver(forName: .AVPlayerItemDidPlayToEndTime,
-                                                                      object: player.currentItem,
-                                                                      queue: .main) { [weak self] _ in
-            Task { @MainActor [weak self] in
-                self?.replay()
+                                                                      object: item,
+                                                                      queue: .main) { [weak self, weak player, weak item] _ in
+            Task { @MainActor [weak self, weak player, weak item] in
+                guard let self,
+                      self.playbackGeneration == generation,
+                      self.player === player,
+                      self.currentItem === item else { return }
+                self.replay(generation: generation)
             }
         }
     }
 
     private func attach(layer: AVPlayerLayer, to view: UIView) {
-        layer.removeFromSuperlayer()
-        currentContainer?.layer.sublayers?.removeAll(where: { $0 is AVPlayerLayer })
-
-        layer.frame = view.bounds
-        view.layer.insertSublayer(layer, at: 0)
+        if layer.superlayer !== view.layer {
+            layer.removeFromSuperlayer()
+            layer.frame = view.bounds
+            view.layer.insertSublayer(layer, at: 0)
+        } else {
+            layer.frame = view.bounds
+        }
 
         currentContainer = view
     }
 
     func stop() {
+        playbackGeneration &+= 1
         // 移除播放结束的通知，防止单例导致的通知堆积
         if let playbackEndObserver {
             NotificationCenter.default.removeObserver(playbackEndObserver)
@@ -127,6 +139,7 @@ public final class PTBannerPlayerManager {
         playerLayer?.removeFromSuperlayer()
         playerLayer = nil
         currentURL = nil
+        currentItem = nil
         currentContainer = nil
     }
 
@@ -140,7 +153,8 @@ public final class PTBannerPlayerManager {
         playerLayer?.frame = currentContainer?.bounds ?? .zero
     }
 
-    @objc private func replay() {
+    @objc private func replay(generation: UInt64) {
+        guard generation == playbackGeneration else { return }
         playEndCallback?()
         player?.seek(to: .zero)
         player?.play()

@@ -36,6 +36,8 @@ final class PTNetworkHelper {
     }()
     var measurementsTimer: Timer?
     private var speedUpdateTask: Task<Void, Never>?
+    private var speedUpdateTaskID: UUID?
+    private var speedUpdateGeneration: UInt64 = 0
     private let lifecycleBag = PTLifecycleBag()
 
     private init() {
@@ -52,6 +54,7 @@ final class PTNetworkHelper {
 
     @MainActor func enable() {
         guard !isNetworkEnable else { return }
+        speedUpdateGeneration &+= 1
         isNetworkEnable = true
         PTCustomHTTPProtocol.start()
         floatingButtonCreate()
@@ -64,6 +67,7 @@ final class PTNetworkHelper {
 
     func disable() {
         guard isNetworkEnable else { return }
+        speedUpdateGeneration &+= 1
         isNetworkEnable = false
         PTCustomHTTPProtocol.stop()
         lifecycleBag.invalidate()
@@ -75,6 +79,7 @@ final class PTNetworkHelper {
         measurementsTimer = nil
         speedUpdateTask?.cancel()
         speedUpdateTask = nil
+        speedUpdateTaskID = nil
         preferredHostWindow = nil
     }
     
@@ -94,12 +99,24 @@ final class PTNetworkHelper {
     
     @MainActor @objc private func updateSpeedLabels() {
         guard speedUpdateTask == nil else { return }
+        let generation = speedUpdateGeneration
+        let taskID = UUID()
+        speedUpdateTaskID = taskID
         speedUpdateTask = Task { @MainActor [weak self] in
-            defer { self?.speedUpdateTask = nil }
+            defer {
+                if let self, self.speedUpdateTaskID == taskID {
+                    self.speedUpdateTask = nil
+                    self.speedUpdateTaskID = nil
+                }
+            }
             let downloadSpeed = await PTNetworkThroughputMeter.shared.averageDownloadSpeed() / 1024.0
             let uploadSpeed = await PTNetworkThroughputMeter.shared.averageUploadSpeed() / 1024.0
 
-            self?.speedLabel.text = String(format: "↑ %.2f KB/s\n↓ %.2f KB/s", uploadSpeed, downloadSpeed)
+            guard let self,
+                  self.isNetworkEnable,
+                  self.speedUpdateGeneration == generation,
+                  self.speedUpdateTaskID == taskID else { return }
+            self.speedLabel.text = String(format: "↑ %.2f KB/s\n↓ %.2f KB/s", uploadSpeed, downloadSpeed)
         }
     }
 }

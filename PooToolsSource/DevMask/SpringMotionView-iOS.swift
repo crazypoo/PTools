@@ -12,6 +12,15 @@ import UIKit
 import ptools
 #endif
 
+@MainActor
+private final class SpringMotionDisplayLinkProxy: NSObject {
+    weak var owner: SpringMotionView?
+
+    @objc func tick() {
+        owner?.updatePosition()
+    }
+}
+
 open class SpringMotionView: UIView {
     
     /// Configuration that adjusts the spring physics behind the animation.
@@ -44,6 +53,11 @@ open class SpringMotionView: UIView {
     private let timeStep: Float = 0.008
     private var currentMotionState: SpringMotionState?
     private var displayLink: CADisplayLink?
+    private lazy var displayLinkProxy: SpringMotionDisplayLinkProxy = {
+        let proxy = SpringMotionDisplayLinkProxy()
+        proxy.owner = self
+        return proxy
+    }()
     private var anchorWindowFrameObservation: NSKeyValueObservation?
 }
 
@@ -52,7 +66,8 @@ private extension SpringMotionView {
 
     func startMotion() {
         guard displayLink == nil else { return }
-        displayLink = CADisplayLink(target: self, selector: #selector(updatePosition))
+        displayLink = CADisplayLink(target: displayLinkProxy,
+                                    selector: #selector(SpringMotionDisplayLinkProxy.tick))
         displayLink?.add(to: .main, forMode: .common)
     }
     
@@ -75,10 +90,16 @@ private extension SpringMotionView {
     }
 
     func stopMotion() {
-        guard let link = displayLink else { return }
-        link.invalidate()
+        displayLink?.invalidate()
         displayLink = nil
         currentMotionState = nil
+    }
+}
+
+extension SpringMotionView {
+    public override func willMove(toWindow newWindow: UIWindow?) {
+        if newWindow == nil { stopMotion() }
+        super.willMove(toWindow: newWindow)
     }
 }
 

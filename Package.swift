@@ -1256,7 +1256,7 @@ let package = Package(
         // the all-in-one PooToolsDEBUG facade and importing unrelated UI.
         .target(
             name: "PToolsDebugRuntime",
-            dependencies: ["PToolsDebugCore", "PToolsDebugMetricsCore", "PToolsDebugInventoryCore", "PToolsLogging", "ptools"],
+            dependencies: ["PToolsDebugCore", "PToolsDebugMetricsCore", "PToolsDebugInventoryCore", "PToolsLogging"],
             path: "PooToolsSource/PToolsDebugRuntime",
             sources: ["PTInstruments.swift"],
             swiftSettings: [.enableUpcomingFeature("StrictConcurrency")]

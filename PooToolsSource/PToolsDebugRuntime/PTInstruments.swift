@@ -7,9 +7,6 @@ import Foundation
 import PToolsDebugCore
 import PToolsDebugMetricsCore
 #endif
-#if SWIFT_PACKAGE
-import ptools
-#endif
 import UIKit
 import QuartzCore
 import Darwin
@@ -901,8 +898,11 @@ private final class PTInstrumentDisplayLinkSampler: NSObject {
     init(session: PTInstrumentSession, policy: PTInstrumentSamplingPolicy, window: UIWindow?) {
         self.session = session
         self.policy = policy
-        let screen = window?.windowScene?.screen ?? UIScreen.main
-        self.refreshRate = Double(screen.maximumFramesPerSecond)
+        // FPS is a scene-owned measurement. If the caller has no window, do
+        // not silently sample the main display, which may belong to another
+        // scene or an external display. The session metadata may still use its
+        // documented hardware fallback; this sampler simply remains stopped.
+        self.refreshRate = Double((window?.windowScene?.screen ?? window?.screen)?.maximumFramesPerSecond ?? 0)
         super.init()
     }
 

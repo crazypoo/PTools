@@ -400,6 +400,11 @@ extension PTEventOnCalendar {
                         resultMain(parameter: false, eventsClosure: eventsClosure)
                     }
                 })
+            } else {
+                // Permission refusal is a terminal result as well. Do not leave
+                // callback-based callers waiting forever when the user denies
+                // access or the system reports an authorization error.
+                resultMain(parameter: false, eventsClosure: eventsClosure)
             }
         }
     }
@@ -440,6 +445,11 @@ extension PTEventOnCalendar {
                         resultMain(parameter: false, eventsClosure: eventsClosure)
                     }
                 })
+            } else {
+                // Keep the legacy Bool callback total across granted, denied
+                // and error paths; the error payload is intentionally not
+                // exposed by this source-compatible API.
+                resultMain(parameter: false, eventsClosure: eventsClosure)
             }
         }
     }

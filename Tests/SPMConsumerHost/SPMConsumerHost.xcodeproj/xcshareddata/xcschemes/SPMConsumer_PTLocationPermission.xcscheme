@@ -14,7 +14,7 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "30C02680919D7836EBAA5413"
+               BlueprintIdentifier = "00C3AE2E3CD52BA32A5F39AB"
                BuildableName = "SPMConsumer_PTLocationPermission.app"
                BlueprintName = "SPMConsumer_PTLocationPermission"
                ReferencedContainer = "container:SPMConsumerHost.xcodeproj">
@@ -30,7 +30,7 @@
       <MacroExpansion>
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "30C02680919D7836EBAA5413"
+            BlueprintIdentifier = "00C3AE2E3CD52BA32A5F39AB"
             BuildableName = "SPMConsumer_PTLocationPermission.app"
             BlueprintName = "SPMConsumer_PTLocationPermission"
             ReferencedContainer = "container:SPMConsumerHost.xcodeproj">
@@ -53,7 +53,7 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "30C02680919D7836EBAA5413"
+            BlueprintIdentifier = "00C3AE2E3CD52BA32A5F39AB"
             BuildableName = "SPMConsumer_PTLocationPermission.app"
             BlueprintName = "SPMConsumer_PTLocationPermission"
             ReferencedContainer = "container:SPMConsumerHost.xcodeproj">
@@ -70,7 +70,7 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "30C02680919D7836EBAA5413"
+            BlueprintIdentifier = "00C3AE2E3CD52BA32A5F39AB"
             BuildableName = "SPMConsumer_PTLocationPermission.app"
             BlueprintName = "SPMConsumer_PTLocationPermission"
             ReferencedContainer = "container:SPMConsumerHost.xcodeproj">

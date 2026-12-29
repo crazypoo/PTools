@@ -25,6 +25,11 @@
     "current_swift_package_if_lines": 710,
     "current_exact_simple_swift_package_if": 706,
     "current_swift_package_condition_lines": 715,
+    "required_condition_fragments": [
+      "SWIFT_PACKAGE",
+      "canImport(PToolsCore)",
+      "POOTOOLS_SPLIT_PERMISSION_CORE"
+    ],
     "policy": [
       "import-bridge",
       "shared-source",

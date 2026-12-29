@@ -142,11 +142,9 @@ extension DefaultElementAttributesLibrary {
                         stepValue: { 0.05 }
                     ) { alpha in
                         #if SWIFT_PACKAGE
-                        if !PTDebugInspectorRuntime.shared.applyLocalMutation(to: view,
-                                                                              property: .alpha,
-                                                                              value: String(describing: alpha)) {
-                            view.alpha = alpha
-                        }
+                        guard PTDebugInspectorRuntime.shared.applyLocalMutation(
+                            to: view, property: .alpha, value: String(describing: alpha)
+                        ) else { return }
                         #else
                         view.alpha = alpha
                         #endif
@@ -181,11 +179,9 @@ extension DefaultElementAttributesLibrary {
                         isOn: { view.isHidden }
                     ) { isHidden in
                         #if SWIFT_PACKAGE
-                        if !PTDebugInspectorRuntime.shared.applyLocalMutation(to: view,
-                                                                              property: .isHidden,
-                                                                              value: String(isHidden)) {
-                            view.isHidden = isHidden
-                        }
+                        guard PTDebugInspectorRuntime.shared.applyLocalMutation(
+                            to: view, property: .isHidden, value: String(isHidden)
+                        ) else { return }
                         #else
                         view.isHidden = isHidden
                         #endif

@@ -319,6 +319,7 @@ public actor PTSyncEngine {
     private var checkpointLoaded = false
     private var pullTask: Task<PTSyncPullPage, Error>?
     private var pullTaskID: UUID?
+    private var lastEventStreamError: PTSyncEventStreamError?
 
     public init(store: any PTSyncMutationStore = PTSyncMemoryStore(),
                 remote: any PTSyncRemoteAdapter,
@@ -553,12 +554,20 @@ public actor PTSyncEngine {
 
     public func events() -> AsyncStream<PTSyncEvent> {
         let id = UUID()
-        return AsyncStream(bufferingPolicy: .bufferingOldest(256)) { continuation in
+        lastEventStreamError = nil
+        // Mutation events are authoritative, while the checkpoint/queue can be
+        // queried after a gap. Newest-wins guarantees the terminal EOF is not
+        // lost behind a full bufferingOldest queue.
+        return AsyncStream(bufferingPolicy: .bufferingNewest(256)) { continuation in
             continuations[id] = continuation
             continuation.onTermination = { @Sendable [weak self] _ in
                 Task { await self?.removeContinuation(id) }
             }
         }
+    }
+
+    public func eventStreamError() -> PTSyncEventStreamError? {
+        lastEventStreamError
     }
 
     public func currentCursor() -> String? { cursor }
@@ -629,6 +638,7 @@ public actor PTSyncEngine {
                 // Sync events carry ordered mutation/terminal information. A
                 // dropped event requires the persisted queue/checkpoint to be
                 // re-read rather than pretending the stream is complete.
+                lastEventStreamError = .gap
                 continuation.finish()
                 terminated.append(id)
             }

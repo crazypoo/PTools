@@ -107,10 +107,12 @@ public extension TimeInterval {
     }
 
     func conversationTimeSet(yesterdayString:String = "昨天") -> String? {
+        guard isFinite else { return nil }
         var timeInterval = self;
         if(self > 140000000000) {
             timeInterval = self / 1000;
         }
+        guard timeInterval.isFinite else { return nil }
         let ret = timeInterval.timeToDate()
 
         let zonedDate = ret.zoned(in: .autoupdatingCurrent)
@@ -131,9 +133,11 @@ public extension TimeInterval {
     
     /// 返回以秒为单位的时间（如果是毫秒则自动 /1000）
     var asSecondsSafe: TimeInterval {
+        guard isFinite else { return 0 }
         // 如果看起来像毫秒（大于 10^11 ~ 2004 年），就除以 1000
         if self > 1_000_000_000_000 { // > ~2001-09-09 in ms
-            return self / 1000.0
+            let seconds = self / 1000.0
+            return seconds.isFinite ? seconds : 0
         } else {
             return self
         }

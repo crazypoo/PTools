@@ -256,7 +256,8 @@ public actor PTPersistentObservabilityBuffer {
     public let maximumRecords: Int
     public let maximumAge: Duration?
 
-    private var inFlightFlush: Task<Int, Never>?
+    private var inFlightFlush: (id: UUID, sinkSignature: String, task: Task<Int, Never>)?
+    private var mutationGeneration: UInt64 = 0
 
     public init(fileURL: URL,
                 maximumBytes: Int = 2 * 1024 * 1024,
@@ -283,6 +284,7 @@ public actor PTPersistentObservabilityBuffer {
         var records = try currentRecords()
         records.append(stored)
         try writeRecords(Array(records.suffix(maximumRecords)))
+        mutationGeneration &+= 1
     }
 
     public func pending() -> [PTObservabilityRecord] {
@@ -295,23 +297,38 @@ public actor PTPersistentObservabilityBuffer {
 
     public func removeAll() {
         try? FileManager.default.removeItem(at: fileURL)
+        mutationGeneration &+= 1
     }
 
     /// Flushes one immutable ID batch at a time. New appends can interleave
     /// while sinks await, but acknowledge removes only the snapshotted IDs.
     public func flush(to sinks: [any PTObservabilitySink]) async -> Int {
-        if let inFlightFlush { return await inFlightFlush.value }
+        let sinkSignature = sinkSetSignature(sinks)
+        // A flush is shared only by the exact sink set that created it. A
+        // caller replacing/reconfiguring sinks waits for the old owner and
+        // starts a new flush instead of receiving its result.
+        while let inFlightFlush {
+            if inFlightFlush.sinkSignature == sinkSignature {
+                return await inFlightFlush.task.value
+            }
+            _ = await inFlightFlush.task.value
+        }
+        let flushGeneration = mutationGeneration
+        let id = UUID()
         let task = Task { [weak self] in
             guard let self else { return 0 }
-            return await self.performFlush(to: sinks)
+            return await self.performFlush(to: sinks, generation: flushGeneration)
         }
-        inFlightFlush = task
+        inFlightFlush = (id: id, sinkSignature: sinkSignature, task: task)
         let result = await task.value
-        inFlightFlush = nil
+        if inFlightFlush?.id == id { inFlightFlush = nil }
         return result
     }
 
-    private func performFlush(to sinks: [any PTObservabilitySink]) async -> Int {
+    private func performFlush(to sinks: [any PTObservabilitySink], generation: UInt64) async -> Int {
+        // New records may append while sinks await. Acknowledgements remain
+        // scoped to the immutable IDs captured by this flush generation.
+        _ = generation
         guard !sinks.isEmpty, let snapshot = try? currentRecords(), !snapshot.isEmpty else { return 0 }
         let batch = Array(snapshot.prefix(maximumRecords))
         // Identified sinks own their durable identity. Legacy sinks do not,
@@ -371,12 +388,19 @@ public actor PTPersistentObservabilityBuffer {
         return "legacy:\(String(reflecting: type(of: sink))):\(index)"
     }
 
+    private func sinkSetSignature(_ sinks: [any PTObservabilitySink]) -> String {
+        sinks.enumerated()
+            .map { sinkIdentifier($1, index: $0) }
+            .joined(separator: "\u{1F}")
+    }
+
     private func acknowledge(recordID: UUID, sinkID: String) -> Bool {
         do {
             var records = try readStoredRecords()
             guard let index = records.firstIndex(where: { $0.id == recordID }) else { return false }
             records[index].acknowledgedSinkIDs.insert(sinkID)
             try writeRecords(records)
+            mutationGeneration &+= 1
             return true
         } catch {
             return false
@@ -387,6 +411,7 @@ public actor PTPersistentObservabilityBuffer {
         do {
             let remaining = try readStoredRecords().filter { !ids.contains($0.id) }
             try writeRecords(remaining)
+            mutationGeneration &+= 1
             return true
         } catch {
             return false

@@ -20,8 +20,10 @@ public class PCleanCache: NSObject {
     /// - Returns: 容量字符串 (如 "12.5 MB")
     @MainActor
     public class func getCacheSize() async -> String {
-        // 1. 异步并发计算本地缓存
-        async let localSizeTask = calculateLocalCacheSize()
+        // Only count cache owners that this API can safely coordinate. The
+        // application Caches root may contain active downloads, credentials,
+        // or another SDK's working files and is not a disposable bucket.
+        async let mediaSizeTask = calculateMediaCacheSize()
         
         // 2. 异步并发获取 SDWebImage 缓存
         #if canImport(SDWebImage)
@@ -43,8 +45,8 @@ public class PCleanCache: NSObject {
         }.value
         
         // 同时等待三个结果返回并求和
-        let (localSize, sdSize, kfSize) = await (localSizeTask, sdSizeTask, kfSizeTask)
-        let totalSizeBytes = localSize + sdSize + kfSize
+        let (mediaSize, sdSize, kfSize) = await (mediaSizeTask, sdSizeTask, kfSizeTask)
+        let totalSizeBytes = mediaSize + sdSize + kfSize
         
         return formatSize(totalSizeBytes)
     }
@@ -54,14 +56,18 @@ public class PCleanCache: NSObject {
     /// - Returns: 是否有清理动作发生
     @MainActor
     public class func clearCaches() async -> Bool {
-        // 1. 并发清理本地缓存
-        async let localFlagTask = clearLocalCaches()
+        // Each owner clears only its own storage. In particular, PTMediaCache
+        // performs its lease checks inside its actor instead of allowing this
+        // convenience API to recursively delete the Caches root.
+        async let mediaFlagTask = clearMediaCache()
         
         // 2. 并发清理 SDWebImage
         #if canImport(SDWebImage)
         async let sdFlagTask: Bool = await withCheckedContinuation { continuation in
+            let before = Int64(SDImageCache.shared.totalDiskSize())
             SDImageCache.shared.clearDisk {
-                continuation.resume(returning: true)
+                let after = Int64(SDImageCache.shared.totalDiskSize())
+                continuation.resume(returning: after < before)
             }
         }
         #else
@@ -70,27 +76,32 @@ public class PCleanCache: NSObject {
         
         // 3. 并发清理 Kingfisher
         async let kfFlagTask: Bool = {
+            let before = (try? await Int64(ImageCache.default.diskStorageSize)) ?? 0
             await ImageCache.default.clearDiskCache()
-            return true
+            let after = (try? await Int64(ImageCache.default.diskStorageSize)) ?? before
+            return after < before
         }()
         
         // 等待所有清理任务完成
-        let (localFlag, sdFlag, kfFlag) = await (localFlagTask, sdFlagTask, kfFlagTask)
+        let (mediaFlag, sdFlag, kfFlag) = await (mediaFlagTask, sdFlagTask, kfFlagTask)
         
         // 只要有一个清理成功，就返回 true
-        return localFlag || sdFlag || kfFlag
+        return mediaFlag || sdFlag || kfFlag
     }
     
     // MARK: - 私有方法
     
     /// 高效计算本地缓存大小 (移至后台线程，适配 Swift 6)
-    private class func calculateLocalCacheSize() async -> Int64 {
+    private class func calculateMediaCacheSize() async -> Int64 {
         // 使用 detached 将重度 I/O 任务剥离出当前 Actor (MainActor)
         return await Task.detached(priority: .background) {
             var totalSize: Int64 = 0
-            
-            let cachePath = FileManager.pt.CachesDirectory()
-            let cacheURL = URL(fileURLWithPath: cachePath)
+
+            guard let cachesURL = FileManager.default.urls(for: .cachesDirectory,
+                                                            in: .userDomainMask).first else {
+                return 0
+            }
+            let cacheURL = cachesURL.appendingPathComponent("PTMediaCache", isDirectory: true)
             
             let resourceKeys: [URLResourceKey] = [.isRegularFileKey, .fileSizeKey]
             
@@ -124,31 +135,9 @@ public class PCleanCache: NSObject {
         }.value
     }
 
-    /// 高效清理本地缓存 (移至后台线程)
-    private class func clearLocalCaches() async -> Bool {
-        return await Task.detached(priority: .userInitiated) {
-            var flag = false
-            let cachePath = FileManager.pt.CachesDirectory()
-            let cacheURL = URL(fileURLWithPath: cachePath)
-            
-            do {
-                // 仅获取第一层目录结构，不深度遍历
-                let contents = try FileManager.default.contentsOfDirectory(at: cacheURL, includingPropertiesForKeys: nil)
-                if contents.isEmpty { return false }
-                
-                for fileURL in contents {
-                    do {
-                        try FileManager.default.removeItem(at: fileURL)
-                        flag = true
-                    } catch {
-                        PTNSLogConsole("Remove Error: \(error.localizedDescription)", levelType: .error, loggerType: .cleanCache)
-                    }
-                }
-            } catch {
-                PTNSLogConsole("Read Directory Error: \(error.localizedDescription)", levelType: .error, loggerType: .cleanCache)
-            }
-            return flag
-        }.value
+    /// 清理 PTools 自己的媒体缓存；租约和在途资源由 PTMediaCache actor 决定。
+    private class func clearMediaCache() async -> Bool {
+        await PTMediaCache.shared.clearUnleasedEntries() > 0
     }
     
     /// 使用系统原生格式化器，性能最好且符合国际化标准

@@ -50,11 +50,22 @@ public extension AVCaptureDevice {
     }
 
     private func formatFor(preferredSize: CGSize, availableFormats: [AVCaptureDevice.Format]) -> AVCaptureDevice.Format? {
+        guard preferredSize.width.isFinite,
+              preferredSize.height.isFinite,
+              preferredSize.width > 0,
+              preferredSize.height > 0,
+              preferredSize.width <= CGFloat(Int32.max),
+              preferredSize.height <= CGFloat(Int32.max) else {
+            return nil
+        }
         for format in availableFormats {
             let desc = format.formatDescription
             let dimensions = CMVideoFormatDescriptionGetDimensions(desc)
             
-            if dimensions.width >= Int32(preferredSize.width) && dimensions.height >= Int32(preferredSize.height) {
+            // Compare in CGFloat space after validating the public input. Do
+            // not truncate or overflow a hostile CGSize through Int32.
+            if CGFloat(dimensions.width) >= preferredSize.width,
+               CGFloat(dimensions.height) >= preferredSize.height {
                 return format
             }
         }
@@ -64,6 +75,12 @@ public extension AVCaptureDevice {
     func updateFormatWithPreferredVideoSpec(preferredSpec: VideoSpec) {
         let availableFormats: [AVCaptureDevice.Format]
         if let preferredFps = preferredSpec.fps {
+            guard preferredFps > 0 else {
+                PTNSLogConsole("Invalid preferred FPS: \(preferredFps)",
+                               levelType: .error,
+                               loggerType: .avCaptureDevice)
+                return
+            }
             availableFormats = availableFormatsFor(preferredFps: Float64(preferredFps))
         }
         else {
@@ -89,13 +106,13 @@ public extension AVCaptureDevice {
                                loggerType: .avCaptureDevice)
                 return
             }
+            defer { unlockForConfiguration() }
             activeFormat = selectedFormat
-            
-            if let preferredFps = preferredSpec.fps {
+
+            if let preferredFps = preferredSpec.fps, preferredFps > 0 {
                 activeVideoMinFrameDuration = CMTimeMake(value: 1, timescale: preferredFps)
                 activeVideoMaxFrameDuration = CMTimeMake(value: 1, timescale: preferredFps)
             }
-            unlockForConfiguration()
         }
     }
     
@@ -106,8 +123,8 @@ public extension AVCaptureDevice {
         }
         do {
             try lockForConfiguration()
+            defer { unlockForConfiguration() }
             torchMode = on ? .on : .off
-            unlockForConfiguration()
         } catch {
             PTNSLogConsole("Torch could not be used \(error)",levelType: .error,loggerType: .avCaptureDevice)
         }

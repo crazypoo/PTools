@@ -23,6 +23,7 @@ public class PTPermissionNotification: PTPermission {
 
     private var cachedAuthorizationStatus: UNAuthorizationStatus = .notDetermined
     public private(set) var isCriticalAlertAuthorized = false
+    private var authorizationGeneration: UInt64 = 0
     
     open override var kind: PTPermission.Kind { .notification }
     
@@ -47,6 +48,8 @@ public class PTPermissionNotification: PTPermission {
     // 中文：不再使用信号量阻塞调用方，通过系统回调异步刷新并发布值快照。
     @MainActor
     public func refreshAuthorizationState() async -> PTPermissionAuthorizationState {
+        authorizationGeneration &+= 1
+        let generation = authorizationGeneration
         let snapshot = await withCheckedContinuation { continuation in
             let gate = OSAllocatedUnfairLock(initialState: false)
             UNUserNotificationCenter.current().getNotificationSettings { settings in
@@ -59,6 +62,11 @@ public class PTPermissionNotification: PTPermission {
                 continuation.resume(returning: (settings.authorizationStatus, settings.criticalAlertSetting == .enabled))
             }
         }
+        // A slower settings callback must not roll back a newer request or
+        // refresh that already published a later snapshot.
+        guard generation == authorizationGeneration else {
+            return normalizedState(for: cachedAuthorizationStatus)
+        }
         cachedAuthorizationStatus = snapshot.0
         isCriticalAlertAuthorized = snapshot.1
         return normalizedState(for: snapshot.0)
@@ -66,6 +74,8 @@ public class PTPermissionNotification: PTPermission {
 
     @MainActor
     public func requestAuthorization(options: UNAuthorizationOptions = [.badge, .alert, .sound]) async -> PTPermissionAuthorizationState {
+        authorizationGeneration &+= 1
+        let generation = authorizationGeneration
         await withCheckedContinuation { continuation in
             let gate = OSAllocatedUnfairLock(initialState: false)
             UNUserNotificationCenter.current().requestAuthorization(options: options) { _, _ in
@@ -77,6 +87,9 @@ public class PTPermissionNotification: PTPermission {
                 guard shouldResume else { return }
                 continuation.resume()
             }
+        }
+        guard generation == authorizationGeneration else {
+            return normalizedState(for: cachedAuthorizationStatus)
         }
         return await refreshAuthorizationState()
     }

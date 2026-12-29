@@ -501,8 +501,13 @@ public actor PTFormEngine {
             }
         }
         var availableFields = Set(fields.keys)
-        var membership = Dictionary(uniqueKeysWithValues:
-            sections.map { ($0.id, Set($0.fieldIDs)) })
+        var membership: [String: Set<PTFormFieldID>] = [:]
+        membership.reserveCapacity(sections.count)
+        for section in sections {
+            guard membership.updateValue(Set(section.fieldIDs), forKey: section.id) == nil else {
+                throw PTFormError.duplicateSection(section.id)
+            }
+        }
         for mutation in mutations {
             switch mutation {
             case .setValue(_, let id), .setFieldEnabled(_, let id),

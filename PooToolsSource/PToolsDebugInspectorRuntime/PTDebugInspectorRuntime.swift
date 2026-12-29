@@ -4,6 +4,11 @@ import UIKit
 import PToolsDebugInspectorCore
 #endif
 
+private func ptInspectorAlphaString(_ value: CGFloat) -> String {
+    let number = Double(value)
+    return number.isFinite ? String(number) : "0"
+}
+
 /// The only properties that can be changed through the Inspector runtime.
 /// Keeping this list typed and closed prevents remote commands from becoming a
 /// KVC or selector execution surface.
@@ -35,9 +40,9 @@ public struct PTDebugInspectorMutationReceipt: Sendable, Equatable {
     public let previousValue: String
     public let appliedValue: String
 
-    public init(sessionID: UUID, nodeID: String, snapshotRevision: UInt64,
-                property: PTDebugInspectorMutationProperty,
-                previousValue: String, appliedValue: String) {
+    init(sessionID: UUID, nodeID: String, snapshotRevision: UInt64,
+         property: PTDebugInspectorMutationProperty,
+         previousValue: String, appliedValue: String) {
         self.sessionID = sessionID
         self.nodeID = nodeID
         self.snapshotRevision = snapshotRevision
@@ -69,6 +74,7 @@ public final class PTDebugInspectorNodeRegistry {
 
     private var entries: [String: Entry] = [:]
     private var idsByObject: [ObjectIdentifier: String] = [:]
+    private var snapshotMembership = Set<String>()
 
     public init() {}
 
@@ -110,6 +116,14 @@ public final class PTDebugInspectorNodeRegistry {
         entries[id]?.parentID
     }
 
+    public func isMemberOfLatestSnapshot(_ id: String) -> Bool {
+        snapshotMembership.contains(id)
+    }
+
+    public func replaceSnapshotMembership(_ ids: Set<String>) {
+        snapshotMembership = ids
+    }
+
     public func prune(keeping ids: Set<String>) {
         for id in Array(entries.keys) where !ids.contains(id) {
             remove(id: id)
@@ -122,6 +136,7 @@ public final class PTDebugInspectorNodeRegistry {
     public func clear() {
         entries.removeAll(keepingCapacity: true)
         idsByObject.removeAll(keepingCapacity: true)
+        snapshotMembership.removeAll(keepingCapacity: true)
     }
 
     private func remove(id: String) {
@@ -158,16 +173,26 @@ public final class PTDebugInspectorViewCollector {
         var truncated = false
         var sceneCount = 0
         var previewCount = 0
+        var remainingConstraints = resolved.maxConstraints
         var stack: [(view: UIView, parentID: String?, depth: Int, isWindow: Bool)] = []
+        let deadline = ProcessInfo.processInfo.systemUptime +
+            (Double(resolved.maxTraversalMilliseconds) / 1_000)
 
         for scene in connectedForegroundScenes(sceneIdentifier: sceneIdentifier) {
             sceneCount += 1
             for window in scene.windows where !window.isHidden {
+                guard stack.count < resolved.maxNodes else {
+                    break
+                }
                 stack.append((window, nil, 0, true))
             }
         }
 
         while let item = stack.popLast() {
+            guard ProcessInfo.processInfo.systemUptime <= deadline else {
+                truncated = true
+                break
+            }
             guard nodes.count < resolved.maxNodes else {
                 truncated = true
                 break
@@ -196,6 +221,12 @@ public final class PTDebugInspectorViewCollector {
             let preview = makePreview(for: item.view, isWindow: item.isWindow,
                                       existingCount: previewCount, options: resolved)
             if preview != nil { previewCount += 1 }
+            let constraintLimit = min(80, remainingConstraints)
+            let constraints = constraintSnapshots(for: item.view, limit: constraintLimit)
+            if item.view.constraints.count > constraintLimit {
+                truncated = true
+            }
+            remainingConstraints = max(0, remainingConstraints - constraints.count)
             nodes.append(PTDebugInspectorNode(
                 id: id,
                 parentID: item.parentID,
@@ -205,7 +236,7 @@ public final class PTDebugInspectorViewCollector {
                 frame: PTDebugInspectorRect(x: Double(frame.minX), y: Double(frame.minY),
                                             width: Double(frame.width), height: Double(frame.height)),
                 attributes: attributes(for: item.view),
-                constraints: constraintSnapshots(for: item.view),
+                constraints: constraints,
                 previewBase64: preview,
                 depth: item.depth))
 
@@ -214,6 +245,10 @@ public final class PTDebugInspectorViewCollector {
                 truncated = true
             } else {
                 for child in item.view.subviews.reversed() {
+                    guard stack.count < resolved.maxNodes else {
+                        truncated = true
+                        break
+                    }
                     stack.append((child, id, nextDepth, false))
                 }
             }
@@ -245,7 +280,7 @@ public final class PTDebugInspectorViewCollector {
         }
         return [
             "isHidden": String(view.isHidden),
-            "alpha": String(format: "%.2f", Double(view.alpha)),
+            "alpha": ptInspectorAlphaString(view.alpha),
             "subviewCount": String(view.subviews.count),
             "clipsToBounds": String(view.clipsToBounds),
             "translatesAutoresizingMaskIntoConstraints":
@@ -262,8 +297,9 @@ public final class PTDebugInspectorViewCollector {
         ]
     }
 
-    private func constraintSnapshots(for view: UIView) -> [PTDebugInspectorConstraintSnapshot] {
-        view.constraints.prefix(80).compactMap { constraint in
+    private func constraintSnapshots(for view: UIView, limit: Int) -> [PTDebugInspectorConstraintSnapshot] {
+        guard limit > 0 else { return [] }
+        return view.constraints.prefix(limit).compactMap { constraint in
             let itemName: (AnyObject?) -> String? = { item in
                 guard let item else { return nil }
                 return String(describing: type(of: item))
@@ -287,7 +323,10 @@ public final class PTDebugInspectorViewCollector {
             @unknown default: .unknown
             }
             return PTDebugInspectorConstraintSnapshot(
-                identifier: constraint.identifier,
+                // Constraint identifiers often contain business or test
+                // data. They are intentionally omitted from the default
+                // remote snapshot; editing identifiers is disabled anyway.
+                identifier: nil,
                 firstItem: itemName(constraint.firstItem) ?? "Unknown",
                 secondItem: itemName(constraint.secondItem),
                 axis: axis,
@@ -315,20 +354,38 @@ public final class PTDebugInspectorViewCollector {
                                             maxNodes: options.maxNodes,
                                             maxDepth: options.maxDepth)
         guard scan.completed, !scan.isSensitive else { return nil }
+        // A preview is a physical-pixel budget for the inspected window. A
+        // detached view has no authoritative scene scale, so fail closed
+        // instead of budgeting against UIScreen.main from another scene.
+        guard let screen = view.window?.screen else { return nil }
         let rawSize = CGSize(width: min(460, view.bounds.width),
                              height: min(600, view.bounds.height))
-        let rawPixels = Double(rawSize.width) * Double(rawSize.height)
-        let pixelScale = rawPixels > Double(options.maxPreviewPixels)
-            ? sqrt(Double(options.maxPreviewPixels) / rawPixels)
+        let displayScale = max(1, screen.scale)
+        let rawPixels = Double(rawSize.width) * Double(rawSize.height) *
+            Double(displayScale * displayScale)
+        // A decoded RGBA image is an upper-bound budget for the renderer. The
+        // JPEG byte limit is still checked after encoding, but it can no
+        // longer be the first protection against an oversized allocation.
+        let bytePixelBudget = max(1, options.maxPreviewBytes / 4)
+        let pixelBudget = min(options.maxPreviewPixels, bytePixelBudget)
+        let pixelScale = rawPixels > Double(pixelBudget)
+            ? sqrt(Double(pixelBudget) / rawPixels)
             : 1
-        let size = CGSize(width: max(1, rawSize.width * pixelScale),
-                          height: max(1, rawSize.height * pixelScale))
-        let renderer = UIGraphicsImageRenderer(size: size)
+        let size = CGSize(width: max(1 / displayScale, rawSize.width * pixelScale),
+                          height: max(1 / displayScale, rawSize.height * pixelScale))
+        let format = UIGraphicsImageRendererFormat.default()
+        format.scale = displayScale
+        let renderer = UIGraphicsImageRenderer(size: size, format: format)
+        let startedAt = ProcessInfo.processInfo.systemUptime
         let image = renderer.image { context in
             guard !view.drawHierarchy(in: CGRect(origin: .zero, size: size),
                                       afterScreenUpdates: false) else { return }
             view.layer.render(in: context.cgContext)
         }
+        guard ProcessInfo.processInfo.systemUptime - startedAt <=
+                (Double(options.maxTraversalMilliseconds) / 1_000) else { return nil }
+        guard let cgImage = image.cgImage,
+              cgImage.width * cgImage.height <= pixelBudget else { return nil }
         guard let data = image.jpegData(compressionQuality: 0.45),
               data.count <= options.maxPreviewBytes else { return nil }
         let encoded = data.base64EncodedString()
@@ -347,6 +404,7 @@ public final class PTDebugInspectorViewCollector {
         var stack: [(view: UIView, depth: Int)] = [(root, 0)]
         var visited = Set<ObjectIdentifier>()
         var scanned = 0
+        let maxPending = max(1, min(maxNodes, 10_000))
         while let item = stack.popLast() {
             let view = item.view
             guard visited.insert(ObjectIdentifier(view)).inserted else { continue }
@@ -367,7 +425,12 @@ public final class PTDebugInspectorViewCollector {
             if item.depth >= maxDepth, !view.subviews.isEmpty {
                 return SensitiveScanResult(isSensitive: false, completed: false)
             }
-            stack.append(contentsOf: view.subviews.map { ($0, item.depth + 1) })
+            for child in view.subviews.reversed() {
+                guard stack.count < maxPending else {
+                    return SensitiveScanResult(isSensitive: false, completed: false)
+                }
+                stack.append((child, item.depth + 1))
+            }
         }
         return SensitiveScanResult(isSensitive: false, completed: true)
     }
@@ -395,14 +458,21 @@ public final class PTDebugInspectorRuntime {
     /// Presentation is injected by the authorized host. Keeping this narrow
     /// MainActor closure prevents Runtime from depending on InspectorUI.
     public var highlightHandler: (@MainActor (UIView) -> Void)?
-    private var snapshotTask: Task<PTDebugInspectorSnapshot?, Never>?
+    private var snapshotTask: Task<PTDebugInspectorSnapshotEnvelope?, Never>?
     private var snapshotGeneration = 0
 
     public init() {}
 
     @discardableResult
     public func start(scene: UIWindowScene? = nil) -> UUID {
-        let requestedSceneIdentifier = scene?.session.persistentIdentifier
+        // A remote Studio session must never silently widen to every
+        // foreground scene. Local callers select a scene explicitly and the
+        // Studio bridge performs the same authorization before starting.
+        guard let scene else {
+            stop()
+            return UUID()
+        }
+        let requestedSceneIdentifier = scene.session.persistentIdentifier
         if !isRunning || sceneIdentifier != requestedSceneIdentifier {
             if isRunning { stop() }
             isRunning = true
@@ -430,6 +500,7 @@ public final class PTDebugInspectorRuntime {
 
     public func highlight(_ view: UIView) {
         guard isRunning else { return }
+        guard let id = registry.id(for: view), registry.isMemberOfLatestSnapshot(id) else { return }
         if let sceneIdentifier,
            view.window?.windowScene?.session.persistentIdentifier != sceneIdentifier {
             return
@@ -454,7 +525,8 @@ public final class PTDebugInspectorRuntime {
                                    value: String) -> Bool {
         guard isRunning, let sessionID,
               snapshotRevision > 0,
-              let nodeID = registry.id(for: view) else { return false }
+              let nodeID = registry.id(for: view),
+              registry.isMemberOfLatestSnapshot(nodeID) else { return false }
         do {
             _ = try applyMutation(sessionID: sessionID,
                                   nodeID: nodeID,
@@ -472,8 +544,10 @@ public final class PTDebugInspectorRuntime {
             return PTDebugInspectorSnapshot(sessionID: sessionID ?? UUID())
         }
         snapshotRevision &+= 1
-        return collector.collect(sessionID: sessionID, options: options,
-                                 sceneIdentifier: sceneIdentifier)
+        let snapshot = collector.collect(sessionID: sessionID, options: options,
+                                         sceneIdentifier: sceneIdentifier)
+        registry.replaceSnapshotMembership(Set(snapshot.nodes.map(\.id)))
+        return snapshot
     }
 
     /// Applies one closed, value-validated mutation to a currently registered
@@ -507,10 +581,10 @@ public final class PTDebugInspectorRuntime {
 
         case .alpha:
             guard let newValue = Double(value), newValue.isFinite,
-                  (0.1...1).contains(newValue) else {
+                  (0...1).contains(newValue) else {
                 throw PTDebugInspectorMutationError.invalidValue
             }
-            let currentValue = Self.formatAlpha(view.alpha)
+            let currentValue = ptInspectorAlphaString(view.alpha)
             guard expectedCurrentValue == nil || expectedCurrentValue == currentValue else {
                 throw PTDebugInspectorMutationError.conflict
             }
@@ -518,7 +592,7 @@ public final class PTDebugInspectorRuntime {
             return PTDebugInspectorMutationReceipt(
                 sessionID: requestedSessionID, nodeID: nodeID,
                 snapshotRevision: requestedRevision, property: property,
-                previousValue: currentValue, appliedValue: Self.formatAlpha(CGFloat(newValue)))
+                previousValue: currentValue, appliedValue: ptInspectorAlphaString(CGFloat(newValue)))
         }
     }
 
@@ -542,13 +616,13 @@ public final class PTDebugInspectorRuntime {
             view.isHidden = oldValue
 
         case .alpha:
-            let currentValue = Self.formatAlpha(view.alpha)
+            let currentValue = ptInspectorAlphaString(view.alpha)
             guard currentValue == receipt.appliedValue,
                   expectedCurrentValue == nil || expectedCurrentValue == currentValue else {
                 throw PTDebugInspectorMutationError.conflict
             }
             guard let oldValue = Double(receipt.previousValue), oldValue.isFinite,
-                  (0.1...1).contains(oldValue) else {
+                  (0...1).contains(oldValue) else {
                 throw PTDebugInspectorMutationError.invalidValue
             }
             view.alpha = CGFloat(oldValue)
@@ -564,6 +638,9 @@ public final class PTDebugInspectorRuntime {
         }
         guard snapshotRevision == requestedRevision else {
             throw PTDebugInspectorMutationError.snapshotMismatch
+        }
+        guard registry.isMemberOfLatestSnapshot(nodeID) else {
+            throw PTDebugInspectorMutationError.invalidNode
         }
         guard let view = registry.view(for: nodeID), view.window != nil,
               !(view is UIWindow) else {
@@ -584,29 +661,34 @@ public final class PTDebugInspectorRuntime {
         }
     }
 
-    private static func formatAlpha(_ value: CGFloat) -> String {
-        String(format: "%.2f", Double(value))
-    }
-
     /// Latest-wins snapshot entry point for remote polling. The yield points
     /// allow a superseded request to cancel before it traverses a large tree;
     /// the synchronous API remains available for local Inspector consumers.
     public func snapshotLatest(options: PTDebugInspectorSnapshotOptions = .init()) async -> PTDebugInspectorSnapshot? {
+        await snapshotLatestEnvelope(options: options)?.snapshot
+    }
+
+    public func snapshotLatestEnvelope(options: PTDebugInspectorSnapshotOptions = .init()) async -> PTDebugInspectorSnapshotEnvelope? {
         guard isRunning, sessionID != nil else { return nil }
         snapshotGeneration &+= 1
         let generation = snapshotGeneration
         snapshotTask?.cancel()
         let collector = self.collector
         let sessionID = self.sessionID ?? UUID()
-        let task: Task<PTDebugInspectorSnapshot?, Never> = Task { @MainActor in
+        let sceneIdentifier = self.sceneIdentifier
+        let task: Task<PTDebugInspectorSnapshotEnvelope?, Never> = Task { @MainActor in
             await Task.yield()
             guard !Task.isCancelled else { return nil }
             snapshotRevision &+= 1
+            let revision = snapshotRevision
             let snapshot = collector.collect(sessionID: sessionID, options: options,
-                                             sceneIdentifier: self.sceneIdentifier)
+                                             sceneIdentifier: sceneIdentifier)
+            registry.replaceSnapshotMembership(Set(snapshot.nodes.map(\.id)))
             await Task.yield()
             guard !Task.isCancelled else { return nil }
-            return snapshot
+            return PTDebugInspectorSnapshotEnvelope(snapshot: snapshot,
+                                                    revision: revision,
+                                                    sceneIdentifier: sceneIdentifier)
         }
         snapshotTask = task
         let result = await task.value

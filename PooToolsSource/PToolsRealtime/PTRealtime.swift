@@ -19,6 +19,7 @@ public actor PTRealtimeClient {
     private var serverReconnectDelay: Duration?
     private var reconnectAttempt = 0
     private var connectionGeneration: UInt64 = 0
+    private var currentStatus: PTRealtimeStatus = .idle
     private var subscriptions: [PTRealtimeSubscriptionID: PTRealtimeSubscription] = [:]
 
     public init(configuration: PTRealtimeConfiguration) {
@@ -29,6 +30,8 @@ public actor PTRealtimeClient {
     public func events() -> AsyncStream<PTRealtimeEvent> {
         continuation?.finish()
         let id = UUID()
+        // Ordered SSE messages are not progress snapshots. A full stream is
+        // terminated and surfaced through the independent status owner below.
         let pair = AsyncStream<PTRealtimeEvent>.makeStream(bufferingPolicy: .bufferingOldest(256))
         continuation = pair.continuation
         eventStreamID = id
@@ -44,6 +47,7 @@ public actor PTRealtimeClient {
         let pair = AsyncStream<PTRealtimeStatus>.makeStream(bufferingPolicy: .bufferingNewest(1))
         statusContinuation = pair.continuation
         statusStreamID = id
+        pair.continuation.yield(currentStatus)
         pair.continuation.onTermination = { @Sendable [weak self] _ in
             Task { await self?.clearStatusStream(id: id) }
         }
@@ -55,7 +59,7 @@ public actor PTRealtimeClient {
         guard configuration.transport == .serverSentEvents else { return }
         connectionGeneration &+= 1
         let generation = connectionGeneration
-        statusContinuation?.yield(.connecting)
+        emitStatus(.connecting)
         task = Task { [weak self] in await self?.runSSE(generation: generation) }
     }
 
@@ -66,7 +70,7 @@ public actor PTRealtimeClient {
         continuation?.finish()
         continuation = nil
         eventStreamID = nil
-        statusContinuation?.yield(.stopped)
+        emitStatus(.stopped)
         statusContinuation?.finish()
         statusContinuation = nil
         statusStreamID = nil
@@ -89,6 +93,13 @@ public actor PTRealtimeClient {
 
     public func lastReceivedEventID() -> String? {
         lastEventID
+    }
+
+    /// The terminal/reconnect state is queryable even when a status stream was
+    /// not attached in time. Event delivery and lifecycle status intentionally
+    /// have separate owners.
+    public func status() -> PTRealtimeStatus {
+        currentStatus
     }
 
     public func subscribe(_ subscription: PTRealtimeSubscription) throws {
@@ -137,7 +148,7 @@ public actor PTRealtimeClient {
                                                           contentType: contentType)
                 }
                 guard generation == connectionGeneration, !Task.isCancelled else { return }
-                statusContinuation?.yield(.connected)
+                emitStatus(.connected)
                 var parser = PTSSEParser()
                 for try await byte in bytes {
                     guard generation == connectionGeneration, !Task.isCancelled else { return }
@@ -176,7 +187,7 @@ public actor PTRealtimeClient {
             continuation.finish()
             self.continuation = nil
             eventStreamID = nil
-            statusContinuation?.yield(.failed(.streamOverflow))
+            emitStatus(.failed(.streamOverflow))
         }
     }
 
@@ -185,11 +196,11 @@ public actor PTRealtimeClient {
         reconnectAttempt += 1
         if configuration.maxReconnectAttempts > 0,
            reconnectAttempt > configuration.maxReconnectAttempts {
-            statusContinuation?.yield(.failed(.retryLimitReached))
+            emitStatus(.failed(.retryLimitReached))
             return false
         }
         let delay = nextReconnectDelay(for: reconnectAttempt)
-        statusContinuation?.yield(.reconnecting(attempt: reconnectAttempt, delay: delay))
+        emitStatus(.reconnecting(attempt: reconnectAttempt, delay: delay))
         do {
             try await Task.sleep(for: delay)
             return generation == connectionGeneration && !Task.isCancelled
@@ -209,6 +220,11 @@ public actor PTRealtimeClient {
         let raw = base * pow(2, Double(exponent))
         let seconds = min(maximum, raw.isFinite ? raw : maximum)
         return .seconds(max(0, seconds))
+    }
+
+    private func emitStatus(_ status: PTRealtimeStatus) {
+        currentStatus = status
+        statusContinuation?.yield(status)
     }
 
     private static func seconds(_ duration: Duration) -> Double {

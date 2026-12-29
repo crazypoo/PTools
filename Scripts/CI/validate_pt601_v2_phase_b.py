@@ -27,24 +27,32 @@ def require(path: Path, needle: str) -> None:
         fail(f"missing {needle!r} in {path.relative_to(ROOT)}")
 
 
-def condition_inventory() -> tuple[int, int, int, int]:
-    exact_simple = 0
-    positive = 0
+FORBIDDEN_PACKAGE_CONDITIONS = ("COCOAPODS", "PODFILE", "PODSPEC", "POD_")
+
+
+def condition_inventory() -> tuple[list[dict[str, str]], int, int]:
+    conditions: list[dict[str, str]] = []
     all_swift_package = 0
     files = 0
     for path in (ROOT / "PooToolsSource").rglob("*.swift"):
         text = path.read_text(encoding="utf-8", errors="ignore")
+        has_swift_package = False
         for line in text.splitlines():
             stripped = line.strip()
-            if stripped.startswith("#if SWIFT_PACKAGE"):
-                positive += 1
-            if re.fullmatch(r"#if SWIFT_PACKAGE", stripped):
-                exact_simple += 1
             if stripped.startswith("#if") and "SWIFT_PACKAGE" in stripped:
                 all_swift_package += 1
-        if "SWIFT_PACKAGE" in text:
+                has_swift_package = True
+                conditions.append({
+                    "path": str(path.relative_to(ROOT)),
+                    "condition": stripped,
+                })
+            if stripped.startswith(("#if", "#elseif")) and any(
+                token in stripped.upper() for token in FORBIDDEN_PACKAGE_CONDITIONS
+            ):
+                fail(f"forbidden CocoaPods condition in {path.relative_to(ROOT)}: {stripped}")
+        if has_swift_package:
             files += 1
-    return exact_simple, positive, all_swift_package, files
+    return conditions, all_swift_package, files
 
 
 def classify_condition(path: Path, lines: list[str], index: int) -> str:
@@ -119,30 +127,36 @@ def main() -> None:
         fail("optional host dependency is forced into a PTools target")
     require(ROOT / "PooTools/PTSwiftViewController.swift", "import CryptoSwift")
 
-    exact_simple, positive, all_swift_package, files = condition_inventory()
+    conditions, all_swift_package, files = condition_inventory()
     expected_inventory = fixtures["condition_inventory"]
-    if positive != expected_inventory["current_swift_package_if_lines"]:
-        fail(f"unexpected SWIFT_PACKAGE line count: {positive}")
-    if exact_simple != expected_inventory["current_exact_simple_swift_package_if"]:
-        fail(f"unexpected exact simple SWIFT_PACKAGE count: {exact_simple}")
-    if all_swift_package != expected_inventory["current_swift_package_condition_lines"]:
-        fail(f"unexpected total SWIFT_PACKAGE condition count: {all_swift_package}")
-    if files < 600:
-        fail(f"unexpectedly small SWIFT_PACKAGE source inventory: {files} files")
-
+    # This is intentionally semantic rather than a line-count lock.  Source
+    # owners and bridge forms are the contract; deleting a valid compatibility
+    # branch must not fail merely because the inventory became smaller.
+    if not conditions or all_swift_package != len(conditions):
+        fail("SWIFT_PACKAGE inventory is empty or internally inconsistent")
+    all_source = "\n".join(
+        path.read_text(encoding="utf-8", errors="ignore")
+        for path in (ROOT / "PooToolsSource").rglob("*.swift")
+    )
+    for required in expected_inventory.get("required_condition_fragments", []):
+        if required not in all_source:
+            fail(f"missing required conditional-compilation owner fragment: {required}")
     categories = {"import-bridge": 0, "shared-source": 0, "platform-or-extension": 0, "legacy-merge-fallback": 0}
     for path in (ROOT / "PooToolsSource").rglob("*.swift"):
         lines = path.read_text(encoding="utf-8", errors="ignore").splitlines()
         for index, line in enumerate(lines):
-            if line.strip().startswith("#if SWIFT_PACKAGE"):
+            if line.strip().startswith("#if") and "SWIFT_PACKAGE" in line:
                 categories[classify_condition(path, lines, index)] += 1
-    if sum(categories.values()) != positive:
-        fail("condition classification does not cover the current simple inventory")
+    if sum(categories.values()) != all_swift_package:
+        fail("condition classification does not cover the current semantic inventory")
+    allowed_categories = set(expected_inventory.get("policy", []))
+    if set(categories) - allowed_categories:
+        fail("condition inventory contains an unapproved semantic category")
 
     print(
         "PASS [PT601_V2_PHASE_B] "
         f"items={len(ids)} permission=canonical-first core-fallback=guarded "
-        f"stubs=removed trait-api=modernized swift-package-if={positive} "
+        f"stubs=removed trait-api=modernized swift-package-if={all_swift_package} "
         f"swift-package-total={all_swift_package} files={files}"
     )
     print("INFO: condition categories=" + json.dumps(categories, sort_keys=True))

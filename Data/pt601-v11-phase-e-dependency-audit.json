@@ -1,0 +1,42 @@
+{
+  "schema": "PT601-V11-Phase-E-Dependency-Audit/1",
+  "scope": [
+    "PooToolsSearch",
+    "PooToolsMessageKit",
+    "PooToolsPhotoPicker",
+    "PooToolsScrollBanner"
+  ],
+  "policy": "retain a direct edge when source imports or uses umbrella-owned symbols; remove only with a compiled symbol baseline",
+  "rows": [
+    {
+      "target": "PooToolsSearch",
+      "umbrellaEdge": "ptools",
+      "disposition": "RETAIN",
+      "evidence": ["PTSearchViewController imports ptools for PTListViewController/PTCollectionView/PTSection/PTRows and PTUIFoundation is additive, not a replacement."],
+      "safeRemoval": false
+    },
+    {
+      "target": "PooToolsMessageKit",
+      "umbrellaEdge": "ptools",
+      "disposition": "RETAIN",
+      "evidence": ["MessageKit cells and PTChatView directly import ptools for shared list, image, rich-text, action and media helpers."],
+      "safeRemoval": false
+    },
+    {
+      "target": "PooToolsPhotoPicker",
+      "umbrellaEdge": "ptools",
+      "disposition": "RETAIN",
+      "evidence": ["PhotoPicker sources directly import ptools across album, camera, selection, save and presentation paths."],
+      "safeRemoval": false
+    },
+    {
+      "target": "PooToolsScrollBanner",
+      "umbrellaEdge": "ptools",
+      "disposition": "RETAIN",
+      "evidence": ["Banner sources directly import ptools for collection, image, view and legacy model contracts."],
+      "safeRemoval": false
+    }
+  ],
+  "safeRemovals": 0,
+  "result": "NO_CHANGE_VERIFIED_STATIC"
+}

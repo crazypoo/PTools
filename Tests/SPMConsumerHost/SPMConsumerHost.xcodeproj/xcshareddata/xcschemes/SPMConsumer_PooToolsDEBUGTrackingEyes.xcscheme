@@ -14,7 +14,7 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "E1C3BC3E24AF5FA0EAA1A1E6"
+               BlueprintIdentifier = "FA90D65613C6BB4A878D6831"
                BuildableName = "SPMConsumer_PooToolsDEBUGTrackingEyes.app"
                BlueprintName = "SPMConsumer_PooToolsDEBUGTrackingEyes"
                ReferencedContainer = "container:SPMConsumerHost.xcodeproj">
@@ -30,7 +30,7 @@
       <MacroExpansion>
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "E1C3BC3E24AF5FA0EAA1A1E6"
+            BlueprintIdentifier = "FA90D65613C6BB4A878D6831"
             BuildableName = "SPMConsumer_PooToolsDEBUGTrackingEyes.app"
             BlueprintName = "SPMConsumer_PooToolsDEBUGTrackingEyes"
             ReferencedContainer = "container:SPMConsumerHost.xcodeproj">
@@ -53,7 +53,7 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "E1C3BC3E24AF5FA0EAA1A1E6"
+            BlueprintIdentifier = "FA90D65613C6BB4A878D6831"
             BuildableName = "SPMConsumer_PooToolsDEBUGTrackingEyes.app"
             BlueprintName = "SPMConsumer_PooToolsDEBUGTrackingEyes"
             ReferencedContainer = "container:SPMConsumerHost.xcodeproj">
@@ -70,7 +70,7 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "E1C3BC3E24AF5FA0EAA1A1E6"
+            BlueprintIdentifier = "FA90D65613C6BB4A878D6831"
             BuildableName = "SPMConsumer_PooToolsDEBUGTrackingEyes.app"
             BlueprintName = "SPMConsumer_PooToolsDEBUGTrackingEyes"
             ReferencedContainer = "container:SPMConsumerHost.xcodeproj">

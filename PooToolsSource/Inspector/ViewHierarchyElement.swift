@@ -190,14 +190,13 @@ extension ViewHierarchyElement: @MainActor ViewHierarchyElementReference {
         set {
             guard let underlyingView else { return }
             #if SWIFT_PACKAGE
-            if PTDebugInspectorRuntime.shared.applyLocalMutation(
+            guard PTDebugInspectorRuntime.shared.applyLocalMutation(
                 to: underlyingView,
                 property: .isHidden,
-                value: String(newValue)) {
-                return
-            }
-            #endif
+                value: String(newValue)) else { return }
+            #else
             underlyingView.isHidden = newValue
+            #endif
         }
     }
 

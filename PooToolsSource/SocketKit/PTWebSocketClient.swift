@@ -717,6 +717,7 @@ public actor PTWebSocketClient {
     private var flushTask: Task<Void, Never>?
     private var heartbeatEnabled: Bool
     private var metrics = PTWebSocketMetrics()
+    private var lastTerminalError: PTWebSocketError?
 
     public var state: PTWebSocketState { stateMachine.state }
 
@@ -782,6 +783,7 @@ public actor PTWebSocketClient {
         flushTask = nil
         currentGeneration &+= 1
         let generation = currentGeneration
+        lastTerminalError = nil
         terminalGenerations.remove(generation)
         stateMachine.transition(to: reconnectAttempt > 0 ? .reconnecting : .connecting)
         emit(.connecting)
@@ -906,6 +908,13 @@ public actor PTWebSocketClient {
         metrics
     }
 
+    /// Returns the named terminal error from the current/most recent
+    /// connection generation. Message-stream overflow is never represented as
+    /// a successful EOF.
+    public func terminalError() -> PTWebSocketError? {
+        lastTerminalError
+    }
+
     // English: Expose an actor-safe heartbeat probe for realtime adapters.
     // Español: Expone una comprobación de heartbeat segura para los adaptadores realtime.
     // 中文：为 realtime 适配器提供 actor 安全的心跳探测入口。
@@ -963,6 +972,7 @@ public actor PTWebSocketClient {
 
     private func handleTerminal(generation: UInt64, error: PTWebSocketError?, context: PTWebSocketCloseContext) {
         guard generation == currentGeneration, terminalGenerations.insert(generation).inserted else { return }
+        lastTerminalError = error
         // Fence every in-flight send/flush before publishing the terminal
         // state.  A transport callback from this connection must not be able
         // to acknowledge data after a reconnect has started.
