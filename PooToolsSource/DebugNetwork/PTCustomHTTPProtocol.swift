@@ -44,15 +44,18 @@ final class PTCustomHTTPProtocol: URLProtocol, @unchecked Sendable {
     private var metrics: PTNetworkTaskMetricsSnapshot?
     private var redirects: [PTNetworkRedirectSnapshot] = []
     private var captureState: PTURLProtocolCaptureState = .idle
+    private let lifecycleLock = NSLock()
 
     class func start() {
         PTNetworkCaptureState.isEnabled = true
-        URLProtocol.registerClass(self)
     }
 
     class func stop() {
         PTNetworkCaptureState.isEnabled = false
-        URLProtocol.unregisterClass(self)
+    }
+
+    class var isCaptureEnabled: Bool {
+        PTNetworkCaptureState.isEnabled
     }
 
     private class func canServeRequest(_ request: URLRequest) -> Bool {
@@ -84,8 +87,15 @@ final class PTCustomHTTPProtocol: URLProtocol, @unchecked Sendable {
 
         URLProtocol.setProperty(true, forKey: Self.requestProperty, in: mutableRequest)
         let requestToLaunch = mutableRequest as URLRequest
+        lifecycleLock.lock()
+        guard captureState == .idle else {
+            lifecycleLock.unlock()
+            client?.urlProtocol(self, didFailWithError: URLError(.cancelled))
+            return
+        }
         startedAt = Date()
         captureState = .running
+        lifecycleLock.unlock()
 
         let configuration = URLSessionConfiguration.ephemeral
         configuration.protocolClasses = (configuration.protocolClasses ?? []).filter { $0 != Self.self }
@@ -102,6 +112,7 @@ final class PTCustomHTTPProtocol: URLProtocol, @unchecked Sendable {
     }
 
     private func append(_ data: Data) {
+        guard isActive else { return }
         capturedBytes += Int64(data.count)
         let remaining = bodyPolicy.absoluteCaptureLimit - responseData.count
         guard remaining > 0 else { return }
@@ -109,9 +120,23 @@ final class PTCustomHTTPProtocol: URLProtocol, @unchecked Sendable {
     }
 
     private func finalize(error: Error?, completion: PTNetworkCaptureCompletion) {
-        guard captureState != .finalized else { return }
+        lifecycleLock.lock()
+        guard captureState != .finalized else {
+            lifecycleLock.unlock()
+            return
+        }
         captureState = .finalized
         endedAt = Date()
+        lifecycleLock.unlock()
+
+        // URLProtocol has exactly one terminal owner. stopLoading and the
+        // delegate completion callback may race, but only the first caller can
+        // notify the client and publish a capture.
+        if let error {
+            client?.urlProtocol(self, didFailWithError: error)
+        } else {
+            client?.urlProtocolDidFinishLoading(self)
+        }
         guard PTNetworkCaptureState.isEnabled else { return }
 
         let requestSnapshot = PTNetworkRequestSnapshot(request: request,
@@ -172,6 +197,10 @@ extension PTCustomHTTPProtocol: URLSessionDataDelegate {
                     willPerformHTTPRedirection response: HTTPURLResponse,
                     newRequest request: URLRequest,
                     completionHandler: @escaping (URLRequest?) -> Void) {
+        guard isActive else {
+            completionHandler(nil)
+            return
+        }
         if let from = task.currentRequest?.url, let to = request.url {
             redirects.append(PTNetworkRedirectSnapshot(from: from,
                                                        to: to,
@@ -185,6 +214,10 @@ extension PTCustomHTTPProtocol: URLSessionDataDelegate {
                     dataTask: URLSessionDataTask,
                     didReceive response: URLResponse,
                     completionHandler: @escaping (URLSession.ResponseDisposition) -> Void) {
+        guard isActive else {
+            completionHandler(.cancel)
+            return
+        }
         self.response = response as? HTTPURLResponse
         responseDate = Date()
         client?.urlProtocol(self, didReceive: response, cacheStoragePolicy: .notAllowed)
@@ -192,6 +225,7 @@ extension PTCustomHTTPProtocol: URLSessionDataDelegate {
     }
 
     func urlSession(_ session: URLSession, dataTask: URLSessionDataTask, didReceive data: Data) {
+        guard isActive else { return }
         client?.urlProtocol(self, didLoad: data)
         append(data)
         if let startedAt = responseDate {
@@ -203,20 +237,28 @@ extension PTCustomHTTPProtocol: URLSessionDataDelegate {
     }
 
     func urlSession(_ session: URLSession, task: URLSessionTask, didFinishCollecting metrics: URLSessionTaskMetrics) {
+        guard isActive else { return }
         self.metrics = PTNetworkTaskMetricsSnapshot(metrics: metrics)
     }
 
     func urlSession(_ session: URLSession, task: URLSessionTask, didCompleteWithError error: Error?) {
+        let completion: PTNetworkCaptureCompletion
         if let error {
-            client?.urlProtocol(self, didFailWithError: error)
-            let completion: PTNetworkCaptureCompletion = (error as NSError).code == NSURLErrorCancelled ? .cancelled : .failed
-            finalize(error: error, completion: completion)
+            completion = (error as NSError).code == NSURLErrorCancelled ? .cancelled : .failed
         } else {
-            client?.urlProtocolDidFinishLoading(self)
-            finalize(error: nil, completion: .completed)
+            completion = .completed
         }
+        finalize(error: error, completion: completion)
         self.session = nil
         self.dataTask = nil
+    }
+}
+
+private extension PTCustomHTTPProtocol {
+    var isActive: Bool {
+        lifecycleLock.lock()
+        defer { lifecycleLock.unlock() }
+        return captureState == .running
     }
 }
 

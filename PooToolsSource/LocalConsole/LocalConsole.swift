@@ -600,6 +600,13 @@ public class LocalConsole: NSObject {
                 guard let self,
                       self.memoryLogGeneration == generation,
                       self.isVisiable else { continue }
+                if self.memoryLogCursor > 0,
+                   record.sequence > self.memoryLogCursor,
+                   record.sequence > (self.memoryLogCursor &+ 1) {
+                    let snapshot = await destination.snapshot()
+                    guard self.memoryLogGeneration == generation, self.isVisiable else { return }
+                    self.appendMemoryLogSnapshot(snapshot)
+                }
                 guard record.sequence > self.memoryLogCursor else { continue }
                 self.memoryLogCursor = record.sequence
                 self.print(record)
@@ -947,12 +954,17 @@ public class LocalConsole: NSObject {
             guard let self,
                   self.memoryLogGeneration == generation,
                   self.isVisiable else { return }
-            for record in records where record.sequence > self.memoryLogCursor {
-                self.memoryLogCursor = record.sequence
-                self.logBuffer.append(record)
-            }
+            self.appendMemoryLogSnapshot(records)
             self.scheduleUIUpdate()
         }
+    }
+
+    private func appendMemoryLogSnapshot(_ records: [PTLogRecord]) {
+        for record in records where record.sequence > memoryLogCursor {
+            memoryLogCursor = record.sequence
+            logBuffer.append(record)
+        }
+        scheduleUIUpdate()
     }
 #endif
 
@@ -1394,41 +1406,40 @@ extension LocalConsole {
             }
             
             var actions: [UIAction] = []
-            let keyValues = self.userdefaultShares.keyAndValues()
+            let entries = self.userdefaultShares.entries()
             
-            if keyValues.isEmpty {
+            if entries.isEmpty {
                 actions.append(UIAction(title: "No Entries", attributes: .disabled) { _ in })
             } else {
-                keyValues.forEach { dict in
-                    // 安全解包，避免应用崩溃
-                    guard let firstKey = dict.keys.first, let firstVal = dict.values.first else { return }
-                    
-                            let action = UIAction(title: firstKey, image: nil) { [weak self] _ in
-                                guard let self = self else { return }
-                                UIAlertController.base_alertVC(
-                            title: "Key\n" + firstKey,
-                            msg: "\nValue\n" + "\(firstVal)",
-                            okBtns: ["Copy Value", "Clear Value", "Edit value"],
+                entries.forEach { entry in
+                    let action = UIAction(title: entry.key, image: nil) { [weak self] _ in
+                        guard let self else { return }
+                        var buttons = ["Copy Value"]
+                        if entry.canDelete { buttons.append("Clear Value") }
+                        if entry.canEdit { buttons.append("Edit value") }
+                        UIAlertController.base_alertVC(
+                            title: "Key\n" + entry.key,
+                            msg: "\nValue\n" + entry.displayValue,
+                            okBtns: buttons,
                             cancelBtn: "Cancel",
-                            moreBtn: { index, title in
+                            moreBtn: { _, title in
                                 if title == "Copy Value" {
-                                    Task { @MainActor in
-                                        "\(firstVal)".copyToPasteboard()
-                                    }
+                                    entry.displayValue.copyToPasteboard()
                                 } else if title == "Clear Value" {
-                                    UserDefaults.standard.removeObject(forKey: firstKey)
-                                } else if title == "Edit value" {
+                                    _ = self.userdefaultShares.removeValue(for: entry)
+                                } else if title == "Edit value",
+                                          let editValue = entry.editValue {
                                     UIAlertController.base_textfield_alertVC(
-                                        title: "Edit\n" + firstKey,
+                                        title: "Edit\n" + entry.key,
                                         okBtn: "⭕️",
                                         cancelBtn: "Cancel",
-                                        placeHolders: [firstKey],
-                                        textFieldTexts: ["\(firstVal)"],
+                                        placeHolders: [entry.key],
+                                        textFieldTexts: [editValue],
                                         keyboardType: [.default],
                                         textFieldDelegate: self
                                     ) { result in
                                         if let newValue = result.values.first {
-                                            UserDefaults.standard.setValue(newValue, forKey: firstKey)
+                                            _ = self.userdefaultShares.setValue(newValue, for: entry)
                                         }
                                     }
                                 }
@@ -1436,16 +1447,14 @@ extension LocalConsole {
                         )
                     }
                     if #available(iOS 16, *) {
-                        action.subtitle = "\(firstVal)"
+                        action.subtitle = entry.displayValue
                     }
                     actions.append(action)
                 }
                 
                 actions.append(
                     UIAction(title: "Clear Defaults", image: UIImage(.trash), attributes: .destructive) { _ in
-                        keyValues.forEach { dict in
-                            if let key = dict.keys.first { UserDefaults.standard.removeObject(forKey: key) }
-                        }
+                        entries.forEach { _ = self.userdefaultShares.removeValue(for: $0) }
                     }
                 )
             }

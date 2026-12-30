@@ -77,7 +77,10 @@ final class PTDebugPerformanceToolKit {
     // The legacy screen reads the same PTInstrumentSession as Studio/Inspector.
     // It does not own a second FPS/CPU/memory sampler.
     private var sharedRecorderSession: PTInstrumentSession?
-    private var sharedRecorderOwned = false
+    private var recorderLease: PTInstrumentRecorder.Lease?
+    private var measurementGeneration = UUID()
+    private var measurementTaskGeneration: UUID?
+    private var measurementTask: Task<Void, Never>?
     private var lifecycleObserver: NSObjectProtocol?
     
     init() {
@@ -98,12 +101,16 @@ final class PTDebugPerformanceToolKit {
     func performanceClose() {
         measurementsTimer?.invalidate()
         measurementsTimer = nil
-        let shouldStopSharedRecorder = sharedRecorderOwned
+        measurementGeneration = UUID()
+        measurementTask?.cancel()
+        measurementTask = nil
+        measurementTaskGeneration = nil
+        let lease = recorderLease
+        recorderLease = nil
         sharedRecorderSession = nil
-        sharedRecorderOwned = false
-        if shouldStopSharedRecorder {
+        if let lease {
             Task { @MainActor in
-                _ = await PTInstrumentRecorder.shared.stop()
+                _ = await PTInstrumentRecorder.shared.release(lease)
             }
         }
         fpsCounter.close()
@@ -111,18 +118,20 @@ final class PTDebugPerformanceToolKit {
     
     func performanceRestart() {
         measurementsTimer?.invalidate()
-        if let session = PTInstrumentRecorder.shared.session {
-            sharedRecorderSession = session
-            sharedRecorderOwned = false
-        } else {
-            sharedRecorderSession = PTInstrumentRecorder.shared.start(
+        measurementGeneration = UUID()
+        measurementTask?.cancel()
+        measurementTask = nil
+        measurementTaskGeneration = nil
+        if recorderLease == nil {
+            recorderLease = PTInstrumentRecorder.shared.acquire(
+                owner: "legacy-performance",
                 instruments: [.fps, .frameTime, .cpu, .memory],
                 policy: PTInstrumentSamplingPolicy(
                     cpuMemoryInterval: timeBetweenMeasurements,
                     fpsSampleInterval: max(0.1, timeBetweenMeasurements / 2),
                     maxSessionDuration: 300))
-            sharedRecorderOwned = true
         }
+        sharedRecorderSession = recorderLease?.session ?? PTInstrumentRecorder.shared.session
         let timer = Timer(timeInterval: timeBetweenMeasurements,
                           target: self,
                           selector: #selector(updateMeasurements),
@@ -153,8 +162,18 @@ final class PTDebugPerformanceToolKit {
     
     @objc private func updateMeasurements() {
         guard let session = sharedRecorderSession else { return }
-        Task { @MainActor [weak self, session] in
+        guard measurementTaskGeneration == nil else { return }
+        let operationGeneration = measurementGeneration
+        measurementTaskGeneration = operationGeneration
+        measurementTask = Task { @MainActor [weak self, session, operationGeneration] in
+            defer {
+                if let self, self.measurementTaskGeneration == operationGeneration {
+                    self.measurementTaskGeneration = nil
+                    self.measurementTask = nil
+                }
+            }
             guard let self else { return }
+            guard self.measurementGeneration == operationGeneration else { return }
             guard await session.currentState() == .recording else { return }
             let samples = await session.latestSamples(for: [.cpu, .memory, .fps])
             self.currentCPU = CGFloat(samples[.cpu]?.value ?? self.currentCPU)

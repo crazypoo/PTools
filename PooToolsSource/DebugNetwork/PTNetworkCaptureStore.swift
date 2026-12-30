@@ -202,14 +202,30 @@ public actor PTNetworkCaptureStore {
     }
 
     private func fileSize(_ url: URL?) -> Int64 {
-        guard let url, let value = try? FileManager.default.attributesOfItem(atPath: url.path)[.size] as? NSNumber else { return 0 }
-        return value.int64Value
+        guard let url, PTNetworkCaptureOwnedFileRegistry.isClaimed(url) else { return 0 }
+        return PTNetworkCaptureOwnedFileRegistry.byteCount(url)
     }
 
     private func cleanupFile(for record: PTNetworkCaptureRecord) {
-        guard let ownedFiles = ownedFilesByRecordID.removeValue(forKey: record.id) else { return }
-        for url in ownedFiles {
-            try? FileManager.default.removeItem(at: url)
+        guard var ownedFiles = ownedFilesByRecordID[record.id] else { return }
+        for url in Array(ownedFiles) {
+            guard PTNetworkCaptureOwnedFileRegistry.isClaimed(url) else {
+                ownedFiles.remove(url)
+                continue
+            }
+            do {
+                try FileManager.default.removeItem(at: url)
+                PTNetworkCaptureOwnedFileRegistry.unregister(url)
+                ownedFiles.remove(url)
+            } catch {
+                // Keep the registry entry if removal failed; a later bounded
+                // cleanup can retry without losing ownership information.
+            }
+        }
+        if ownedFiles.isEmpty {
+            ownedFilesByRecordID.removeValue(forKey: record.id)
+        } else {
+            ownedFilesByRecordID[record.id] = ownedFiles
         }
     }
 
@@ -227,8 +243,13 @@ public actor PTNetworkCaptureStore {
         guard var owned = ownedFilesByRecordID[old.id] else { return }
         let stale = owned.filter { !retained.contains($0) }
         for url in stale {
-            try? FileManager.default.removeItem(at: url)
-            owned.remove(url)
+            do {
+                try FileManager.default.removeItem(at: url)
+                PTNetworkCaptureOwnedFileRegistry.unregister(url)
+                owned.remove(url)
+            } catch {
+                // Keep failed removals owned so the next eviction can retry.
+            }
         }
         ownedFilesByRecordID[old.id] = owned
     }

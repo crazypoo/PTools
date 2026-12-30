@@ -28,6 +28,8 @@ class PTDebugLocationViewController: PTBaseViewController {
                 PTDebugPreferences.shared.isMockLocationEnabled = value
                 if value {
                     CLLocationManager.swizzleMethods()
+                } else {
+                    PTDebugLocationKit.shared.disableAllManagers()
                 }
             }
         }

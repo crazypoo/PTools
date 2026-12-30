@@ -12,6 +12,8 @@ final class PTDebugLogFileWriter: @unchecked Sendable {
     private let stateLock = NSLock()
     private var generation: UInt64 = 0
     private var isOpen = false
+    private var pendingBytes: UInt64 = 0
+    private var droppedBytes: UInt64 = 0
 
     private var fileURL: URL?
     private var fileHandle: FileHandle?
@@ -21,6 +23,8 @@ final class PTDebugLogFileWriter: @unchecked Sendable {
     private let maximumRetainedBytes: UInt64 = 20 * 1024 * 1024
     private let maximumRotatedFiles = 3
     private let retentionInterval: TimeInterval = 7 * 24 * 60 * 60
+    private let maximumQueuedBytes: UInt64 = 256 * 1024
+    private let maximumWriteChunkSize = 16 * 1024
 
     private init() {}
 
@@ -40,16 +44,37 @@ final class PTDebugLogFileWriter: @unchecked Sendable {
         return nextGeneration
     }
 
+    func currentGeneration() -> UInt64? {
+        stateLock.withLock { isOpen ? generation : nil }
+    }
+
+    var droppedByteCount: UInt64 {
+        stateLock.withLock { droppedBytes }
+    }
+
     func append(_ data: Data, generation expectedGeneration: UInt64? = nil) {
         guard !data.isEmpty else { return }
         let accepted = stateLock.withLock {
             guard isOpen else { return false }
             if let expectedGeneration, expectedGeneration != generation { return false }
+            let incoming = UInt64(data.count)
+            let (projected, overflow) = pendingBytes.addingReportingOverflow(incoming)
+            guard !overflow, projected <= maximumQueuedBytes else {
+                droppedBytes &+= incoming
+                return false
+            }
+            pendingBytes = projected
             return true
         }
         guard accepted else { return }
         queue.async { [weak self] in
             guard let self else { return }
+            defer {
+                self.stateLock.withLock {
+                    let count = UInt64(data.count)
+                    self.pendingBytes = self.pendingBytes >= count ? self.pendingBytes - count : 0
+                }
+            }
             let stillOpen = self.stateLock.withLock {
                 guard self.isOpen else { return false }
                 if let expectedGeneration, expectedGeneration != self.generation { return false }
@@ -73,6 +98,7 @@ final class PTDebugLogFileWriter: @unchecked Sendable {
             closeFile()
             fileURL = nil
             fileSize = 0
+            pendingBytes = 0
         }
     }
 
@@ -98,16 +124,39 @@ final class PTDebugLogFileWriter: @unchecked Sendable {
     }
 
     private func write(_ data: Data) {
-        guard let fileURL else { return }
-        if fileSize + UInt64(data.count) > maximumFileSize {
+        var offset = 0
+        while offset < data.count {
+            let end = min(data.count, offset + maximumWriteChunkSize)
+            writeChunk(data.subdata(in: offset..<end))
+            offset = end
+        }
+    }
+
+    private func writeChunk(_ data: Data) {
+        guard !data.isEmpty, let fileURL else { return }
+        let (projectedSize, overflow) = fileSize.addingReportingOverflow(UInt64(data.count))
+        if overflow || projectedSize > maximumFileSize {
             rotateCurrentFile()
             openFile(at: fileURL)
         }
         guard let fileHandle else { return }
-        fileHandle.seekToEndOfFile()
-        fileHandle.write(data)
-        fileSize += UInt64(data.count)
-        trimRotations(for: fileURL)
+        do {
+            try fileHandle.write(contentsOf: data)
+            let (newSize, sizeOverflow) = fileSize.addingReportingOverflow(UInt64(data.count))
+            guard !sizeOverflow else {
+                stateLock.withLock { isOpen = false }
+                closeFile()
+                return
+            }
+            fileSize = newSize
+            trimRotations(for: fileURL)
+        } catch {
+            stateLock.withLock {
+                isOpen = false
+                droppedBytes &+= UInt64(data.count)
+            }
+            closeFile()
+        }
     }
 
     private func rotateCurrentFile() {

@@ -8,6 +8,14 @@
 - [x] V1 历史 ledger 保持不可变；历史 manifest 明确标为 `HISTORICAL_REFERENCE_ONLY`，不替代当前 Apple toolchain 的 live 结果。
 - [ ] Demo host、SwiftPM consumer、Archive、真机、视觉、性能与正式 tag 仍需由 Jax 验收；本轮不自动创建 tag。
 
+## 6.0.2 Debug V2
+
+- [x] PT602-V2-001～006（阶段 A）的 candidate-aware release gate、capability policy/lease 和 Demo 旧入口收口已实施。
+- [x] PT602-V2-007～018（阶段 B）的 Console、Network、Crash、File、UserDefaults 和诊断包隐私边界已实施，静态门禁通过。
+- [x] PT602-V2-019～022（阶段 C）的 Instruments 采样代际、owner lease、性能测量生命周期和泄漏记录预算已实施，静态门禁通过。
+- [x] PT602-V2-023～027（阶段 D）的 Studio/Inspector 传输代际、Location opt-in、Color capture 预算、Loaded Libraries 取消和 Eye Tracking 生命周期已实施，静态门禁通过。
+- [ ] SwiftPM/Xcode consumer、Archive、宿主 runtime、真机、视觉、Instruments 性能证据和正式 tag 仍由 Jax 验收；未执行项保持 `PENDING_JAX`，不提前视为发布通过。
+
 ## 6.0.0
 
 - [x] `VERSION` 已切换到 `6.0.0`，当前主线仅通过 SwiftPM 分发 PTools。

@@ -57,23 +57,28 @@ public class PTFileBrowserViewController: PTBaseViewController {
             
             if let itemRow = itemSection.rows?[indexPath.row],
                let cell = collection.dequeueReusableCell(withReuseIdentifier: itemRow.ID, for: indexPath) as? PTFusionCell,
-               let cellModel = itemRow.dataModel as? PTFusionCellModel {
+               let cellModel = itemRow.dataModel as? PTFusionCellModel,
+               indexPath.row < self.dataList.count {
                 
                 cell.cellModel = cellModel
                 let cellRealModel = self.dataList[indexPath.row]
+                guard let itemURL = cellRealModel.fileURL,
+                      let safeItemURL = PTFileBrowser.shared.validatedURL(itemURL) else {
+                    return cell
+                }
+                let isDirectory = cellRealModel.fileType == .folder
                 
                 var actionSheetDatas = [String]()
-                if cellRealModel.fileType == .folder {
-                    self.operateFilePath = PTFileBrowser.shared.childURL(named: cellRealModel.name, in: self.currentDirectoryPath, isDirectory: true)
+                if isDirectory {
                     actionSheetDatas = ["PT Screen share".localized(), "PT File copy".localized(), "PT File move".localized(), "PT Button delete".localized()]
                 } else {
-                    self.operateFilePath = PTFileBrowser.shared.childURL(named: cellRealModel.name, in: self.currentDirectoryPath, isDirectory: false)
                     actionSheetDatas = ["PT Screen share".localized(), "PT File copy".localized(), "PT File move".localized(), "PT Button delete".localized(), "PT File hash".localized()]
                 }
                 // Read the logging preference on MainActor before entering the concurrent hash task.
                 let shouldWriteLog = PTLogRuntimeConfiguration.defaultWritesToFile
                 
                 let longTap = UILongPressGestureRecognizer()
+                longTap.name = "PTFileBrowser.longPress"
                 longTap.pt.addAction { [weak self] sender in
                     guard let self = self else { return }
                     self.showAction = !self.showAction
@@ -84,15 +89,13 @@ public class PTFileBrowserViewController: PTBaseViewController {
                             self.showAction = false
                             
                             // 提前提取 operateFilePath，避免在每个 case 中重复 guard let
-                            guard let filePath = self.operateFilePath,
-                                  let safeFilePath = PTFileBrowser.shared.validatedURL(filePath),
-                                  let currentPath = PTFileBrowser.shared.childURL(named: filePath.lastPathComponent,
-                                                                                  in: self.currentDirectoryPath,
-                                                                                  isDirectory: cellRealModel.fileType == .folder) else { return }
+                            let filePath = safeItemURL
+                            guard let currentPath = PTFileBrowser.shared.validatedURL(self.currentDirectoryPath,
+                                                                                      allowMissingLeaf: true) else { return }
                             
                             switch index {
                             case 0: // Share
-                                let activityVC = PTActivityViewController(activityItems: [safeFilePath])
+                                let activityVC = PTActivityViewController(activityItems: [filePath])
                                 if deviceInfo.isPad {
                                     activityVC.modalPresentationStyle = UIModalPresentationStyle.popover
                                     activityVC.popoverPresentationController?.sourceView = self.view
@@ -105,8 +108,7 @@ public class PTFileBrowserViewController: PTBaseViewController {
                             case 2: // Move
                                 self.copyAndMovefileAction(copy: false, filePath: filePath, currentPath: currentPath, shouldWriteLog: shouldWriteLog)
                             case 3: // Delete
-                                guard PTFileBrowser.shared.validatedURL(safeFilePath) != nil else { return }
-                                let result = FileManager.pt.removefile(filePath: safeFilePath.path)
+                                let result = FileManager.pt.removefile(filePath: filePath.path)
                                 if result.isSuccess {
                                     self.loadData()
                                 } else {
@@ -117,7 +119,7 @@ public class PTFileBrowserViewController: PTBaseViewController {
                                 PTGCDManager.shared.runOnBackground(priority: .userInitiated) {
                                     let hashValue: String
                                     do {
-                                        let data = try Data(contentsOf: safeFilePath, options: [])
+                                        let data = try Data(contentsOf: filePath, options: [])
                                         hashValue = "MD5: \n\(data.pt.hashString(hashType: .md5))\n\n" +
                                                     "SHA1: \n\(data.pt.hashString(hashType: .sha1))\n\n" +
                                                     "SHA256: \n\(data.pt.hashString(hashType: .sha256))\n\n" +
@@ -143,6 +145,9 @@ public class PTFileBrowserViewController: PTBaseViewController {
                     }
                 }
                 longTap.minimumPressDuration = 1
+                cell.gestureRecognizers?.filter { $0.name == longTap.name }.forEach {
+                    cell.removeGestureRecognizer($0)
+                }
                 cell.addGestureRecognizer(longTap)
                 return cell
             }
@@ -152,17 +157,20 @@ public class PTFileBrowserViewController: PTBaseViewController {
         // [weak self] 防止内存泄漏
         view.collectionDidSelect = { [weak self] collection, model, indexPath in
             guard let self = self else { return }
+            guard indexPath.row < self.dataList.count else { return }
             let cellModel = self.dataList[indexPath.row]
             switch cellModel.fileType {
             case .folder:
+                guard let folderURL = cellModel.fileURL,
+                      PTFileBrowser.shared.validatedURL(folderURL) != nil else { return }
                 self.extensionDirectoryPath = self.extensionDirectoryPath.isEmpty
-                    ? cellModel.name
-                    : self.extensionDirectoryPath + "/" + cellModel.name
+                    ? folderURL.lastPathComponent
+                    : self.extensionDirectoryPath + "/" + folderURL.lastPathComponent
                 self.loadData()
             default:
-                self.operateFilePath = PTFileBrowser.shared.childURL(named: cellModel.name,
-                                                                       in: self.currentDirectoryPath,
-                                                                       isDirectory: false)
+                guard let fileURL = cellModel.fileURL,
+                      let safeFileURL = PTFileBrowser.shared.validatedURL(fileURL) else { return }
+                self.operateFilePath = safeFileURL
                 let previewVC = QLPreviewController()
                 previewVC.dataSource = self
                 self.navigationController?.pushViewController(previewVC, animated: true)

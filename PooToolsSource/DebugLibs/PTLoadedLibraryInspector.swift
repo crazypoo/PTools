@@ -55,7 +55,9 @@ struct PTLoadedLibraryInspector: Sendable {
         return details
     }
 
-    func inspectObjectiveCClasses(_ snapshot: PTLoadedImageSnapshot) -> PTObjCClassInspectionResult {
+    func inspectObjectiveCClasses(_ snapshot: PTLoadedImageSnapshot,
+                                 isCancelled: @Sendable () -> Bool = { false }) -> PTObjCClassInspectionResult {
+        guard !isCancelled() else { return .unavailable(reason: "Inspection cancelled") }
         guard configuration.enablesObjectiveCRuntimeInspection else {
             return .unavailable(reason: "Objective-C inspection disabled")
         }
@@ -67,7 +69,8 @@ struct PTLoadedLibraryInspector: Sendable {
         }
         let result = PTObjCRuntimeImageInspector.inspect(
             path: snapshot.path,
-            maximumClasses: configuration.maximumObjectiveCClasses)
+            maximumClasses: configuration.maximumObjectiveCClasses,
+            isCancelled: isCancelled)
         PTLoadedLibraryInspectionCache.store(classes: result, for: snapshot.identifier)
         return result
     }

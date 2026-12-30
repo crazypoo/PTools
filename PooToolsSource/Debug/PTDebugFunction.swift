@@ -341,8 +341,8 @@ public final class PTDebugPreferences {
     }
 
     private func bool(canonical: String, legacy: String, defaultValue: Bool) -> Bool {
-        (defaults.object(forKey: legacy) as? NSNumber)?.boolValue
-            ?? (defaults.object(forKey: canonical) as? NSNumber)?.boolValue
+        (defaults.object(forKey: canonical) as? NSNumber)?.boolValue
+            ?? (defaults.object(forKey: legacy) as? NSNumber)?.boolValue
             ?? defaultValue
     }
 
@@ -351,21 +351,20 @@ public final class PTDebugPreferences {
     }
 
     private func optionalNumber(canonical: String, legacy: String) -> CGFloat? {
-        let value = defaults.object(forKey: legacy) ?? defaults.object(forKey: canonical)
+        let value = defaults.object(forKey: canonical) ?? defaults.object(forKey: legacy)
         if let number = value as? NSNumber { return CGFloat(truncating: number) }
         if let value = value as? CGFloat { return value }
         return nil
     }
 
     private func string(canonical: String, legacy: String, defaultValue: String) -> String {
-        (defaults.object(forKey: legacy) as? String)
-            ?? (defaults.object(forKey: canonical) as? String)
+        (defaults.object(forKey: canonical) as? String)
+            ?? (defaults.object(forKey: legacy) as? String)
             ?? defaultValue
     }
 
-    private func set<T>(_ value: T?, canonical: String, legacy: String) {
+    private func set<T>(_ value: T?, canonical: String, legacy _: String) {
         defaults.set(value, forKey: canonical)
-        defaults.set(value, forKey: legacy)
     }
 }
 
@@ -403,6 +402,10 @@ public protocol PTDebugCollector: AnyObject {
     func stop()
 }
 
+public enum PTDebugCollectorError: Error, Equatable, Sendable {
+    case failedToStart(String)
+}
+
 // English: PTDebugManager owns registration and lifecycle only; individual tools keep their own behavior.
 // Español: PTDebugManager solo posee el registro y el ciclo de vida; cada herramienta conserva su comportamiento.
 // 中文：PTDebugManager 只负责注册与生命周期，各工具保留自己的业务行为。
@@ -414,10 +417,19 @@ public final class PTDebugManager {
     private var collectors: [String: PTDebugCollector] = [:]
     private var collectorOrder: [String] = []
     private var capabilityLeases = PTDebugCapabilityLeaseLedger()
+    private var leasesByKey: [PTDebugCapabilityLeaseKey: PTDebugCapabilityLease] = [:]
     private var sessionIDs: [String: UUID] = [:]
+    private var legacyLeases: [String: PTDebugCapabilityLease] = [:]
     private var generation: UInt64 = 0
     private var lifecycle = PTDebugLifecycleSnapshot()
     public private(set) var capabilityPolicy = PTDebugCapabilityPolicy.safeDefault
+    public private(set) var lastCapabilityError: PTDebugCapabilityLeaseError?
+
+    /// The single privacy decision point exposed to Debug UI and Studio.
+    /// Callers must use this projection instead of duplicating policy checks.
+    public var privacyMatrix: PTDebugPrivacyMatrix {
+        PTDebugPrivacyMatrix(policy: capabilityPolicy)
+    }
 
     private init() {
         register(collector: PTConsoleCollector())
@@ -461,34 +473,60 @@ public final class PTDebugManager {
 
     @discardableResult
     public func register(collector: PTDebugCollector) -> Bool {
+        if let existing = collectors[collector.identifier], existing === collector {
+            return PTDebugHookRegistry.shared.contains(Self.hookIdentifier(for: collector.identifier))
+        }
         if let previous = collectors[collector.identifier], previous !== collector {
+            let wasInstalled = PTDebugHookRegistry.shared.isInstalled(Self.hookIdentifier(for: previous.identifier))
             PTDebugHookRegistry.shared.unregister(identifier: Self.hookIdentifier(for: previous.identifier))
             previous.stop()
+            collectors[collector.identifier] = collector
+            let registered = registerCollectorHook(collector)
+            guard registered else {
+                collectors[collector.identifier] = previous
+                _ = registerCollectorHook(previous)
+                if wasInstalled {
+                    _ = PTDebugHookRegistry.shared.install(identifier: Self.hookIdentifier(for: previous.identifier))
+                }
+                return false
+            }
+            if wasInstalled,
+               !PTDebugHookRegistry.shared.install(identifier: Self.hookIdentifier(for: collector.identifier)) {
+                PTDebugHookRegistry.shared.unregister(identifier: Self.hookIdentifier(for: collector.identifier))
+                collectors[collector.identifier] = previous
+                _ = registerCollectorHook(previous)
+                _ = PTDebugHookRegistry.shared.install(identifier: Self.hookIdentifier(for: previous.identifier))
+                return false
+            }
+            return true
         }
         if collectors[collector.identifier] == nil {
             collectorOrder.append(collector.identifier)
         }
         collectors[collector.identifier] = collector
-        let hookIdentifier = Self.hookIdentifier(for: collector.identifier)
-        PTDebugHookRegistry.shared.register(identifier: hookIdentifier,
-                                            owner: "collector.\(collector.identifier)",
-                                            install: { [weak collector] in
-                                                collector?.start()
-                                            },
-                                            uninstall: { [weak collector] in
-                                                collector?.stop()
-                                            })
+        return registerCollectorHook(collector)
+    }
+
+    public func start(identifier: String) -> Bool {
+        guard let capability = Self.capability(forCollectorIdentifier: identifier) else {
+            plugins[identifier]?.start()
+            return plugins[identifier]?.isRunning == true
+        }
+        let owner = "legacy.collector.\(identifier)"
+        guard let lease = acquireLease(capability: capability, owner: owner, automatic: false) else {
+            return false
+        }
+        legacyLeases[identifier] = lease
         return true
     }
 
-    public func start(identifier: String) {
-        PTDebugHookRegistry.shared.install(identifier: Self.hookIdentifier(for: identifier))
-        plugins[identifier]?.start()
-    }
-
-    public func stop(identifier: String) {
+    public func stop(identifier: String) -> Bool {
+        if let lease = legacyLeases.removeValue(forKey: identifier) {
+            return release(lease)
+        }
         PTDebugHookRegistry.shared.uninstall(identifier: Self.hookIdentifier(for: identifier))
         plugins[identifier]?.stop()
+        return true
     }
 
     /// Legacy explicit entry point.  It is no longer used by opening the
@@ -497,36 +535,44 @@ public final class PTDebugManager {
         let capabilities: Set<PTDebugCapability> = [
             .console, .lifecycle, .network, .crash, .leak, .mockLocation, .inspector
         ]
-        _ = acquire(capabilities: capabilities,
-                    owner: "legacy-all",
-                    sceneID: nil,
-                    automatic: false)
-        plugins.values.forEach { $0.start() }
+        _ = acquireLeases(capabilities: capabilities,
+                          owner: "legacy-all",
+                          sceneID: nil,
+                          sessionID: nil,
+                          automatic: false)
     }
 
     /// Opens a local Debug session with only the requested capabilities.  The
     /// default is deliberately console-only; network/crash/leak/location and
     /// Inspector collectors are never started as a side effect of showing UI.
+    @discardableResult
     public func startSession(owner: String,
                              capabilities: Set<PTDebugCapability> = [.console],
                              sceneID: String? = nil,
-                             automatic: Bool = false) {
-        let sessionID = sessionIDs[owner] ?? UUID()
-        sessionIDs[owner] = sessionID
-        _ = acquire(capabilities: capabilities,
-                    owner: owner,
-                    sceneID: sceneID,
-                    sessionID: sessionID,
-                    automatic: automatic)
+                             automatic: Bool = false) -> [PTDebugCapabilityLease] {
+        let sessionID = sessionID(for: owner, sceneID: sceneID)
+        return acquireLeases(capabilities: capabilities,
+                             owner: owner,
+                             sceneID: sceneID,
+                             sessionID: sessionID,
+                             automatic: automatic)
     }
 
     public func stopSession(owner: String) {
-        guard sessionIDs.removeValue(forKey: owner) != nil else { return }
-        capabilityLeases.keys(for: owner).forEach { release($0) }
+        sessionIDs = sessionIDs.filter { !$0.key.hasPrefix(owner + "|") }
+        capabilityLeases.keys(for: owner).forEach { key in
+            if let lease = leasesByKey[key] {
+                _ = release(lease)
+            } else {
+                _ = releaseKey(key)
+            }
+        }
     }
 
     public func stopAll() {
         capabilityLeases.reset()
+        leasesByKey.removeAll()
+        legacyLeases.removeAll()
         sessionIDs.removeAll()
         plugins.values.forEach { $0.stop() }
         collectorOrder.reversed().forEach { identifier in
@@ -541,6 +587,12 @@ public final class PTDebugManager {
         collectors[identifier]
     }
 
+    public func isCollectorRunning(for capability: PTDebugCapability) -> Bool {
+        Self.collectorIdentifiers(for: capability).allSatisfy { identifier in
+            collectors[identifier]?.isRunning == true
+        }
+    }
+
     public func setLeakHandler(_ handler: (@MainActor @Sendable (PTPerformanceLeak) -> Void)?) {
         (collectors["leak"] as? PTLeakCollector)?.handler = handler
     }
@@ -551,62 +603,144 @@ public final class PTDebugManager {
     public func acquire(capability: PTDebugCapability,
                         owner: String,
                         sceneID: String? = nil,
-                        sessionID: UUID = UUID(),
+                        sessionID: UUID? = nil,
                         automatic: Bool = false) -> Bool {
-        acquire(capabilities: [capability],
-                owner: owner,
-                sceneID: sceneID,
-                sessionID: sessionID,
-                automatic: automatic)
+        !acquireLeases(capabilities: [capability],
+                       owner: owner,
+                       sceneID: sceneID,
+                       sessionID: sessionID,
+                       automatic: automatic).isEmpty
     }
 
     @discardableResult
     public func acquire(capabilities: Set<PTDebugCapability>,
                         owner: String,
                         sceneID: String? = nil,
-                        sessionID: UUID = UUID(),
+                        sessionID: UUID? = nil,
                         automatic: Bool = false) -> Bool {
-        guard !owner.isEmpty else { return false }
-        let requested = capabilities.filter { capabilityPolicy.permits($0, automatic: automatic) }
-        guard !requested.isEmpty else { return false }
+        !acquireLeases(capabilities: capabilities,
+                       owner: owner,
+                       sceneID: sceneID,
+                       sessionID: sessionID,
+                       automatic: automatic).isEmpty
+    }
+
+    @discardableResult
+    public func acquireLease(capability: PTDebugCapability,
+                             owner: String,
+                             sceneID: String? = nil,
+                             sessionID: UUID? = nil,
+                             automatic: Bool = false) -> PTDebugCapabilityLease? {
+        acquireLeases(capabilities: [capability],
+                      owner: owner,
+                      sceneID: sceneID,
+                      sessionID: sessionID,
+                      automatic: automatic).first
+    }
+
+    /// Updates policy without implicitly stopping active collectors. Existing
+    /// leases remain valid and must be explicitly released by their owner.
+    @discardableResult
+    public func updateCapabilityPolicy(_ policy: PTDebugCapabilityPolicy) -> Bool {
+        guard capabilityLeases.count == 0 else { return false }
+        capabilityPolicy = policy
+        return true
+    }
+
+    @discardableResult
+    private func acquireLeases(capabilities: Set<PTDebugCapability>,
+                               owner: String,
+                               sceneID: String?,
+                               sessionID: UUID?,
+                               automatic: Bool) -> [PTDebugCapabilityLease] {
+        guard !owner.isEmpty else {
+            lastCapabilityError = .invalidOwner
+            return []
+        }
+        let requested = capabilities.sorted { $0.rawValue < $1.rawValue }
+        guard !requested.isEmpty,
+              requested.allSatisfy({ capabilityPolicy.permits($0, automatic: automatic) }) else {
+            lastCapabilityError = .deniedByPolicy
+            return []
+        }
+
+        let resolvedSessionID = sessionID ?? self.sessionID(for: owner, sceneID: sceneID)
+        let existingKeys = requested.compactMap { capability -> PTDebugCapabilityLeaseKey? in
+            let key = PTDebugCapabilityLeaseKey(owner: owner,
+                                                sceneID: sceneID,
+                                                sessionID: resolvedSessionID,
+                                                capability: capability)
+            return leasesByKey[key] == nil ? nil : key
+        }
+        if existingKeys.count == requested.count {
+            lastCapabilityError = nil
+            return existingKeys.compactMap { leasesByKey[$0] }
+        }
+        let transactionGeneration = generation &+ 1
+        var acquiredKeys: [PTDebugCapabilityLeaseKey] = []
+        var result: [PTDebugCapabilityLease] = []
 
         lifecycle = PTDebugLifecycleSnapshot(state: .starting,
                                              generation: lifecycle.generation,
                                              activeCapabilities: capabilityLeases.activeCapabilities,
                                              ownerCount: capabilityLeases.ownerCount)
-        for capability in requested.sorted(by: { $0.rawValue < $1.rawValue }) {
+        for capability in requested {
             let key = PTDebugCapabilityLeaseKey(owner: owner,
                                                 sceneID: sceneID,
-                                                sessionID: sessionID,
+                                                sessionID: resolvedSessionID,
                                                 capability: capability)
-            if capabilityLeases.contains(key) { continue }
+            if let existing = leasesByKey[key] {
+                result.append(existing)
+                continue
+            }
             let transition = capabilityLeases.acquire(key)
             if transition == .activate, !startCollectors(for: capability) {
-                capabilityLeases.release(key)
+                _ = capabilityLeases.release(key)
+                rollback(acquiredKeys)
                 lifecycle = PTDebugLifecycleSnapshot(state: .failed,
                                                      generation: lifecycle.generation,
                                                      activeCapabilities: capabilityLeases.activeCapabilities,
                                                      ownerCount: capabilityLeases.ownerCount,
                                                      lastError: PTDebugHookRegistry.shared.lastError)
+                lastCapabilityError = .failedToStart
                 publishLifecycleEvent()
-                return false
+                return []
             }
+            acquiredKeys.append(key)
+            let lease = PTDebugCapabilityLease(key: key, issuedGeneration: transactionGeneration)
+            leasesByKey[key] = lease
+            result.append(lease)
         }
-        generation &+= 1
+        generation = transactionGeneration
         lifecycle = PTDebugLifecycleSnapshot(state: .running,
                                              generation: generation,
                                              activeCapabilities: capabilityLeases.activeCapabilities,
                                              ownerCount: capabilityLeases.ownerCount)
+        lastCapabilityError = nil
         publishLifecycleEvent()
-        return true
+        return result
     }
 
     @discardableResult
-    private func release(_ key: PTDebugCapabilityLeaseKey) -> Bool {
+    public func release(_ lease: PTDebugCapabilityLease) -> Bool {
+        guard let issued = leasesByKey[lease.key] else {
+            lastCapabilityError = .leaseNotFound
+            return false
+        }
+        guard issued.id == lease.id else {
+            lastCapabilityError = .staleLease
+            return false
+        }
+        return releaseKey(lease.key)
+    }
+
+    @discardableResult
+    private func releaseKey(_ key: PTDebugCapabilityLeaseKey) -> Bool {
         guard capabilityLeases.contains(key) else { return false }
         if capabilityLeases.release(key) == .deactivate {
             stopCollectors(for: key.capability)
         }
+        leasesByKey.removeValue(forKey: key)
         generation &+= 1
         lifecycle = PTDebugLifecycleSnapshot(state: capabilityLeases.count == 0 ? .stopped : .running,
                                              generation: generation,
@@ -616,10 +750,19 @@ public final class PTDebugManager {
         return true
     }
 
+    private func rollback(_ keys: [PTDebugCapabilityLeaseKey]) {
+        for key in keys.reversed() {
+            if capabilityLeases.release(key) == .deactivate {
+                stopCollectors(for: key.capability)
+            }
+            leasesByKey.removeValue(forKey: key)
+        }
+    }
+
     private func startCollectors(for capability: PTDebugCapability) -> Bool {
         let identifiers = Self.collectorIdentifiers(for: capability).map(Self.hookIdentifier)
-        guard identifiers.isEmpty || PTDebugHookRegistry.shared.installTransaction(identifiers) else { return false }
-        return true
+        guard !identifiers.isEmpty else { return !capability.isCollectorBacked }
+        return PTDebugHookRegistry.shared.installTransaction(identifiers)
     }
 
     private func stopCollectors(for capability: PTDebugCapability) {
@@ -657,6 +800,47 @@ public final class PTDebugManager {
 
     private static func hookIdentifier(for collectorIdentifier: String) -> String {
         "collector.\(collectorIdentifier)"
+    }
+
+    private func registerCollectorHook(_ collector: PTDebugCollector) -> Bool {
+        let hookIdentifier = Self.hookIdentifier(for: collector.identifier)
+        return PTDebugHookRegistry.shared.registerTransactional(
+            identifier: hookIdentifier,
+            owner: "collector.\(collector.identifier)",
+            install: { [weak collector] in
+                guard let collector else {
+                    throw PTDebugCollectorError.failedToStart("collector deallocated")
+                }
+                collector.start()
+                guard collector.isRunning else {
+                    throw PTDebugCollectorError.failedToStart(collector.identifier)
+                }
+            },
+            uninstall: { [weak collector] in
+                collector?.stop()
+            }
+        )
+    }
+
+    private func sessionID(for owner: String, sceneID: String?) -> UUID {
+        let key = "\(owner)|\(sceneID ?? "")"
+        if let existing = sessionIDs[key] { return existing }
+        let created = UUID()
+        sessionIDs[key] = created
+        return created
+    }
+
+    private static func capability(forCollectorIdentifier identifier: String) -> PTDebugCapability? {
+        switch identifier {
+        case "console": return .console
+        case "lifecycle": return .lifecycle
+        case "network": return .network
+        case "crash": return .crash
+        case "leak": return .leak
+        case "mock-location": return .mockLocation
+        case "inspector": return .inspector
+        default: return nil
+        }
     }
 }
 
@@ -890,7 +1074,6 @@ final class PTNetworkCollector: PTDebugCollector {
         isRunning = true
         lifecycleGeneration &+= 1
         let startedGeneration = lifecycleGeneration
-        URLSessionConfiguration.swizzleMethods()
         PTNetworkHelper.shared.enable()
         statusTask = Task { @MainActor [weak self] in
             for await status in PTNetWorkStatus.shared.statusStream {

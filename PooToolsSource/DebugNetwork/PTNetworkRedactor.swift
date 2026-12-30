@@ -102,13 +102,24 @@ public struct PTNetworkPrivacyPolicy: Sendable, Codable, Equatable {
             guard registry.contains(item.name) else { return item }
             return URLQueryItem(name: item.name, value: replacement)
         }
+        let pathSegments = components.path.split(separator: "/", omittingEmptySubsequences: false)
+        var redactedPathSegments = pathSegments.map(String.init)
+        for index in redactedPathSegments.indices {
+            let segment = redactedPathSegments[index]
+            if registry.contains(segment), redactedPathSegments.index(after: index) < redactedPathSegments.endIndex {
+                let nextIndex = redactedPathSegments.index(after: index)
+                redactedPathSegments[nextIndex] = replacement
+            }
+            redactedPathSegments[index] = redactText(segment)
+        }
+        components.path = redactedPathSegments.joined(separator: "/")
         if components.fragment != nil { components.fragment = replacement }
         return components.url ?? url
     }
 
     public func redact(_ headers: [String: String]) -> [String: String] {
         headers.reduce(into: [:]) { result, pair in
-            result[pair.key] = registry.contains(pair.key) ? replacement : pair.value
+            result[pair.key] = registry.contains(pair.key) ? replacement : redactText(pair.value)
         }
     }
 
@@ -134,7 +145,8 @@ public struct PTNetworkPrivacyPolicy: Sendable, Codable, Equatable {
         let patterns: [(String, String)] = [
             (#"(?im)((?:authorization|cookie|set-cookie)\s*:\s*)[^\r\n]+"#, "$1\(replacement)"),
             (#"(?i)\bBearer\s+[^\s,;&]+"#, "Bearer \(replacement)"),
-            (#"(?i)\b((?:access_token|refresh_token|token|api[_-]?key|password|passwd|secret|session|email|phone|mobile|user[_-]?id|device[_-]?id)\s*[:=]\s*)[^\s,;&]+"#, "$1\(replacement)")
+            (#"(?i)([\"']?(?:access_token|refresh_token|token|api[_-]?key|password|passwd|secret|session|email|phone|mobile|user[_-]?id|device[_-]?id)[\"']?\s*[:=]\s*[\"']?)[^\s,;&\"']+"#, "$1\(replacement)"),
+            (#"(?i)([?&](?:access_token|refresh_token|token|api[_-]?key|password|passwd|secret|session|email|phone|mobile|user[_-]?id|device[_-]?id)=)[^&#]+"#, "$1\(replacement)")
         ]
         for (pattern, replacementTemplate) in patterns {
             guard let regex = try? NSRegularExpression(pattern: pattern) else { continue }

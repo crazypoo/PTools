@@ -57,6 +57,21 @@ final class PTDebugLocationKit {
         PTDebugPreferences.shared.isMockLocationEnabled
     }
 
+    /// Location simulation is opt-in per manager. The Debug switch only
+    /// enables the provider; it must not silently affect every CLLocationManager
+    /// in the host process.
+    func register(manager: CLLocationManager) {
+        PTDebugLocationManagerSession.shared.register(manager)
+    }
+
+    func unregister(manager: CLLocationManager) {
+        PTDebugLocationManagerSession.shared.unregister(manager)
+    }
+
+    func disableAllManagers() {
+        PTDebugLocationManagerSession.shared.disableAll()
+    }
+
     let presetLocations: [PresetLocation] = {
         var presetLocations = [PresetLocation]()
         presetLocations.append(PresetLocation(title: "London, England", latitude: 51.509980, longitude: -0.133700))

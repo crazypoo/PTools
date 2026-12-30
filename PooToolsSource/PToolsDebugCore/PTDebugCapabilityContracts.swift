@@ -24,6 +24,17 @@ public enum PTDebugCapability: String, CaseIterable, Codable, Hashable, Sendable
             return false
         }
     }
+
+    /// Capabilities with no collector are UI permission scopes only. They must
+    /// never be presented as an active runtime collector.
+    public var isCollectorBacked: Bool {
+        switch self {
+        case .console, .lifecycle, .network, .crash, .leak, .mockLocation, .inspector:
+            return true
+        case .performance, .fileInventory, .defaultsInventory, .trackingEyes, .studio:
+            return false
+        }
+    }
 }
 
 public enum PTDebugAccessLevel: String, Codable, Hashable, Sendable {
@@ -95,6 +106,30 @@ public struct PTDebugCapabilityRequest: Equatable, Sendable {
         self.sceneID = sceneID
         self.sessionID = sessionID
         self.automatic = automatic
+    }
+}
+
+public enum PTDebugCapabilityLeaseError: String, Error, Codable, Equatable, Sendable {
+    case invalidOwner
+    case deniedByPolicy
+    case failedToStart
+    case leaseNotFound
+    case staleLease
+}
+
+/// An opaque, exact release capability. Callers cannot reconstruct a valid
+/// lease from owner/path strings; PTDebugManager must issue and revoke it.
+public struct PTDebugCapabilityLease: Codable, Equatable, Sendable, Identifiable {
+    public let id: UUID
+    public let key: PTDebugCapabilityLeaseKey
+    public let issuedGeneration: UInt64
+
+    public init(id: UUID = UUID(),
+                key: PTDebugCapabilityLeaseKey,
+                issuedGeneration: UInt64) {
+        self.id = id
+        self.key = key
+        self.issuedGeneration = issuedGeneration
     }
 }
 
@@ -209,20 +244,31 @@ public enum PTDebugFileLeaseError: Error, Equatable, Sendable {
     case outsideRoot
     case symlinkNotAllowed
     case leaseNotFound
+    case staleLease
     case fileAlreadyExists
+    case budgetExceeded
 }
 
 /// Owns only files created by Debug.  Callers never pass an arbitrary URL to
 /// delete; they receive a lease and must release that lease to remove the file.
 public actor PTDebugFileLeaseStore {
     public let rootURL: URL
+    public let maximumBytes: Int64
+    private let canonicalRootURL: URL
     private var leases: [UUID: PTDebugFileLease] = [:]
+    private var currentBytes: Int64 = 0
 
-    public init(rootURL: URL) {
+    public init(rootURL: URL, maximumBytes: Int64 = 16 * 1024 * 1024) {
         self.rootURL = rootURL.standardizedFileURL
+        self.canonicalRootURL = rootURL.resolvingSymlinksInPath().standardizedFileURL
+        self.maximumBytes = max(0, maximumBytes)
     }
 
     public func create(relativePath: String, data: Data) throws -> PTDebugFileLease {
+        guard Int64(data.count) <= maximumBytes,
+              currentBytes <= maximumBytes - Int64(data.count) else {
+            throw PTDebugFileLeaseError.budgetExceeded
+        }
         let url = try secureURL(for: relativePath)
         let manager = FileManager.default
         guard !manager.fileExists(atPath: url.path) else { throw PTDebugFileLeaseError.fileAlreadyExists }
@@ -230,15 +276,25 @@ public actor PTDebugFileLeaseStore {
         try data.write(to: url, options: [.withoutOverwriting])
         let lease = PTDebugFileLease(relativePath: relativePath, byteCount: Int64(data.count))
         leases[lease.id] = lease
+        currentBytes += lease.byteCount
         return lease
     }
 
     public func release(_ lease: PTDebugFileLease) throws {
-        guard leases.removeValue(forKey: lease.id) != nil else {
+        guard let issued = leases[lease.id] else {
             throw PTDebugFileLeaseError.leaseNotFound
         }
+        guard issued == lease else { throw PTDebugFileLeaseError.staleLease }
         let url = try secureURL(for: lease.relativePath)
-        try? FileManager.default.removeItem(at: url)
+        do {
+            if FileManager.default.fileExists(atPath: url.path) {
+                try FileManager.default.removeItem(at: url)
+            }
+            leases.removeValue(forKey: lease.id)
+            currentBytes = max(0, currentBytes - issued.byteCount)
+        } catch {
+            throw error
+        }
     }
 
     public func activeLeases() -> [PTDebugFileLease] {
@@ -248,16 +304,30 @@ public actor PTDebugFileLeaseStore {
     private func secureURL(for relativePath: String) throws -> URL {
         guard !relativePath.isEmpty,
               !relativePath.hasPrefix("/"),
-              !relativePath.split(separator: "/").contains("..") else {
+              !relativePath.split(separator: "/").contains(where: { $0.isEmpty || $0 == "." || $0 == ".." }) else {
             throw PTDebugFileLeaseError.invalidRelativePath
         }
-        let candidate = rootURL.appendingPathComponent(relativePath).standardizedFileURL
-        guard candidate.path == rootURL.path || candidate.path.hasPrefix(rootURL.path + "/") else {
+        guard canonicalRootURL.path == rootURL.path else {
+            throw PTDebugFileLeaseError.symlinkNotAllowed
+        }
+        if let rootAttributes = try? FileManager.default.attributesOfItem(atPath: rootURL.path),
+           rootAttributes[.type] as? FileAttributeType == .typeSymbolicLink {
+            throw PTDebugFileLeaseError.symlinkNotAllowed
+        }
+        let candidate = canonicalRootURL.appendingPathComponent(relativePath).standardizedFileURL
+        guard candidate.path != canonicalRootURL.path,
+              candidate.path.hasPrefix(canonicalRootURL.path + "/") else {
             throw PTDebugFileLeaseError.outsideRoot
         }
-        if let values = try? candidate.resourceValues(forKeys: [.isSymbolicLinkKey]),
-           values.isSymbolicLink == true {
-            throw PTDebugFileLeaseError.symlinkNotAllowed
+        let rootComponents = canonicalRootURL.pathComponents
+        let candidateComponents = candidate.pathComponents
+        for index in rootComponents.count..<candidateComponents.count {
+            let partialPath = candidateComponents.prefix(index + 1).joined(separator: "/")
+            let partial = URL(fileURLWithPath: partialPath)
+            if let attributes = try? FileManager.default.attributesOfItem(atPath: partial.path),
+               attributes[.type] as? FileAttributeType == .typeSymbolicLink {
+                throw PTDebugFileLeaseError.symlinkNotAllowed
+            }
         }
         return candidate
     }

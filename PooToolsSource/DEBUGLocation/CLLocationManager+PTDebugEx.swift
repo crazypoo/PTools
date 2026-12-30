@@ -25,6 +25,7 @@ extension CLLocationManager {
 
     @MainActor @objc func swizzledStartLocation() {
         guard PTDebugLocationKit.shared.isEnabled,
+              PTDebugLocationManagerSession.shared.isRegistered(self),
               let simulatedLocation = PTDebugLocationKit.shared.simulatedLocation else {
             // After method exchange this selector resolves to the original
             // implementation, preserving CLLocationManager when the Debug
@@ -37,6 +38,7 @@ extension CLLocationManager {
 
     @MainActor @objc func swizzedRequestLocation() {
         if PTDebugLocationKit.shared.isEnabled,
+           PTDebugLocationManagerSession.shared.isRegistered(self),
            let simulatedLocation = PTDebugLocationKit.shared.simulatedLocation {
             delegate?.locationManager?(self, didUpdateLocations: [simulatedLocation])
         } else {
@@ -55,26 +57,58 @@ extension CLLocationManager {
 /// Owns only the app-local synthetic update timers.  It never changes system
 /// authorization or emits a location outside the opted-in Debug host.
 @MainActor
-private final class PTDebugLocationManagerSession {
+final class PTDebugLocationManagerSession {
     private final class TimerToken {
         weak var manager: CLLocationManager?
         let identifier: ObjectIdentifier
+        let generation: UInt64
 
-        init(manager: CLLocationManager, identifier: ObjectIdentifier) {
+        init(manager: CLLocationManager, identifier: ObjectIdentifier, generation: UInt64) {
             self.manager = manager
             self.identifier = identifier
+            self.generation = generation
         }
     }
 
     static let shared = PTDebugLocationManagerSession()
     private var timers: [ObjectIdentifier: Timer] = [:]
     private var tokens: [ObjectIdentifier: TimerToken] = [:]
+    private var registeredManagers = Set<ObjectIdentifier>()
+    private var generations: [ObjectIdentifier: UInt64] = [:]
+
+    func register(_ manager: CLLocationManager) {
+        let identifier = ObjectIdentifier(manager)
+        registeredManagers.insert(identifier)
+        generations[identifier, default: 0] &+= 1
+    }
+
+    func unregister(_ manager: CLLocationManager) {
+        let identifier = ObjectIdentifier(manager)
+        stop(manager)
+        registeredManagers.remove(identifier)
+        generations[identifier, default: 0] &+= 1
+    }
+
+    func isRegistered(_ manager: CLLocationManager) -> Bool {
+        registeredManagers.contains(ObjectIdentifier(manager))
+    }
+
+    func disableAll() {
+        for timer in timers.values { timer.invalidate() }
+        timers.removeAll(keepingCapacity: true)
+        tokens.removeAll(keepingCapacity: true)
+        registeredManagers.removeAll(keepingCapacity: true)
+        generations.removeAll(keepingCapacity: true)
+    }
 
     func start(_ manager: CLLocationManager, location: CLLocation) {
+        guard isRegistered(manager) else { return }
         stop(manager)
         let identifier = ObjectIdentifier(manager)
+        let generation = generations[identifier, default: 0] &+ 1
+        generations[identifier] = generation
         delegate(manager, location: location)
-        let token = TimerToken(manager: manager, identifier: identifier)
+        let token = TimerToken(manager: manager, identifier: identifier, generation: generation)
         let timer = Timer(timeInterval: 1,
                           target: self,
                           selector: #selector(handleTimer(_:)),
@@ -101,6 +135,8 @@ private final class PTDebugLocationManagerSession {
     @objc private func handleTimer(_ timer: Timer) {
         guard let token = timer.userInfo as? TimerToken,
               let manager = token.manager,
+              isRegistered(manager),
+              generations[token.identifier] == token.generation,
               PTDebugLocationKit.shared.isEnabled,
               let current = PTDebugLocationKit.shared.simulatedLocation else {
             removeExpired(timer)

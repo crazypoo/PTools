@@ -12,6 +12,23 @@ import Foundation
 import ptools
 #endif
 
+private final class PTLoadedInspectionCancellation: @unchecked Sendable {
+    private let lock = NSLock()
+    private var cancelled = false
+
+    func cancel() {
+        lock.lock()
+        cancelled = true
+        lock.unlock()
+    }
+
+    var isCancelled: Bool {
+        lock.lock()
+        defer { lock.unlock() }
+        return cancelled
+    }
+}
+
 @MainActor
 final class PTLoadedLibrariesViewModel {
     enum LibraryFilter {
@@ -29,6 +46,10 @@ final class PTLoadedLibrariesViewModel {
     private var currentFilter: LibraryFilter = .all
     private var searchText = ""
     private var updateGeneration = 0
+    private var metadataTask: Task<Void, Never>?
+    private var metadataCancellation: PTLoadedInspectionCancellation?
+    private var classInspectionTasks: [String: Task<Void, Never>] = [:]
+    private var classInspectionCancellations: [String: PTLoadedInspectionCancellation] = [:]
 
     // English: The callback is MainActor-isolated so cells never receive background mutations.
     // Español: El callback está aislado en MainActor para que las celdas nunca reciban mutaciones en segundo plano.
@@ -70,6 +91,10 @@ final class PTLoadedLibrariesViewModel {
     func toggleLibraryExpansion(id: String) {
         guard let allIndex = allLibraries.firstIndex(where: { $0.id == id }) else { return }
         if allLibraries[allIndex].isExpanded {
+            classInspectionCancellations[id]?.cancel()
+            classInspectionTasks[id]?.cancel()
+            classInspectionCancellations.removeValue(forKey: id)
+            classInspectionTasks.removeValue(forKey: id)
             allLibraries[allIndex].isExpanded = false
             applyFilters()
             notify(index: filteredLibraries.firstIndex(where: { $0.id == id }))
@@ -90,18 +115,37 @@ final class PTLoadedLibrariesViewModel {
 
         let inspector = self.inspector
         let generation = updateGeneration
-        Task { [weak self] in
-            let result = await Task.detached(priority: .userInitiated) {
-                inspector.inspectObjectiveCClasses(snapshot)
-            }.value
+        classInspectionCancellations[id]?.cancel()
+        classInspectionTasks[id]?.cancel()
+        let cancellation = PTLoadedInspectionCancellation()
+        classInspectionCancellations[id] = cancellation
+        let task = Task { [weak self, inspector, snapshot, generation, id, cancellation] in
+            defer {
+                if let self,
+                   self.classInspectionCancellations[id] === cancellation {
+                    self.classInspectionCancellations.removeValue(forKey: id)
+                    self.classInspectionTasks.removeValue(forKey: id)
+                }
+            }
+            let result = await withTaskCancellationHandler(operation: {
+                await Task.detached(priority: .userInitiated) {
+                    inspector.inspectObjectiveCClasses(snapshot,
+                                                       isCancelled: { cancellation.isCancelled })
+                }.value
+            }, onCancel: {
+                cancellation.cancel()
+            })
 
             guard let self,
+                  !Task.isCancelled,
+                  !cancellation.isCancelled,
                   generation == self.updateGeneration,
                   let updatedIndex = self.allLibraries.firstIndex(where: { $0.id == id }) else { return }
             self.allLibraries[updatedIndex].apply(classes: result)
             self.applyFilters()
             self.notify(index: self.filteredLibraries.firstIndex(where: { $0.id == id }))
         }
+        classInspectionTasks[id] = task
     }
 
     /// UI callers request a small page instead of copying the complete class
@@ -204,6 +248,14 @@ final class PTLoadedLibrariesViewModel {
 
     private func update(with snapshots: [PTLoadedImageSnapshot]) {
         updateGeneration &+= 1
+        metadataCancellation?.cancel()
+        metadataTask?.cancel()
+        metadataCancellation = nil
+        metadataTask = nil
+        classInspectionCancellations.values.forEach { $0.cancel() }
+        classInspectionTasks.values.forEach { $0.cancel() }
+        classInspectionCancellations.removeAll(keepingCapacity: true)
+        classInspectionTasks.removeAll(keepingCapacity: true)
         // The provider registry is expected to be unique by image identity;
         // first-wins keeps a malformed diagnostic snapshot from trapping the UI.
         let oldLibraries = allLibraries.reduce(into: [String: PTLoadedLibrary]()) { result, library in
@@ -240,14 +292,32 @@ final class PTLoadedLibrariesViewModel {
 
         let inspector = self.inspector
         let generation = updateGeneration
-        Task { [weak self] in
-            let metadata = await Task.detached(priority: .utility) {
-                snapshots.map { snapshot in
-                    (snapshot.identifier, inspector.inspectMetadata(snapshot))
+        let cancellation = PTLoadedInspectionCancellation()
+        metadataCancellation = cancellation
+        metadataTask = Task { [weak self, inspector, snapshots, generation, cancellation] in
+            defer {
+                if let self, self.metadataCancellation === cancellation {
+                    self.metadataCancellation = nil
+                    self.metadataTask = nil
                 }
-            }.value
+            }
+            let metadata: [(String, PTLoadedLibraryDetails)] = await withTaskCancellationHandler(operation: {
+                await Task.detached(priority: .utility) { () -> [(String, PTLoadedLibraryDetails)] in
+                    var values: [(String, PTLoadedLibraryDetails)] = []
+                    values.reserveCapacity(snapshots.count)
+                    for snapshot in snapshots {
+                        if cancellation.isCancelled { return [] }
+                        values.append((snapshot.identifier, inspector.inspectMetadata(snapshot)))
+                    }
+                    return values
+                }
+                .value
+            }, onCancel: {
+                cancellation.cancel()
+            })
 
-            guard let self, generation == self.updateGeneration else { return }
+            guard let self, !Task.isCancelled, !cancellation.isCancelled,
+                  generation == self.updateGeneration else { return }
             for (identifier, details) in metadata {
                 guard let index = self.allLibraries.firstIndex(where: { $0.id == identifier }) else { continue }
                 self.allLibraries[index].apply(metadata: details)

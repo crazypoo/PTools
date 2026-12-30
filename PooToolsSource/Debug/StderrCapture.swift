@@ -19,6 +19,7 @@ enum StderrCapture {
     @MainActor private static var outputPipe: Pipe?
     @MainActor private static var originalDescriptor: Int32?
     @MainActor private static var mirrorGeneration: UInt64?
+    @MainActor private static var writerGeneration: UInt64?
     private static let outputMirror = PTDebugOutputMirror()
     private static let readQueue = DispatchQueue(label: "com.pootools.debug.stderr-reader", qos: .utility)
 
@@ -48,17 +49,19 @@ enum StderrCapture {
         self.originalDescriptor = descriptor
         let mirrorGeneration = outputMirror.begin(descriptor: outputDescriptor)
         self.mirrorGeneration = mirrorGeneration
+        let writerGeneration = PTDebugLogFileWriter.shared.currentGeneration()
+        self.writerGeneration = writerGeneration
 
         let pipeReadHandle = inputPipe.fileHandleForReading
         let outputMirror = self.outputMirror
         let writer = PTDebugLogFileWriter.shared
         let readQueue = Self.readQueue
-        pipeReadHandle.readabilityHandler = { [outputMirror, writer, mirrorGeneration, readQueue] fileHandle in
+        pipeReadHandle.readabilityHandler = { [outputMirror, writer, mirrorGeneration, writerGeneration, readQueue] fileHandle in
             let data = fileHandle.availableData
             guard !data.isEmpty else { return }
             readQueue.async {
                 outputMirror.write(data, generation: mirrorGeneration)
-                writer.append(data)
+                writer.append(data, generation: writerGeneration)
             }
         }
         setvbuf(stderr, nil, _IONBF, 0)
@@ -76,6 +79,7 @@ enum StderrCapture {
         inputPipe?.fileHandleForReading.readabilityHandler = nil
         outputMirror.end(generation: mirrorGeneration)
         mirrorGeneration = nil
+        self.writerGeneration = nil
         if let originalDescriptor {
             dup2(originalDescriptor, STDERR_FILENO)
             close(originalDescriptor)

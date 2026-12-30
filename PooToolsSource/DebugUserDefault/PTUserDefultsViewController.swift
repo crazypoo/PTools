@@ -40,10 +40,13 @@ class PTUserDefultsViewController: PTBaseViewController {
             return nil
         }
         view.collectionDidSelect = { collection,model,indexPath in
-            if let itemRow = model.rows?[indexPath.row],let cellModel = itemRow.dataModel as? PTFusionCellModel {
-                UIAlertController.base_textfield_alertVC(title:"Edit\n" + cellModel.name,okBtn: "⭕️", cancelBtn: "Cancel", placeHolders: [cellModel.name], textFieldTexts: [cellModel.desc], keyboardType: [.default], textFieldDelegate: self) { result in
-                    let newValue = result.values.first
-                    UserDefaults.standard.setValue(newValue, forKey: cellModel.name)
+            if let itemRow = model.rows?[indexPath.row],let cellModel = itemRow.dataModel as? PTFusionCellModel,
+               let entry = self.userdefaultShares.entry(for: cellModel.name),
+               entry.canEdit,
+               entry.editValue != nil {
+                UIAlertController.base_textfield_alertVC(title:"Edit\n" + cellModel.name,okBtn: "⭕️", cancelBtn: "Cancel", placeHolders: [cellModel.name], textFieldTexts: [entry.editValue ?? cellModel.desc], keyboardType: [.default], textFieldDelegate: self) { result in
+                    guard let newValue = result.values.first,
+                          self.userdefaultShares.setValue(newValue, for: entry) else { return }
                     self.showDetail()
                 }
             }
@@ -92,13 +95,13 @@ class PTUserDefultsViewController: PTBaseViewController {
     func showDetail() {
         var mSections = [PTSection]()
 
-        let userdefultArrs = userdefaultShares.keyAndValues().map { value in
+        let userdefultArrs = userdefaultShares.entries().map { entry in
             let model = PTFusionCellModel()
             // English: Debug values are dynamic; render them descriptively instead of forcing a CVarArg cast.
             // Español: Los valores de depuración son dinámicos; se representan descriptivamente sin forzar CVarArg.
             // 中文：调试值是动态类型，使用描述性字符串展示，避免强制转换为 CVarArg。
-            model.name = value.keys.first ?? "Unknown"
-            model.desc = String(describing: value.values.first ?? "")
+            model.name = entry.key
+            model.desc = entry.displayValue
             model.haveLine = .Normal
             model.haveTopLine = .NO
             model.accessoryType = .DisclosureIndicator
@@ -119,8 +122,9 @@ class PTUserDefultsViewController: PTBaseViewController {
         } moreBtn: { index, title in
             // Never remove the whole persistent domain from a Debug browser.
             // Delete only the explicitly displayed keys after confirmation.
-            let keys = self.userdefaultShares.keyAndValues().compactMap { $0.keys.first }
-            keys.forEach { UserDefaults.standard.removeObject(forKey: $0) }
+            self.userdefaultShares.entries().forEach { entry in
+                _ = self.userdefaultShares.removeValue(for: entry)
+            }
             self.showDetail()
         }
     }

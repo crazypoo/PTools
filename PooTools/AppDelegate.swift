@@ -545,17 +545,20 @@ extension AppDelegate {
 final class AppMacNetworkDebugManager {
 
     static let shared = AppMacNetworkDebugManager()
+    private let debugSessionOwner = "AppMacNetworkDebugManager"
 
     private init() {
         PTStudioAutoConnectionManager.shared.onBridgeStarted = {
-            PTDebugManager.shared.start(identifier: "network")
+            _ = PTDebugManager.shared.startSession(owner: self.debugSessionOwner,
+                                                   capabilities: [.network, .studio],
+                                                   automatic: false)
             #if DEBUG
             PTStudioDiagnosticAgent.shared.recordLog("PTools Demo: secure Studio Bridge configured")
             Task { await PTStudioDiagnosticAgent.shared.startIfAuthorized() }
             #endif
         }
         PTStudioAutoConnectionManager.shared.onBridgeStopped = {
-            PTDebugManager.shared.stop(identifier: "network")
+            PTDebugManager.shared.stopSession(owner: self.debugSessionOwner)
             #if DEBUG
             Task { await PTStudioDiagnosticAgent.shared.stop() }
             #endif
@@ -659,7 +662,9 @@ final class AppMacNetworkDebugManager {
                 batchInterval: .milliseconds(150)
             )
         )
-        PTDebugManager.shared.start(identifier: "network")
+        _ = PTDebugManager.shared.startSession(owner: debugSessionOwner,
+                                               capabilities: [.network, .studio],
+                                               automatic: false)
     }
 
     /// 查询 Bridge 运行和传输状态
@@ -673,6 +678,6 @@ final class AppMacNetworkDebugManager {
 
         // 如果此网络采集器没有其他调试会话在使用，
         // 可以一起停止。
-        PTDebugManager.shared.stop(identifier: "network")
+        PTDebugManager.shared.stopSession(owner: debugSessionOwner)
     }
 }

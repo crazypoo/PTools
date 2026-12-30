@@ -75,13 +75,44 @@ public final class PTPerformanceLeakDetector {
     public static var warningWindow: UIWindow?
     public static var lastBackgroundedDate = Date(timeIntervalSince1970: 0)
     public static var leaks = [LeakModel]()
+    public static var maximumLeakRecords = 256
+    public private(set) static var droppedLeakCount = 0
     private static var didInstallBackgroundObserver = false
     private static var detectionGeneration = UUID()
+    private static let maximumPendingChecks = 256
+    private static var pendingDetectionChecks = 0
 
     static var currentGeneration: UUID { detectionGeneration }
 
     static func isCurrent(_ generation: UUID) -> Bool {
         detectionGeneration == generation
+    }
+
+    @discardableResult
+    static func reserveDelayedCheck() -> Bool {
+        guard pendingDetectionChecks < maximumPendingChecks else {
+            return false
+        }
+        pendingDetectionChecks += 1
+        return true
+    }
+
+    static func releaseDelayedCheck() {
+        pendingDetectionChecks = max(0, pendingDetectionChecks - 1)
+    }
+
+    static func appendLeak(_ leak: LeakModel) {
+        guard leak.generation == detectionGeneration else { return }
+        if let index = leaks.firstIndex(where: { $0.id == leak.id && leak.id != 0 }) {
+            leaks[index] = leak
+            return
+        }
+        let capacity = max(1, maximumLeakRecords)
+        if leaks.count >= capacity {
+            leaks.removeFirst(leaks.count - capacity + 1)
+            droppedLeakCount += 1
+        }
+        leaks.append(leak)
     }
 
     public static func setup() {
@@ -166,7 +197,9 @@ extension UIView {
             let generation = PTPerformanceLeakDetector.currentGeneration
             
             // 4. 在闭包中保持 @MainActor 上下文
+            guard PTPerformanceLeakDetector.reserveDelayedCheck() else { return }
             PTGCDManager.shared.delayOnMain(time: delay) { [weak topSubview, weak self] in
+                defer { PTPerformanceLeakDetector.releaseDelayedCheck() }
                 guard let self = self, let topSubview = topSubview else { return }
                 guard PTPerformanceLeakDetector.isCurrent(generation) else { return }
                 
@@ -198,7 +231,7 @@ extension UIView {
 
                     let screenshot = leakedView.makeScreenshot()
 
-                    PTPerformanceLeakDetector.leaks.append(
+                    PTPerformanceLeakDetector.appendLeak(
                         .init(details: errorMessage,
                               screenshot: screenshot,
                               id: Int(bitPattern: ObjectIdentifier(leakedView)),
@@ -511,7 +544,9 @@ extension UIViewController {
             let generation = PTPerformanceLeakDetector.currentGeneration
             let delay = PTPerformanceLeakDetector.delay
             
+            guard PTPerformanceLeakDetector.reserveDelayedCheck() else { return }
             PTGCDManager.shared.delayOnMain(time: delay) { [weak self = self] in
+                defer { PTPerformanceLeakDetector.releaseDelayedCheck() }
                 guard let self = self else { return }
                 guard PTPerformanceLeakDetector.isCurrent(generation) else { return }
                 
@@ -569,11 +604,11 @@ extension UIViewController {
                     let id = Int(bitPattern: ObjectIdentifier(self))
 
                     if !PTPerformanceLeakDetector.leaks.contains(where: { $0.id == id }) {
-                        PTPerformanceLeakDetector.leaks.append(.init(details: errorMessage,
-                                                                     screenshot: screenshot,
-                                                                     id: id,
-                                                                     observationDate: Date(),
-                                                                     generation: generation))
+                        PTPerformanceLeakDetector.appendLeak(.init(details: errorMessage,
+                                                                   screenshot: screenshot,
+                                                                   id: id,
+                                                                   observationDate: Date(),
+                                                                   generation: generation))
                     }
 
                     deallocator.memoryLeakDetectionDate = Date().timeIntervalSince1970 - delay
@@ -640,7 +675,9 @@ extension UIViewController {
 
                 // 3. 将局部变量 currentSplitVC 和 vc 弱引用传入延时任务
                 let generation = PTPerformanceLeakDetector.currentGeneration
+                guard PTPerformanceLeakDetector.reserveDelayedCheck() else { return }
                 PTGCDManager.shared.delayOnMain(time: PTPerformanceLeakDetector.delay) { [weak currentSplitVC = currentSplitVC, weak vc = vc] in
+                    defer { PTPerformanceLeakDetector.releaseDelayedCheck() }
                     guard PTPerformanceLeakDetector.isCurrent(generation) else { return }
                     
                     if currentSplitVC == nil {

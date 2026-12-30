@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- `6.0.2 V2`：PT602-V2-001～027 的源码和静态门禁已完成，收敛 Debug capability lease、候选版本门禁、Console/Network/Crash/文件/Defaults/Performance/Studio/Inspector/Location 的运行时边界；Xcode、宿主、Archive、真机和性能证据继续由 Jax 验收。
+
 ## 6.0.1 (candidate; tag pending Jax)
 
 - `6.0.1`：PT601-V1-001～128 完成全仓可靠性与发布闭环：HTTP Portal token、ConstraintLayout 事务、TreePicker 长名称、SwiftPM ownership、场景解析、生命周期门禁、产品覆盖矩阵、性能量测协议和 6.0.1 status ledger。Xcode consumer、Archive、真机、视觉和性能实测仍由 Jax 验证，未提前宣称 GA。

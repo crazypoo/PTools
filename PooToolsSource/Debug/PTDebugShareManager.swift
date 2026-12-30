@@ -7,6 +7,7 @@
 //
 
 import UIKit
+import os.lock
 #if SWIFT_PACKAGE
 import ptools
 import PooToolsShare
@@ -14,6 +15,8 @@ import PooToolsShare
 
 enum PTDebugShareManager {
     private static let folderName = "PTools/DebugShare"
+    private static let maximumShareBytes = 8 * 1024 * 1024
+    private static let ownedFiles = OSAllocatedUnfairLock(initialState: Set<URL>())
 
     static func redactedText(_ text: String) -> String {
         var value = text
@@ -44,6 +47,7 @@ enum PTDebugShareManager {
         do {
             try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
             try safeText.write(to: tempURL, atomically: true, encoding: .utf8)
+            registerOwnedFile(tempURL)
             share(tempURL)
         } catch {
             PTNSLogConsole("Error: \(error.localizedDescription)")
@@ -51,17 +55,23 @@ enum PTDebugShareManager {
     }
 
     @MainActor static func share(_ tempURL: URL) {
-        guard tempURL.standardizedFileURL.path.hasPrefix(privateRoot().standardizedFileURL.path + "/"),
-              FileManager.default.fileExists(atPath: tempURL.path) else { return }
+        let ownedURL: URL
+        if isOwnedFile(tempURL) {
+            ownedURL = tempURL.standardizedFileURL
+        } else if let copied = makeOwnedCopy(of: tempURL) {
+            ownedURL = copied
+        } else {
+            return
+        }
 
-        let activityViewController = PTActivityViewController(activityItems: [tempURL])
+        let activityViewController = PTActivityViewController(activityItems: [ownedURL])
         activityViewController.previewNumberOfLines = 10
         activityViewController.completionWithItemsHandler = { _, _, _, _ in
-            try? FileManager.default.removeItem(at: tempURL)
+            removeOwnedFile(ownedURL)
         }
 
         guard let presenter = PTUtils.getCurrentVC() else {
-            try? FileManager.default.removeItem(at: tempURL)
+            removeOwnedFile(ownedURL)
             return
         }
         if let sideMenu = presenter as? PTSideMenuControl,
@@ -81,5 +91,51 @@ enum PTDebugShareManager {
                                                     create: true))
             ?? URL(fileURLWithPath: NSTemporaryDirectory(), isDirectory: true)
         return caches.appendingPathComponent(folderName, isDirectory: true)
+    }
+
+    private static func registerOwnedFile(_ url: URL) {
+        let standardized = url.standardizedFileURL
+        guard isSafeOwnedPath(standardized) else { return }
+        _ = ownedFiles.withLock { $0.insert(standardized) }
+    }
+
+    private static func isOwnedFile(_ url: URL) -> Bool {
+        let standardized = url.standardizedFileURL
+        return ownedFiles.withLock { $0.contains(standardized) }
+            && FileManager.default.fileExists(atPath: standardized.path)
+    }
+
+    private static func removeOwnedFile(_ url: URL) {
+        let standardized = url.standardizedFileURL
+        guard ownedFiles.withLock({ $0.remove(standardized) != nil }) else { return }
+        try? FileManager.default.removeItem(at: standardized)
+    }
+
+    private static func makeOwnedCopy(of url: URL) -> URL? {
+        let source = url.standardizedFileURL
+        guard FileManager.default.fileExists(atPath: source.path),
+              let attributes = try? FileManager.default.attributesOfItem(atPath: source.path),
+              attributes[.type] as? FileAttributeType != .typeSymbolicLink,
+              let size = attributes[.size] as? NSNumber,
+              size.intValue <= maximumShareBytes,
+              let data = try? Data(contentsOf: source) else { return nil }
+        let root = privateRoot()
+        let safeName = source.lastPathComponent
+            .replacingOccurrences(of: "/", with: "_")
+            .replacingOccurrences(of: "..", with: "_")
+        let destination = root.appendingPathComponent("\(safeName)-\(UUID().uuidString)")
+        do {
+            try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
+            try data.write(to: destination, options: [.atomic, .withoutOverwriting])
+            registerOwnedFile(destination)
+            return destination
+        } catch {
+            return nil
+        }
+    }
+
+    private static func isSafeOwnedPath(_ url: URL) -> Bool {
+        let root = privateRoot().standardizedFileURL.path
+        return url.path.hasPrefix(root + "/")
     }
 }

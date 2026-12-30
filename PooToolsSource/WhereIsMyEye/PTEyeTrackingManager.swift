@@ -108,6 +108,8 @@ public class PTEyeTrackingManager: NSObject {
     private var lifecycleGeneration: UInt64 = 0
     private var isSessionActive = false
     private var originalIdleTimerDisabled: Bool?
+    private static var idleTimerOwners = Set<ObjectIdentifier>()
+    private static var sharedIdleTimerOriginalValue: Bool?
     
     private var screenSize = CGRect.zero
     private weak var trackingHostView: UIView?
@@ -142,8 +144,13 @@ public class PTEyeTrackingManager: NSObject {
     deinit {
         NotificationCenter.default.removeObserver(self)
         sessionManager.flatMap { $0 as? PTEyeTrackingSessionManager }?.pause()
-        if let originalIdleTimerDisabled {
-            UIApplication.shared.isIdleTimerDisabled = originalIdleTimerDisabled
+        let owner = ObjectIdentifier(self)
+        Task { @MainActor in
+            Self.idleTimerOwners.remove(owner)
+            guard Self.idleTimerOwners.isEmpty,
+                  let original = Self.sharedIdleTimerOriginalValue else { return }
+            UIApplication.shared.isIdleTimerDisabled = original
+            Self.sharedIdleTimerOriginalValue = nil
         }
     }
 }
@@ -310,14 +317,19 @@ extension PTEyeTrackingManager {
               let trackingHostView,
               !trackingHostView.bounds.isEmpty else { return }
         dataManager?.trackingSessionDidReset()
-        originalIdleTimerDisabled = UIApplication.shared.isIdleTimerDisabled
         isSessionActive = true
         sessionManager.run()
     }
 
     @MainActor private func restoreIdleTimer() {
-        guard let originalIdleTimerDisabled else { return }
-        UIApplication.shared.isIdleTimerDisabled = originalIdleTimerDisabled
+        guard isSessionActive else { return }
+        isSessionActive = false
+        let identifier = ObjectIdentifier(self)
+        Self.idleTimerOwners.remove(identifier)
+        guard Self.idleTimerOwners.isEmpty,
+              let original = Self.sharedIdleTimerOriginalValue else { return }
+        UIApplication.shared.isIdleTimerDisabled = original
+        Self.sharedIdleTimerOriginalValue = nil
         self.originalIdleTimerDisabled = nil
     }
 }
@@ -368,9 +380,12 @@ extension PTEyeTrackingManager {
             trackingState = .tracking
             PTNSLogConsole(Constants.TRACHING_STARTED, levelType: .error,loggerType: .debug)
             // 为了不让画面变暗
-            if originalIdleTimerDisabled == nil {
-                originalIdleTimerDisabled = UIApplication.shared.isIdleTimerDisabled
+            let identifier = ObjectIdentifier(self)
+            if Self.idleTimerOwners.isEmpty {
+                Self.sharedIdleTimerOriginalValue = UIApplication.shared.isIdleTimerDisabled
             }
+            Self.idleTimerOwners.insert(identifier)
+            originalIdleTimerDisabled = Self.sharedIdleTimerOriginalValue
             UIApplication.shared.isIdleTimerDisabled = true
         } else {
             // 忽略其他情况。

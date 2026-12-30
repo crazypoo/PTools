@@ -15,7 +15,8 @@ import ObjectiveC
 
 enum PTObjCRuntimeImageInspector {
     static func inspect(path: String,
-                        maximumClasses: Int = 5_000) -> PTObjCClassInspectionResult {
+                        maximumClasses: Int = 5_000,
+                        isCancelled: @Sendable () -> Bool = { false }) -> PTObjCClassInspectionResult {
         guard !path.isEmpty else {
             return .unavailable(reason: "Image path unavailable")
         }
@@ -31,6 +32,9 @@ enum PTObjCRuntimeImageInspector {
             var names: [String] = []
             names.reserveCapacity(min(Int(classCount), limit))
             for index in 0..<min(Int(classCount), limit) {
+                if isCancelled() {
+                    return .unavailable(reason: "Inspection cancelled")
+                }
                 names.append(String(cString: classNames[index]))
             }
             return .loaded(names.sorted())

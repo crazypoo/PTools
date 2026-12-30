@@ -57,6 +57,7 @@ public actor PTStudioBridge {
     private var config = PTStudioBridgeConfiguration()
     private var sessionID = UUID()
     private var deviceID = UUID() // Ephemeral; never IDFV, IDFA, serial number or hardware identity.
+    private var transportIdentity: UUID?
     private var nextSequence: UInt64 = 0
     private var lastAck: UInt64?
     private var droppedEvents: UInt64 = 0
@@ -69,6 +70,8 @@ public actor PTStudioBridge {
     private var queue: [PTStudioEnvelope] = []
     private var pending: [UUID: PTStudioMessageKind] = [:]
     private var pendingOrder: [UUID] = []
+    private var flushToken: UUID?
+    private var activeBatchToken: UUID?
 
     public init(store: PTNetworkCaptureStore = .shared) {
         self.store = store
@@ -107,8 +110,11 @@ public actor PTStudioBridge {
         guard configuration.isEnabled else { throw PTStudioBridgeError.disabledInRelease }
         guard self.transport == nil else { throw PTStudioBridgeError.alreadyRunning }
         generation &+= 1
+        let startGeneration = generation
+        let startTransportIdentity = UUID()
         self.config = configuration
         self.transport = transport
+        self.transportIdentity = startTransportIdentity
         sessionID = UUID()
         deviceID = UUID()
         nextSequence = 0
@@ -124,26 +130,32 @@ public actor PTStudioBridge {
 
         // Register before the initial snapshot; any overlap is coalesced by requestID.
         let changes = await store.changes(bufferingNewest: configuration.maximumPendingRequests * 2)
-        let startGeneration = generation
+        guard isCurrent(generation: startGeneration, transportID: startTransportIdentity) else { return }
         enqueue(kind: .hello, payload: .init(message: "ptools-debug-studio/1"))
         enqueue(kind: .capabilities, payload: .init(capabilities: .current))
         for record in await store.records() {
+            guard isCurrent(generation: startGeneration, transportID: startTransportIdentity) else { return }
             mark(record.id, kind: record.phase == .finalized ? .recordFinalize : .recordUpsert)
         }
-        streamTask = Task { [weak self] in
+        streamTask = Task { [weak self, startGeneration, startTransportIdentity] in
             for await change in changes {
                 if Task.isCancelled { break }
-                await self?.consume(change, generation: startGeneration)
+                await self?.consume(change,
+                                    generation: startGeneration,
+                                    transportID: startTransportIdentity)
             }
         }
-        heartbeatTask = Task { [weak self] in
+        heartbeatTask = Task { [weak self, startGeneration, startTransportIdentity] in
             while !Task.isCancelled {
                 try? await Task.sleep(for: .seconds(30))
                 if Task.isCancelled { break }
-                await self?.heartbeat(generation: startGeneration)
+                await self?.heartbeat(generation: startGeneration,
+                                      transportID: startTransportIdentity)
             }
         }
-        scheduleFlush(after: .zero, generation: startGeneration)
+        scheduleFlush(after: .zero,
+                      generation: startGeneration,
+                      transportID: startTransportIdentity)
         #endif
     }
 
@@ -151,6 +163,7 @@ public actor PTStudioBridge {
         generation &+= 1
         let previous = transport
         transport = nil
+        transportIdentity = nil
         streamTask?.cancel()
         streamTask = nil
         flushTask?.cancel()
@@ -161,6 +174,8 @@ public actor PTStudioBridge {
         pending.removeAll()
         pendingOrder.removeAll()
         isSending = false
+        flushToken = nil
+        activeBatchToken = nil
         retryExponent = 0
         consecutiveSendFailures = 0
         lastSendError = nil
@@ -168,29 +183,45 @@ public actor PTStudioBridge {
         await previous?.close()
     }
 
-    private func heartbeat(generation expectedGeneration: UInt64) {
-        guard expectedGeneration == generation, transport != nil else { return }
+    private func isCurrent(generation expectedGeneration: UInt64,
+                           transportID expectedTransportID: UUID) -> Bool {
+        expectedGeneration == generation
+            && transport != nil
+            && transportIdentity == expectedTransportID
+    }
+
+    private func heartbeat(generation expectedGeneration: UInt64,
+                           transportID expectedTransportID: UUID) {
+        guard isCurrent(generation: expectedGeneration, transportID: expectedTransportID) else { return }
         enqueue(kind: .heartbeat)
-        scheduleFlush(after: .zero, generation: expectedGeneration)
+        scheduleFlush(after: .zero,
+                      generation: expectedGeneration,
+                      transportID: expectedTransportID)
     }
 
     private func consume(_ change: PTNetworkCaptureChange,
-                         generation expectedGeneration: UInt64) async {
-        guard expectedGeneration == generation, transport != nil else { return }
+                         generation expectedGeneration: UInt64,
+                         transportID expectedTransportID: UUID) async {
+        guard isCurrent(generation: expectedGeneration, transportID: expectedTransportID) else { return }
         switch change {
         case .inserted(let id), .updated(let id):
             if let record = await store.record(id: id) {
+                guard isCurrent(generation: expectedGeneration, transportID: expectedTransportID) else { return }
                 mark(id, kind: record.phase == .finalized ? .recordFinalize : .recordUpsert)
             }
         case .removed(let id):
-            await materializePending()
+            await materializePending(generation: expectedGeneration,
+                                     transportID: expectedTransportID)
+            guard isCurrent(generation: expectedGeneration, transportID: expectedTransportID) else { return }
             enqueue(kind: .recordDelete, requestID: id)
         case .reset:
             requestResync(clearPending: true)
         case .resyncRequired:
             requestResync(clearPending: true)
         }
-        scheduleFlush(after: config.batchInterval, generation: expectedGeneration)
+        scheduleFlush(after: config.batchInterval,
+                      generation: expectedGeneration,
+                      transportID: expectedTransportID)
     }
 
     private func mark(_ id: UUID, kind: PTStudioMessageKind) {
@@ -204,21 +235,30 @@ public actor PTStudioBridge {
                 let evicted = pendingOrder.removeFirst()
                 pending.removeValue(forKey: evicted)
                 droppedEvents &+= 1
+                resyncRequired = true
             }
             pending[id] = kind
             pendingOrder.append(id)
         }
     }
 
-    private func materializePending() async {
+    private func materializePending(generation expectedGeneration: UInt64,
+                                    transportID expectedTransportID: UUID,
+                                    batchToken: UUID? = nil) async {
+        guard isCurrent(generation: expectedGeneration, transportID: expectedTransportID),
+              batchToken == nil || activeBatchToken == batchToken else { return }
         let ids = pendingOrder
         pendingOrder.removeAll(keepingCapacity: true)
         for id in ids {
+            guard isCurrent(generation: expectedGeneration, transportID: expectedTransportID),
+                  batchToken == nil || activeBatchToken == batchToken else { return }
             guard let kind = pending.removeValue(forKey: id) else { continue }
             guard let record = await store.record(id: id) else {
                 droppedEvents &+= 1
                 continue
             }
+            guard isCurrent(generation: expectedGeneration, transportID: expectedTransportID),
+                  batchToken == nil || activeBatchToken == batchToken else { return }
             // The final privacy gate runs before enqueue, encoding, logs, or transmission.
             let snapshot = config.privacy.map(record)
             enqueue(kind: kind, requestID: id, source: record.source.rawValue,
@@ -244,31 +284,50 @@ public actor PTStudioBridge {
     }
 
     private func scheduleFlush(after delay: Duration,
-                               generation expectedGeneration: UInt64) {
-        guard transport != nil, flushTask == nil else { return }
-        flushTask = Task { [weak self] in
+                               generation expectedGeneration: UInt64,
+                               transportID expectedTransportID: UUID) {
+        guard isCurrent(generation: expectedGeneration, transportID: expectedTransportID),
+              flushTask == nil else { return }
+        let token = UUID()
+        flushToken = token
+        flushTask = Task { [weak self, token, expectedGeneration, expectedTransportID] in
             try? await Task.sleep(for: delay)
             if Task.isCancelled { return }
-            await self?.flush(generation: expectedGeneration)
+            await self?.flush(generation: expectedGeneration,
+                              transportID: expectedTransportID,
+                              token: token)
         }
     }
 
-    private func flush(generation expectedGeneration: UInt64) async {
+    private func flush(generation expectedGeneration: UInt64,
+                       transportID expectedTransportID: UUID,
+                       token: UUID) async {
+        guard flushToken == token else { return }
         flushTask = nil
-        guard expectedGeneration == generation, transport != nil, !isSending else { return }
+        flushToken = nil
+        guard isCurrent(generation: expectedGeneration, transportID: expectedTransportID), !isSending else { return }
         let sendingGeneration = generation
+        let batchToken = UUID()
+        activeBatchToken = batchToken
         prepareResyncIfNeeded()
         isSending = true
         if !resyncRequired {
             // Claim the unique send slot before awaiting the store. A change
             // notification may arrive while records are materialized, but it
             // cannot start a second send or invalidate this batch owner.
-            await materializePending()
+            await materializePending(generation: expectedGeneration,
+                                     transportID: expectedTransportID,
+                                     batchToken: batchToken)
         }
-        guard sendingGeneration == generation,
+        guard isCurrent(generation: sendingGeneration, transportID: expectedTransportID),
+              activeBatchToken == batchToken,
               let transport,
               !queue.isEmpty else {
-            isSending = false
+            if isCurrent(generation: sendingGeneration, transportID: expectedTransportID),
+               activeBatchToken == batchToken {
+                activeBatchToken = nil
+                isSending = false
+            }
             return
         }
         let batch = Array(queue.prefix(config.maximumBatchCount))
@@ -282,7 +341,8 @@ public actor PTStudioBridge {
                 throw PTStudioBridgeError.invalidAcknowledgement
             }
             // A stopped or restarted bridge must never mutate the new session.
-            guard sendingGeneration == generation else { return }
+            guard isCurrent(generation: sendingGeneration, transportID: expectedTransportID),
+                  activeBatchToken == batchToken else { return }
             // While the actor was awaiting the network, reset could have intervened.
             if self.transport != nil,
                Array(queue.prefix(batch.count)).map(\.eventID) == batch.map(\.eventID) {
@@ -292,19 +352,27 @@ public actor PTStudioBridge {
             let sentReset = batch.contains { $0.kind == .sessionReset }
             if sentReset {
                 resyncRequired = false
-                for record in await store.records() {
+                let records = await store.records()
+                guard isCurrent(generation: sendingGeneration, transportID: expectedTransportID),
+                      activeBatchToken == batchToken else { return }
+                for record in records {
                     mark(record.id, kind: record.phase == .finalized ? .recordFinalize : .recordUpsert)
                 }
             }
             retryExponent = 0
             consecutiveSendFailures = 0
             lastSendError = nil
+            activeBatchToken = nil
             isSending = false
             if !queue.isEmpty || !pending.isEmpty {
-                scheduleFlush(after: .zero, generation: sendingGeneration)
+                scheduleFlush(after: .zero,
+                              generation: sendingGeneration,
+                              transportID: expectedTransportID)
             }
         } catch {
-            guard sendingGeneration == generation else { return }
+            guard isCurrent(generation: sendingGeneration, transportID: expectedTransportID),
+                  activeBatchToken == batchToken else { return }
+            activeBatchToken = nil
             isSending = false
             guard self.transport != nil else { return }
             requestResync(clearPending: false)
@@ -312,7 +380,9 @@ public actor PTStudioBridge {
             consecutiveSendFailures = min(consecutiveSendFailures + 1, Int.max - 1)
             lastSendError = Self.safeDiagnostic(for: error)
             // Retain the same eventIDs and sequences across retries for deduplication.
-            scheduleFlush(after: .seconds(1 << retryExponent), generation: sendingGeneration)
+            scheduleFlush(after: .seconds(1 << retryExponent),
+                          generation: sendingGeneration,
+                          transportID: expectedTransportID)
         }
     }
 

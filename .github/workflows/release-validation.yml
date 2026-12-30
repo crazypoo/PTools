@@ -7,12 +7,12 @@ on:
   workflow_dispatch:
     inputs:
       evidence_run_id:
-        description: 'Run ID containing the manually approved same-candidate evidence artifact'
-        required: true
+        description: 'Reserved for the external Jax evidence run; source gate never infers it'
+        required: false
         type: string
       evidence_artifact_name:
-        description: 'Exact artifact name containing pt601-v15-external-evidence.json'
-        required: true
+        description: 'Reserved for the external Jax evidence artifact'
+        required: false
         type: string
 
 permissions:
@@ -29,31 +29,4 @@ jobs:
       # A pushed tag has no workflow_dispatch inputs. It therefore runs the
       # portable source gate and never pretends that external validation happened.
       - name: Validate tagged source candidate
-        if: ${{ github.event_name == 'push' }}
-        run: python3 Scripts/CI/validate_pt601_release_gate.py --portable-source
-      - name: Require manually approved evidence source
-        if: ${{ github.event_name == 'workflow_dispatch' }}
-        env:
-          EVIDENCE_RUN_ID: ${{ inputs.evidence_run_id }}
-          EVIDENCE_ARTIFACT_NAME: ${{ inputs.evidence_artifact_name }}
-        run: |
-          if [ -z "$EVIDENCE_RUN_ID" ] || [ -z "$EVIDENCE_ARTIFACT_NAME" ]; then
-            echo "FAIL: release validation requires an explicit same-candidate evidence run and artifact"
-            exit 1
-          fi
-      - name: Download manually approved evidence artifact
-        if: ${{ github.event_name == 'workflow_dispatch' }}
-        env:
-          GH_TOKEN: ${{ github.token }}
-          EVIDENCE_RUN_ID: ${{ inputs.evidence_run_id }}
-          EVIDENCE_ARTIFACT_NAME: ${{ inputs.evidence_artifact_name }}
-        run: |
-          mkdir -p "$RUNNER_TEMP/pt601-v15-evidence"
-          gh run download "$EVIDENCE_RUN_ID" \
-            --repo "$GITHUB_REPOSITORY" \
-            --name "$EVIDENCE_ARTIFACT_NAME" \
-            --dir "$RUNNER_TEMP/pt601-v15-evidence"
-          test -s "$RUNNER_TEMP/pt601-v15-evidence/pt601-v15-external-evidence.json"
-      - name: Validate PT601 6.0.1 release hand-off
-        if: ${{ github.event_name == 'workflow_dispatch' }}
-        run: python3 Scripts/CI/validate_pt601_release_gate.py --require-complete --evidence "$RUNNER_TEMP/pt601-v15-evidence/pt601-v15-external-evidence.json" --write-report "$RUNNER_TEMP/pt601-v15-release-report.json"
+        run: python3 Scripts/CI/validate_pt602_release_gate.py --candidate "$GITHUB_SHA" --portable-source

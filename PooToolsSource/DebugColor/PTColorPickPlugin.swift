@@ -301,6 +301,9 @@ public class PTColorPickWindow: UIWindow {
     
     private var screenShotImage: UIImage = UIImage()
     private let pixelBuffer = PTPixelBuffer()
+    private var captureScale: CGFloat = 1
+    private let maximumCapturePixels = 16_777_216
+    private let maximumCaptureNanoseconds: UInt64 = 40_000_000
     
     private lazy var magnifyLayer: PTColorPickMagnifyLayer = {
         let layer = PTColorPickMagnifyLayer()
@@ -382,8 +385,8 @@ private extension PTColorPickWindow {
         CATransaction.setDisableActions(true)
         magnifyLayer.position = point
         magnifyLayer.image = screenShotImage.cgImage
-        if let scene = windowScene, scene.screen.scale.isFinite, scene.screen.scale > 0 {
-            magnifyLayer.update(targetPoint: point, screenScale: scene.screen.scale)
+        if captureScale.isFinite, captureScale > 0 {
+            magnifyLayer.update(targetPoint: point, screenScale: captureScale)
         }
         CATransaction.commit()
         
@@ -392,8 +395,8 @@ private extension PTColorPickWindow {
     }
     
     private func updateColorAt(point: CGPoint) {
-        guard let scene = windowScene, scene.screen.scale.isFinite, scene.screen.scale > 0 else { return }
-        let scale = scene.screen.scale
+        guard windowScene != nil, captureScale.isFinite, captureScale > 0 else { return }
+        let scale = captureScale
         let pixelPoint = CGPoint(x: point.x * scale, y: point.y * scale)
         let hex = pixelBuffer.color(at: pixelPoint)
         
@@ -406,16 +409,26 @@ private extension PTColorPickWindow {
         guard let scene = windowScene else { return }
         let bounds = scene.coordinateSpace.bounds
         guard !bounds.isEmpty, scene.screen.scale.isFinite, scene.screen.scale > 0 else { return }
+        let pointCount = bounds.width * bounds.height
+        guard pointCount.isFinite, pointCount > 0 else { return }
+        let maximumScale = sqrt(CGFloat(maximumCapturePixels) / pointCount)
+        let scale = min(scene.screen.scale, maximumScale)
+        guard scale.isFinite, scale > 0 else { return }
+        captureScale = scale
         let format = UIGraphicsImageRendererFormat()
-        format.scale = scene.screen.scale
+        format.scale = scale
         
         let renderer = UIGraphicsImageRenderer(bounds: bounds, format: format)
+        let startedAt = DispatchTime.now().uptimeNanoseconds
         
         screenShotImage = renderer.image { context in
             for window in scene.windows where window != self &&
                     !(window is PTColorPickWindow) &&
                     window.windowLevel < .alert + 200 &&
-                    !window.isHidden && window.alpha > 0.01 {
+                    !window.isHidden && window.alpha > 0.01 &&
+                    !Self.isDebugOrSensitiveWindow(window) {
+                let elapsed = DispatchTime.now().uptimeNanoseconds - startedAt
+                guard elapsed < maximumCaptureNanoseconds else { break }
                 let targetFrame = window.convert(window.bounds, to: self)
                 guard !targetFrame.isNull, !targetFrame.isEmpty else { continue }
                 context.cgContext.saveGState()
@@ -426,6 +439,25 @@ private extension PTColorPickWindow {
         }
         // 更新缓冲区
         pixelBuffer.update(from: screenShotImage)
+    }
+
+    private static func isDebugOrSensitiveWindow(_ window: UIWindow) -> Bool {
+        let className = String(describing: type(of: window)).lowercased()
+        if className.contains("debug") || className.contains("console") || className.contains("inspector") {
+            return true
+        }
+        if let identifier = window.accessibilityIdentifier?.lowercased(),
+           identifier.contains("debug") || identifier.contains("console") {
+            return true
+        }
+        return containsSecureTextField(in: window)
+    }
+
+    private static func containsSecureTextField(in view: UIView) -> Bool {
+        if let textField = view as? UITextField, textField.isSecureTextEntry {
+            return true
+        }
+        return view.subviews.contains { containsSecureTextField(in: $0) }
     }
 }
 
@@ -447,6 +479,7 @@ extension PTColorPickWindow {
         magnifyLayer.isHidden = true
         currentColor = nil
         screenShotImage = UIImage()
+        captureScale = 1
         _ = pixelBuffer.update(from: screenShotImage)
     }
 }

@@ -9,14 +9,57 @@ import os.lock
 /// capture store has claimed ownership.  A public `.file(url:)` value alone is
 /// never enough permission to delete a host file.
 enum PTNetworkCaptureOwnedFileRegistry {
-    private static let urls = OSAllocatedUnfairLock(initialState: Set<URL>())
+    private struct Entry: Sendable {
+        let byteCount: Int64
+        var claimed: Bool
+    }
+
+    private static let entries = OSAllocatedUnfairLock(initialState: [URL: Entry]())
+
+    static let rootURL: URL = {
+        let caches = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask).first
+            ?? URL(fileURLWithPath: NSTemporaryDirectory(), isDirectory: true)
+        return caches.appendingPathComponent("PTools/DebugNetwork", isDirectory: true).standardizedFileURL
+    }()
 
     static func register(_ url: URL) {
-        _ = urls.withLock { $0.insert(url.standardizedFileURL) }
+        let standardized = url.standardizedFileURL
+        guard isSafePath(standardized),
+              let attributes = try? FileManager.default.attributesOfItem(atPath: standardized.path),
+              attributes[.type] as? FileAttributeType != .typeSymbolicLink else { return }
+        let byteCount = (attributes[.size] as? NSNumber)?.int64Value ?? 0
+        entries.withLock { $0[standardized] = Entry(byteCount: max(0, byteCount), claimed: false) }
     }
 
     static func claim(_ url: URL) -> Bool {
-        urls.withLock { $0.remove(url.standardizedFileURL) != nil }
+        let standardized = url.standardizedFileURL
+        return entries.withLock { entries in
+            guard var entry = entries[standardized], !entry.claimed else { return false }
+            entry.claimed = true
+            entries[standardized] = entry
+            return true
+        }
+    }
+
+    static func isClaimed(_ url: URL) -> Bool {
+        entries.withLock { $0[url.standardizedFileURL]?.claimed == true }
+    }
+
+    static func isRegistered(_ url: URL) -> Bool {
+        entries.withLock { $0[url.standardizedFileURL] != nil }
+    }
+
+    static func byteCount(_ url: URL) -> Int64 {
+        entries.withLock { $0[url.standardizedFileURL]?.byteCount ?? 0 }
+    }
+
+    static func unregister(_ url: URL) {
+        _ = entries.withLock { $0.removeValue(forKey: url.standardizedFileURL) }
+    }
+
+    private static func isSafePath(_ url: URL) -> Bool {
+        let root = rootURL.path
+        return url.path == root || url.path.hasPrefix(root + "/")
     }
 }
 
@@ -103,7 +146,7 @@ public enum PTNetworkBodyCapture: Sendable, Codable, Equatable {
 
     public var diskURL: URL? {
         guard case let .file(url, _, _) = self else { return nil }
-        return url
+        return PTNetworkCaptureOwnedFileRegistry.isRegistered(url) ? url : nil
     }
 
     public static func make(data: Data?,
@@ -117,14 +160,19 @@ public enum PTNetworkBodyCapture: Sendable, Codable, Equatable {
 
         if data.count > policy.fileThreshold,
            let fileNamespace,
-           let directory = try? FileManager.default.url(for: .cachesDirectory,
-                                                         in: .userDomainMask,
-                                                         appropriateFor: nil,
-                                                         create: true) {
-            let directoryURL = directory.appendingPathComponent("PTools/DebugNetwork", isDirectory: true)
+           (try? FileManager.default.url(for: .cachesDirectory,
+                                         in: .userDomainMask,
+                                         appropriateFor: nil,
+                                         create: true)) != nil {
+            let directoryURL = PTNetworkCaptureOwnedFileRegistry.rootURL
             try? FileManager.default.createDirectory(at: directoryURL,
                                                      withIntermediateDirectories: true)
-            let fileURL = directoryURL.appendingPathComponent("\(fileNamespace)-\(UUID().uuidString).body")
+            let safeNamespace = String(fileNamespace.map { character in
+                character.isLetter || character.isNumber || character == "-" || character == "_"
+                    ? character
+                    : "_"
+            })
+            let fileURL = directoryURL.appendingPathComponent("\(safeNamespace)-\(UUID().uuidString).body")
             if (try? Data(boundedData).write(to: fileURL, options: [.atomic])) != nil {
                 PTNetworkCaptureOwnedFileRegistry.register(fileURL)
                 return .file(url: fileURL, preview: preview, totalBytes: totalBytes)
