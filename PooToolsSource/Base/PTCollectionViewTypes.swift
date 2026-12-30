@@ -14,12 +14,13 @@ import UIKit
 public class PTLRUCache<Key: Hashable & Sendable, Value: AnyObject> {
     private let cache = NSCache<WrappedKey, Value>()
 
-    public init(countLimit: Int = 1000) {
+    public init(countLimit: Int = 1000, costLimit: Int = 0) {
         cache.countLimit = max(0, countLimit)
+        cache.totalCostLimit = max(0, costLimit)
     }
 
-    public func set(_ value: Value, forKey key: Key) {
-        cache.setObject(value, forKey: WrappedKey(key))
+    public func set(_ value: Value, forKey key: Key, cost: Int = 1) {
+        cache.setObject(value, forKey: WrappedKey(key), cost: max(1, cost))
     }
 
     public func get(forKey key: Key) -> Value? {
@@ -387,15 +388,37 @@ final class PTIndexItemView: UILabel {
 
 struct LayoutCacheKey: Hashable {
     let section: Int
+    let sectionIdentifier: PTSectionIdentifier?
     let width: CGFloat
     let version: Int
     let layoutRevision: UInt64
+    let snapshotRevision: UInt64
 
-    init(section: Int, width: CGFloat, version: Int, layoutRevision: UInt64 = 0) {
+    init(section: Int,
+         width: CGFloat,
+         version: Int,
+         layoutRevision: UInt64 = 0,
+         snapshotRevision: UInt64 = 0) {
         self.section = section
+        self.sectionIdentifier = nil
         self.width = width
         self.version = version
         self.layoutRevision = layoutRevision
+        self.snapshotRevision = snapshotRevision
+    }
+
+    init(section: Int,
+         sectionIdentifier: PTSectionIdentifier,
+         width: CGFloat,
+         version: Int,
+         layoutRevision: UInt64 = 0,
+         snapshotRevision: UInt64 = 0) {
+        self.section = section
+        self.sectionIdentifier = sectionIdentifier
+        self.width = width
+        self.version = version
+        self.layoutRevision = layoutRevision
+        self.snapshotRevision = snapshotRevision
     }
 }
 
@@ -403,11 +426,19 @@ struct HeightCacheKey: Hashable {
     let id: String
     let width: CGFloat
     let layoutRevision: UInt64
+    let contentRevision: UInt64
+    let measurementSignature: UInt64
 
-    init(id: String, width: CGFloat, layoutRevision: UInt64 = 0) {
+    init(id: String,
+         width: CGFloat,
+         layoutRevision: UInt64 = 0,
+         contentRevision: UInt64 = 0,
+         measurementSignature: UInt64 = 0) {
         self.id = id
         self.width = width
         self.layoutRevision = layoutRevision
+        self.contentRevision = contentRevision
+        self.measurementSignature = measurementSignature
     }
 }
 
@@ -416,8 +447,8 @@ struct HeightCacheKey: Hashable {
 // 中文：将列表布局缓存移出 PTCollectionView，让缓存策略可以独立演进。
 @MainActor
 final class PTCollectionLayoutCacheCoordinator {
-    let height = PTLRUCache<HeightCacheKey, NSNumber>(countLimit: 1000)
-    let sections = PTLRUCache<LayoutCacheKey, NSCollectionLayoutSection>(countLimit: 100)
+    let height = PTLRUCache<HeightCacheKey, NSNumber>(countLimit: 1000, costLimit: 2_000_000)
+    let sections = PTLRUCache<LayoutCacheKey, NSCollectionLayoutSection>(countLimit: 100, costLimit: 100_000)
 
     func removeAll() {
         height.removeAll()

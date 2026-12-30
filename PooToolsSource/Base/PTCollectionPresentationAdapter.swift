@@ -25,7 +25,6 @@ final class PTCollectionPresentationAdapter {
     private(set) var isRebinding = false
     private(set) var projectionUsesThreeCopies = false
     private(set) var lastError: PTCollectionScrollError?
-    private var generation: UInt64 = 0
 
     var logicalPageCount: Int { logicalRows.count }
 
@@ -184,7 +183,6 @@ final class PTCollectionPresentationAdapter {
 
     private func buildProjection(around logicalPage: Int,
                                  configuration: PTCollectionScrollConfiguration) {
-        generation &+= 1
         physicalRows.removeAll(keepingCapacity: true)
         logicalByPhysical.removeAll(keepingCapacity: true)
         physicalByLogical.removeAll(keepingCapacity: true)
@@ -198,7 +196,11 @@ final class PTCollectionPresentationAdapter {
         for offset in 0..<count {
             let logicalIndex = ((start + offset) % logicalRows.count + logicalRows.count) % logicalRows.count
             let logicalID = logicalRows[logicalIndex]
-            let physicalID = PTRowIdentifier("__ptools.infinite.\(generation).\(offset).\(logicalID.rawValue)")
+            // English: Physical identity is a bounded slot, not a rebind
+            // generation. Rebinding now updates the logical mapping without
+            // replacing every visible Diffable item.
+            // 中文：物理身份只代表有界 Slot，不携带重绑定代数；重绑定只更新映射，不替换全部 Diffable Item。
+            let physicalID = PTRowIdentifier("__ptools.infinite.slot.\(offset)")
             physicalRows.append(physicalID)
             logicalByPhysical[physicalID] = logicalID
             physicalByLogical[logicalID, default: []].append(physicalID)

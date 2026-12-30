@@ -226,7 +226,8 @@ extension PTCollectionView {
             show()
         }
 
-        beginSkeletonSnapshotMonitor(for: token)
+        // Completion is driven by PTCollectionView.applySnapshot's commit
+        // event. Avoid a polling task while a skeleton session is active.
         return token
     }
 

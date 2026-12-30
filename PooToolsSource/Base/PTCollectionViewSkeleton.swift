@@ -53,6 +53,17 @@ public extension NSDiffableDataSourceSnapshot where SectionIdentifierType == PTS
         reconfigureItems(rows.map { PTRowIdentifier($0.diffId) })
     }
 
+    // English: Keep identity-only callers away from the legacy model overloads above.
+    // Español: Mantiene los consumidores basados solo en identidad fuera de las sobrecargas de modelos heredadas.
+    // 中文：让纯身份调用方明确避开上面的旧模型重载，避免 Swift 泛型重载解析歧义。
+    internal mutating func reloadItemIdentifiers(_ identifiers: [PTRowIdentifier]) {
+        reloadItems(identifiers)
+    }
+
+    internal mutating func reconfigureItemIdentifiers(_ identifiers: [PTRowIdentifier]) {
+        reconfigureItems(identifiers)
+    }
+
     mutating func deleteItems(_ rows: [PTRows]) {
         deleteItems(rows.map { PTRowIdentifier($0.diffId) })
     }
@@ -87,6 +98,7 @@ final class PTSkeletonOverlayView: UIView {
     private var layoutSignature: LayoutSignature?
     private var wantsShimmer = false
     private var animationConfiguration = PTCollectionSkeletonAnimation.legacyShimmer
+    private var animationConfigurationSignature: String?
     private var appearanceConfiguration = PTCollectionSkeletonAppearance()
     var interactionPolicy: PTCollectionSkeletonInteractionPolicy = .blocksTouches
 
@@ -164,7 +176,10 @@ final class PTSkeletonOverlayView: UIView {
                 animation: PTCollectionSkeletonAnimation,
                 accessibilityLabel: String?) {
         appearanceConfiguration = appearance
+        let nextAnimationSignature = animationSignature(for: animation)
+        let animationChanged = nextAnimationSignature != animationConfigurationSignature
         animationConfiguration = animation
+        animationConfigurationSignature = nextAnimationSignature
         self.accessibilityLabel = accessibilityLabel
         let hasAccessibilityLabel = !(accessibilityLabel?.isEmpty ?? true)
         isAccessibilityElement = hasAccessibilityLabel && !isHidden
@@ -188,7 +203,9 @@ final class PTSkeletonOverlayView: UIView {
         }
         updateColors()
         wantsShimmer = animation.style != .none && animation.style != .solid
-        updateShimmerState()
+        if animationChanged {
+            updateShimmerState()
+        }
     }
 
     func startShimmerIfNeeded() {
@@ -198,9 +215,12 @@ final class PTSkeletonOverlayView: UIView {
     }
 
     func startAnimation(_ animation: PTCollectionSkeletonAnimation) {
+        let nextAnimationSignature = animationSignature(for: animation)
+        let animationChanged = nextAnimationSignature != animationConfigurationSignature
         animationConfiguration = animation
+        animationConfigurationSignature = nextAnimationSignature
         wantsShimmer = animation.style != .none && animation.style != .solid
-        updateShimmerState()
+        if animationChanged { updateShimmerState() }
     }
 
     func stopShimmer() {
@@ -247,6 +267,10 @@ final class PTSkeletonOverlayView: UIView {
         case .solid, .gradient, .none:
             break
         }
+    }
+
+    private func animationSignature(for animation: PTCollectionSkeletonAnimation) -> String {
+        "\(animation.style.rawValue)|\(animation.direction.rawValue)|\(animation.duration)|\(animation.autoreverses)|\(animation.repeatCount)"
     }
 
     private func updateColors() {

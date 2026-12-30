@@ -21,17 +21,28 @@ final class PTCollectionAutoScrollCoordinator {
 
     func configure(_ configuration: PTCollectionAutoScrollConfiguration,
                    onTick: (@MainActor () -> Void)?) {
+        let configurationChanged = self.configuration != configuration
         self.configuration = configuration
         self.tickHandler = onTick
-        restartIfNeeded()
+        // Do not reset the countdown on every layout/data refresh. A changed
+        // contract restarts the task; an identical contract only repairs a
+        // missing task, preserving the user's auto-scroll cadence.
+        if configurationChanged || task == nil {
+            restartIfNeeded()
+        } else if !canRun {
+            task?.cancel()
+            task = nil
+        }
     }
 
     func setVisible(_ visible: Bool) {
+        guard isVisible != visible else { return }
         isVisible = visible
         restartIfNeeded()
     }
 
     func setInteracting(_ interacting: Bool) {
+        guard isInteracting != interacting else { return }
         isInteracting = interacting
         restartIfNeeded()
     }
@@ -59,13 +70,7 @@ final class PTCollectionAutoScrollCoordinator {
     private func restartIfNeeded() {
         task?.cancel()
         task = nil
-        guard configuration.isEnabled,
-              !isPaused,
-              (!configuration.pausesWhenNotVisible || isVisible),
-              (!configuration.pausesWhileInteracting || !isInteracting),
-              (!configuration.respectsReduceMotion || !UIAccessibility.isReduceMotionEnabled) else {
-            return
-        }
+        guard canRun else { return }
 
         let interval = configuration.interval
         task = Task { @MainActor [weak self] in
@@ -86,6 +91,14 @@ final class PTCollectionAutoScrollCoordinator {
                 self.tickHandler?()
             }
         }
+    }
+
+    private var canRun: Bool {
+        configuration.isEnabled
+            && !isPaused
+            && (!configuration.pausesWhenNotVisible || isVisible)
+            && (!configuration.pausesWhileInteracting || !isInteracting)
+            && (!configuration.respectsReduceMotion || !UIAccessibility.isReduceMotionEnabled)
     }
 }
 

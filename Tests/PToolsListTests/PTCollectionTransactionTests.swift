@@ -1,0 +1,197 @@
+import XCTest
+@testable import ptools
+
+@MainActor
+final class PTCollectionTransactionTests: XCTestCase {
+    func testModelStoreMaintainsStableSectionAndRowIndexes() {
+        let first = PTRows(title: "first", diffId: "tx-first")
+        let second = PTRows(title: "second", diffId: "tx-second")
+        let sectionA = PTSection(identifier: "tx-a", rows: [first, second])
+        let sectionB = PTSection(identifier: "tx-b", rows: [])
+        let store = PTCollectionModelStore()
+        store.replace([sectionA, sectionB])
+
+        XCTAssertEqual(store.sectionIndex(for: "tx-b"), 1)
+        XCTAssertEqual(store.rowLocation(for: "tx-second")?.position, 1)
+        XCTAssertEqual(store.rowIdentifier(at: IndexPath(item: 0, section: 0)), "tx-first")
+
+        let replacement = PTRows(title: "updated", diffId: "tx-second")
+        store.update(row: replacement)
+
+        XCTAssertTrue(store.resolvedRow("tx-second") === replacement)
+        XCTAssertTrue(store.resolvedSection("tx-a")?.rows?.first === first)
+        XCTAssertEqual(store.resolvedSection("tx-a")?.rows?.last?.title, "updated")
+    }
+
+    func testModelReceiptDoesNotRetainBusinessPayload() {
+        let row = PTRows(title: "receipt", ID: "PT603Cell", diffId: "receipt-row", diffHash: 7)
+        let section = PTSection(identifier: "receipt-section", rows: [row])
+        let store = PTCollectionModelStore()
+        store.replace([section])
+        let receipt = store.makeReceipt()
+
+        XCTAssertEqual(receipt.sectionIdentifiers, ["receipt-section"])
+        XCTAssertEqual(receipt.rowIdentifiers, ["receipt-row"])
+        XCTAssertEqual(receipt.rowMetadata["receipt-row"]?.diffHash, 7)
+        XCTAssertEqual(receipt.rowMetadata["receipt-row"]?.reuseID, "PT603Cell")
+    }
+
+    func testModelStoreProvidesFlatGlobalPageIndexes() {
+        let first = PTRows(title: "first", diffId: "global-first")
+        let second = PTRows(title: "second", diffId: "global-second")
+        let third = PTRows(title: "third", diffId: "global-third")
+        let store = PTCollectionModelStore()
+        store.replace([
+            PTSection(identifier: "global-a", rows: [first, second]),
+            PTSection(identifier: "global-b", rows: [third])
+        ])
+
+        XCTAssertEqual(store.globalRowCount(), 3)
+        XCTAssertEqual(store.globalIndex(for: "global-third"), 2)
+        XCTAssertEqual(store.rowIdentifier(atGlobalIndex: 1), "global-second")
+        XCTAssertEqual(store.indexPath(for: "global-third"), IndexPath(item: 0, section: 1))
+    }
+
+    func testInfiniteProjectionReusesBoundedPhysicalSlots() {
+        let rows = (0..<4).map { PTRows(title: "row-\($0)", diffId: "projection-\($0)") }
+        let section = PTSection(identifier: "projection-section", rows: rows)
+        let adapter = PTCollectionPresentationAdapter()
+        let configuration = PTCollectionScrollConfiguration(
+            style: .horizontalInfinite,
+            infinite: PTCollectionInfiniteConfiguration(maxProjectedItems: 12)
+        )
+
+        XCTAssertNoThrow(try XCTUnwrap(adapter.configure(sections: [section], configuration: configuration).get()))
+        let initialIDs = adapter.physicalRows
+        XCTAssertLessThanOrEqual(initialIDs.count, 12)
+        XCTAssertTrue(initialIDs.allSatisfy { $0.rawValue.hasPrefix("__ptools.infinite.slot.") })
+
+        XCTAssertTrue(adapter.rebind(around: 2, configuration: configuration))
+        XCTAssertEqual(Set(initialIDs), Set(adapter.physicalRows))
+        adapter.finishRebind()
+    }
+
+    func testRefreshRevisionInvalidatesPrefetchAdmissionWithoutChangingRowIdentity() {
+        let row = PTRows(title: "prefetch", diffId: "prefetch-row")
+        let store = PTCollectionModelStore()
+        store.replace([PTSection(identifier: "prefetch-section", rows: [row])])
+        let firstRevision = store.revision
+        let firstContentRevision = store.contentRevision(for: "prefetch-row")
+
+        store.update(row: PTRows(title: "prefetch-updated", diffId: "prefetch-row"))
+
+        XCTAssertGreaterThan(store.revision, firstRevision)
+        XCTAssertGreaterThan(store.contentRevision(for: "prefetch-row"), firstContentRevision)
+        XCTAssertEqual(store.globalIndex(for: "prefetch-row"), 0)
+    }
+
+    func testPerformanceDiagnosticsAreZeroCostWhenDisabledAndBoundedWhenEnabled() {
+        let diagnostics = PTCollectionPerformanceDiagnostics()
+        XCTAssertFalse(diagnostics.isEnabled)
+        XCTAssertNil(diagnostics.begin(.lookup))
+        XCTAssertEqual(diagnostics.snapshot(), PTCollectionPerformanceSnapshot())
+
+        diagnostics.setEnabled(true)
+        let token = diagnostics.begin(.snapshotBuild)
+        diagnostics.increment(.lookup, by: 3)
+        diagnostics.end(token)
+        let snapshot = diagnostics.snapshot()
+        XCTAssertEqual(snapshot.snapshotBuildCount, 1)
+        XCTAssertEqual(snapshot.lookupCount, 3)
+
+        diagnostics.setEnabled(false)
+        XCTAssertEqual(diagnostics.snapshot(), PTCollectionPerformanceSnapshot())
+    }
+
+    func testStableContentQueueKeepsLogicalIDsAcrossAQueuedStructureBarrier() async {
+        let diagnostics = PTCollectionUpdateDiagnostics { (sections: 0, items: 0) }
+        let coordinator = PTCollectionUpdateCoordinator(diagnostics: diagnostics)
+        var releaseStructure: (() -> Void)?
+        let structureExpectation = expectation(description: "structure finished")
+        let contentExpectation = expectation(description: "stable content finished")
+
+        coordinator.enqueue(name: "structure") { finish in
+            releaseStructure = {
+                finish()
+                structureExpectation.fulfill()
+            }
+        }
+        coordinator.enqueueContentByID(name: "content",
+                                       sectionIDs: ["section"],
+                                       rowIDs: ["stable-row"],
+                                       body: { sectionIDs, rowIDs, _, finish in
+            XCTAssertEqual(sectionIDs, ["section"])
+            XCTAssertEqual(rowIDs, ["stable-row"])
+            contentExpectation.fulfill()
+            finish()
+        })
+
+        releaseStructure?()
+        await fulfillment(of: [structureExpectation, contentExpectation], timeout: 2)
+        XCTAssertEqual(coordinator.pendingOperationCount, 0)
+    }
+
+    func testWaterfallIncrementalGeometryPreservesExistingPrefix() {
+        let data: [AnyObject] = (0..<5).map { _ in NSObject() }
+        let heights = [CGFloat(40), 56, 48, 72, 44]
+        let full = PTCollectionLayoutGeometry.waterfall(data: data,
+                                                        width: 320,
+                                                        rowCount: 2,
+                                                        itemOriginalX: 8,
+                                                        topContentSpace: 8,
+                                                        bottomContentSpace: 8,
+                                                        itemSpace: 8,
+                                                        itemTrailingSpace: 8) { index, _ in
+            heights[index]
+        }
+        let prefix = PTCollectionLayoutGeometry.waterfall(data: Array(data.prefix(3)),
+                                                          width: 320,
+                                                          rowCount: 2,
+                                                          itemOriginalX: 8,
+                                                          topContentSpace: 8,
+                                                          bottomContentSpace: 8,
+                                                          itemSpace: 8,
+                                                          itemTrailingSpace: 8) { index, _ in
+            heights[index]
+        }
+        let columns = PTCollectionLayoutGeometry.waterfallColumnHeights(frames: prefix.frames,
+                                                                         width: 320,
+                                                                         rowCount: 2,
+                                                                         itemOriginalX: 8,
+                                                                         topContentSpace: 8,
+                                                                         itemSpace: 8,
+                                                                         itemTrailingSpace: 8)
+        let incremental = PTCollectionLayoutGeometry.waterfallIncremental(data: data,
+                                                                           startIndex: 3,
+                                                                           previousFrames: prefix.frames,
+                                                                           previousColumnHeights: columns,
+                                                                           width: 320,
+                                                                           rowCount: 2,
+                                                                           itemOriginalX: 8,
+                                                                           topContentSpace: 8,
+                                                                           bottomContentSpace: 8,
+                                                                           itemSpace: 8,
+                                                                           itemTrailingSpace: 8) { index, _ in
+            heights[index]
+        }
+
+        XCTAssertEqual(incremental?.frames.count, full.frames.count)
+        XCTAssertEqual(incremental?.frames.prefix(3), full.frames.prefix(3))
+        XCTAssertEqual(incremental?.contentHeight, full.contentHeight)
+    }
+
+    func testGeometrySanitizesInvalidDimensions() {
+        let result = PTCollectionLayoutGeometry.grid(itemCount: 3,
+                                                     width: .infinity,
+                                                     itemHeight: .nan,
+                                                     columnCount: 99,
+                                                     itemOriginalX: -.infinity,
+                                                     topContentSpace: .nan,
+                                                     bottomContentSpace: .infinity,
+                                                     itemLeadingSpace: .nan,
+                                                     itemTrailingSpace: -.infinity)
+        XCTAssertEqual(result.frames.count, 3)
+        XCTAssertTrue(result.frames.allSatisfy { $0.width.isFinite && $0.height.isFinite })
+        XCTAssertTrue(result.contentHeight.isFinite)
+    }
+}

@@ -22,6 +22,11 @@ final class PTCollectionUpdateCoordinator {
     // Español: Conserva la invalidación del layout junto con el lote de contenido combinado.
     // 中文：将布局失效标记和合并后的内容批次一起传递，避免丢失调用方请求。
     typealias ContentBody = @MainActor (Set<Int>, Set<IndexPath>, Bool, @escaping Completion) -> Void
+    // English: Stable-ID content bodies are admitted against the displayed snapshot,
+    // then resolve positions only when the transaction reaches the head of the queue.
+    // 中文：内容请求入队时记录稳定 ID，真正执行到队首时再解释 IndexPath。
+    typealias StableContentBody = @MainActor (Set<PTSectionIdentifier>, Set<PTRowIdentifier>, Bool, @escaping Completion) -> Void
+    typealias ModelMutation = @MainActor () -> Void
 
     private final class PendingOperation {
         let id: UInt64
@@ -29,9 +34,13 @@ final class PTCollectionUpdateCoordinator {
         let kind: PTCollectionUpdateKind
         var body: OperationBody?
         var contentBody: ContentBody?
+        var stableContentBody: StableContentBody?
         var sections: Set<Int>
         var items: Set<IndexPath>
+        var sectionIDs: Set<PTSectionIdentifier>
+        var rowIDs: Set<PTRowIdentifier>
         var invalidatesLayout: Bool
+        var modelMutations: [ModelMutation] = []
         var completions: [Completion] = []
 
         init(id: UInt64,
@@ -39,16 +48,22 @@ final class PTCollectionUpdateCoordinator {
              kind: PTCollectionUpdateKind,
              body: OperationBody? = nil,
              contentBody: ContentBody? = nil,
+             stableContentBody: StableContentBody? = nil,
              sections: Set<Int> = [],
              items: Set<IndexPath> = [],
+             sectionIDs: Set<PTSectionIdentifier> = [],
+             rowIDs: Set<PTRowIdentifier> = [],
              invalidatesLayout: Bool = false) {
             self.id = id
             self.name = name
             self.kind = kind
             self.body = body
             self.contentBody = contentBody
+            self.stableContentBody = stableContentBody
             self.sections = sections
             self.items = items
+            self.sectionIDs = sectionIDs
+            self.rowIDs = rowIDs
             self.invalidatesLayout = invalidatesLayout
         }
     }
@@ -58,6 +73,7 @@ final class PTCollectionUpdateCoordinator {
     }
 
     private var pendingOperations: [PendingOperation] = []
+    private var pendingHead = 0
     private var nextOperationID: UInt64 = 0
     private var isExecuting = false
     private let diagnostics: PTCollectionUpdateDiagnostics
@@ -70,7 +86,7 @@ final class PTCollectionUpdateCoordinator {
     }
 
     var pendingOperationCount: Int {
-        pendingOperations.count + (isExecuting ? 1 : 0)
+        max(0, pendingOperations.count - pendingHead) + (isExecuting ? 1 : 0)
     }
 
     // English: Drop queued work when the owning collection is released; an
@@ -79,12 +95,15 @@ final class PTCollectionUpdateCoordinator {
     // actualización UIKit ya iniciada termina mediante su puerta de finalización.
     // 中文：列表释放时丢弃尚未执行的更新；已经开始的 UIKit 更新仍通过完成门正常收口。
     func cancelPending() {
-        pendingOperations.forEach { operation in
+        pendingOperations.dropFirst(pendingHead).forEach { operation in
             operation.body = nil
             operation.contentBody = nil
+            operation.stableContentBody = nil
+            operation.modelMutations.removeAll()
             operation.completions.removeAll()
         }
         pendingOperations.removeAll()
+        pendingHead = 0
     }
 
     func enqueue(name: String,
@@ -123,7 +142,7 @@ final class PTCollectionUpdateCoordinator {
                         completion: Completion? = nil) {
         let sectionSet = Set(sections)
         let itemSet = Set(items)
-        if let pendingIndex = pendingOperations.indices.last,
+        if let pendingIndex = lastPendingIndex,
            pendingOperations[pendingIndex].kind == .content {
             let operation = pendingOperations[pendingIndex]
             operation.sections.formUnion(sectionSet)
@@ -167,9 +186,62 @@ final class PTCollectionUpdateCoordinator {
         processNextIfNeeded()
     }
 
+    // English: The PTCollectionView facade uses this admission path for all
+    // index-based content APIs. A structure barrier can therefore move rows
+    // without changing the logical row that the request targets.
+    // 中文：PTCollectionView 的 IndexPath 内容 API 统一走这里，结构 barrier
+    // 发生后仍按逻辑 Row ID 刷新，不会误刷新新 occupant。
+    func enqueueContentByID(name: String,
+                            sectionIDs: Set<PTSectionIdentifier> = [],
+                            rowIDs: Set<PTRowIdentifier> = [],
+                            invalidateLayout: Bool = false,
+                            modelUpdate: ModelMutation? = nil,
+                            body: @escaping StableContentBody,
+                            completion: Completion? = nil) {
+        if let pendingIndex = lastPendingIndex,
+           pendingOperations[pendingIndex].kind == .content {
+            let operation = pendingOperations[pendingIndex]
+            operation.sectionIDs.formUnion(sectionIDs)
+            operation.rowIDs.formUnion(rowIDs)
+            operation.invalidatesLayout = operation.invalidatesLayout || invalidateLayout
+            if operation.stableContentBody == nil {
+                operation.stableContentBody = body
+            }
+            if let modelUpdate { operation.modelMutations.append(modelUpdate) }
+            if let completion { operation.completions.append(completion) }
+            diagnostics.record(operationID: operation.id,
+                               operation: operation.name,
+                               kind: .content,
+                               state: "coalesce",
+                               pendingCount: pendingOperationCount)
+            processNextIfNeeded()
+            return
+        }
+
+        nextOperationID &+= 1
+        let operation = PendingOperation(id: nextOperationID,
+                                         name: name,
+                                         kind: .content,
+                                         stableContentBody: body,
+                                         sectionIDs: sectionIDs,
+                                         rowIDs: rowIDs,
+                                         invalidatesLayout: invalidateLayout)
+        if let modelUpdate { operation.modelMutations.append(modelUpdate) }
+        if let completion { operation.completions.append(completion) }
+        pendingOperations.append(operation)
+        diagnostics.record(operationID: operation.id,
+                           operation: name,
+                           kind: .content,
+                           state: "enqueue",
+                           pendingCount: pendingOperationCount)
+        processNextIfNeeded()
+    }
+
     private func processNextIfNeeded() {
-        guard !isExecuting, let operation = pendingOperations.first else { return }
-        pendingOperations.removeFirst()
+        guard !isExecuting, pendingHead < pendingOperations.count else { return }
+        let operation = pendingOperations[pendingHead]
+        pendingHead += 1
+        compactQueueIfNeeded()
         isExecuting = true
         activeOperationID = operation.id
         activeOperationKind = operation.kind
@@ -195,10 +267,24 @@ final class PTCollectionUpdateCoordinator {
             operation.completions.forEach { $0() }
             self.processNextIfNeeded()
         }
-        if let contentBody = operation.contentBody {
+        operation.modelMutations.forEach { $0() }
+        if let stableContentBody = operation.stableContentBody {
+            stableContentBody(operation.sectionIDs, operation.rowIDs, operation.invalidatesLayout, finish)
+        } else if let contentBody = operation.contentBody {
             contentBody(operation.sections, operation.items, operation.invalidatesLayout, finish)
         } else {
             operation.body?(finish)
         }
+    }
+
+    private var lastPendingIndex: Int? {
+        guard pendingHead < pendingOperations.count else { return nil }
+        return pendingOperations.index(before: pendingOperations.endIndex)
+    }
+
+    private func compactQueueIfNeeded() {
+        guard pendingHead > 32, pendingHead * 2 >= pendingOperations.count else { return }
+        pendingOperations.removeFirst(pendingHead)
+        pendingHead = 0
     }
 }

@@ -21,51 +21,59 @@ final class PTCollectionPhotoPrefetchCoordinator {
     }
 
     private let imageManager = PHCachingImageManager()
+    private let maximumCachedAssets = 256
     private var cachedAssets: [String: CachedAsset] = [:]
     private var cachedTargetSize: CGSize = .zero
 
     func prefetch(assets: [PHAsset], targetSize: CGSize) {
-        let normalizedSize = CGSize(width: max(targetSize.width, 1),
-                                    height: max(targetSize.height, 1))
+        let normalizedSize = normalizedTargetSize(targetSize)
         if cachedTargetSize != .zero, cachedTargetSize != normalizedSize {
             removeAll()
         }
         cachedTargetSize = normalizedSize
 
-        let uniqueAssets = assets.reduce(into: [PHAsset]()) { result, asset in
+        var uniqueByIdentifier: [String: PHAsset] = [:]
+        for asset in assets {
+            guard !asset.localIdentifier.isEmpty else { continue }
+            uniqueByIdentifier[asset.localIdentifier] = asset
+        }
+        let uniqueAssets = Array(uniqueByIdentifier.values.prefix(maximumCachedAssets))
+        var assetsToStart: [PHAsset] = []
+        assetsToStart.reserveCapacity(uniqueAssets.count)
+        for asset in uniqueAssets {
             let identifier = asset.localIdentifier
-            guard !identifier.isEmpty else { return }
             if var cachedAsset = cachedAssets[identifier] {
+                // One prefetch callback represents one lease, even when the
+                // callback accidentally contains duplicate IndexPaths.
                 cachedAsset.requestCount += 1
                 cachedAssets[identifier] = cachedAsset
             } else {
                 cachedAssets[identifier] = CachedAsset(asset: asset, requestCount: 1)
-                result.append(asset)
+                assetsToStart.append(asset)
             }
         }
-        guard !uniqueAssets.isEmpty else { return }
-        imageManager.startCachingImages(for: uniqueAssets,
+        guard !assetsToStart.isEmpty else { return }
+        imageManager.startCachingImages(for: assetsToStart,
                                         targetSize: normalizedSize,
                                         contentMode: .aspectFill,
                                         options: nil)
     }
 
     func cancel(assets: [PHAsset], targetSize: CGSize) {
-        let normalizedSize = CGSize(width: max(targetSize.width, 1),
-                                    height: max(targetSize.height, 1))
+        let normalizedSize = normalizedTargetSize(targetSize)
         guard cachedTargetSize == .zero || cachedTargetSize == normalizedSize else {
             removeAll()
             return
         }
-        var cancelCounts: [String: Int] = [:]
+        var cancelIdentifiers = Set<String>()
         for asset in assets {
             let identifier = asset.localIdentifier
             guard !identifier.isEmpty else { continue }
-            cancelCounts[identifier, default: 0] += 1
+            cancelIdentifiers.insert(identifier)
         }
-        let cached = cancelCounts.compactMap { identifier, cancelCount -> PHAsset? in
+        let cached = cancelIdentifiers.compactMap { identifier -> PHAsset? in
             guard var cachedAsset = cachedAssets[identifier] else { return nil }
-            cachedAsset.requestCount -= cancelCount
+            cachedAsset.requestCount -= 1
             if cachedAsset.requestCount <= 0 {
                 cachedAssets.removeValue(forKey: identifier)
                 return cachedAsset.asset
@@ -94,6 +102,14 @@ final class PTCollectionPhotoPrefetchCoordinator {
                                        contentMode: .aspectFill,
                                        options: nil)
     }
+
+    private func normalizedTargetSize(_ targetSize: CGSize) -> CGSize {
+        let scale = max(UIScreen.main.scale, 1)
+        let width = targetSize.width.isFinite ? targetSize.width : 1
+        let height = targetSize.height.isFinite ? targetSize.height : 1
+        return CGSize(width: min(max(width, 1) * scale, 4096),
+                      height: min(max(height, 1) * scale, 4096))
+    }
 }
 
 //MARK: For Photos
@@ -101,6 +117,7 @@ extension PTCollectionView:UICollectionViewDataSourcePrefetching {
     public func collectionView(_ collectionView: UICollectionView, prefetchItemsAt indexPaths: [IndexPath]) {
         let assets = photoAssets(for: indexPaths)
         if !assets.isEmpty {
+            performanceDiagnostics.increment(.prefetchRequest)
             photoPrefetchCoordinator.prefetch(assets: assets,
                                               targetSize: viewConfig.previewImageSize)
         }

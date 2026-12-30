@@ -124,6 +124,83 @@ enum PTCollectionLayoutGeometry {
                                                  contentHeight: contentHeight)
     }
 
+    // English: Continue waterfall geometry from a valid prefix. The caller is
+    // responsible for proving that identity/order and width/configuration match.
+    // 中文：在已验证身份顺序、宽度和配置一致时，只计算新增 suffix 的瀑布流几何。
+    static func waterfallIncremental(data: [AnyObject],
+                                     startIndex: Int,
+                                     previousFrames: [CGRect],
+                                     previousColumnHeights: [CGFloat],
+                                     width: CGFloat,
+                                     rowCount: Int,
+                                     itemOriginalX: CGFloat,
+                                     topContentSpace: CGFloat,
+                                     bottomContentSpace: CGFloat,
+                                     itemSpace: CGFloat,
+                                     itemTrailingSpace: CGFloat,
+                                     itemHeight: (Int, AnyObject) -> CGFloat) -> (frames: [CGRect], columnHeights: [CGFloat], contentHeight: CGFloat)? {
+        guard startIndex == previousFrames.count,
+              startIndex >= 0,
+              startIndex <= data.count,
+              !previousColumnHeights.isEmpty else { return nil }
+
+        let safeWidth = dimension(width)
+        let safeRowCount = min(max(1, rowCount), max(1, data.count))
+        guard previousColumnHeights.count == safeRowCount else { return nil }
+        let itemX = finite(itemOriginalX)
+        let horizontalSpace = finite(itemSpace)
+        let verticalSpace = finite(itemTrailingSpace)
+        let topSpace = finite(topContentSpace)
+        let bottomSpace = finite(bottomContentSpace)
+        let cellWidth = dimension((safeWidth - itemX * 2 - CGFloat(safeRowCount - 1) * horizontalSpace) / CGFloat(safeRowCount))
+
+        var frames = previousFrames
+        frames.reserveCapacity(data.count)
+        var columnHeights = previousColumnHeights
+        for index in startIndex..<data.count {
+            var shortestColumn = 0
+            if safeRowCount > 1 {
+                for column in 1..<safeRowCount where columnHeights[column] < columnHeights[shortestColumn] {
+                    shortestColumn = column
+                }
+            }
+            let height = dimension(itemHeight(index, data[index]))
+            let frame = CGRect(x: itemX + CGFloat(shortestColumn) * (cellWidth + horizontalSpace),
+                               y: columnHeights[shortestColumn],
+                               width: cellWidth,
+                               height: height)
+            frames.append(frame)
+            columnHeights[shortestColumn] = frame.maxY + verticalSpace
+        }
+
+        let contentHeight = max(minimumDimension,
+                                (columnHeights.max() ?? topSpace) - verticalSpace + bottomSpace)
+        return (frames, columnHeights, contentHeight)
+    }
+
+    static func waterfallColumnHeights(frames: [CGRect],
+                                       width: CGFloat,
+                                       rowCount: Int,
+                                       itemOriginalX: CGFloat,
+                                       topContentSpace: CGFloat,
+                                       itemSpace: CGFloat,
+                                       itemTrailingSpace: CGFloat) -> [CGFloat] {
+        guard !frames.isEmpty else { return [] }
+        let safeWidth = dimension(width)
+        let columns = min(max(1, rowCount), frames.count)
+        let inset = finite(itemOriginalX)
+        let horizontalSpace = finite(itemSpace)
+        let verticalSpace = finite(itemTrailingSpace)
+        let itemWidth = dimension((safeWidth - inset * 2 - CGFloat(columns - 1) * horizontalSpace) / CGFloat(columns))
+        var heights = Array(repeating: finite(topContentSpace), count: columns)
+        for frame in frames {
+            let rawColumn = ((frame.minX - inset) / max(minimumDimension, itemWidth + horizontalSpace)).rounded()
+            let column = min(max(Int(rawColumn), 0), columns - 1)
+            heights[column] = max(heights[column], frame.maxY + verticalSpace)
+        }
+        return heights
+    }
+
     static func horizontal(itemCount: Int,
                            itemOriginalX: CGFloat,
                            itemWidth: CGFloat,

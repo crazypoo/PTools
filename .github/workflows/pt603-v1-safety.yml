@@ -1,0 +1,48 @@
+name: PT603 V1 Collection Safety Gates
+
+on:
+  push:
+    branches: [main, master]
+    paths:
+      - "PooToolsSource/Base/PTCollection*.swift"
+      - "PooToolsSource/Base/PTBaseCollectionReusableView.swift"
+      - "PooToolsSource/Layout/PTCollectionLayout.swift"
+      - "PooToolsSource/Category/UICollectionView+PTEX.swift"
+      - "PooToolsSource/Category/PTList+EX.swift"
+      - "PooTools/PTCollectionLayoutSwitchLabViewController.swift"
+      - "Tests/PToolsListTests/**"
+      - "Data/pt603-*.json"
+      - "Scripts/CI/pt603_*.py"
+      - "Scripts/CI/validate_pt603_*.py"
+      - ".github/workflows/pt603-v1-safety.yml"
+      - "VERSION"
+  pull_request:
+    paths:
+      - "PooToolsSource/Base/PTCollection*.swift"
+      - "PooToolsSource/Layout/PTCollectionLayout.swift"
+      - "PooToolsSource/Category/UICollectionView+PTEX.swift"
+      - "PooToolsSource/Category/PTList+EX.swift"
+      - "PooTools/PTCollectionLayoutSwitchLabViewController.swift"
+      - "Tests/PToolsListTests/**"
+      - "Data/pt603-*.json"
+      - "Scripts/CI/pt603_*.py"
+      - "Scripts/CI/validate_pt603_*.py"
+      - ".github/workflows/pt603-v1-safety.yml"
+      - "VERSION"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pt603-v1-source:
+    runs-on: macos-26
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Validate PT603 final static release gate
+        run: python3 Scripts/CI/validate_pt603_release_gate.py --candidate "${{ github.sha }}" --portable-source
+      - name: Validate Python syntax
+        run: python3 -m py_compile Scripts/CI/pt603_*.py Scripts/CI/validate_pt603_*.py

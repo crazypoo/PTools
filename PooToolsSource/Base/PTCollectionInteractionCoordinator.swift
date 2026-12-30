@@ -43,6 +43,7 @@ extension PTCollectionView:UICollectionViewDelegate,UIScrollViewDelegate {
     }
     
     public func collectionView(_ collectionView: UICollectionView, didEndDisplaying cell: UICollectionViewCell, forItemAt indexPath: IndexPath) {
+        releaseCellBinding(cell)
         guard let itemSec = getSafeSectionModel(at: indexPath.section) else { return }
         collectionDidEndDisplay?(collectionView, cell, itemSec, indexPath)
     }
@@ -64,8 +65,12 @@ extension PTCollectionView:UICollectionViewDelegate,UIScrollViewDelegate {
             if let currentItem = diffableDataSource.itemIdentifier(for: indexPath),
                let currentIndex = snapshot.indexOfItem(currentItem) {
                 if (totalItems - 1) - currentIndex <= threshold {
-                    guard lastPrefetchItemCount != totalItems else { return }
-                    lastPrefetchItemCount = totalItems
+                    let modelRevision = modelStore.revision
+                    guard lastPrefetchRowID != currentItem
+                            || lastPrefetchModelRevision != modelRevision else { return }
+                    lastPrefetchRowID = currentItem
+                    lastPrefetchModelRevision = modelRevision
+                    performanceDiagnostics.increment(.prefetchRequest)
                     collectionWillReachBottomTask()
                 }
             }
@@ -245,22 +250,21 @@ extension PTCollectionView: UICollectionViewDragDelegate, UICollectionViewDropDe
     // MARK: - Drag Delegate
     public func collectionView(_ collectionView: UICollectionView, itemsForBeginning session: UIDragSession, at indexPath: IndexPath) -> [UIDragItem] {
         guard viewConfig.canMoveItem else { return [] }
-        
         let snapshot = diffableDataSource.snapshot()
-        guard indexPath.section < snapshot.sectionIdentifiers.count else { return [] }
-        let sectionModel = resolvedSection(snapshot.sectionIdentifiers[indexPath.section])
-        
-        guard let rows = sectionModel.rows, indexPath.item < rows.count else { return [] }
-        let rowModel = resolvedRow(rows[indexPath.item])
+        guard let physicalRowID = diffableDataSource.itemIdentifier(for: indexPath) else { return [] }
+        let rowID = logicalRowIdentifier(for: physicalRowID)
+        guard let location = modelStore.rowLocation(for: rowID),
+              let sectionModel = modelStore.resolvedSection(location.section),
+              let rowModel = modelStore.resolvedRow(rowID) else { return [] }
         let context = PTCollectionCellContext(section: sectionModel,
                                                row: rowModel,
                                                indexPath: indexPath,
-                                               logicalIndexPath: logicalIndexPath(for: indexPath),
-                                               logicalRowID: PTRowIdentifier(rowModel.diffId),
+                                               logicalIndexPath: modelStore.indexPath(for: rowID) ?? logicalIndexPath(for: indexPath),
+                                               logicalRowID: rowID,
                                                isInfiniteProjection: presentationAdapter.isActive)
         if let canBeginDrag, !canBeginDrag(context) { return [] }
 
-        dragCoordinator.begin(sourceRowIDs: [PTRowIdentifier(rowModel.diffId)],
+        dragCoordinator.begin(sourceRowIDs: [rowID],
                               sourceIndexPaths: [indexPath],
                               isLocalSession: true) { [weak self] phase, outcome, proposed, final in
             self?.emitDragLifecycle(phase: phase, outcome: outcome, proposed: proposed, final: final)
@@ -295,9 +299,21 @@ extension PTCollectionView: UICollectionViewDragDelegate, UICollectionViewDropDe
               let sourceIndexPath = item.sourceIndexPath else { return }
 
         let requestedDestinationIndexPath = coordinator.destinationIndexPath ?? sourceIndexPath
-        let sourceRowID = (item.dragItem.localObject as? PTRows)?.diffId
-            ?? diffableDataSource.itemIdentifier(for: sourceIndexPath)?.diffId
-        guard let sourceRowID else { return }
+        let admissionSnapshot = diffableDataSource.snapshot()
+        guard let physicalSourceID = diffableDataSource.itemIdentifier(for: sourceIndexPath) else { return }
+        let sourceRowID = logicalRowIdentifier(for: physicalSourceID)
+        let admittedDestinationSectionID: PTSectionIdentifier? = {
+            guard admissionSnapshot.sectionIdentifiers.indices.contains(requestedDestinationIndexPath.section) else {
+                return nil
+            }
+            return admissionSnapshot.sectionIdentifiers[requestedDestinationIndexPath.section]
+        }()
+        let admittedDestinationAnchorID: PTRowIdentifier? = {
+            guard let sectionID = admittedDestinationSectionID else { return nil }
+            let items = admissionSnapshot.itemIdentifiers(inSection: sectionID)
+            guard items.indices.contains(requestedDestinationIndexPath.item) else { return nil }
+            return logicalRowIdentifier(for: items[requestedDestinationIndexPath.item])
+        }()
 
         if let sessionID = dragCoordinator.sessionID {
             let context = PTCollectionDragContext(sessionID: sessionID,
@@ -334,98 +350,72 @@ extension PTCollectionView: UICollectionViewDragDelegate, UICollectionViewDropDe
                 return
             }
 
-            var snapshot = self.diffableDataSource.snapshot()
-            guard let sourceItem = snapshot.itemIdentifiers.first(where: { $0.diffId == sourceRowID }) else {
+            let snapshot = self.diffableDataSource.snapshot()
+            guard let sourceLocation = self.modelStore.rowLocation(for: sourceRowID),
+                  let sourceSectionIndex = self.modelStore.sectionIndex(for: sourceLocation.section),
+                  snapshot.itemIdentifiers.contains(where: {
+                      self.logicalRowIdentifier(for: $0) == sourceRowID
+                  }) else {
                 finish()
                 return
             }
 
-            let sourceSectionIndex = snapshot.sectionIdentifiers.firstIndex { section in
-                snapshot.itemIdentifiers(inSection: section).contains(sourceItem)
-            }
-            guard let sourceSectionIndex else {
+            let destinationSectionID = admittedDestinationSectionID ?? {
+                guard snapshot.sectionIdentifiers.indices.contains(requestedDestinationIndexPath.section) else {
+                    return sourceLocation.section
+                }
+                return snapshot.sectionIdentifiers[requestedDestinationIndexPath.section]
+            }()
+            guard let destinationSectionIndex = self.modelStore.sectionIndex(for: destinationSectionID),
+                  snapshot.sectionIdentifiers.indices.contains(destinationSectionIndex) else {
                 finish()
                 return
             }
 
-            let destinationSectionIndex = min(
-                max(requestedDestinationIndexPath.section, 0),
-                max(snapshot.sectionIdentifiers.count - 1, 0)
-            )
-            guard snapshot.sectionIdentifiers.indices.contains(destinationSectionIndex) else {
+            let sourceItems = self.modelStore.rowIdentifiers(in: sourceLocation.section)
+            let destinationItems = self.modelStore.rowIdentifiers(in: destinationSectionID)
+            guard let sourceItemIndex = sourceItems.firstIndex(of: sourceRowID) else {
                 finish()
                 return
             }
 
-            let sourceSectionSnapshot = snapshot.sectionIdentifiers[sourceSectionIndex]
-            let destinationSectionSnapshot = snapshot.sectionIdentifiers[destinationSectionIndex]
-            let sourceSection = self.resolvedSection(sourceSectionSnapshot)
-            let destinationSection = self.resolvedSection(destinationSectionSnapshot)
-            let sourceItems = snapshot.itemIdentifiers(inSection: sourceSectionSnapshot)
-            var destinationItems = snapshot.itemIdentifiers(inSection: destinationSectionSnapshot)
-            guard let sourceItemIndex = sourceItems.firstIndex(of: sourceItem) else {
-                finish()
-                return
-            }
-
-            let requestedDestinationIndex = min(
-                max(requestedDestinationIndexPath.item, 0),
-                destinationItems.count
-            )
-            let isSameSection = sourceSectionSnapshot.identifier == destinationSectionSnapshot.identifier
+            let requestedDestinationIndex = admittedDestinationAnchorID
+                .flatMap { destinationItems.firstIndex(of: $0) }
+                ?? min(max(requestedDestinationIndexPath.item, 0), destinationItems.count)
+            let isSameSection = sourceLocation.section == destinationSectionID
             var insertionIndex = requestedDestinationIndex
 
             if isSameSection {
-                destinationItems.remove(at: sourceItemIndex)
+                let remainingCount = max(0, destinationItems.count - 1)
                 let adjustedIndex = min(
                     max(requestedDestinationIndex - (sourceItemIndex < requestedDestinationIndex ? 1 : 0), 0),
-                    destinationItems.count
+                    remainingCount
                 )
                 guard adjustedIndex != sourceItemIndex else {
                     finish()
                     return
                 }
                 insertionIndex = adjustedIndex
-
-                var updatedRows = sourceSection.rows ?? []
-                updatedRows.removeAll { $0.diffId == sourceItem.diffId }
-                updatedRows.insert(self.resolvedRow(sourceItem), at: min(adjustedIndex, updatedRows.count))
-                sourceSection.rows = updatedRows
-            } else {
-                var sourceRows = sourceSection.rows ?? []
-                sourceRows.removeAll { $0.diffId == sourceItem.diffId }
-                sourceSection.rows = sourceRows
-
-                var destinationRows = destinationSection.rows ?? []
-                destinationRows.insert(self.resolvedRow(sourceItem), at: min(requestedDestinationIndex, destinationRows.count))
-                destinationSection.rows = destinationRows
             }
 
-            snapshot.deleteItems([sourceItem])
-            if let anchorItem = destinationItems[safe: insertionIndex] {
-                snapshot.insertItems([sourceItem], beforeItem: anchorItem)
-            } else {
-                snapshot.appendItems([sourceItem], toSection: destinationSectionSnapshot)
-            }
+            self.modelStore.move(row: sourceRowID,
+                                 from: sourceLocation.section,
+                                 to: destinationSectionID,
+                                 at: insertionIndex)
 
             self.layoutCache.removeAll()
-            self.heightCache.remove(forKey: HeightCacheKey(id: sourceItem.diffId,
-                                                           width: collectionView.bounds.width,
-                                                           layoutRevision: self.runtimeLayoutRevision))
-            sourceSection.layoutVersion += 1
-            if !isSameSection {
-                destinationSection.layoutVersion += 1
-            }
+            self.heightCache.remove(forKey: self.heightCacheKey(for: sourceRowID,
+                                                                 width: collectionView.bounds.width))
 
             if self.viewConfig.viewType == .WaterFall, self.waterFallLayout != nil {
                 self.clearWaterfallCache(section: sourceSectionIndex)
                 self.clearWaterfallCache(section: destinationSectionIndex)
             }
 
-            self.synchronizeModelStore(with: snapshot)
             let finalIndexPath = IndexPath(item: insertionIndex, section: destinationSectionIndex)
             let animated = !self.viewConfig.refreshWithoutAnimation
-            self.applySnapshot(snapshot, animatingDifferences: animated) { [weak self] in
+            let replacementSnapshot = self.presentationSnapshotFromModelStore()
+            self.applySnapshot(replacementSnapshot, animatingDifferences: animated) { [weak self] in
                 if let self,
                    let sessionID = self.dragCoordinator.sessionID {
                     let commitContext = PTCollectionDragContext(

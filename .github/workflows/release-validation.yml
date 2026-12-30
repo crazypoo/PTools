@@ -26,16 +26,25 @@ jobs:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
-      # A pushed tag has no workflow_dispatch inputs. It therefore runs the
-      # portable source gate and never pretends that external validation happened.
+      # A pushed tag has no workflow_dispatch inputs. Route the candidate by
+      # VERSION; historical 6.0.2 remains on its immutable Debug gate.
       - name: Validate tagged source candidate
-        run: python3 Scripts/CI/validate_pt602_release_gate.py --candidate "$GITHUB_SHA" --portable-source
+        run: |
+          if [ "$(tr -d '\\n' < VERSION)" = "6.0.3" ]; then
+            python3 Scripts/CI/validate_pt603_release_gate.py --candidate "$GITHUB_SHA" --portable-source
+          else
+            python3 Scripts/CI/validate_pt602_release_gate.py --candidate "$GITHUB_SHA" --portable-source
+          fi
       - name: Validate PT602 V5 ledger and release contracts
         run: |
-          python3 Scripts/CI/validate_pt602_v3_phase.py
-          python3 Scripts/CI/validate_pt602_v4_phase.py --require-complete
-          python3 Scripts/CI/validate_pt602_v5_phase.py --require-complete
-          python3 Scripts/CI/validate_pt6_v6_contract.py --expected-version 6.0.2
-          python3 Scripts/CI/validate_pt6_consumer_release_contract.py
-          python3 Scripts/CI/validate_pt6_privacy_contract.py
-          python3 Scripts/CI/validate_pt6_documentation_gate.py
+          if [ "$(tr -d '\\n' < VERSION)" = "6.0.3" ]; then
+            python3 Scripts/CI/validate_pt603_v1_phase.py --candidate "$GITHUB_SHA" --require-complete --portable-source
+          else
+            python3 Scripts/CI/validate_pt602_v3_phase.py
+            python3 Scripts/CI/validate_pt602_v4_phase.py --require-complete
+            python3 Scripts/CI/validate_pt602_v5_phase.py --require-complete
+            python3 Scripts/CI/validate_pt6_v6_contract.py --expected-version 6.0.2
+            python3 Scripts/CI/validate_pt6_consumer_release_contract.py
+            python3 Scripts/CI/validate_pt6_privacy_contract.py
+            python3 Scripts/CI/validate_pt6_documentation_gate.py
+          fi

@@ -16,9 +16,16 @@ final class PTCollectionUpdateDiagnostics {
 
     private let snapshotMetrics: SnapshotMetrics
     private var operationStartTimes: [UInt64: TimeInterval] = [:]
+    private(set) var isEnabled = false
 
     init(snapshotMetrics: @escaping SnapshotMetrics) {
         self.snapshotMetrics = snapshotMetrics
+    }
+
+    func setEnabled(_ enabled: Bool) {
+        guard isEnabled != enabled else { return }
+        isEnabled = enabled
+        operationStartTimes.removeAll(keepingCapacity: true)
     }
 
     func record(operationID: UInt64,
@@ -29,6 +36,7 @@ final class PTCollectionUpdateDiagnostics {
                 sections: [Int] = [],
                 items: [IndexPath] = [],
                 reconfiguredItems: [IndexPath] = []) {
+        guard isEnabled else { return }
         #if DEBUG
         let now = Date().timeIntervalSinceReferenceDate
         if state == "enqueue" {
@@ -56,8 +64,19 @@ final class PTCollectionCellConfigurationDiagnostics {
     private var visibleRequestedItemIDs: Set<String> = []
     private var configuredItemIDs: Set<String> = []
     private var visibleConfiguredItemIDs: Set<String> = []
+    private(set) var isEnabled = false
+
+    func setEnabled(_ enabled: Bool) {
+        guard isEnabled != enabled else { return }
+        isEnabled = enabled
+        requestedItemIDs.removeAll(keepingCapacity: true)
+        visibleRequestedItemIDs.removeAll(keepingCapacity: true)
+        configuredItemIDs.removeAll(keepingCapacity: true)
+        visibleConfiguredItemIDs.removeAll(keepingCapacity: true)
+    }
 
     func request(_ identifiers: [PTRowIdentifier], visible: [PTRowIdentifier] = []) {
+        guard isEnabled else { return }
         #if DEBUG
         requestedItemIDs.formUnion(identifiers.map(\.rawValue))
         visibleRequestedItemIDs.formUnion(visible.map(\.rawValue))
@@ -65,6 +84,7 @@ final class PTCollectionCellConfigurationDiagnostics {
     }
 
     func provider(operationID: UInt64?, rowID: PTRowIdentifier, indexPath: IndexPath) {
+        guard isEnabled else { return }
         #if DEBUG
         PTNSLogConsole("[PTCollection] provider=enter operation=\(operationID.map { String($0) } ?? "none") rowID=\(rowID.rawValue) indexPath=\(indexPath.section)-\(indexPath.item)")
         #endif
@@ -74,6 +94,7 @@ final class PTCollectionCellConfigurationDiagnostics {
     // Español: Registra la identidad del modelo observada por el provider o la ruta rápida visible.
     // 中文：记录 Provider 或可见 Cell 快速路径实际读取到的模型身份。
     func fingerprint(operationID: UInt64?, row: PTRows, indexPath: IndexPath, phase: String) {
+        guard isEnabled else { return }
         #if DEBUG
         let modelID = row.dataModel.map { String(describing: ObjectIdentifier($0)) } ?? "none"
         PTNSLogConsole("[PTCollection] fingerprint phase=\(phase) operation=\(operationID.map { String($0) } ?? "none") rowID=\(row.diffId) rowObject=\(ObjectIdentifier(row)) dataModel=\(modelID) diffHash=\(row.diffHash) indexPath=\(indexPath.section)-\(indexPath.item)")
@@ -81,6 +102,7 @@ final class PTCollectionCellConfigurationDiagnostics {
     }
 
     func configure(operationID: UInt64?, rowID: PTRowIdentifier, indexPath: IndexPath, cell: UICollectionViewCell, visible: Bool) {
+        guard isEnabled else { return }
         #if DEBUG
         configuredItemIDs.insert(rowID.rawValue)
         if visible { visibleConfiguredItemIDs.insert(rowID.rawValue) }
@@ -89,6 +111,7 @@ final class PTCollectionCellConfigurationDiagnostics {
     }
 
     func finish(operationID: UInt64?, kind: PTCollectionUpdateKind) {
+        guard isEnabled else { return }
         #if DEBUG
         guard kind == .content else { return }
         let missing = visibleRequestedItemIDs.subtracting(visibleConfiguredItemIDs)

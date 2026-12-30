@@ -14,6 +14,8 @@ import SnapKit
 extension PTCollectionView {
     func setIndexViews() {
         indexLayoutSignature = nil
+        indexItemViews.removeAll(keepingCapacity: true)
+        lastIndexedSection = nil
         if let indexPanGesture {
             indexContainerView.removeGestureRecognizer(indexPanGesture)
             self.indexPanGesture = nil
@@ -85,13 +87,20 @@ extension PTCollectionView {
         
     private func selectIndex(_ index: Int) {
         guard let config = viewConfig.indexConfig else { return }
-        
-        for case let view as PTIndexItemView in stackView.arrangedSubviews {
-            view.update(selected: view.index == index, config: config)
-        }
-        
+        updateIndexSelection(from: lastIndexedSection, to: index, config: config)
         showIndicator(at: index)
         scrollToSection(index)
+    }
+
+    private func updateIndexSelection(from oldIndex: Int?,
+                                      to newIndex: Int,
+                                      config: PTCollectionIndexViewConfiguration) {
+        guard oldIndex != newIndex else { return }
+        if let oldIndex {
+            indexItemViews[oldIndex]?.update(selected: false, config: config)
+        }
+        indexItemViews[newIndex]?.update(selected: true, config: config)
+        lastIndexedSection = newIndex
     }
     
     private func scrollToSection(_ section: Int) {
@@ -119,22 +128,18 @@ extension PTCollectionView {
     }
 
     func setIndicatorCenter(t index: Int,config:PTCollectionIndexViewConfiguration,alpha:CGFloat = 1) {
-        for case let targetView as PTIndexItemView in stackView.arrangedSubviews {
-            if targetView.index == index {
-                let targetFrame = targetView.convert(targetView.bounds, to: self)
-                let centerY = targetFrame.midY
-                let visibleRect = PTAdaptiveVisibleRegionResolver.region(for: self).visibleRect
-                let indicatorX = max(visibleRect.minX + indicator.bounds.width / 2,
-                                     indexContainerView.frame.minX - indicator.bounds.width / 2)
-                
-                UIView.animate(withDuration: PTUIAccessibility.animationDuration(0.15)) {
-                    self.indicator.center = CGPoint(x: indicatorX, y: centerY)
-                }
-                
-                indicator.alpha = alpha
-                break
-            }
+        guard let targetView = indexItemViews[index] else { return }
+        let targetFrame = targetView.convert(targetView.bounds, to: self)
+        let centerY = targetFrame.midY
+        let visibleRect = PTAdaptiveVisibleRegionResolver.region(for: self).visibleRect
+        let indicatorX = max(visibleRect.minX + indicator.bounds.width / 2,
+                             indexContainerView.frame.minX - indicator.bounds.width / 2)
+
+        UIView.animate(withDuration: PTUIAccessibility.animationDuration(0.15)) {
+            self.indicator.center = CGPoint(x: indicatorX, y: centerY)
         }
+
+        indicator.alpha = alpha
     }
     
     private func setupIndexUI() {
@@ -169,6 +174,7 @@ extension PTCollectionView {
             label.layer.cornerRadius = config.itemSize.height / 2
             label.clipsToBounds = true
             label.isUserInteractionEnabled = true
+            indexItemViews[i] = label
             label.snp.makeConstraints { make in
                 make.size.equalTo(config.itemSize)
             }

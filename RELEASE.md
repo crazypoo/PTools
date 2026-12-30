@@ -1,5 +1,16 @@
 # PTools 发布清单
 
+## 6.0.3 PTCollectionView V1
+
+- [x] `VERSION`、README、ROADMAP、CHANGELOG 和 PT603-V1 task/scope ledger 已切换到 `6.0.3` 候选边界。
+- [x] PT603-V1-001～008（阶段 A）已完成 Collection scope、身份/公开 API 基线、opt-in 性能计数器、确定性 benchmark fixture、消费者矩阵、actor 所有权清单和 version-aware source gate。
+- [x] PT603-V1-009～020（阶段 B）已完成稳定 ID ModelStore、事务 owner、changed-only 内容提交和可见 Cell 快速路径。
+- [x] PT603-V1-021～032（阶段 C）已完成原生 repeated group、瀑布流增量 geometry、revisioned layout/height cache 和回归 fixture。
+- [x] PT603-V1-033～042（阶段 D）已完成全局 row/page 索引、无限投影 bounded slot、Index/drag/drop 局部更新、Banner refresh anchor 和 AutoScroll no-op admission。
+- [x] PT603-V1-043～052（阶段 E）已完成 Cell binding receipt、PhotoKit prefetch lease、Smart Prefetch revision、Skeleton commit 事件、runtime attachment generation 和 decoration 成本收口。
+- [x] PT603-V1-053～060（阶段 F）已完成 Performance Lab/压力入口、consumer acceptance matrix、真机 A/B 模板、release contract、candidate-aware final gate 和 60 项 ledger 收口。
+- [ ] Xcode consumer、Archive、宿主、真机、视觉、Instruments 性能证据和正式 `6.0.3` tag 仍由 Jax 验收；不以静态准备冒充性能收益，本轮不自动创建 tag。
+
 ## 6.0.1
 
 - [x] `VERSION`、README、ROADMAP、CHANGELOG 和 PT601-V1 状态/追踪文档已同步到 `6.0.1`。

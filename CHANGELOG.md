@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `6.0.3 PT603-V1`：PTCollectionView 性能与架构专项 PT603-V1-001～060 已完成源码和静态收口，覆盖稳定 ID/事务更新、增量 geometry、无限 Banner projection、PhotoKit prefetch、Cell receipt、Skeleton commit、runtime generation、Performance Lab、27 个直接生产消费者/7 个 Demo 矩阵、真机 A/B 模板、release contract 和 candidate-aware quality gate。基准脚本不伪造耗时；Xcode、宿主、Archive、真机、视觉、Instruments 性能证据和正式 tag 继续由 Jax 验收。
 - `6.0.2 V2`：PT602-V2-001～027 的源码和静态门禁已完成，收敛 Debug capability lease、候选版本门禁、Console/Network/Crash/文件/Defaults/Performance/Studio/Inspector/Location 的运行时边界；Xcode、宿主、Archive、真机和性能证据继续由 Jax 验收。
 - `6.0.2 V3`：PT602-V3-001～014 完成 Debug 运行时、隐私与 release handoff 收尾，包含当前工作流路由、V2 001～032 交叉台账、日志/网络/Crash/typed redacted 诊断包/采样/Inspector/Dashboard 实时游标与环境 ABA 回滚边界；Xcode、宿主、Archive、真机和性能证据继续由 Jax 验收。
 - `6.0.2 V4`：PT602-V4-001～008 完成最小 Debug release gate、采样与 Network 记录代际隔离、typed 诊断包/环境设置/分享边界，以及 Dashboard 合并刷新、有限间隙重同步、滚动/Dynamic Type、Demo 入口和五语言 Debug 本地化；Xcode、宿主、Archive、真机和性能证据继续由 Jax 验收。

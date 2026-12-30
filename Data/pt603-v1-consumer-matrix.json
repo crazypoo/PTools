@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "version": "6.0.3",
+  "source": "Data/pt603-v1-scope.json",
+  "status": "STATIC_MATRIX",
+  "note": "This inventory records direct construction sites. Indirect consumers and host applications require Jax runtime verification.",
+  "workloads": [
+    {"id":"list-basic","consumers":["PooToolsSource/Base/PTListViewController.swift","PooTools/PTTestVC.swift"],"behaviors":["replace","content-refresh","insert-delete"]},
+    {"id":"form-chat","consumers":["PooToolsSource/PToolsForm/PTFormView.swift","PooToolsSource/MessageKit/PTChatView.swift"],"behaviors":["dynamic-height","append","visible-anchor"]},
+    {"id":"media","consumers":["PooToolsSource/MediaViewer/PTMediaBrowserController.swift","PooToolsSource/PhotoPicker/PTMediaLibView.swift","PooToolsSource/PhotoPicker/PTMediaLibAlbumListViewController.swift"],"behaviors":["multi-section","selection","photo-prefetch"]},
+    {"id":"banner","consumers":["PooToolsSource/ScrollBanner/PTBannerView.swift"],"behaviors":["finite","infinite","refresh","auto-scroll","touch-gating"]},
+    {"id":"debug-and-settings","consumers":["PooToolsSource/Debug/PTDebugViewController.swift","PooToolsSource/PermissionCore/PTPermissionViewController.swift","PooToolsSource/WhatsNewsKit/PTWhatsNewsViewController.swift"],"behaviors":["legacy-refresh","navigation","supplementary"]},
+    {"id":"editor-and-stepper","consumers":["PooToolsSource/ImageEditor/PTCutViewController.swift","PooToolsSource/ImageEditor/PTEditImageViewController.swift","PooToolsSource/Stepper/PTStepperView.swift","PooToolsSource/VideoEditor/PTVideoEditorToolsViewController.swift"],"behaviors":["custom-cell","layout-switch","content-refresh"]},
+    {"id":"demo-labs","consumers":["PooTools/PTCollectionLayoutSwitchLabViewController.swift","PooTools/PTCollectionSkeletonLabViewController.swift","PooTools/PTDemoCatalog.swift","PooTools/PTFuncDetailViewController.swift","PooTools/PTFuncNameViewController.swift","PooTools/PTImageListViewController.swift"],"behaviors":["layout-switch","skeleton","benchmark"]},
+    {"id":"host-boundary","consumers":["YD1688","NeonOcean_iOS"],"behaviors":["host-smoke-only"],"status":"PENDING_JAX"}
+  ]
+}

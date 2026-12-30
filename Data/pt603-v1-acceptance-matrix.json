@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "version": "6.0.3",
+  "status": "STATIC_MATRIX",
+  "externalValidation": "PENDING_JAX",
+  "source": "Data/pt603-v1-scope.json",
+  "directProductionConsumers": {
+    "count": 27,
+    "status": "PENDING_JAX",
+    "requiredEvidence": ["build", "runtime-smoke", "content-refresh", "scroll-anchor", "visual-regression"]
+  },
+  "demoConsumers": {
+    "count": 7,
+    "status": "PENDING_JAX",
+    "requiredEvidence": ["layout-switch", "skeleton", "stress", "infinite-projection", "performance-diagnostics"]
+  },
+  "workloads": [
+    {"id": "list-basic", "behaviors": ["replace", "content-refresh", "insert-delete", "stable-scroll-anchor"]},
+    {"id": "form-chat", "behaviors": ["dynamic-height", "append", "visible-anchor"]},
+    {"id": "media", "behaviors": ["multi-section", "selection", "photo-prefetch"]},
+    {"id": "banner", "behaviors": ["finite", "infinite", "refresh", "auto-scroll", "touch-gating"]},
+    {"id": "debug-and-settings", "behaviors": ["legacy-refresh", "navigation", "supplementary"]},
+    {"id": "editor-and-stepper", "behaviors": ["custom-cell", "layout-switch", "content-refresh"]},
+    {"id": "demo-labs", "behaviors": ["layout-switch", "skeleton", "bounded-stress", "performance-lab"]},
+    {"id": "host-boundary", "hosts": ["YD1688", "NeonOcean_iOS"], "status": "PENDING_JAX"}
+  ],
+  "regressionPolicy": {
+    "missingRun": "PENDING_JAX",
+    "syntheticRunIsNotEvidence": true,
+    "releasePromotionRequiresAllDirectConsumers": true
+  }
+}

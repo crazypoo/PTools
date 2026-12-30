@@ -115,6 +115,7 @@ extension PTCollectionView {
             guard let self = self else { return nil }
             
             let snapshot = self.diffableDataSource.snapshot()
+            self.performanceDiagnostics.increment(.lookup, by: 2)
             
             guard indexPath.section < snapshot.sectionIdentifiers.count else {
                 return collectionView.dequeueReusableCell(withReuseIdentifier: "CELL", for: indexPath)
@@ -168,7 +169,11 @@ extension PTCollectionView {
                                                         rowID: rowIdentifier,
                                                         indexPath: indexPath,
                                                         cell: cell,
-                                                        visible: collectionView.indexPathsForVisibleItems.contains(indexPath))
+                                                        visible: self.cellConfigurationDiagnostics.isEnabled
+                                                            && collectionView.indexPathsForVisibleItems.contains(indexPath))
+            self.recordCellBinding(cell,
+                                   rowID: logicalRowIdentifier,
+                                   row: currentRowModel)
             return cell
         }
         
@@ -245,9 +250,13 @@ extension PTCollectionView  {
     
     private func registerCellIfNeeded(_ cellClass: UICollectionViewCell.Type, reuseID: String) {
         guard !reuseID.isEmpty else { return }
-        guard !registeredCells.contains(reuseID) else { return }
+        let classID = ObjectIdentifier(cellClass)
+        if registeredCells[reuseID] == classID { return }
+        if registeredCells[reuseID] != nil, performanceDiagnostics.isEnabled {
+            PTNSLogConsole("[PTCollection] cell registration class conflict for reuse ID (reuseID)")
+        }
         collectionView.register(cellClass, forCellWithReuseIdentifier: reuseID)
-        registeredCells.insert(reuseID)
+        registeredCells[reuseID] = classID
     }
     
     // English: Register the section's effective identifier so custom header and footer IDs can be dequeued safely.
@@ -257,11 +266,16 @@ extension PTCollectionView  {
                                                reuseID: String? = nil) {
         let resolvedReuseID = (reuseID?.isEmpty == false ? reuseID : nil) ?? viewClass.reuseID
         let registrationKey = "\(viewClass.kind)|\(resolvedReuseID)"
-        guard !resolvedReuseID.isEmpty, !registeredSupplementary.contains(registrationKey),
+        guard !resolvedReuseID.isEmpty,
               let reusableViewClass = viewClass as? UICollectionReusableView.Type else { return }
+        let classID = ObjectIdentifier(reusableViewClass)
+        if registeredSupplementary[registrationKey] == classID { return }
+        if registeredSupplementary[registrationKey] != nil, performanceDiagnostics.isEnabled {
+            PTNSLogConsole("[PTCollection] supplementary registration class conflict for reuse ID \(registrationKey)")
+        }
         collectionView.register(reusableViewClass,
                                 forSupplementaryViewOfKind: viewClass.kind,
                                 withReuseIdentifier: resolvedReuseID)
-        registeredSupplementary.insert(registrationKey)
+        registeredSupplementary[registrationKey] = classID
     }
 }

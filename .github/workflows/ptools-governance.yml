@@ -26,19 +26,27 @@ jobs:
           pt6_swift_package dump-package > /dev/null
       - name: Validate current PT602 V5 ledger and candidate gate
         run: |
-          python3 Scripts/CI/validate_pt602_v3_phase.py
-          python3 Scripts/CI/validate_pt602_v4_phase.py --require-complete
-          python3 Scripts/CI/validate_pt602_v5_phase.py --require-complete
-          python3 Scripts/CI/validate_pt602_release_gate.py --candidate "$GITHUB_SHA" --portable-source
+          if [ "$(tr -d '\\n' < VERSION)" = "6.0.3" ]; then
+            python3 Scripts/CI/validate_pt603_v1_phase.py --working-tree --phase A --portable-source
+          else
+            python3 Scripts/CI/validate_pt602_v3_phase.py
+            python3 Scripts/CI/validate_pt602_v4_phase.py --require-complete
+            python3 Scripts/CI/validate_pt602_v5_phase.py --require-complete
+            python3 Scripts/CI/validate_pt602_release_gate.py --candidate "$GITHUB_SHA" --portable-source
+          fi
       - name: Validate current PT6 consumer, privacy and documentation contracts
         run: |
-          # The historical V6 contract defaults to the PT601 tree. The current
-          # workflow opts into the current release explicitly.
-          python3 Scripts/CI/validate_pt6_v6_contract.py --expected-version 6.0.2
-          python3 Scripts/CI/validate_pt6_consumer_release_contract.py
-          python3 Scripts/CI/validate_pt6_privacy_contract.py
-          python3 Scripts/CI/validate_pt6_documentation_gate.py
-          python3 Scripts/CI/validate_pt6_api_diff_contract.py
-          python3 Scripts/CI/generate_pt6_api_diff_evidence.py
-          python3 Scripts/CI/validate_pt6_host_migration_packet.py
-          python3 Scripts/CI/validate_pt6_rc_readiness.py
+          if [ "$(tr -d '\\n' < VERSION)" = "6.0.3" ]; then
+            python3 Scripts/CI/validate_pt603_v1_phase.py --working-tree --phase A --portable-source
+          else
+            # The historical V6 contract defaults to the PT601 tree. The
+            # 6.0.2 route remains unchanged for historical replay.
+            python3 Scripts/CI/validate_pt6_v6_contract.py --expected-version 6.0.2
+            python3 Scripts/CI/validate_pt6_consumer_release_contract.py
+            python3 Scripts/CI/validate_pt6_privacy_contract.py
+            python3 Scripts/CI/validate_pt6_documentation_gate.py
+            python3 Scripts/CI/validate_pt6_api_diff_contract.py
+            python3 Scripts/CI/generate_pt6_api_diff_evidence.py
+            python3 Scripts/CI/validate_pt6_host_migration_packet.py
+            python3 Scripts/CI/validate_pt6_rc_readiness.py
+          fi

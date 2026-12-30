@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "version": "6.0.3",
+  "status": "PENDING_JAX",
+  "baseline": {
+    "commit": "fd851d48b5be252cc1c2a5b67bf33c4ac257a1d6",
+    "tree": "03b6b83b36e49626f9cbdfde87e79b09ed37cfba",
+    "tag": "6.0.2"
+  },
+  "source": "Tests/PToolsListTests/PTCollectionPerformanceFixture.swift",
+  "noSyntheticMeasurements": true,
+  "measurementRules": {
+    "sameDeviceRequired": true,
+    "samplesPerScenario": 10,
+    "coldStartsPerScenario": 5,
+    "statistics": ["median", "p95", "worst", "raw"],
+    "resetBetweenRuns": true,
+    "recordOSBuildAndXcode": true,
+    "missingEvidence": "PENDING_JAX"
+  },
+  "scenarios": [
+    {"id": "snapshot-build", "rowCounts": [100, 1000, 10000], "layouts": ["Normal", "Gird", "WaterFall", "Tag", "Horizontal", "Custom"]},
+    {"id": "snapshot-apply", "rowCounts": [100, 1000, 10000], "modes": ["cold", "warm", "legacy", "changed-only"]},
+    {"id": "first-layout", "rowCounts": [100, 1000, 10000]},
+    {"id": "content-refresh", "rowCounts": [100, 1000, 10000]},
+    {"id": "bulk-refresh", "rowCounts": [100, 1000, 10000]},
+    {"id": "layout-switch", "rowCounts": [100, 1000, 10000]},
+    {"id": "scroll-item-snap", "rowCounts": [100, 1000, 10000]},
+    {"id": "banner-refresh", "rowCounts": [100, 1000, 10000]},
+    {"id": "skeleton-idle", "rowCounts": [100, 1000, 10000]}
+  ],
+  "requiredEvidence": [
+    "deviceModel",
+    "osVersionAndBuild",
+    "xcodeVersion",
+    "configuration",
+    "warmupPolicy",
+    "rawSamples",
+    "medianAndP95",
+    "memoryPeak",
+    "scrollFPSOrHitchData",
+    "InstrumentsTraceReference",
+    "visualRegressionNotes"
+  ],
+  "decision": {
+    "promoteToRelease": "only after all required evidence is recorded and consumer regressions are closed",
+    "performanceClaim": "do not claim an improvement from this template alone"
+  }
+}

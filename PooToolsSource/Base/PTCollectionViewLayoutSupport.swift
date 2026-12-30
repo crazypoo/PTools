@@ -18,16 +18,32 @@ struct PTCollectionDiffThreshold {
 struct PTCollectionWaterfallCache {
     var items: [NSCollectionLayoutGroupCustomItem] = []
     var contentHeight: CGFloat = 0
+    var rowIdentifiers: [PTRowIdentifier] = []
+    var columnHeights: [CGFloat] = []
 }
 
 struct PTCollectionWaterfallCacheKey: Hashable {
     let section: Int
+    let sectionIdentifier: PTSectionIdentifier?
     let width: CGFloat
     let version: Int
     let layoutRevision: UInt64
 
     init(section: Int, width: CGFloat, version: Int, layoutRevision: UInt64 = 0) {
         self.section = section
+        self.sectionIdentifier = nil
+        self.width = width
+        self.version = version
+        self.layoutRevision = layoutRevision
+    }
+
+    init(section: Int,
+         sectionIdentifier: PTSectionIdentifier,
+         width: CGFloat,
+         version: Int,
+         layoutRevision: UInt64 = 0) {
+        self.section = section
+        self.sectionIdentifier = sectionIdentifier
         self.width = width
         self.version = version
         self.layoutRevision = layoutRevision

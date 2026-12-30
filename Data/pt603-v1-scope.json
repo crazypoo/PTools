@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "baseline": {
+    "commit": "fd851d48b5be252cc1c2a5b67bf33c4ac257a1d6",
+    "tree": "03b6b83b36e49626f9cbdfde87e79b09ed37cfba",
+    "tag": "6.0.2"
+  },
+  "allowedCorePatterns": [
+    "PooToolsSource/Base/PTCollection*.swift",
+    "PooToolsSource/Base/PTBaseCollectionReusableView.swift",
+    "PooToolsSource/Layout/PTCollectionLayout.swift",
+    "PooToolsSource/Category/UICollectionView+PTEX.swift",
+    "PooToolsSource/Category/PTList+EX.swift"
+  ],
+  "allowedDemoPatterns": [
+    "PooTools/PTCollectionLayoutSwitchLabViewController.swift"
+  ],
+  "directProductionConsumers": [
+    "PooToolsSource/ActionsheetAndAlert/PTPopoverMenuContent.swift",
+    "PooToolsSource/Base/PTListViewController.swift",
+    "PooToolsSource/C7Collector/PTFilterCameraViewController.swift",
+    "PooToolsSource/DEBUGLocation/PTDebugLocationViewController.swift",
+    "PooToolsSource/Debug/PTDebugViewController.swift",
+    "PooToolsSource/DebugCrash/PTCrashDetailViewController.swift",
+    "PooToolsSource/DebugCrash/PTCrashLogViewController.swift",
+    "PooToolsSource/DebugFile/PTFileBrowserViewController.swift",
+    "PooToolsSource/DebugLibs/PTLoadedLibsViewController.swift",
+    "PooToolsSource/DebugNetwork/PTNetworkWatcherDetailViewController.swift",
+    "PooToolsSource/DebugNetwork/PTNetworkWatcherViewController.swift",
+    "PooToolsSource/DebugPerformance/PTDebugPerformanceViewController.swift",
+    "PooToolsSource/DebugPerformance/PTLeakListViewController.swift",
+    "PooToolsSource/DebugUserDefault/PTUserDefultsViewController.swift",
+    "PooToolsSource/ImageEditor/PTCutViewController.swift",
+    "PooToolsSource/ImageEditor/PTEditImageViewController.swift",
+    "PooToolsSource/MediaViewer/PTMediaBrowserController.swift",
+    "PooToolsSource/MessageKit/PTChatView.swift",
+    "PooToolsSource/PToolsForm/PTFormView.swift",
+    "PooToolsSource/PermissionCore/PTPermissionSettingViewController.swift",
+    "PooToolsSource/PhotoPicker/PTMediaLibAlbumListViewController.swift",
+    "PooToolsSource/PhotoPicker/PTMediaLibView.swift",
+    "PooToolsSource/ScrollBanner/PTBannerView.swift",
+    "PooToolsSource/Stepper/PTStepperView.swift",
+    "PooToolsSource/VideoEditor/PTVideoEditorFilterControl.swift",
+    "PooToolsSource/VideoEditor/PTVideoEditorToolsViewController.swift",
+    "PooToolsSource/WhatsNewsKit/PTWhatsNewsViewController.swift"
+  ],
+  "demoConsumers": [
+    "PooTools/PTCollectionLayoutSwitchLabViewController.swift",
+    "PooTools/PTCollectionSkeletonLabViewController.swift",
+    "PooTools/PTDemoCatalog.swift",
+    "PooTools/PTFuncDetailViewController.swift",
+    "PooTools/PTFuncNameViewController.swift",
+    "PooTools/PTImageListViewController.swift",
+    "PooTools/PTTestVC.swift"
+  ],
+  "relatedTests": [
+    "Tests/PToolsListTests",
+    "Tests/PToolsScrollBannerTests",
+    "Tests/PToolsBannerTests",
+    "Tests/PToolsMediaTests",
+    "Tests/PToolsPhotoPickerTests",
+    "Tests/PToolsUIFoundationTests",
+    "Tests/SPMConsumerFixtures/ScrollBannerPublicAPISmoke.swift"
+  ],
+  "protectedPrefixes": [
+    "PooToolsSource/Debug/",
+    "PooToolsSource/DebugCrash/",
+    "PooToolsSource/DebugFile/",
+    "PooToolsSource/DebugLibs/",
+    "PooToolsSource/DebugNetwork/",
+    "PooToolsSource/DebugPerformance/",
+    "PooToolsSource/DebugUserDefault/"
+  ]
+}

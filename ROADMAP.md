@@ -1,8 +1,14 @@
 # PTools 路线图
 
-> 当前代码基线：`6.0.2`（来自 `VERSION`，SwiftPM-only PT602 Debug 运行时、隐私与发布交接收尾线）
+> 当前代码基线：`6.0.3`（来自 `VERSION`，SwiftPM-only PTCollectionView 性能与架构专项）
 >
-> 当前最新正式 Git tag：`5.67.3`；`6.0.0`/`6.0.1` 为受保护历史基线，`6.0.2` 为当前 PT602-V5 候选，真机/宿主回归与发布证据仍需由 Jax 完成。
+> 当前最新正式 Git tag：`5.67.3`；`6.0.0`/`6.0.1`/`6.0.2` 为受保护历史基线，`6.0.3` 为当前 PT603-V1 候选，真机/宿主回归与发布证据仍需由 Jax 完成。
+
+## PTools 6.0.3 PT603-V1-001～060 PTCollectionView 性能专项
+
+- ✅ 阶段 A～F（001～060）已完成源码和静态收口：稳定 ID/事务 owner、增量 geometry、Banner projection、PhotoKit/Skeleton/runtime 生命周期、Performance Lab、consumer acceptance matrix、A/B 模板、release contract 和 candidate-aware gate 均已纳入 ledger。
+- ✅ 最终静态门禁要求 60 项任务完成、27 个直接生产消费者和 7 个 Demo 消费者有矩阵覆盖，并明确拒绝伪造性能数据。
+- ⬜ Xcode consumer、Archive、宿主 runtime、真机、视觉、Instruments 性能证据和正式 `6.0.3` tag 仍由 Jax 验收；未执行项保持 `PENDING_JAX`。
 
 当前 6.x 的唯一后续路线入口是 [PT6 V6 Roadmap](docs/PT6/PT6_V6_ROADMAP.md)。本文件后面的 5.x
 章节保留为历史时间线，不代表新的 6.0.0 API 计划。

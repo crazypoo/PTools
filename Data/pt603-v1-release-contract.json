@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "version": "6.0.3",
+  "status": "STATIC_PASS",
+  "externalValidation": "PENDING_JAX",
+  "baseline": {
+    "commit": "fd851d48b5be252cc1c2a5b67bf33c4ac257a1d6",
+    "tree": "03b6b83b36e49626f9cbdfde87e79b09ed37cfba",
+    "tag": "6.0.2"
+  },
+  "scope": {
+    "plan": "PTools_6.0.3_V1_PTCollectionView_Performance_Architecture_Master_Plan.md",
+    "tasks": "PT603-V1-001..060",
+    "directProductionConsumers": 27,
+    "demoConsumers": 7,
+    "protectedHistoricalDebugPaths": true
+  },
+  "publicAPI": [
+    {
+      "symbol": "PTCollectionView.performanceDiagnosticsEnabled",
+      "kind": "additive-opt-in",
+      "source": "PooToolsSource/Base/PTCollectionView.swift"
+    },
+    {
+      "symbol": "PTCollectionView.performanceDiagnosticsSnapshot",
+      "kind": "additive-read-only",
+      "source": "PooToolsSource/Base/PTCollectionPerformanceDiagnostics.swift"
+    },
+    {
+      "symbol": "PTCollectionView.showCollectionDetail",
+      "kind": "existing-signature-preserved",
+      "source": "PooToolsSource/Base/PTCollectionView.swift"
+    },
+    {
+      "symbol": "PTCollectionView.updateScrollConfiguration",
+      "kind": "existing-signature-preserved",
+      "source": "PooToolsSource/Base/PTCollectionScrollIntegration.swift"
+    }
+  ],
+  "moduleContract": {
+    "packageManager": "SwiftPM-only",
+    "affectedProducts": ["ptools", "PooToolsScrollBanner"],
+    "newProducts": [],
+    "newResources": [],
+    "newLocalizationKeys": false
+  },
+  "privacy": {
+    "newCollectionDataCollection": false,
+    "diagnosticsPayloadFree": true,
+    "networkAccess": false,
+    "userContentStored": false,
+    "photoIdentifiersPersisted": false,
+    "privacyManifestChangeRequired": false
+  },
+  "compatibility": {
+    "minimumOS": "iOS 17.0",
+    "swift": "Swift 6",
+    "sourceCompatibility": "existing collection and banner call sites remain source-compatible",
+    "externalHosts": ["YD1688", "NeonOcean_iOS"]
+  },
+  "releaseDecision": {
+    "staticGate": "PASS",
+    "runtimeGate": "PENDING_JAX",
+    "tagPolicy": "do not create 6.0.3 tag automatically"
+  }
+}

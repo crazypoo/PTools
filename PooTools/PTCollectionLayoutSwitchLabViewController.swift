@@ -160,6 +160,7 @@ final class PTCollectionLayoutSwitchLabViewController: PTBaseViewController {
     private let list: PTCollectionView
     private var selectedIDs = Set<String>()
     private var currentCount = 1
+    private var labTask: Task<Void, Never>?
 
     init() {
         let config = PTCollectionViewConfig()
@@ -243,7 +244,9 @@ final class PTCollectionLayoutSwitchLabViewController: PTBaseViewController {
         nestedSwitch.addTarget(self, action: #selector(dataConfigurationChanged), for: .valueChanged)
         navigationItem.rightBarButtonItems = [
             UIBarButtonItem(title: "Stress", style: .plain, target: self, action: #selector(runStress)),
-            UIBarButtonItem(title: "Skeleton", style: .plain, target: self, action: #selector(toggleSkeleton))
+            UIBarButtonItem(title: "Skeleton", style: .plain, target: self, action: #selector(toggleSkeleton)),
+            UIBarButtonItem(title: "Perf", style: .plain, target: self, action: #selector(togglePerformanceDiagnostics)),
+            UIBarButtonItem(title: "Infinite", style: .plain, target: self, action: #selector(runInfiniteStress))
         ]
 
         statusLabel.font = .monospacedSystemFont(ofSize: 10, weight: .regular)
@@ -497,7 +500,9 @@ final class PTCollectionLayoutSwitchLabViewController: PTBaseViewController {
     }
 
     @objc private func runStress() {
-        Task { @MainActor [weak self] in
+        labTask?.cancel()
+        list.performanceDiagnosticsEnabled = true
+        labTask = Task { @MainActor [weak self] in
             guard let self else { return }
             let types: [PTCollectionViewType] = [.Normal, .Gird, .WaterFall, .Horizontal, .Tag, .Custom, .HorizontalLayoutSystem]
             for index in 0..<14 {
@@ -516,6 +521,100 @@ final class PTCollectionLayoutSwitchLabViewController: PTBaseViewController {
             }
             self.updateStatus(message: "stress sequence queued")
         }
+    }
+
+    @objc private func togglePerformanceDiagnostics() {
+        list.performanceDiagnosticsEnabled.toggle()
+        updateStatus(message: list.performanceDiagnosticsEnabled
+                     ? "performance diagnostics enabled"
+                     : "performance diagnostics disabled")
+    }
+
+    // English: Run a bounded infinite-projection and refresh stress sequence from the visual lab.
+    // Español: Ejecuta una secuencia acotada de estrés de proyección infinita y refresco desde el laboratorio visual.
+    // 中文：从可视化实验室运行有界的无限投影与刷新压力序列。
+    @objc private func runInfiniteStress() {
+        labTask?.cancel()
+        labTask = Task { @MainActor [weak self] in
+            guard let self else { return }
+            self.list.performanceDiagnosticsEnabled = true
+            let previousLayout = self.selectedLayout()
+            let previousScrollConfiguration = self.list.viewConfig.scrollConfiguration
+
+            guard await self.waitForLayoutSwitch(to: .Normal) else {
+                self.updateStatus(message: "infinite stress rejected: normal layout unavailable")
+                return
+            }
+
+            var infiniteConfiguration = PTCollectionScrollConfiguration()
+            infiniteConfiguration.style = .horizontalInfinite
+            infiniteConfiguration.paging = PTCollectionPagingConfiguration(
+                snapMode: .viewport,
+                itemAlignment: .leading,
+                initialPage: 0,
+                allowsSkippingPages: true,
+                preservesVisibleRowOnUpdates: true
+            )
+            infiniteConfiguration.infinite = PTCollectionInfiniteConfiguration(maxProjectedItems: 21)
+            infiniteConfiguration.autoScroll = PTCollectionAutoScrollConfiguration(isEnabled: false)
+            guard case .success = self.list.updateScrollConfiguration(infiniteConfiguration, animated: false) else {
+                self.updateStatus(message: "infinite stress rejected: invalid scroll configuration")
+                return
+            }
+
+            await self.waitForReload([self.makeInfiniteStressSection(revision: 0)])
+            for step in 0..<48 {
+                guard !Task.isCancelled else { return }
+                _ = self.list.nextPage(animated: false)
+                if step % 8 == 0 {
+                    await self.waitForReload([self.makeInfiniteStressSection(revision: step)])
+                }
+                if step % 6 == 0 {
+                    self.updateStatus(message: "infinite stress " + String(step + 1) + "/48")
+                }
+                try? await Task.sleep(for: .milliseconds(12))
+            }
+
+            _ = self.list.updateScrollConfiguration(previousScrollConfiguration, animated: false)
+            await self.waitForReload(self.makeSections(count: self.currentCount))
+            _ = await self.waitForLayoutSwitch(to: previousLayout)
+            self.updateStatus(message: "infinite stress sequence complete")
+        }
+    }
+
+    private func waitForLayoutSwitch(to layout: PTCollectionViewType) async -> Bool {
+        await withCheckedContinuation { continuation in
+            list.switchLayout(to: layout,
+                              animated: false,
+                              scrollPolicy: .firstVisibleItem) { success in
+                continuation.resume(returning: success)
+            }
+        }
+    }
+
+    private func waitForReload(_ sections: [PTSection]) async {
+        await withCheckedContinuation { continuation in
+            list.showCollectionDetail(collectionData: sections,
+                                      animated: false,
+                                      reconfigureUnchanged: true) { _ in
+                continuation.resume()
+            }
+        }
+    }
+
+    private func makeInfiniteStressSection(revision: Int) -> PTSection {
+        let rows = (0..<32).map { index -> PTRows in
+            let id = "infinite-stress-row-\(index)"
+            let model = PTCollectionLayoutSwitchTagModel(stableID: id,
+                                                          title: "Infinite \(index + 1)",
+                                                          selected: false)
+            return PTRows(title: model.name,
+                          ID: PTCollectionLayoutSwitchCell.reuseID,
+                          diffId: id,
+                          diffHash: revision == 0 ? 0 : (index == revision % 32 ? revision : 0),
+                          dataModel: model)
+        }
+        return PTSection(identifier: "infinite-stress-section", rows: rows)
     }
 
     private func insertStressRow(_ index: Int) {
@@ -545,9 +644,12 @@ final class PTCollectionLayoutSwitchLabViewController: PTBaseViewController {
                             list.contentCollectionView.contentOffset.y)
         let kind = list.activeUpdateKind?.rawValue ?? "idle"
         let spacing = layoutMeasurement()
+        let diagnostics = list.performanceDiagnosticsSnapshot
         statusLabel.text = "type: \(selectedLayout())  visible: \(visibleDisplay)\n" +
             "offset: \(offset)  " +
             "apply: \(list.snapshotApplyCount) pending: \(list.pendingUpdateCount) kind: \(kind)\n" +
+            "perf: build=\(diagnostics.snapshotBuildCount) apply=\(diagnostics.snapshotApplyCount) " +
+            "lookup=\(diagnostics.lookupCount) layout=\(diagnostics.layoutCacheHitCount)/\(diagnostics.layoutCacheMissCount)\n" +
             "\(spacing)\n" +
             (message ?? "ready")
     }

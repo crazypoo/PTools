@@ -1,0 +1,640 @@
+{
+  "schemaVersion": 1,
+  "plan": "PTools_6.0.3_V1_PTCollectionView_Performance_Architecture_Master_Plan.md",
+  "version": "6.0.3",
+  "baseline": {
+    "commit": "fd851d48b5be252cc1c2a5b67bf33c4ac257a1d6",
+    "tree": "03b6b83b36e49626f9cbdfde87e79b09ed37cfba",
+    "tag": "6.0.2"
+  },
+  "statusPolicy": [
+    "PLANNED",
+    "IN_PROGRESS",
+    "DONE",
+    "NO_CHANGE_VERIFIED",
+    "BLOCKED"
+  ],
+  "externalValidation": "PENDING_JAX",
+  "phases": [
+    {
+      "id": "A",
+      "tasks": "PT603-V1-001..008",
+      "status": "DONE",
+      "static": "PASS",
+      "unit": "NOT_RUN",
+      "external": "PENDING_JAX"
+    },
+    {
+      "id": "B",
+      "tasks": "PT603-V1-009..020",
+      "status": "DONE",
+      "static": "PASS",
+      "unit": "NOT_RUN",
+      "external": "PENDING_JAX"
+    },
+    {
+      "id": "C",
+      "tasks": "PT603-V1-021..032",
+      "status": "DONE",
+      "static": "PASS",
+      "unit": "NOT_RUN",
+      "external": "PENDING_JAX"
+    },
+    {
+      "id": "D",
+      "tasks": "PT603-V1-033..042",
+      "status": "DONE",
+      "static": "PASS",
+      "unit": "NOT_RUN",
+      "external": "PENDING_JAX"
+    },
+    {
+      "id": "E",
+      "tasks": "PT603-V1-043..052",
+      "status": "DONE",
+      "static": "PASS",
+      "unit": "NOT_RUN",
+      "external": "PENDING_JAX"
+    },
+    {
+      "id": "F",
+      "tasks": "PT603-V1-053..060",
+      "status": "DONE",
+      "static": "PASS",
+      "unit": "NOT_RUN",
+      "external": "PENDING_JAX"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "PT603-V1-001",
+      "phase": "A",
+      "priority": "P0",
+      "title": "固定 6.0.2 对照与 Collection scope ledger",
+      "status": "DONE",
+      "sourceFiles": [
+        "PooToolsSource/Base/PTCollectionPerformanceDiagnostics.swift",
+        "PooToolsSource/Base/PTCollectionView.swift",
+        "Data/pt603-v1-scope.json",
+        "Data/pt603-v1-task-ledger.json"
+      ],
+      "notes": "阶段 A 已实施，设备/宿主/Archive/性能实测由 Jax 验证。"
+    },
+    {
+      "id": "PT603-V1-002",
+      "phase": "A",
+      "priority": "P0",
+      "title": "公开 API、行为基线与身份契约",
+      "status": "DONE",
+      "sourceFiles": [
+        "PooToolsSource/Category/PTList+EX.swift",
+        "PooToolsSource/Base/PTCollectionIdentifiers.swift",
+        "Tests/PToolsListTests/PTCollectionPerformanceFixture.swift"
+      ],
+      "notes": "阶段 A 已实施，设备/宿主/Archive/性能实测由 Jax 验证。"
+    },
+    {
+      "id": "PT603-V1-003",
+      "phase": "A",
+      "priority": "P0",
+      "title": "建立可关闭的低成本统一性能仪表",
+      "status": "DONE",
+      "sourceFiles": [
+        "PooToolsSource/Base/PTCollectionPerformanceDiagnostics.swift",
+        "PooToolsSource/Base/PTCollectionUpdateDiagnostics.swift",
+        "PooToolsSource/Base/PTCollectionDataCoordinator.swift"
+      ],
+      "notes": "阶段 A 已实施，设备/宿主/Archive/性能实测由 Jax 验证。"
+    },
+    {
+      "id": "PT603-V1-004",
+      "phase": "A",
+      "priority": "P0",
+      "title": "构造确定性 100/1k/10k 基准数据集",
+      "status": "DONE",
+      "sourceFiles": [
+        "Tests/PToolsListTests/PTCollectionPerformanceFixture.swift"
+      ],
+      "notes": "阶段 A 已实施，设备/宿主/Archive/性能实测由 Jax 验证。"
+    },
+    {
+      "id": "PT603-V1-005",
+      "phase": "A",
+      "priority": "P1",
+      "title": "增量、首屏与滚动 Benchmark harness",
+      "status": "DONE",
+      "sourceFiles": [
+        "Tests/PToolsListTests/PTCollectionPerformanceFixture.swift",
+        "Scripts/CI/pt603_collection_benchmark.py"
+      ],
+      "notes": "阶段 A 已实施，设备/宿主/Archive/性能实测由 Jax 验证。"
+    },
+    {
+      "id": "PT603-V1-006",
+      "phase": "A",
+      "priority": "P1",
+      "title": "消费者行为场景矩阵",
+      "status": "DONE",
+      "sourceFiles": [
+        "Data/pt603-v1-consumer-matrix.json"
+      ],
+      "notes": "阶段 A 已实施，设备/宿主/Archive/性能实测由 Jax 验证。"
+    },
+    {
+      "id": "PT603-V1-007",
+      "phase": "A",
+      "priority": "P0",
+      "title": "配置与跨 actor 所有权清单",
+      "status": "DONE",
+      "sourceFiles": [
+        "Data/pt603-v1-scope.json",
+        "PooToolsSource/Base/PTCollectionViewTypes.swift",
+        "PooToolsSource/Base/PTCollectionLayoutTransition.swift"
+      ],
+      "notes": "阶段 A 已实施，设备/宿主/Archive/性能实测由 Jax 验证。"
+    },
+    {
+      "id": "PT603-V1-008",
+      "phase": "A",
+      "priority": "P0",
+      "title": "6.0.3 门禁起点和历史分流",
+      "status": "DONE",
+      "sourceFiles": [
+        "Scripts/CI/validate_pt603_v1_phase.py",
+        "Scripts/CI/validate_pt603_release_gate.py",
+        ".github/workflows/release-validation.yml",
+        ".github/workflows/ptools-governance.yml",
+        "VERSION"
+      ],
+      "notes": "阶段 A 已实施，设备/宿主/Archive/性能实测由 Jax 验证。"
+    },
+    {
+      "id": "PT603-V1-009",
+      "phase": "B",
+      "priority": "P0",
+      "title": "ModelStore 稳定身份索引",
+      "status": "DONE",
+      "sourceFiles": ["PooToolsSource/Base/PTCollectionModelStore.swift", "Tests/PToolsListTests/PTCollectionTransactionTests.swift"],
+      "notes": "阶段 B 已实施稳定身份/事务路径；Xcode、宿主、Archive、真机和性能实测由 Jax 验证。"
+    },
+    {
+      "id": "PT603-V1-010",
+      "phase": "B",
+      "priority": "P0",
+      "title": "消除只读 section 的全量 materialization",
+      "status": "DONE",
+      "sourceFiles": ["PooToolsSource/Base/PTCollectionModelStore.swift", "Tests/PToolsListTests/PTCollectionTransactionTests.swift"],
+      "notes": "阶段 B 已实施稳定身份/事务路径；Xcode、宿主、Archive、真机和性能实测由 Jax 验证。"
+    },
+    {
+      "id": "PT603-V1-011",
+      "phase": "B",
+      "priority": "P0",
+      "title": "一次提交的 immutable 元数据 receipt",
+      "status": "DONE",
+      "sourceFiles": ["PooToolsSource/Base/PTCollectionModelStore.swift", "PooToolsSource/Base/PTCollectionView.swift", "Tests/PToolsListTests/PTCollectionTransactionTests.swift"],
+      "notes": "阶段 B 已实施稳定身份/事务路径；Xcode、宿主、Archive、真机和性能实测由 Jax 验证。"
+    },
+    {
+      "id": "PT603-V1-012",
+      "phase": "B",
+      "priority": "P0",
+      "title": "快照构建合并与 membership 优化",
+      "status": "DONE",
+      "sourceFiles": ["PooToolsSource/Base/PTCollectionView.swift", "PooToolsSource/Base/PTCollectionDataCoordinator.swift"],
+      "notes": "阶段 B 已实施稳定身份/事务路径；Xcode、宿主、Archive、真机和性能实测由 Jax 验证。"
+    },
+    {
+      "id": "PT603-V1-013",
+      "phase": "B",
+      "priority": "P0",
+      "title": "稳定 ID 队列与 IndexPath admission 转换",
+      "status": "DONE",
+      "sourceFiles": ["PooToolsSource/Base/PTCollectionUpdateCoordinator.swift", "PooToolsSource/Base/PTCollectionView.swift", "Tests/PToolsListTests/PTCollectionTransactionTests.swift"],
+      "notes": "阶段 B 已实施稳定身份/事务路径；Xcode、宿主、Archive、真机和性能实测由 Jax 验证。"
+    },
+    {
+      "id": "PT603-V1-014",
+      "phase": "B",
+      "priority": "P0",
+      "title": "Data + Snapshot 同 owner 原子提交",
+      "status": "DONE",
+      "sourceFiles": ["PooToolsSource/Base/PTCollectionUpdateCoordinator.swift", "PooToolsSource/Base/PTCollectionView.swift"],
+      "notes": "阶段 B 已实施稳定身份/事务路径；Xcode、宿主、Archive、真机和性能实测由 Jax 验证。"
+    },
+    {
+      "id": "PT603-V1-015",
+      "phase": "B",
+      "priority": "P0",
+      "title": "队列合并、背压与精确完成",
+      "status": "DONE",
+      "sourceFiles": ["PooToolsSource/Base/PTCollectionUpdateCoordinator.swift", "Tests/PToolsListTests/PTListQualityTests.swift"],
+      "notes": "阶段 B 已实施稳定身份/事务路径；Xcode、宿主、Archive、真机和性能实测由 Jax 验证。"
+    },
+    {
+      "id": "PT603-V1-016",
+      "phase": "B",
+      "priority": "P0",
+      "title": "按变更类型选择 reconfigure/reload/structure",
+      "status": "DONE",
+      "sourceFiles": ["PooToolsSource/Base/PTCollectionView.swift"],
+      "notes": "阶段 B 已实施稳定身份/事务路径；Xcode、宿主、Archive、真机和性能实测由 Jax 验证。"
+    },
+    {
+      "id": "PT603-V1-017",
+      "phase": "B",
+      "priority": "P0",
+      "title": "可见 Cell 快速路径正确性与注册冲突",
+      "status": "DONE",
+      "sourceFiles": ["PooToolsSource/Base/PTCollectionDataCoordinator.swift", "PooToolsSource/Base/PTCollectionView.swift"],
+      "notes": "阶段 B 已实施稳定身份/事务路径；Xcode、宿主、Archive、真机和性能实测由 Jax 验证。"
+    },
+    {
+      "id": "PT603-V1-018",
+      "phase": "B",
+      "priority": "P1",
+      "title": "插入、删除、批量替换的 localized transaction",
+      "status": "DONE",
+      "sourceFiles": ["PooToolsSource/Base/PTCollectionModelStore.swift", "PooToolsSource/Base/PTCollectionView.swift"],
+      "notes": "阶段 B 已实施稳定身份/事务路径；Xcode、宿主、Archive、真机和性能实测由 Jax 验证。"
+    },
+    {
+      "id": "PT603-V1-019",
+      "phase": "B",
+      "priority": "P1",
+      "title": "Provider/Supplementary/查找只读快速路径",
+      "status": "DONE",
+      "sourceFiles": ["PooToolsSource/Base/PTCollectionDataCoordinator.swift", "PooToolsSource/Base/PTCollectionModelStore.swift"],
+      "notes": "阶段 B 已实施稳定身份/事务路径；Xcode、宿主、Archive、真机和性能实测由 Jax 验证。"
+    },
+    {
+      "id": "PT603-V1-020",
+      "phase": "B",
+      "priority": "P0",
+      "title": "数据引擎模型化回归与恢复",
+      "status": "DONE",
+      "sourceFiles": ["Tests/PToolsListTests/PTCollectionTransactionTests.swift", "Tests/PToolsListTests/PTListQualityTests.swift"],
+      "notes": "阶段 B 已实施稳定身份/事务路径；Xcode、宿主、Archive、真机和性能实测由 Jax 验证。"
+    },
+    {
+      "id": "PT603-V1-021",
+      "phase": "C",
+      "priority": "P0",
+      "title": "Normal 固定高度原生重复组",
+      "status": "DONE",
+      "sourceFiles": ["PooToolsSource/Base/PTCollectionView.swift", "Tests/PToolsListTests/PTCollectionTransactionTests.swift"],
+      "notes": "阶段 C 已实施原生重复组、增量瀑布流和有界语义缓存；Xcode、宿主、视觉和性能实测由 Jax 验证。"
+    },
+    {
+      "id": "PT603-V1-022",
+      "phase": "C",
+      "priority": "P0",
+      "title": "Gird 固定列原生重复布局",
+      "status": "DONE",
+      "sourceFiles": ["PooToolsSource/Base/PTCollectionView.swift", "PooToolsSource/Category/UICollectionView+PTEX.swift"],
+      "notes": "阶段 C 已实施原生重复组、增量瀑布流和有界语义缓存；Xcode、宿主、视觉和性能实测由 Jax 验证。"
+    },
+    {
+      "id": "PT603-V1-023",
+      "phase": "C",
+      "priority": "P0",
+      "title": "统一高度/尺寸/spacing 语义，消灭重复 inset",
+      "status": "DONE",
+      "sourceFiles": ["PooToolsSource/Base/PTCollectionView.swift", "Tests/PToolsListTests/PTCollectionHeaderSpacingTests.swift"],
+      "notes": "阶段 C 已实施原生重复组、增量瀑布流和有界语义缓存；Xcode、宿主、视觉和性能实测由 Jax 验证。"
+    },
+    {
+      "id": "PT603-V1-024",
+      "phase": "C",
+      "priority": "P1",
+      "title": "Horizontal / viewport paging 布局模板",
+      "status": "DONE",
+      "sourceFiles": ["PooToolsSource/Base/PTCollectionView.swift", "PooToolsSource/Base/PTCollectionScrollStyle.swift"],
+      "notes": "阶段 C 已实施原生重复组、增量瀑布流和有界语义缓存；Xcode、宿主、视觉和性能实测由 Jax 验证。"
+    },
+    {
+      "id": "PT603-V1-025",
+      "phase": "C",
+      "priority": "P0",
+      "title": "Waterfall 增量几何和前缀 checkpoint",
+      "status": "DONE",
+      "sourceFiles": ["PooToolsSource/Base/PTCollectionView.swift", "PooToolsSource/Category/UICollectionView+PTEX.swift"],
+      "notes": "阶段 C 已实施原生重复组、增量瀑布流和有界语义缓存；Xcode、宿主、视觉和性能实测由 Jax 验证。"
+    },
+    {
+      "id": "PT603-V1-026",
+      "phase": "C",
+      "priority": "P1",
+      "title": "Waterfall 高度 source 与成本策略",
+      "status": "DONE",
+      "sourceFiles": ["PooToolsSource/Base/PTCollectionView.swift", "PooToolsSource/Category/UICollectionView+PTEX.swift"],
+      "notes": "阶段 C 已实施原生重复组、增量瀑布流和有界语义缓存；Xcode、宿主、视觉和性能实测由 Jax 验证。"
+    },
+    {
+      "id": "PT603-V1-027",
+      "phase": "C",
+      "priority": "P1",
+      "title": "Tag 与自定义布局的增量与边界",
+      "status": "DONE",
+      "sourceFiles": ["PooToolsSource/Category/UICollectionView+PTEX.swift", "Tests/PToolsListTests/PTCollectionTransactionTests.swift"],
+      "notes": "阶段 C 已实施原生重复组、增量瀑布流和有界语义缓存；Xcode、宿主、视觉和性能实测由 Jax 验证。"
+    },
+    {
+      "id": "PT603-V1-028",
+      "phase": "C",
+      "priority": "P0",
+      "title": "Layout cache 稳定 Section 身份键",
+      "status": "DONE",
+      "sourceFiles": ["PooToolsSource/Base/PTCollectionViewTypes.swift", "PooToolsSource/Base/PTCollectionViewLayoutSupport.swift", "PooToolsSource/Base/PTCollectionView.swift"],
+      "notes": "阶段 C 已实施原生重复组、增量瀑布流和有界语义缓存；Xcode、宿主、视觉和性能实测由 Jax 验证。"
+    },
+    {
+      "id": "PT603-V1-029",
+      "phase": "C",
+      "priority": "P0",
+      "title": "Height cache 引入内容及有效测量环境",
+      "status": "DONE",
+      "sourceFiles": ["PooToolsSource/Base/PTCollectionViewTypes.swift", "PooToolsSource/Base/PTCollectionView.swift"],
+      "notes": "阶段 C 已实施原生重复组、增量瀑布流和有界语义缓存；Xcode、宿主、视觉和性能实测由 Jax 验证。"
+    },
+    {
+      "id": "PT603-V1-030",
+      "phase": "C",
+      "priority": "P0",
+      "title": "Layout cache memory budget 与 fallback 收敛",
+      "status": "DONE",
+      "sourceFiles": ["PooToolsSource/Base/PTCollectionViewTypes.swift", "PooToolsSource/Base/PTCollectionViewLayoutSupport.swift"],
+      "notes": "阶段 C 已实施原生重复组、增量瀑布流和有界语义缓存；Xcode、宿主、视觉和性能实测由 Jax 验证。"
+    },
+    {
+      "id": "PT603-V1-031",
+      "phase": "C",
+      "priority": "P0",
+      "title": "局部布局失效、尺寸和 trait 变化",
+      "status": "DONE",
+      "sourceFiles": ["PooToolsSource/Base/PTCollectionView.swift", "PooToolsSource/Base/PTCollectionLayoutTransition.swift"],
+      "notes": "阶段 C 已实施原生重复组、增量瀑布流和有界语义缓存；Xcode、宿主、视觉和性能实测由 Jax 验证。"
+    },
+    {
+      "id": "PT603-V1-032",
+      "phase": "C",
+      "priority": "P0",
+      "title": "几何安全/精度及 layout switch fixture",
+      "status": "DONE",
+      "sourceFiles": ["Tests/PToolsListTests/PTCollectionTransactionTests.swift", "Tests/PToolsListTests/PTListQualityTests.swift"],
+      "notes": "阶段 C 已实施原生重复组、增量瀑布流和有界语义缓存；Xcode、宿主、视觉和性能实测由 Jax 验证。"
+    },
+    {
+      "id": "PT603-V1-033",
+      "phase": "D",
+      "priority": "P0",
+      "title": "Item Snap 最近页查找从全表扫描降为有界候选",
+      "status": "DONE",
+      "sourceFiles": ["PooToolsSource/Base/PTCollectionScrollIntegration.swift", "Tests/PToolsListTests/PTCollectionTransactionTests.swift"],
+      "notes": "阶段 D 已实施有界 Item Snap 候选查询；Xcode、宿主、视觉和真机交互由 Jax 验证。"
+    },
+    {
+      "id": "PT603-V1-034",
+      "phase": "D",
+      "priority": "P0",
+      "title": "Global page / section prefix 与回调索引",
+      "status": "DONE",
+      "sourceFiles": ["PooToolsSource/Base/PTCollectionModelStore.swift", "PooToolsSource/Base/PTCollectionScrollIntegration.swift", "Tests/PToolsListTests/PTCollectionTransactionTests.swift"],
+      "notes": "阶段 D 已实施稳定全局 Row/Page 索引；Xcode、宿主和跨 Section 分页由 Jax 验证。"
+    },
+    {
+      "id": "PT603-V1-035",
+      "phase": "D",
+      "priority": "P1",
+      "title": "Scroll callback 热路径和 Index UI 局部刷新",
+      "status": "DONE",
+      "sourceFiles": ["PooToolsSource/Base/PTCollectionView.swift", "PooToolsSource/Base/PTCollectionIndexCoordinator.swift"],
+      "notes": "阶段 D 已实施 Index label 直接索引和局部选中刷新；滚动手感由 Jax 真机验证。"
+    },
+    {
+      "id": "PT603-V1-036",
+      "phase": "D",
+      "priority": "P0",
+      "title": "Orthogonal handler 与缓存 revision 解耦",
+      "status": "DONE",
+      "sourceFiles": ["PooToolsSource/Base/PTCollectionViewTypes.swift", "PooToolsSource/Base/PTCollectionView.swift"],
+      "notes": "阶段 D 已将 snapshot revision 纳入布局缓存并保留有效 Section 状态；正交滚动回调由 Jax 验证。"
+    },
+    {
+      "id": "PT603-V1-037",
+      "phase": "D",
+      "priority": "P0",
+      "title": "Infinite projection 唯一快照提交 owner",
+      "status": "DONE",
+      "sourceFiles": ["PooToolsSource/Base/PTCollectionScrollIntegration.swift", "PooToolsSource/Base/PTCollectionUpdateCoordinator.swift"],
+      "notes": "阶段 D 已将无限投影重绑定快照提交纳入更新队列；并发刷新由 Jax 验证。"
+    },
+    {
+      "id": "PT603-V1-038",
+      "phase": "D",
+      "priority": "P0",
+      "title": "Infinite 稳定物理身份与 bounded projection",
+      "status": "DONE",
+      "sourceFiles": ["PooToolsSource/Base/PTCollectionPresentationAdapter.swift", "Tests/PToolsListTests/PTCollectionTransactionTests.swift"],
+      "notes": "阶段 D 已使用 bounded slot 身份复用物理投影，重绑定不再生成全量新 ID；实际循环视觉由 Jax 验证。"
+    },
+    {
+      "id": "PT603-V1-039",
+      "phase": "D",
+      "priority": "P0",
+      "title": "Banner 数据刷新锚点与图片触摸交互",
+      "status": "DONE",
+      "sourceFiles": ["PooToolsSource/Base/PTCollectionView.swift", "PooToolsSource/ScrollBanner/PTBannerView.swift", "PooToolsSource/ScrollBanner/PTBannerCell.swift"],
+      "notes": "阶段 D 已捕获逻辑 Row 刷新锚点并明确图片层不拦截 Cell 手势；Banner 交互由 Jax 真机验证。"
+    },
+    {
+      "id": "PT603-V1-040",
+      "phase": "D",
+      "priority": "P0",
+      "title": "AutoScroll 生命周期与可见性",
+      "status": "DONE",
+      "sourceFiles": ["PooToolsSource/Base/PTCollectionAutoScrollCoordinator.swift", "PooToolsSource/ScrollBanner/PTBannerView.swift"],
+      "notes": "阶段 D 已避免同配置刷新重置倒计时，并统一可见性、交互和 Reduce Motion 门控；生命周期由 Jax 验证。"
+    },
+    {
+      "id": "PT603-V1-041",
+      "phase": "D",
+      "priority": "P0",
+      "title": "Drag/Drop 稳定目标与结构 barrier",
+      "status": "DONE",
+      "sourceFiles": ["PooToolsSource/Base/PTCollectionInteractionCoordinator.swift", "PooToolsSource/Base/PTCollectionModelStore.swift"],
+      "notes": "阶段 D 已按稳定 Row/Section ID 记录拖放目标，并在队首重新解析插入位置；拖放动画和回调由 Jax 验证。"
+    },
+    {
+      "id": "PT603-V1-042",
+      "phase": "D",
+      "priority": "P0",
+      "title": "Scroll/Interaction 回归与可达性",
+      "status": "DONE",
+      "sourceFiles": ["Tests/PToolsListTests/PTCollectionTransactionTests.swift", "PooToolsSource/Base/PTCollectionScrollIntegration.swift", "PooToolsSource/Base/PTCollectionInteractionCoordinator.swift"],
+      "notes": "阶段 D 已补全全局分页、稳定投影 Slot 和交互事务回归覆盖；Xcode/真机回归由 Jax 验证。"
+    },
+    {
+      "id": "PT603-V1-043",
+      "phase": "E",
+      "priority": "P0",
+      "title": "Cell 绑定 receipt 与复用生命周期",
+      "status": "DONE",
+      "sourceFiles": ["PooToolsSource/Base/PTCollectionView.swift", "PooToolsSource/Base/PTCollectionDataCoordinator.swift", "PooToolsSource/Base/PTCollectionInteractionCoordinator.swift"],
+      "notes": "阶段 E 已实施无业务对象持有的 Cell binding receipt，并在结束展示时释放；复用行为由 Jax 验证。"
+    },
+    {
+      "id": "PT603-V1-044",
+      "phase": "E",
+      "priority": "P0",
+      "title": "PhotoKit prefetch 请求按原始 lease 取消",
+      "status": "DONE",
+      "sourceFiles": ["PooToolsSource/Base/PTCollectionPrefetchCoordinator.swift"],
+      "notes": "阶段 E 已按每次预取回调建立/释放去重 lease，过期取消不会误停仍被引用的 PHAsset。"
+    },
+    {
+      "id": "PT603-V1-045",
+      "phase": "E",
+      "priority": "P1",
+      "title": "PhotoKit 目标尺寸、预取窗口及成本",
+      "status": "DONE",
+      "sourceFiles": ["PooToolsSource/Base/PTCollectionPrefetchCoordinator.swift", "PooToolsSource/Base/PTCollectionView.swift"],
+      "notes": "阶段 E 已按屏幕 scale 归一化 targetSize，并限制单列表缓存资产数量；实际内存收益由 Jax 验证。"
+    },
+    {
+      "id": "PT603-V1-046",
+      "phase": "E",
+      "priority": "P1",
+      "title": "通用资源预取解耦，不绑定第三方",
+      "status": "DONE",
+      "sourceFiles": ["PooToolsSource/Base/PTCollectionPrefetchCoordinator.swift", "PooToolsSource/Base/PTCollectionView.swift"],
+      "notes": "阶段 E 保持预取 owner 为 PhotoKit 专用协调器，PTCollectionView 不直接依赖第三方图片/网络库。"
+    },
+    {
+      "id": "PT603-V1-047",
+      "phase": "E",
+      "priority": "P0",
+      "title": "Smart prefetch 触底与 Refresh 分页状态",
+      "status": "DONE",
+      "sourceFiles": ["PooToolsSource/Base/PTCollectionInteractionCoordinator.swift", "PooToolsSource/Base/PTCollectionView.swift", "Tests/PToolsListTests/PTCollectionTransactionTests.swift"],
+      "notes": "阶段 E 已用稳定 Row ID + Model revision 作为触底 admission，刷新后同一尾行可重新触发。"
+    },
+    {
+      "id": "PT603-V1-048",
+      "phase": "E",
+      "priority": "P0",
+      "title": "Skeleton 改为提交事件驱动",
+      "status": "DONE",
+      "sourceFiles": ["PooToolsSource/Base/PTCollectionView.swift", "PooToolsSource/Base/PTCollectionSkeletonCoordinator.swift"],
+      "notes": "阶段 E 已由非空 Diffable commit completion 直接提交 Skeleton，停止 32ms 轮询监视任务。"
+    },
+    {
+      "id": "PT603-V1-049",
+      "phase": "E",
+      "priority": "P1",
+      "title": "Skeleton layout/动画局部更新及统一 overlay owner",
+      "status": "DONE",
+      "sourceFiles": ["PooToolsSource/Base/PTCollectionViewSkeleton.swift", "PooToolsSource/Base/PTCollectionSkeletonCoordinator.swift"],
+      "notes": "阶段 E 已按动画签名避免重复重启动画，Overlay 继续由单一 Skeleton owner 管理。"
+    },
+    {
+      "id": "PT603-V1-050",
+      "phase": "E",
+      "priority": "P0",
+      "title": "Runtime 资源 detach/reattach、内存警告与 generation",
+      "status": "DONE",
+      "sourceFiles": ["PooToolsSource/Base/PTCollectionView.swift"],
+      "notes": "阶段 E 已为 detach/reattach 和 memory warning handler 增加 attachment generation，并清理预取/绑定状态。"
+    },
+    {
+      "id": "PT603-V1-051",
+      "phase": "E",
+      "priority": "P1",
+      "title": "Header/Footer/Decoration 绑定成本",
+      "status": "DONE",
+      "sourceFiles": ["PooToolsSource/Base/PTCollectionDataCoordinator.swift", "PooToolsSource/Base/PTCollectionView.swift"],
+      "notes": "阶段 E 保留稳定 Section 解析路径，并移除 Custom Decoration 每次布局的无效 snapshot 读取。"
+    },
+    {
+      "id": "PT603-V1-052",
+      "phase": "E",
+      "priority": "P0",
+      "title": "资源压力与长时间交互组合测试",
+      "status": "DONE",
+      "sourceFiles": ["Tests/PToolsListTests/PTCollectionTransactionTests.swift", "PooToolsSource/Base/PTCollectionPrefetchCoordinator.swift", "PooToolsSource/Base/PTCollectionView.swift"],
+      "notes": "阶段 E 已补充 refresh revision/预取 admission 回归覆盖；长时间、真机内存和资源压力由 Jax 验证。"
+    },
+    {
+      "id": "PT603-V1-053",
+      "phase": "F",
+      "priority": "P1",
+      "title": "Collection Performance Lab 可视化入口",
+      "status": "DONE",
+      "sourceFiles": ["PooTools/PTCollectionLayoutSwitchLabViewController.swift", "PooToolsSource/Base/PTCollectionPerformanceDiagnostics.swift"],
+      "notes": "阶段 F 已在现有 Collection Layout Lab 增加 Performance 入口和 payload-free counters 展示；视觉/真机验证由 Jax 验证。"
+    },
+    {
+      "id": "PT603-V1-054",
+      "phase": "F",
+      "priority": "P1",
+      "title": "更新事务和无限滚动压力 Lab",
+      "status": "DONE",
+      "sourceFiles": ["PooTools/PTCollectionLayoutSwitchLabViewController.swift", "PooToolsSource/Base/PTCollectionScrollIntegration.swift", "Tests/PToolsListTests/PTCollectionTransactionTests.swift"],
+      "notes": "阶段 F 已在 Demo 增加有界更新/无限投影压力序列，并保留稳定 ID 和逻辑页回归；长时间运行由 Jax 验证。"
+    },
+    {
+      "id": "PT603-V1-055",
+      "phase": "F",
+      "priority": "P0",
+      "title": "原有 List/Skeleton/Scroll/Banner 测试无回归",
+      "status": "DONE",
+      "sourceFiles": ["Tests/PToolsListTests", "Tests/PToolsUIFoundationTests/PTCollectionSkeletonBackflowTests.swift", "Tests/PToolsScrollBannerTests/PTBannerCollectionAdapterTests.swift", "Tests/PToolsBannerTests/PTBannerQueueTests.swift"],
+      "notes": "阶段 F 已将既有 List/Skeleton/Scroll/Banner 测试目录纳入 acceptance matrix；Unit/Xcode 运行结果仍保持 NOT_RUN/PENDING_JAX。"
+    },
+    {
+      "id": "PT603-V1-056",
+      "phase": "F",
+      "priority": "P0",
+      "title": "27 个生产直接消费者行为回归",
+      "status": "DONE",
+      "sourceFiles": ["Data/pt603-v1-scope.json", "Data/pt603-v1-consumer-matrix.json", "Data/pt603-v1-acceptance-matrix.json"],
+      "notes": "阶段 F 已建立 27 个直接生产消费者、7 个 Demo 消费者和宿主边界矩阵；实际消费者/宿主回归由 Jax 验证。"
+    },
+    {
+      "id": "PT603-V1-057",
+      "phase": "F",
+      "priority": "P1",
+      "title": "真机 A/B 结果交付模板与性能判定",
+      "status": "DONE",
+      "sourceFiles": ["Data/pt603-v1-device-ab-template.json", "Scripts/CI/pt603_collection_benchmark.py"],
+      "notes": "阶段 F 已提供同设备、冷暖启动、十次采样、median/p95/worst/raw、内存/卡顿和 Instruments 证据模板；未填写任何伪造耗时。"
+    },
+    {
+      "id": "PT603-V1-058",
+      "phase": "F",
+      "priority": "P0",
+      "title": "API/模块/资源和隐私 release contract",
+      "status": "DONE",
+      "sourceFiles": ["Data/pt603-v1-release-contract.json", "Package.swift", "PooToolsSource/Base/PTCollectionPerformanceDiagnostics.swift"],
+      "notes": "阶段 F 已固定 additive API、SwiftPM 产品/资源边界、iOS 17+/Swift 6 兼容性和无新增采集/网络/用户内容存储声明。"
+    },
+    {
+      "id": "PT603-V1-059",
+      "phase": "F",
+      "priority": "P0",
+      "title": "任务闭环账本与候选版本质量门禁",
+      "status": "DONE",
+      "sourceFiles": ["Data/pt603-v1-task-ledger.json", "Scripts/CI/validate_pt603_v1_phase.py", "Scripts/CI/validate_pt603_release_gate.py", ".github/workflows/pt603-v1-safety.yml", ".github/workflows/pt603-v1-release.yml"],
+      "notes": "阶段 F 已将完整 60 项 ledger、scope、release artifacts、benchmark matrix 和 candidate-aware static gate 串联；外部证据不自动 promote。"
+    },
+    {
+      "id": "PT603-V1-060",
+      "phase": "F",
+      "priority": "P0",
+      "title": "6.0.3 最终交付与 tag 决策",
+      "status": "DONE",
+      "sourceFiles": ["RELEASE.md", "README.md", "ROADMAP.md", "CHANGELOG.md", "VERSION", "Data/pt603-v1-release-contract.json"],
+      "notes": "阶段 F 已完成 6.0.3 源码/静态交付边界；正式 tag 明确不由本轮自动创建，待 Jax 完成 Xcode、宿主、Archive、真机、视觉和性能验收后决定。"
+    }
+  ]
+}

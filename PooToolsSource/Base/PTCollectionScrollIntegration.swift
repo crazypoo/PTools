@@ -472,13 +472,27 @@ extension PTCollectionView {
 
         if presentationAdapter.shouldRebind(physicalIndex: physicalIndex),
            presentationAdapter.rebind(around: logicalPage, configuration: requestedScrollConfiguration) {
-            let sections = modelStore.resolvedSections(modelStore.sectionIdentifiers())
-            let snapshot = presentationAdapter.snapshot(for: sections)
-            didSetInitialPage = false
-            applySnapshot(snapshot, animatingDifferences: false) { [weak self] in
-                guard let self else { return }
-                self.applyInitialPageIfNeeded()
-                self.presentationAdapter.finishRebind()
+            // English: Rebinding changes only the physical projection. Submit
+            // its Diffable snapshot through the same serial owner as all other
+            // collection mutations, so a user update cannot race this apply.
+            // 中文：重绑定只改变物理投影；快照必须走同一个串行 owner，避免和用户更新竞争。
+            updateCoordinator.enqueue(name: "infiniteProjectionRebind", kind: .structure) { [weak self] finish in
+                guard let self else {
+                    finish()
+                    return
+                }
+                let sections = self.modelStore.resolvedSections(self.modelStore.sectionIdentifiers())
+                let snapshot = self.presentationAdapter.snapshot(for: sections)
+                self.didSetInitialPage = false
+                self.applySnapshot(snapshot, animatingDifferences: false) { [weak self] in
+                    guard let self else {
+                        finish()
+                        return
+                    }
+                    self.applyInitialPageIfNeeded()
+                    self.presentationAdapter.finishRebind()
+                    finish()
+                }
             }
         }
     }
@@ -491,17 +505,12 @@ extension PTCollectionView {
     private func pageEntry(for page: Int) -> (sectionID: PTSectionIdentifier,
                                                rowID: PTRowIdentifier,
                                                indexPath: IndexPath)? {
-        guard page >= 0 else { return nil }
-        var offset = 0
-        for sectionID in modelStore.sectionIdentifiers() {
-            let rows = modelStore.rowIdentifiers(in: sectionID)
-            if page < offset + rows.count {
-                let item = page - offset
-                return (sectionID, rows[item], IndexPath(item: item, section: modelStore.sectionIdentifiers().firstIndex(of: sectionID) ?? 0))
-            }
-            offset += rows.count
-        }
-        return nil
+        guard let rowID = modelStore.rowIdentifier(atGlobalIndex: page),
+              let location = modelStore.rowLocation(for: rowID),
+              let sectionIndex = modelStore.sectionIndex(for: location.section) else { return nil }
+        return (location.section,
+                rowID,
+                IndexPath(item: location.position, section: sectionIndex))
     }
 
     func itemContentOffset(forPage page: Int) -> CGPoint? {
@@ -525,38 +534,61 @@ extension PTCollectionView {
     func nearestItemPage(for rawOffset: CGFloat) -> (logicalPage: Int,
                                                      physicalIndex: Int,
                                                      indexPath: IndexPath)? {
+        guard totalPages > 0 else { return nil }
         let target: CGFloat
         if viewConfig.scrollConfiguration.paging.itemAlignment == .center {
             target = rawOffset + (effectiveScrollStyle.isHorizontal ? collectionView.bounds.width : collectionView.bounds.height) / 2
         } else {
             target = rawOffset
         }
-        var page = 0
+
+        // English: Item snap is finite, so use visible rows and a small offset
+        // window as the candidate set. Large lists no longer query every row.
+        // 中文：Item Snap 是有限分页，只从可见行和小范围偏移窗口取候选，长列表不再全表查询。
+        let candidateRadius = 8
+        var candidatePages = Set<Int>()
+        let visiblePages = collectionView.indexPathsForVisibleItems.compactMap { indexPath -> Int? in
+            guard let rowID = modelStore.rowIdentifier(at: indexPath) else { return nil }
+            return modelStore.globalIndex(for: rowID)
+        }
+        candidatePages.formUnion(visiblePages)
+        candidatePages.insert(max(0, min(currentPage, totalPages - 1)))
+        if let extent = pageExtent,
+           let estimated = PTCollectionPagingMath.roundedIndex(offset: rawOffset, extent: extent) {
+            candidatePages.insert(max(0, min(estimated, totalPages - 1)))
+        }
+        if totalPages <= 64 {
+            candidatePages.formUnion(0..<totalPages)
+        } else {
+            let seeds = Array(candidatePages)
+            for seed in seeds {
+                let lower = max(0, seed - candidateRadius)
+                let upper = min(totalPages - 1, seed + candidateRadius)
+                candidatePages.formUnion(lower...upper)
+            }
+            candidatePages.insert(0)
+            candidatePages.insert(totalPages - 1)
+        }
+
         var nearest: (distance: CGFloat, logicalPage: Int, indexPath: IndexPath)?
-        for sectionIndex in modelStore.sectionIdentifiers().indices {
-            let sectionID = modelStore.sectionIdentifiers()[sectionIndex]
-            for item in modelStore.rowIdentifiers(in: sectionID).indices {
-                let indexPath = IndexPath(item: item, section: sectionIndex)
-                guard let attributes = collectionView.layoutAttributesForItem(at: indexPath) else {
-                    page += 1
-                    continue
+        for page in candidatePages.sorted() {
+            guard let entry = pageEntry(for: page) else { continue }
+            performanceDiagnostics.increment(.geometryAttributeQuery)
+            guard let attributes = collectionView.layoutAttributesForItem(at: entry.indexPath) else { continue }
+            let coordinate = viewConfig.scrollConfiguration.paging.itemAlignment == .center
+                ? (effectiveScrollStyle.isHorizontal ? attributes.center.x : attributes.center.y)
+                : (effectiveScrollStyle.isHorizontal ? attributes.frame.minX : attributes.frame.minY)
+            let distance = abs(coordinate - target)
+            if let current = nearest {
+                if distance < current.distance {
+                    nearest = (distance, page, entry.indexPath)
                 }
-                let coordinate = viewConfig.scrollConfiguration.paging.itemAlignment == .center
-                    ? (effectiveScrollStyle.isHorizontal ? attributes.center.x : attributes.center.y)
-                    : (effectiveScrollStyle.isHorizontal ? attributes.frame.minX : attributes.frame.minY)
-                let distance = abs(coordinate - target)
-                if let current = nearest {
-                    if distance < current.distance {
-                        nearest = (distance, page, indexPath)
-                    }
-                } else {
-                    nearest = (distance, page, indexPath)
-                }
-                page += 1
+            } else {
+                nearest = (distance, page, entry.indexPath)
             }
         }
         guard let nearest else { return nil }
-        return (nearest.logicalPage, nearest.indexPath.item, nearest.indexPath)
+        return (nearest.logicalPage, nearest.logicalPage, nearest.indexPath)
     }
 
     var pageExtent: CGFloat? {
