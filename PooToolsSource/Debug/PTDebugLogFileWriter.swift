@@ -32,14 +32,23 @@ final class PTDebugLogFileWriter: @unchecked Sendable {
         let nextGeneration: UInt64 = stateLock.withLock {
             generation &+= 1
             isOpen = true
+            pendingBytes = 0
             return generation
         }
-        queue.sync {
-            closeFile()
+        // Opening/rotating a log file is disk I/O. Keep the caller (usually
+        // MainActor) non-blocking; queue ordering still places this before
+        // later append/end commands.
+        queue.async { [weak self] in
+            guard let self else { return }
+            let isCurrent = self.stateLock.withLock {
+                self.isOpen && self.generation == nextGeneration
+            }
+            guard isCurrent else { return }
+            self.closeFile()
             self.fileURL = fileURL.standardizedFileURL
-            prepareDirectory(for: fileURL)
-            removeExpiredRotations(for: fileURL)
-            openFile(at: fileURL)
+            self.prepareDirectory(for: fileURL)
+            self.removeExpiredRotations(for: fileURL)
+            self.openFile(at: fileURL)
         }
         return nextGeneration
     }
@@ -52,11 +61,14 @@ final class PTDebugLogFileWriter: @unchecked Sendable {
         stateLock.withLock { droppedBytes }
     }
 
-    func append(_ data: Data, generation expectedGeneration: UInt64? = nil) {
+    /// Appends only to the exact open generation.  There is intentionally no
+    /// nil-generation overload: a caller that did not opt into a file session
+    /// must not persist bytes accidentally into another owner's writer.
+    func append(_ data: Data, generation expectedGeneration: UInt64) {
         guard !data.isEmpty else { return }
         let accepted = stateLock.withLock {
             guard isOpen else { return false }
-            if let expectedGeneration, expectedGeneration != generation { return false }
+            guard expectedGeneration == generation else { return false }
             let incoming = UInt64(data.count)
             let (projected, overflow) = pendingBytes.addingReportingOverflow(incoming)
             guard !overflow, projected <= maximumQueuedBytes else {
@@ -71,14 +83,14 @@ final class PTDebugLogFileWriter: @unchecked Sendable {
             guard let self else { return }
             defer {
                 self.stateLock.withLock {
+                    guard expectedGeneration == self.generation else { return }
                     let count = UInt64(data.count)
                     self.pendingBytes = self.pendingBytes >= count ? self.pendingBytes - count : 0
                 }
             }
             let stillOpen = self.stateLock.withLock {
                 guard self.isOpen else { return false }
-                if let expectedGeneration, expectedGeneration != self.generation { return false }
-                return true
+                return expectedGeneration == self.generation
             }
             guard stillOpen else { return }
             self.write(data)
@@ -94,11 +106,14 @@ final class PTDebugLogFileWriter: @unchecked Sendable {
             return true
         }
         guard shouldClose else { return }
-        queue.sync {
-            closeFile()
-            fileURL = nil
-            fileSize = 0
-            pendingBytes = 0
+        // Do not synchronously wait for pending disk work on MainActor. Any
+        // queued append checks isOpen/generation before writing, and this
+        // close command remains ordered ahead of a later begin command.
+        queue.async { [weak self] in
+            guard let self else { return }
+            self.closeFile()
+            self.fileURL = nil
+            self.fileSize = 0
         }
     }
 
@@ -239,7 +254,14 @@ final class PTDebugOutputMirror: @unchecked Sendable {
             guard descriptor >= 0, expectedGeneration == generation else { return }
             data.withUnsafeBytes { pointer in
                 guard let baseAddress = pointer.baseAddress else { return }
-                _ = Darwin.write(descriptor, baseAddress, data.count)
+                var offset = 0
+                while offset < data.count {
+                    let result = Darwin.write(descriptor,
+                                             baseAddress.advanced(by: offset),
+                                             data.count - offset)
+                    guard result > 0 else { break }
+                    offset += result
+                }
             }
         }
     }

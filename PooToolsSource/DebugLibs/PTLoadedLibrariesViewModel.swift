@@ -63,6 +63,16 @@ final class PTLoadedLibrariesViewModel {
         inspector = PTLoadedLibraryInspector(configuration: configuration)
     }
 
+    deinit {
+        // The detached inspectors poll a cancellation token between bounded
+        // units of work.  Cancel both layers so a dismissed Debug screen does
+        // not keep enumerating Objective-C classes or Mach-O metadata.
+        metadataCancellation?.cancel()
+        metadataTask?.cancel()
+        classInspectionCancellations.values.forEach { $0.cancel() }
+        classInspectionTasks.values.forEach { $0.cancel() }
+    }
+
     func loadLibraries() {
         update(with: provider.snapshots())
     }

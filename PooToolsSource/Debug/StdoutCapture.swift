@@ -44,7 +44,12 @@ final class StdoutCapture {
 
     static func startCapturing() {
         guard !shared.isCapturing else { return }
-        let writerGeneration = shared.logUrl.map { PTDebugLogFileWriter.shared.begin(fileURL: $0) }
+        let writerGeneration: UInt64?
+        if PTLogRuntimeConfiguration.defaultWritesToFile, let logUrl = shared.logUrl {
+            writerGeneration = PTDebugLogFileWriter.shared.begin(fileURL: logUrl)
+        } else {
+            writerGeneration = nil
+        }
         guard shared.openConsolePipe(writerGeneration: writerGeneration) else {
             if let writerGeneration {
                 PTDebugLogFileWriter.shared.end(generation: writerGeneration)
@@ -103,7 +108,9 @@ final class StdoutCapture {
                 return
             }
             outputMirror.write(data, generation: mirrorGeneration)
-            writer.append(data, generation: writerGeneration)
+            if let writerGeneration {
+                writer.append(data, generation: writerGeneration)
+            }
             pipeReadHandle.readInBackgroundAndNotify()
         }
 
@@ -121,7 +128,9 @@ final class StdoutCapture {
         }
         outputMirror.end(generation: outputMirrorGeneration)
         outputMirrorGeneration = nil
-        PTDebugLogFileWriter.shared.end(generation: writerGeneration)
+        if let writerGeneration {
+            PTDebugLogFileWriter.shared.end(generation: writerGeneration)
+        }
         writerGeneration = nil
 
         if let originalDescriptor {
@@ -147,6 +156,8 @@ final class StdoutCapture {
     private func handlePipeData(_ data: Data?) {
         guard isCapturing, let data else { return }
         outputMirrorGeneration.map { outputMirror.write(data, generation: $0) }
-        PTDebugLogFileWriter.shared.append(data, generation: writerGeneration)
+        if let writerGeneration {
+            PTDebugLogFileWriter.shared.append(data, generation: writerGeneration)
+        }
     }
 }

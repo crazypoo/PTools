@@ -1,8 +1,8 @@
 # PTools 路线图
 
-> 当前代码基线：`6.0.1`（来自 `VERSION`，SwiftPM-only PT601-V1/V2 可靠性、解耦与证据治理收尾线）
+> 当前代码基线：`6.0.2`（来自 `VERSION`，SwiftPM-only PT602 Debug 运行时、隐私与发布交接收尾线）
 >
-> 当前最新正式 Git tag：`5.67.3`；`6.0.0` 为受保护历史基线，`6.0.1` 为当前 PT601-V1 候选，真机/宿主回归与发布证据仍需由 Jax 完成。
+> 当前最新正式 Git tag：`5.67.3`；`6.0.0`/`6.0.1` 为受保护历史基线，`6.0.2` 为当前 PT602-V3 候选，真机/宿主回归与发布证据仍需由 Jax 完成。
 
 当前 6.x 的唯一后续路线入口是 [PT6 V6 Roadmap](docs/PT6/PT6_V6_ROADMAP.md)。本文件后面的 5.x
 章节保留为历史时间线，不代表新的 6.0.0 API 计划。
@@ -11,6 +11,12 @@
 
 - ✅ A～F 已完成源码、静态审计、ConstraintLayout/TreePicker fixture、SwiftPM ownership、风险与产品覆盖矩阵、性能协议和发布脚本收口。
 - ⬜ Xcode consumer、Archive、真机、视觉和性能实测仍由 Jax 完成；`PENDING_JAX` 不计为发布通过。
+
+## PTools 6.0.2 PT602-V3-001～014 Debug 收尾线
+
+- ✅ PT602-V3-001～004 已完成当前版本门禁、候选路径/资源目录范围、V2 001～032 交叉台账和历史门禁隔离。
+- ✅ PT602-V3-005～011 已完成 capability/access、日志与网络运行时、Crash/诊断隐私、采样代际、Inspector 取消与 Debug 残余清理的源码收口。
+- ✅ PT602-V3-012～014 已完成 Dashboard 实时游标/间隙提示与 Demo、typed redacted 诊断包/私有 lease/预算前置、环境 revision/ABA 回滚和最终 release handoff 静态收口；V1/V2/V3 的宿主、Archive、真机和性能证据仍由 Jax 验收。
 
 ## PTools 6.0.1 PT601-V2-001～097 主线
 

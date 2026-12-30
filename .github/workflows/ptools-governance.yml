@@ -24,33 +24,17 @@ jobs:
         run: |
           source Scripts/CI/pt6_swiftpm_env.sh
           pt6_swift_package dump-package > /dev/null
-      - name: Compare live manifest with the committed PT601 snapshot
+      - name: Validate current PT602 V3 ledger and candidate gate
         run: |
-          python3 Scripts/CI/capture_pt601_v1_live_manifest.py \
-            --snapshot report/spm/onepass/manifest.json \
-            --output "$RUNNER_TEMP/pt601-v1-live-manifest.json"
-      - name: Validate PT601 V15 live manifest freeze
+          python3 Scripts/CI/validate_pt602_v3_phase.py
+          python3 Scripts/CI/validate_pt602_release_gate.py --candidate "$GITHUB_SHA" --portable-source
+      - name: Validate current PT6 consumer, privacy and documentation contracts
         run: |
-          python3 Scripts/CI/capture_pt601_v15_live_manifest.py \
-            --output "$RUNNER_TEMP/pt601-v15-live-manifest.json"
-      - name: Validate PT601 V16 portability and language contracts
-        run: |
-          python3 Scripts/CI/validate_pt601_v16_phase_a.py
-          python3 Scripts/CI/validate_pt601_v16_phase_b.py
-          python3 Scripts/CI/validate_pt601_v16_phase_c.py
-      - name: Validate PT601 V17 consumer and live-manifest contracts
-        run: |
-          python3 Scripts/CI/validate_pt601_v17_phase_a.py
-          python3 Scripts/CI/validate_pt601_v17_phase_b.py
-      - name: Validate PT6 static release contracts
-        run: |
-          python3 Scripts/CI/validate_pt601_v1_phase_f_contract.py
           python3 Scripts/CI/validate_pt6_v6_contract.py
           python3 Scripts/CI/validate_pt6_consumer_release_contract.py
+          python3 Scripts/CI/validate_pt6_privacy_contract.py
+          python3 Scripts/CI/validate_pt6_documentation_gate.py
           python3 Scripts/CI/validate_pt6_api_diff_contract.py
           python3 Scripts/CI/generate_pt6_api_diff_evidence.py
           python3 Scripts/CI/validate_pt6_host_migration_packet.py
           python3 Scripts/CI/validate_pt6_rc_readiness.py
-          python3 Scripts/CI/validate_pt601_v15_phase_a.py
-          python3 Scripts/CI/validate_pt601_v15_phase_b.py
-          python3 Scripts/CI/validate_pt601_v15_phase_c.py

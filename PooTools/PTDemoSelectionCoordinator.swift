@@ -10,6 +10,7 @@ import Combine
 import PToolsUIFoundation
 #endif
 import ptools
+import PooToolsDEBUG
 import PooToolsBioID
 import PooToolsCheckUpdate
 import PooToolsFilterCamera
@@ -366,6 +367,13 @@ enum PTDemoSelectionCoordinator {
                             break
                         }
                     })
+                }
+            } else if descriptor.id.rawValue == "debug.dashboard" {
+                PTGCDManager.shared.runOnMain {
+                    // Keep the dashboard demo on the same navigation path as
+                    // the other explicit Debug demos; it never starts a
+                    // collector merely because the catalog row was selected.
+                    controller.navigationController?.pushViewController(PTDebugDashboardViewController(), animated: true)
                 }
             } else if descriptor.id.rawValue == "permissions.overview" {
                 PTGCDManager.shared.runOnMain {

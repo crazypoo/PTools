@@ -1340,11 +1340,15 @@ private enum PTInstrumentResourceReader {
 private actor PTInstrumentResourceSampler {
     private var task: Task<Void, Never>?
     private var generation: UUID?
+    private var order: UInt64 = 0
 
     func start(session: PTInstrumentSession,
                policy: PTInstrumentSamplingPolicy,
                instruments: Set<PTInstrumentKind>,
-               generation: UUID) {
+               generation: UUID,
+               order: UInt64) {
+        guard order >= self.order else { return }
+        self.order = order
         task?.cancel()
         self.generation = generation
         let generationMarker = generation.uuidString
@@ -1413,7 +1417,9 @@ private actor PTInstrumentResourceSampler {
         }
     }
 
-    func stop(generation expectedGeneration: UUID? = nil) {
+    func stop(generation expectedGeneration: UUID? = nil, order: UInt64) {
+        guard order >= self.order else { return }
+        self.order = order
         if let expectedGeneration, generation != expectedGeneration { return }
         task?.cancel()
         task = nil
@@ -1431,8 +1437,14 @@ private actor PTInstrumentResourceSampler {
 private actor PTMainThreadStallSampler {
     private var task: Task<Void, Never>?
     private var generation: UUID?
+    private var order: UInt64 = 0
 
-    func start(session: PTInstrumentSession, policy: PTInstrumentSamplingPolicy, generation: UUID) {
+    func start(session: PTInstrumentSession,
+               policy: PTInstrumentSamplingPolicy,
+               generation: UUID,
+               order: UInt64) {
+        guard order >= self.order else { return }
+        self.order = order
         task?.cancel()
         self.generation = generation
         let generationMarker = generation.uuidString
@@ -1467,7 +1479,9 @@ private actor PTMainThreadStallSampler {
         }
     }
 
-    func stop(generation expectedGeneration: UUID? = nil) {
+    func stop(generation expectedGeneration: UUID? = nil, order: UInt64) {
+        guard order >= self.order else { return }
+        self.order = order
         if let expectedGeneration, generation != expectedGeneration { return }
         task?.cancel()
         task = nil
@@ -1529,6 +1543,7 @@ public final class PTInstrumentRecorder: NSObject {
     private var memoryLogDestination: PTMemoryLogDestination?
 #endif
     private var durationTask: Task<Void, Never>?
+    private var samplerStartTasks: [Task<Void, Never>] = []
     private var transactionOrder: UInt64 = 0
     private var leases: [UUID: Lease] = [:]
     private var leaseIDsByOwner: [String: UUID] = [:]
@@ -1655,10 +1670,21 @@ public final class PTInstrumentRecorder: NSObject {
             || instrumentSet.contains(.memory)
             || instrumentSet.contains(.disk)
             || instrumentSet.contains(.threads) {
-            Task { await resourceSampler.start(session: session, policy: normalizedPolicy, instruments: instrumentSet, generation: generation) }
+            samplerStartTasks.append(Task {
+                await resourceSampler.start(session: session,
+                                             policy: normalizedPolicy,
+                                             instruments: instrumentSet,
+                                             generation: generation,
+                                             order: transactionOrder)
+            })
         }
         if instrumentSet.contains(.mainThreadStall) {
-            Task { await stallSampler.start(session: session, policy: normalizedPolicy, generation: generation) }
+            samplerStartTasks.append(Task {
+                await stallSampler.start(session: session,
+                                         policy: normalizedPolicy,
+                                         generation: generation,
+                                         order: transactionOrder)
+            })
         }
         installLifecycleBridgeIfNeeded(generation: generation)
         if instrumentSet.contains(.launch) {
@@ -1690,10 +1716,15 @@ public final class PTInstrumentRecorder: NSObject {
         studioOwnsSession = false
         durationTask?.cancel()
         durationTask = nil
+        let pendingSamplerStarts = samplerStartTasks
+        samplerStartTasks.removeAll(keepingCapacity: true)
+        for task in pendingSamplerStarts {
+            await task.value
+        }
         stoppingDisplayLinkSampler?.stop()
         displayLinkSampler = nil
-        await resourceSampler.stop(generation: stoppingGeneration)
-        await stallSampler.stop(generation: stoppingGeneration)
+        await resourceSampler.stop(generation: stoppingGeneration, order: stoppingOrder)
+        await stallSampler.stop(generation: stoppingGeneration, order: stoppingOrder)
         removeBridges(generation: stoppingGeneration)
         if generation == stoppingGeneration {
             await PTTraceRuntime.shared.clear(generation: stoppingGeneration, order: stoppingOrder)

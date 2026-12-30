@@ -30,3 +30,9 @@ jobs:
       # portable source gate and never pretends that external validation happened.
       - name: Validate tagged source candidate
         run: python3 Scripts/CI/validate_pt602_release_gate.py --candidate "$GITHUB_SHA" --portable-source
+      - name: Validate PT602 V3 ledger and release contracts
+        run: |
+          python3 Scripts/CI/validate_pt602_v3_phase.py
+          python3 Scripts/CI/validate_pt6_consumer_release_contract.py
+          python3 Scripts/CI/validate_pt6_privacy_contract.py
+          python3 Scripts/CI/validate_pt6_documentation_gate.py

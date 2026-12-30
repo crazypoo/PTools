@@ -61,7 +61,9 @@ enum StderrCapture {
             guard !data.isEmpty else { return }
             readQueue.async {
                 outputMirror.write(data, generation: mirrorGeneration)
-                writer.append(data, generation: writerGeneration)
+                if let writerGeneration {
+                    writer.append(data, generation: writerGeneration)
+                }
             }
         }
         setvbuf(stderr, nil, _IONBF, 0)

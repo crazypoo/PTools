@@ -384,7 +384,6 @@
 		557E3A912C0446AB002466A0 /* PTCrashViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PTCrashViewModel.swift; sourceTree = "<group>"; };
 		557E3A932C044CCE002466A0 /* PTCrashLogViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PTCrashLogViewController.swift; sourceTree = "<group>"; };
 		557E3A952C046472002466A0 /* UIView+PTSwizzle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIView+PTSwizzle.swift"; sourceTree = "<group>"; };
-		557E3A972C046C8A002466A0 /* URLSessionConfiguration+PTSwizzle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "URLSessionConfiguration+PTSwizzle.swift"; sourceTree = "<group>"; };
 		557E3A992C046CC8002466A0 /* PTCustomHTTPProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PTCustomHTTPProtocol.swift; sourceTree = "<group>"; };
 		557E3A9B2C046D85002466A0 /* URLCache+PTDebugEX.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "URLCache+PTDebugEX.swift"; sourceTree = "<group>"; };
 		557E3A9F2C046E8E002466A0 /* PTNetworkHelper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PTNetworkHelper.swift; sourceTree = "<group>"; };
@@ -3112,7 +3111,6 @@
 				557E3A952C046472002466A0 /* UIView+PTSwizzle.swift */,
 				557E3A872C043F06002466A0 /* UIWindow+PTDebugEx.swift */,
 				557E3A9B2C046D85002466A0 /* URLCache+PTDebugEX.swift */,
-				557E3A972C046C8A002466A0 /* URLSessionConfiguration+PTSwizzle.swift */,
 			);
 			path = DebugCategory;
 			sourceTree = "<group>";

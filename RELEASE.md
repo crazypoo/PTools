@@ -16,6 +16,13 @@
 - [x] PT602-V2-023～027（阶段 D）的 Studio/Inspector 传输代际、Location opt-in、Color capture 预算、Loaded Libraries 取消和 Eye Tracking 生命周期已实施，静态门禁通过。
 - [ ] SwiftPM/Xcode consumer、Archive、宿主 runtime、真机、视觉、Instruments 性能证据和正式 tag 仍由 Jax 验收；未执行项保持 `PENDING_JAX`，不提前视为发布通过。
 
+## 6.0.2 Debug V3
+
+- [x] PT602-V3-001～004：当前 6.0.2 门禁、候选路径/资源目录范围、V2 001～032 交叉台账和历史 PT601 门禁隔离已完成。
+- [x] PT602-V3-005～011：Debug capability/access、日志/网络运行时、Crash/诊断隐私、采样代际、Inspector 取消和残余清理已完成源码收口。
+- [x] PT602-V3-012～014：Dashboard 实时游标/间隙提示与 Demo 入口、typed redacted 诊断包/私有 lease/预算前置、环境 revision/ABA 回滚和最终 release handoff 静态收口已完成。
+- [ ] SwiftPM/Xcode consumer、Archive、宿主 runtime、真机、视觉、Instruments 性能证据和正式 tag 仍由 Jax 验收；未执行项保持 `PENDING_JAX`，不提前视为发布通过。
+
 ## 6.0.0
 
 - [x] `VERSION` 已切换到 `6.0.0`，当前主线仅通过 SwiftPM 分发 PTools。

@@ -1,77 +1,6 @@
-name: PT601 V3 Safety Gates
+name: PT601 Historical Replay Safety Gates
 
 on:
-  push:
-    branches: [master]
-    paths:
-      - "PooToolsSource/**"
-      - "PooTools/**"
-      - "Package.swift"
-      - "Package.resolved"
-      - "PooTools.xcodeproj/project.pbxproj"
-      - "Scripts/CI/validate_pt601_v2_phase_a.py"
-      - "Scripts/CI/validate_pt601_v2_phase_b.py"
-      - "Scripts/CI/validate_pt601_v2_phase_c.py"
-      - "Scripts/CI/validate_pt601_v2_phase_d.py"
-      - "Scripts/CI/validate_pt601_v2_phase_e.py"
-      - "Scripts/CI/validate_pt601_v3_*.py"
-      - "Scripts/CI/validate_pt601_v15_*.py"
-      - "Scripts/CI/validate_pt601_v16_*.py"
-      - "Scripts/CI/validate_pt601_v17_*.py"
-      - "Scripts/CI/capture_pt601_v1_live_manifest.py"
-      - "Scripts/CI/capture_pt601_v15_live_manifest.py"
-      - "Scripts/CI/validate_pt6_consumer_release_contract.py"
-      - "Scripts/CI/pt601_manifest_normalizer.py"
-      - "Scripts/CI/pt601_v15_provenance.py"
-      - "Scripts/CI/generate_pt601_v11_*.py"
-      - "Scripts/CI/validate_pt601_release_gate.py"
-      - "Scripts/CI/validate_pt601_v10_release_gate.py"
-      - "Scripts/CI/quality_gate.sh"
-      - "Scripts/CI/quality_gates.yml"
-      - "Data/pt601-v2-*.json"
-      - "Data/pt601-v3-*.json"
-      - "Data/pt601-v15-*.json"
-      - "Data/pt601-v16-*.json"
-      - "Data/pt601-v17-*.json"
-      - "Tests/SPMConsumerHost/**"
-      - "Tests/SPMConsumerFixtures/**"
-      - "report/spm/**"
-      - ".github/workflows/pt601-v3-safety.yml"
-  pull_request:
-    paths:
-      - "PooToolsSource/**"
-      - "PooTools/**"
-      - "Package.swift"
-      - "Package.resolved"
-      - "PooTools.xcodeproj/project.pbxproj"
-      - "Scripts/CI/validate_pt601_v2_phase_a.py"
-      - "Scripts/CI/validate_pt601_v2_phase_b.py"
-      - "Scripts/CI/validate_pt601_v2_phase_c.py"
-      - "Scripts/CI/validate_pt601_v2_phase_d.py"
-      - "Scripts/CI/validate_pt601_v2_phase_e.py"
-      - "Scripts/CI/validate_pt601_v3_*.py"
-      - "Scripts/CI/validate_pt601_v15_*.py"
-      - "Scripts/CI/validate_pt601_v16_*.py"
-      - "Scripts/CI/validate_pt601_v17_*.py"
-      - "Scripts/CI/capture_pt601_v1_live_manifest.py"
-      - "Scripts/CI/capture_pt601_v15_live_manifest.py"
-      - "Scripts/CI/validate_pt6_consumer_release_contract.py"
-      - "Scripts/CI/pt601_manifest_normalizer.py"
-      - "Scripts/CI/pt601_v15_provenance.py"
-      - "Scripts/CI/generate_pt601_v11_*.py"
-      - "Scripts/CI/validate_pt601_release_gate.py"
-      - "Scripts/CI/validate_pt601_v10_release_gate.py"
-      - "Scripts/CI/quality_gate.sh"
-      - "Scripts/CI/quality_gates.yml"
-      - "Data/pt601-v2-*.json"
-      - "Data/pt601-v3-*.json"
-      - "Data/pt601-v15-*.json"
-      - "Data/pt601-v16-*.json"
-      - "Data/pt601-v17-*.json"
-      - "Tests/SPMConsumerHost/**"
-      - "Tests/SPMConsumerFixtures/**"
-      - "report/spm/**"
-      - ".github/workflows/pt601-v3-safety.yml"
   workflow_dispatch:
 
 permissions:
@@ -79,7 +8,7 @@ permissions:
 
 jobs:
   pt601-v3-safety:
-    name: PT601 current source safety
+    name: PT601 historical candidate replay
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:

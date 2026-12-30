@@ -77,19 +77,20 @@ class PTCrashDetailViewController: PTBaseViewController {
     lazy var shareButton:UIButton = {
         let shareButton = baseButtonCreate(image: UIImage(.square.andArrowUp))
         shareButton.addActionHandlers { sender in
-            let image = self.viewModel.data.context.uiImage
-
-            guard let pdf = PTPDFManager.generatePDF(title: "Crash", body: self.viewModel.getAllValues(), image: image, logs: self.viewModel.data.context.consoleOutput
-            ) else {
+            guard PTDebugManager.shared.isAllowed(.share, capability: .crash) else { return }
+            // Crash export is a deliberately narrow, typed safe section. A
+            // screenshot can contain user data and consoleOutput can contain
+            // raw headers, so neither is exported by the default action.
+            let body = PTDebugShareManager.redactedText(self.viewModel.getAllValues())
+            guard let pdf = PTPDFManager.generatePDF(title: "Crash",
+                                                     body: body,
+                                                     image: nil,
+                                                     logs: "") else {
                 PTNSLogConsole("Failure in create PDF")
                 return
             }
-
-            guard let fileURL = PTPDFManager.savePDFData(pdf, fileName: "Crash-\(UUID().uuidString).pdf") else {
-                PTNSLogConsole("Failure to save PDF")
-                return
-            }
-            PTDebugShareManager.share(fileURL)
+            PTDebugShareManager.shareDiagnosticPackage(data: pdf,
+                                                       fileName: "Crash-\(UUID().uuidString).pdf")
         }
         return shareButton
     }()
@@ -98,6 +99,7 @@ class PTCrashDetailViewController: PTBaseViewController {
         super.viewWillAppear(animated)
         setCustomBackButtonView(backButton)
         setCustomRightButtons(buttons: [shareButton])
+        shareButton.isEnabled = PTDebugManager.shared.isAllowed(.share, capability: .crash)
     }
     
     init(viewModel: PTCrashDetailModel!) {

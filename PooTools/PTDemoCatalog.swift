@@ -235,6 +235,7 @@ enum PTDemoRegistry {
         make("debug.inspector-uikit", "PooToolsDEBUG", "Inspector · UIKit Scene", .debugDiagnostics, .interactive, .push, .runnable, tags: ["inspector", "uikit", "scene", "edit", "exit"]),
         make("debug.inspector-swiftui", "PooToolsDEBUG", "Inspector · SwiftUI Scene", .debugDiagnostics, .interactive, .push, .runnable, tags: ["inspector", "swiftui", "scene", "edit", "exit"]),
         make("debug.console-session", "PooToolsDEBUG", "Debug Console · Session", .debugDiagnostics, .interactive, .push, .runnable, tags: ["debug", "console", "scene", "exit"]),
+        make("debug.dashboard", "PooToolsDEBUG", "Debug Dashboard · Live Timeline", .debugDiagnostics, .interactive, .push, .runnable, tags: ["debug", "dashboard", "timeline", "live", "gap"]),
         make("debug.inspector-negative", "PooToolsDEBUG", "Inspector · Ordinary App Negative", .debugDiagnostics, .documentation, .push, .runnable, tags: ["inspector", "negative", "ordinary-app", "no-implicit-hook"]),
         make("modern.web-lab", "PToolsWeb", "Web · Offline WebView", .modernSystem, .interactive, .push, .runnable, tags: ["missing-module", "coverage", "interactive"]),
         make("network.local-network", "PToolsHTTPFilePortal", "局域网传送", .networkConnectivity, .scenario, .sheet, .runnable, legacy: "局域网传送", tags: ["network", "http", "local"]),
@@ -490,6 +491,8 @@ final class PTDemoCoordinator {
 #endif
         case "debug.console-session":
             return PTDebugConsoleDemoViewController()
+        case "debug.dashboard":
+            return PTDebugDashboardViewController()
         case "debug.inspector-negative":
             return PTInspectorNegativeDemoViewController()
         case "input.all-styles":

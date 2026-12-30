@@ -1065,7 +1065,28 @@ extension LocalConsole {
         return UIMenu(title: "", children: menuContent)
     }
     
+    private var debugSceneIdentifier: String? {
+        consoleOverlayWindow?.windowScene?.session.persistentIdentifier
+            ?? preferredWindowScene?.session.persistentIdentifier
+    }
+
+    @discardableResult
+    private func acquireLocalDebugCapability(_ capability: PTDebugCapability,
+                                             access: PTDebugAccessLevel = .localView) -> Bool {
+        guard PTDebugManager.shared.isAllowed(access, capability: capability) else { return false }
+        return PTDebugManager.shared.acquire(capability: capability,
+                                             owner: monitoringOwnerIdentifier,
+                                             sceneID: debugSceneIdentifier,
+                                             access: access)
+    }
+
+    private func debugActionAttributes(_ capability: PTDebugCapability,
+                                       access: PTDebugAccessLevel = .localView) -> UIMenuElement.Attributes {
+        PTDebugManager.shared.isAllowed(access, capability: capability) ? [] : .disabled
+    }
+
     func rulerAction() {
+        guard acquireLocalDebugCapability(.console, access: .localWrite) else { return }
         Task { @MainActor in
             if PTViewRulerPlugin.share.showed {
                 PTViewRulerPlugin.share.hide()
@@ -1077,6 +1098,7 @@ extension LocalConsole {
     }
     
     func colorAction() {
+        guard acquireLocalDebugCapability(.console, access: .localWrite) else { return }
         Task { @MainActor in
             if PTColorPickPlugin.share.showed {
                 PTColorPickPlugin.share.close()
@@ -1088,6 +1110,7 @@ extension LocalConsole {
     }
         
     func resizeAction() {
+        guard acquireLocalDebugCapability(.console, access: .localWrite) else { return }
         PTGCDManager.shared.delayOnMain(time: 0.1) {
             ResizeController.shared.isActive.toggle()
             ResizeController.shared.platterView.reveal()
@@ -1095,6 +1118,7 @@ extension LocalConsole {
     }
     
     func shareAction() {
+        guard acquireLocalDebugCapability(.console, access: .share) else { return }
         Task { @MainActor in
             guard let text = terminal?.systemText?.pt_fullText, !text.isEmpty else { return }
             PTDebugShareManager.generateFileAndShare(text: PTDebugShareManager.redactedText(text),
@@ -1104,6 +1128,7 @@ extension LocalConsole {
     
     /// Clear text in the console view.
     public func clear() {
+        guard acquireLocalDebugCapability(.console, access: .localWrite) else { return }
         terminal?.systemText?.text = ""
         logBuffer.clear()
         lastFlushedSequence = logBuffer.latestSequence
@@ -1116,6 +1141,7 @@ extension LocalConsole {
     /// Explicitly clears the process-wide shared destination.  The regular
     /// console clear action intentionally clears only this Scene projection.
     public func clearSharedMemoryLogs() {
+        guard acquireLocalDebugCapability(.console, access: .localWrite) else { return }
         guard let memoryLogDestination else { return }
         Task { await memoryLogDestination.clear() }
         memoryLogCursor = PTLogger.latestSequence
@@ -1123,32 +1149,31 @@ extension LocalConsole {
 #endif
     
     func loadedLibs() {
+        guard acquireLocalDebugCapability(.fileInventory) else { return }
         let vc = PTLoadedLibsViewController()
         consoleSheetPresent(vc: vc)
     }
     
     func logFileOpen() {
+        guard acquireLocalDebugCapability(.console) else { return }
         let vc = PTLogConsoleViewController()
         consoleSheetPresent(vc: vc)
     }
     
     func mockLocationOpen() {
-        _ = PTDebugManager.shared.acquire(capability: .mockLocation,
-                                          owner: monitoringOwnerIdentifier,
-                                          sceneID: consoleOverlayWindow?.windowScene?.session.persistentIdentifier)
+        guard acquireLocalDebugCapability(.mockLocation) else { return }
         let vc = PTDebugLocationViewController()
         consoleSheetPresent(vc: vc)
     }
     
     func networkWatcherOpen() {
-        _ = PTDebugManager.shared.acquire(capability: .network,
-                                          owner: monitoringOwnerIdentifier,
-                                          sceneID: consoleOverlayWindow?.windowScene?.session.persistentIdentifier)
+        guard acquireLocalDebugCapability(.network) else { return }
         let vc = PTNetworkWatcherViewController()
         consoleSheetPresent(vc: vc)
     }
     
     func performanceControlOpen() {
+        guard acquireLocalDebugCapability(.performance) else { return }
         let vc = PTDebugPerformanceViewController()
         consoleSheetPresent(vc: vc)
     }
@@ -1158,15 +1183,14 @@ extension LocalConsole {
     // 中文：仅为已通过显式 API 启动的录制会话打开仪表盘，避免控制台隐式开启采样。
     @MainActor
     func instrumentDashboardOpen() {
+        guard acquireLocalDebugCapability(.performance) else { return }
         guard let session = PTInstrumentRecorder.shared.session else { return }
         let vc = PTInstrumentDashboardViewController(session: session)
         consoleSheetPresent(vc: vc)
     }
     
     func crashLogControlOpen() {
-        _ = PTDebugManager.shared.acquire(capability: .crash,
-                                          owner: monitoringOwnerIdentifier,
-                                          sceneID: consoleOverlayWindow?.windowScene?.session.persistentIdentifier)
+        guard acquireLocalDebugCapability(.crash) else { return }
         let vc = PTCrashLogViewController()
         consoleSheetPresent(vc: vc)
     }
@@ -1179,6 +1203,7 @@ extension LocalConsole {
     }
     
     func maskOpenFunction() {
+        guard acquireLocalDebugCapability(.console, access: .localWrite) else { return }
         if maskView != nil {
             PTDebugPreferences.shared.isMaskEnabled = false
             maskView?.removeFromSuperview()
@@ -1197,11 +1222,13 @@ extension LocalConsole {
     }
     
     func maskOpenBubbleFunction() {
+        guard acquireLocalDebugCapability(.console, access: .localWrite) else { return }
         PTDebugPreferences.shared.isTouchBubbleEnabled.toggle()
         maskView?.showTouch = PTDebugPreferences.shared.isTouchBubbleEnabled
     }
 
     @MainActor func closeAllFunction() {
+        guard acquireLocalDebugCapability(.console, access: .localWrite) else { return }
         debugBordersEnabled = false
         PTViewRulerPlugin.share.hide()
         PTColorPickPlugin.share.close()
@@ -1218,11 +1245,13 @@ extension LocalConsole {
     }
 
     func debugControllerAction() {
+        guard acquireLocalDebugCapability(.console) else { return }
         let vc = PTDebugViewController()
         self.consoleSheetPresent(vc: vc)
     }
     
     func copyTextAction() {
+        guard acquireLocalDebugCapability(.console, access: .share) else { return }
         let text = (terminal?.systemText?.pt_fullText).map(PTDebugShareManager.redactedText)
         Task { @MainActor in
             text?.copyToPasteboard()
@@ -1230,6 +1259,7 @@ extension LocalConsole {
     }
     
     func viewFramesAction() {
+        guard acquireLocalDebugCapability(.inspector) else { return }
         debugBordersEnabled.toggle()
     }
     
@@ -1250,6 +1280,7 @@ extension LocalConsole {
     }
     
     func documentAction() {
+        guard acquireLocalDebugCapability(.fileInventory, access: .localWrite) else { return }
         let vc = PTFileBrowserViewController()
         consoleSheetPresent(vc: vc)
     }    
@@ -1282,9 +1313,13 @@ extension LocalConsole {
         if !isTerminalEmpty {
             let share: UIAction
             if #available(iOS 16, *) {
-                share = UIAction(title: .shareText, image: UIImage.shareImage) { [weak self] _ in self?.shareAction() }
+                share = UIAction(title: .shareText,
+                                 image: UIImage.shareImage,
+                                 attributes: debugActionAttributes(.console, access: .share)) { [weak self] _ in self?.shareAction() }
             } else {
-                share = UIAction(title: .copyText, image: UIImage.copyImage) { [weak self] _ in self?.copyTextAction() }
+                share = UIAction(title: .copyText,
+                                 image: UIImage.copyImage,
+                                 attributes: debugActionAttributes(.console, access: .share)) { [weak self] _ in self?.copyTextAction() }
             }
             // 合并显示分享和调整大小
             elements.append(UIMenu(title: "", options: .displayInline, children: [share, resize]))
@@ -1307,48 +1342,77 @@ extension LocalConsole {
         
         // 2.2 常规工具操作集合
         var normalActions: [UIAction] = [
-            UIAction(title: "Inspectors", image: UIImage.InspectorImage) { [weak self] _ in
+            UIAction(title: "Inspectors",
+                     image: UIImage.InspectorImage,
+                     attributes: debugActionAttributes(.inspector)) { [weak self] _ in
                 guard let self else { return }
-                _ = PTDebugManager.shared.acquire(capability: .inspector,
-                                                  owner: self.monitoringOwnerIdentifier,
-                                                  sceneID: self.consoleOverlayWindow?.windowScene?.session.persistentIdentifier)
+                guard PTDebugManager.shared.isAllowed(.localView, capability: .inspector),
+                      PTDebugManager.shared.acquire(capability: .inspector,
+                                                    owner: self.monitoringOwnerIdentifier,
+                                                    sceneID: self.consoleOverlayWindow?.windowScene?.session.persistentIdentifier) else { return }
                 Task { @MainActor in Inspector.present(animated: true) }
             },
-            UIAction(title: .log, image: UIImage.logFile) { [weak self] _ in self?.logFileOpen() },
-            UIAction(title: .mockLocation, image: UIImage.mockLocationImage) { [weak self] _ in self?.mockLocationOpen() },
-            UIAction(title: .network, image: UIImage.networkImage) { [weak self] _ in self?.networkWatcherOpen() },
-            UIAction(title: .crashLog, image: UIImage.crashLogImage) { [weak self] _ in self?.crashLogControlOpen() },
-            UIAction(title: .Performance, image: UIImage.performanceImage) { [weak self] _ in self?.performanceControlOpen() },
+            UIAction(title: .log,
+                     image: UIImage.logFile,
+                     attributes: debugActionAttributes(.console)) { [weak self] _ in self?.logFileOpen() },
+            UIAction(title: .mockLocation,
+                     image: UIImage.mockLocationImage,
+                     attributes: debugActionAttributes(.mockLocation)) { [weak self] _ in self?.mockLocationOpen() },
+            UIAction(title: .network,
+                     image: UIImage.networkImage,
+                     attributes: debugActionAttributes(.network)) { [weak self] _ in self?.networkWatcherOpen() },
+            UIAction(title: .crashLog,
+                     image: UIImage.crashLogImage,
+                     attributes: debugActionAttributes(.crash)) { [weak self] _ in self?.crashLogControlOpen() },
+            UIAction(title: .Performance,
+                     image: UIImage.performanceImage,
+                     attributes: debugActionAttributes(.performance)) { [weak self] _ in self?.performanceControlOpen() },
             // English: Keep the entry visible but disabled until an explicit recording session exists.
             // Español: Mantiene visible la entrada, pero desactivada hasta que exista una sesión explícita.
             // 中文：保留入口显示，但在没有显式录制会话时禁用。
             UIAction(title: .instruments,
                      image: UIImage.performanceImage,
-                     attributes: PTInstrumentRecorder.shared.session == nil ? .disabled : []) { [weak self] _ in
+                     attributes: PTInstrumentRecorder.shared.session == nil || !PTDebugManager.shared.isAllowed(.localView, capability: .performance) ? .disabled : []) { [weak self] _ in
                 self?.instrumentDashboardOpen()
             },
             // English: Keep platform service diagnostics in one opt-in console entry.
             // Español: Mantiene los diagnósticos de servicios de plataforma en una sola entrada opcional.
             // 中文：将平台服务诊断统一放在一个可选的控制台入口中。
-            UIAction(title: "Platform Diagnostics", image: UIImage.performanceImage) { _ in
+            UIAction(title: "Platform Diagnostics",
+                     image: UIImage.performanceImage,
+                     attributes: debugActionAttributes(.performance)) { [weak self] _ in
+                guard let self, self.acquireLocalDebugCapability(.performance) else { return }
                 let controller = PTPlatformDiagnosticsViewController()
                 PTUtils.getCurrentVC()?.present(UINavigationController(rootViewController: controller), animated: true)
             },
-            UIAction(title: "Debug Dashboard", image: UIImage.performanceImage) { _ in
+            UIAction(title: "Debug Dashboard",
+                     image: UIImage.performanceImage,
+                     attributes: debugActionAttributes(.console)) { [weak self] _ in
+                guard let self, self.acquireLocalDebugCapability(.console) else { return }
                 let controller = PTDebugDashboardViewController()
                 PTUtils.getCurrentVC()?.present(UINavigationController(rootViewController: controller), animated: true)
             },
             UIAction(title: PTColorPickPlugin.share.showed ? .hideColorCheck : .showColorCheck, image: UIImage.colorImage()) { [weak self] _ in self?.colorAction() },
             UIAction(title: PTViewRulerPlugin.share.showed ? .hideRulerCheck : .showRulerCheck, image: UIImage.rulerImage()) { [weak self] _ in self?.rulerAction() },
-            UIAction(title: .appDocument, image: UIImage.docImage) { [weak self] _ in self?.documentAction() },
-            UIAction(title: debugBordersEnabled ? .showViewFrames : .hideViewFrames, image: UIImage.viewFrameImage()) { [weak self] _ in
+            UIAction(title: .appDocument,
+                     image: UIImage.docImage,
+                     attributes: debugActionAttributes(.fileInventory, access: .localWrite)) { [weak self] _ in self?.documentAction() },
+            UIAction(title: debugBordersEnabled ? .showViewFrames : .hideViewFrames,
+                     image: UIImage.viewFrameImage(),
+                     attributes: debugActionAttributes(.inspector)) { [weak self] _ in
                 guard let self = self else { return }
                 self.viewFramesAction()
                 self.terminal?.menuButton.menu = self.makeMenu() // 刷新菜单状态
             },
-            UIAction(title: .systemReport, image: UIImage.cpuImage()) { [weak self] _ in self?.systemReport() },
-            UIAction(title: .displayReport, image: UIImage.displayImage()) { [weak self] _ in self?.displayReport() },
-            UIAction(title: "Loaded libs", image: UIImage.LoadedLibImage()) { [weak self] _ in self?.loadedLibs() }
+            UIAction(title: .systemReport,
+                     image: UIImage.cpuImage(),
+                     attributes: debugActionAttributes(.performance)) { [weak self] _ in self?.systemReport() },
+            UIAction(title: .displayReport,
+                     image: UIImage.displayImage(),
+                     attributes: debugActionAttributes(.performance)) { [weak self] _ in self?.displayReport() },
+            UIAction(title: "Loaded libs",
+                     image: UIImage.LoadedLibImage(),
+                     attributes: debugActionAttributes(.fileInventory)) { [weak self] _ in self?.loadedLibs() }
         ]
         
         #if canImport(FLEX)
@@ -1404,6 +1468,11 @@ extension LocalConsole {
                 completion([])
                 return
             }
+
+            guard self.acquireLocalDebugCapability(.defaultsInventory) else {
+                completion([UIAction(title: "UserDefaults access denied", attributes: .disabled) { _ in }])
+                return
+            }
             
             var actions: [UIAction] = []
             let entries = self.userdefaultShares.entries()
@@ -1424,11 +1493,14 @@ extension LocalConsole {
                             cancelBtn: "Cancel",
                             moreBtn: { _, title in
                                 if title == "Copy Value" {
+                                    guard self.acquireLocalDebugCapability(.defaultsInventory, access: .share) else { return }
                                     entry.displayValue.copyToPasteboard()
                                 } else if title == "Clear Value" {
+                                    guard self.acquireLocalDebugCapability(.defaultsInventory, access: .localWrite) else { return }
                                     _ = self.userdefaultShares.removeValue(for: entry)
                                 } else if title == "Edit value",
                                           let editValue = entry.editValue {
+                                    guard self.acquireLocalDebugCapability(.defaultsInventory, access: .localWrite) else { return }
                                     UIAlertController.base_textfield_alertVC(
                                         title: "Edit\n" + entry.key,
                                         okBtn: "⭕️",
@@ -1454,6 +1526,7 @@ extension LocalConsole {
                 
                 actions.append(
                     UIAction(title: "Clear Defaults", image: UIImage(.trash), attributes: .destructive) { _ in
+                        guard self.acquireLocalDebugCapability(.defaultsInventory, access: .localWrite) else { return }
                         entries.forEach { _ = self.userdefaultShares.removeValue(for: $0) }
                     }
                 )
@@ -1495,13 +1568,18 @@ extension LocalConsole {
     /// 5. 构建底部清理操作
     @MainActor
     private func buildClearAction() -> UIAction {
-        return UIAction(title: .clearConsole, image: UIImage.clearImage(), attributes: .destructive) { [weak self] _ in self?.clear() }
+        return UIAction(title: .clearConsole,
+                        image: UIImage.clearImage(),
+                        attributes: debugActionAttributes(.console, access: .localWrite).union(.destructive)) { [weak self] _ in
+            self?.clear()
+        }
     }
 }
 
 //MARK: System report
 extension LocalConsole {
     func systemReport() {
+        guard acquireLocalDebugCapability(.performance) else { return }
         dynamicReportTimer?.invalidate()
         dynamicReportTimer = nil
         printStaticSystemInfo()
@@ -1623,6 +1701,7 @@ extension LocalConsole {
     }
     
     func displayReport() {
+        guard acquireLocalDebugCapability(.performance) else { return }
         
         Task { @MainActor [self] in
 

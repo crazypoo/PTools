@@ -719,7 +719,8 @@ public final class PTDebugInspectorRuntime {
         let collector = self.collector
         let sessionID = self.sessionID ?? UUID()
         let sceneIdentifier = self.sceneIdentifier
-        let task: Task<PTDebugInspectorSnapshotEnvelope?, Never> = Task { @MainActor in
+        let task: Task<PTDebugInspectorSnapshotEnvelope?, Never> = Task { @MainActor [weak self] in
+            guard let self else { return nil }
             await Task.yield()
             guard !Task.isCancelled else { return nil }
             let snapshot = collector.collect(sessionID: sessionID, options: options,
@@ -741,7 +742,11 @@ public final class PTDebugInspectorRuntime {
                                                     sceneIdentifier: sceneIdentifier)
         }
         snapshotTask = task
-        let result = await task.value
+        let result = await withTaskCancellationHandler(operation: {
+            await task.value
+        }, onCancel: {
+            task.cancel()
+        })
         guard generation == snapshotGeneration else { return nil }
         snapshotTask = nil
         return result

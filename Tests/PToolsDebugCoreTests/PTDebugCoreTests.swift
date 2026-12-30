@@ -93,6 +93,25 @@ final class PTDebugCoreTests: XCTestCase {
         try? FileManager.default.removeItem(at: root)
     }
 
+    func testFileLeaseDoesNotDeleteAReplacementAtTheSamePath() async throws {
+        let root = FileManager.default.temporaryDirectory
+            .appendingPathComponent("pt-debug-lease-replacement-\(UUID().uuidString)")
+        let store = PTDebugFileLeaseStore(rootURL: root)
+        let fileURL = root.appendingPathComponent("reports/sample.txt")
+        let lease = try await store.create(relativePath: "reports/sample.txt", data: Data("owned".utf8))
+        try FileManager.default.removeItem(at: fileURL)
+        try Data("external".utf8).write(to: fileURL)
+
+        do {
+            try await store.release(lease)
+            XCTFail("a lease must not delete a replacement file")
+        } catch {
+            XCTAssertEqual(error as? PTDebugFileLeaseError, .staleLease)
+        }
+        XCTAssertEqual(try Data(contentsOf: fileURL), Data("external".utf8))
+        try? FileManager.default.removeItem(at: root)
+    }
+
     func testRingBufferRolloverAndLatestValue() {
         var ring = PTDebugRingBuffer<Int>(capacity: 3)
         XCTAssertNil(ring.latestValue)
@@ -213,21 +232,28 @@ final class PTDebugCoreTests: XCTestCase {
         let lease = try await writer.write(
             selection: selection,
             sections: [
-                .init(kind: .metadata, content: "safe", isRedacted: true),
-                .init(kind: .logs, content: "Authorization: [REDACTED]", isRedacted: true)
+                .init(kind: .metadata, content: .init("safe")),
+                .init(kind: .logs, content: .init("Authorization: [REDACTED]"))
             ])
         XCTAssertTrue(FileManager.default.fileExists(atPath: root.appendingPathComponent(lease.relativePath).path))
         try await writer.release(lease)
         XCTAssertFalse(FileManager.default.fileExists(atPath: root.appendingPathComponent(lease.relativePath).path))
         try? FileManager.default.removeItem(at: root)
 
-        do {
-            _ = try await writer.write(selection: selection,
-                                       sections: [.init(kind: .logs, content: "secret", isRedacted: false)])
-            XCTFail("unredacted diagnostic sections must be rejected")
-        } catch let error as PTDebugDiagnosticPackageError {
-            XCTAssertEqual(error, .unredactedSection(.logs))
-        }
+        let typed = PTDebugRedactedDiagnosticContent("password=secret")
+        XCTAssertFalse(typed.value.contains("secret"))
+        let secondLease = try await writer.write(selection: selection,
+                                                 sections: [.init(kind: .metadata, content: typed),
+                                                            .init(kind: .logs, content: .init("safe"))])
+        try await writer.release(secondLease)
+    }
+
+    func testEnvironmentRollbackRejectsABAAfterRevisionChanges() {
+        var store = PTDebugEnvironmentSettingsStore()
+        let first = store.apply(PTDebugEnvironmentSettings(maximumLogBytes: 64_000))
+        _ = store.apply(PTDebugEnvironmentSettings(maximumLogBytes: 1_000_000))
+        XCTAssertFalse(store.rollback(first))
+        XCTAssertEqual(store.current.maximumLogBytes, 1_000_000)
     }
 
 }

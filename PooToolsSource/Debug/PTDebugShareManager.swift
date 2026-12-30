@@ -54,6 +54,27 @@ enum PTDebugShareManager {
         }
     }
 
+    /// Shares an application-owned diagnostic artifact. Unlike the ordinary
+    /// user-file path below, this API accepts bytes produced by a typed
+    /// diagnostic exporter and never copies an arbitrary URL into the share
+    /// root. The ownership record lets the completion handler remove it.
+    @MainActor static func shareDiagnosticPackage(data: Data, fileName: String) {
+        guard !data.isEmpty, data.count <= maximumShareBytes else { return }
+        let root = privateRoot()
+        let safeName = (fileName.isEmpty ? "diagnostic" : fileName)
+            .replacingOccurrences(of: "/", with: "_")
+            .replacingOccurrences(of: "..", with: "_")
+        let destination = root.appendingPathComponent("\(safeName)-\(UUID().uuidString)")
+        do {
+            try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
+            try data.write(to: destination, options: [.atomic, .withoutOverwriting])
+            registerOwnedFile(destination)
+            share(destination)
+        } catch {
+            PTNSLogConsole("Unable to persist diagnostic package: \(error.localizedDescription)")
+        }
+    }
+
     @MainActor static func share(_ tempURL: URL) {
         let ownedURL: URL
         if isOwnedFile(tempURL) {

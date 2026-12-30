@@ -302,7 +302,7 @@ public final class PTDebugPreferences {
     public var writesLogToFile: Bool {
         get {
             #if DEBUG
-            return bool(canonical: Key.writesLog, legacy: Key.legacyWritesLog, defaultValue: true)
+            return bool(canonical: Key.writesLog, legacy: Key.legacyWritesLog, defaultValue: false)
             #else
             return bool(canonical: Key.writesLog, legacy: Key.legacyWritesLog, defaultValue: false)
             #endif
@@ -431,6 +431,15 @@ public final class PTDebugManager {
         PTDebugPrivacyMatrix(policy: capabilityPolicy)
     }
 
+    /// The only access check used by Debug UI and integrations. Keeping this
+    /// on the manager prevents a caller from silently treating a capability
+    /// grant as permission to view, write, share or expose it remotely.
+    public func isAllowed(_ level: PTDebugAccessLevel,
+                          capability: PTDebugCapability,
+                          automatic: Bool = false) -> Bool {
+        privacyMatrix.isAllowed(level, capability: capability, automatic: automatic)
+    }
+
     private init() {
         register(collector: PTConsoleCollector())
         register(collector: PTNetworkCollector())
@@ -509,8 +518,14 @@ public final class PTDebugManager {
 
     public func start(identifier: String) -> Bool {
         guard let capability = Self.capability(forCollectorIdentifier: identifier) else {
-            plugins[identifier]?.start()
-            return plugins[identifier]?.isRunning == true
+            // A plugin identifier is not a capability grant. Unknown entries
+            // must not bypass the Debug privacy policy at this lifecycle boundary.
+            lastCapabilityError = .deniedByPolicy
+            return false
+        }
+        guard isAllowed(.localView, capability: capability) else {
+            lastCapabilityError = .deniedByPolicy
+            return false
         }
         let owner = "legacy.collector.\(identifier)"
         guard let lease = acquireLease(capability: capability, owner: owner, automatic: false) else {
@@ -523,6 +538,10 @@ public final class PTDebugManager {
     public func stop(identifier: String) -> Bool {
         if let lease = legacyLeases.removeValue(forKey: identifier) {
             return release(lease)
+        }
+        if Self.capability(forCollectorIdentifier: identifier) != nil {
+            lastCapabilityError = .leaseNotFound
+            return false
         }
         PTDebugHookRegistry.shared.uninstall(identifier: Self.hookIdentifier(for: identifier))
         plugins[identifier]?.stop()
@@ -539,6 +558,7 @@ public final class PTDebugManager {
                           owner: "legacy-all",
                           sceneID: nil,
                           sessionID: nil,
+                          access: .localView,
                           automatic: false)
     }
 
@@ -549,12 +569,14 @@ public final class PTDebugManager {
     public func startSession(owner: String,
                              capabilities: Set<PTDebugCapability> = [.console],
                              sceneID: String? = nil,
-                             automatic: Bool = false) -> [PTDebugCapabilityLease] {
+                             automatic: Bool = false,
+                             access: PTDebugAccessLevel = .localView) -> [PTDebugCapabilityLease] {
         let sessionID = sessionID(for: owner, sceneID: sceneID)
         return acquireLeases(capabilities: capabilities,
                              owner: owner,
                              sceneID: sceneID,
                              sessionID: sessionID,
+                             access: access,
                              automatic: automatic)
     }
 
@@ -604,11 +626,13 @@ public final class PTDebugManager {
                         owner: String,
                         sceneID: String? = nil,
                         sessionID: UUID? = nil,
-                        automatic: Bool = false) -> Bool {
+                        automatic: Bool = false,
+                        access: PTDebugAccessLevel = .localView) -> Bool {
         !acquireLeases(capabilities: [capability],
                        owner: owner,
                        sceneID: sceneID,
                        sessionID: sessionID,
+                       access: access,
                        automatic: automatic).isEmpty
     }
 
@@ -617,11 +641,13 @@ public final class PTDebugManager {
                         owner: String,
                         sceneID: String? = nil,
                         sessionID: UUID? = nil,
-                        automatic: Bool = false) -> Bool {
+                        automatic: Bool = false,
+                        access: PTDebugAccessLevel = .localView) -> Bool {
         !acquireLeases(capabilities: capabilities,
                        owner: owner,
                        sceneID: sceneID,
                        sessionID: sessionID,
+                       access: access,
                        automatic: automatic).isEmpty
     }
 
@@ -630,11 +656,13 @@ public final class PTDebugManager {
                              owner: String,
                              sceneID: String? = nil,
                              sessionID: UUID? = nil,
-                             automatic: Bool = false) -> PTDebugCapabilityLease? {
+                             automatic: Bool = false,
+                             access: PTDebugAccessLevel = .localView) -> PTDebugCapabilityLease? {
         acquireLeases(capabilities: [capability],
                       owner: owner,
                       sceneID: sceneID,
                       sessionID: sessionID,
+                      access: access,
                       automatic: automatic).first
     }
 
@@ -652,6 +680,7 @@ public final class PTDebugManager {
                                owner: String,
                                sceneID: String?,
                                sessionID: UUID?,
+                               access: PTDebugAccessLevel,
                                automatic: Bool) -> [PTDebugCapabilityLease] {
         guard !owner.isEmpty else {
             lastCapabilityError = .invalidOwner
@@ -659,7 +688,7 @@ public final class PTDebugManager {
         }
         let requested = capabilities.sorted { $0.rawValue < $1.rawValue }
         guard !requested.isEmpty,
-              requested.allSatisfy({ capabilityPolicy.permits($0, automatic: automatic) }) else {
+              requested.allSatisfy({ isAllowed(access, capability: $0, automatic: automatic) }) else {
             lastCapabilityError = .deniedByPolicy
             return []
         }

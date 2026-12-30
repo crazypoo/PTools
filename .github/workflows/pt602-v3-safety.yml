@@ -1,0 +1,62 @@
+name: PT602 V3 Current Debug Safety Gates
+
+# PT601 workflows remain available only for historical candidate replay.
+# Current repository safety is routed through the PT602 V3 ledger and gate.
+
+on:
+  push:
+    branches: [main, master]
+    paths:
+      - "PooToolsSource/**"
+      - "PooTools/**"
+      - "Package.swift"
+      - "Package.resolved"
+      - "PooTools.xcodeproj/project.pbxproj"
+      - "Data/pt602-v3-*.json"
+      - "Scripts/CI/validate_pt602_*.py"
+      - ".github/workflows/pt602-v3-safety.yml"
+      - ".github/workflows/release-validation.yml"
+      - "README.md"
+      - "ROADMAP.md"
+      - "CHANGELOG.md"
+      - "RELEASE.md"
+      - "VERSION"
+  pull_request:
+    paths:
+      - "PooToolsSource/**"
+      - "PooTools/**"
+      - "Package.swift"
+      - "Package.resolved"
+      - "PooTools.xcodeproj/project.pbxproj"
+      - "Data/pt602-v3-*.json"
+      - "Scripts/CI/validate_pt602_*.py"
+      - ".github/workflows/pt602-v3-safety.yml"
+      - ".github/workflows/release-validation.yml"
+      - "README.md"
+      - "ROADMAP.md"
+      - "CHANGELOG.md"
+      - "RELEASE.md"
+      - "VERSION"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pt602-v3-safety:
+    name: PT602 current Debug source safety
+    runs-on: macos-26
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Validate PT602 V3 task ledger and V2 crosswalk
+        run: python3 Scripts/CI/validate_pt602_v3_phase.py
+      - name: Validate current PT602 candidate gate
+        run: python3 Scripts/CI/validate_pt602_release_gate.py --candidate "$GITHUB_SHA" --portable-source
+      - name: Validate consumer, privacy and documentation contracts
+        run: |
+          python3 Scripts/CI/validate_pt6_consumer_release_contract.py
+          python3 Scripts/CI/validate_pt6_privacy_contract.py
+          python3 Scripts/CI/validate_pt6_documentation_gate.py

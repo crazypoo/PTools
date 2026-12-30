@@ -247,6 +247,7 @@ public enum PTDebugFileLeaseError: Error, Equatable, Sendable {
     case staleLease
     case fileAlreadyExists
     case budgetExceeded
+    case resourceIdentityUnavailable
 }
 
 /// Owns only files created by Debug.  Callers never pass an arbitrary URL to
@@ -256,6 +257,7 @@ public actor PTDebugFileLeaseStore {
     public let maximumBytes: Int64
     private let canonicalRootURL: URL
     private var leases: [UUID: PTDebugFileLease] = [:]
+    private var resourceIdentities: [UUID: String] = [:]
     private var currentBytes: Int64 = 0
 
     public init(rootURL: URL, maximumBytes: Int64 = 16 * 1024 * 1024) {
@@ -274,8 +276,13 @@ public actor PTDebugFileLeaseStore {
         guard !manager.fileExists(atPath: url.path) else { throw PTDebugFileLeaseError.fileAlreadyExists }
         try manager.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
         try data.write(to: url, options: [.withoutOverwriting])
+        guard let resourceIdentity = resourceIdentity(for: url) else {
+            try? manager.removeItem(at: url)
+            throw PTDebugFileLeaseError.resourceIdentityUnavailable
+        }
         let lease = PTDebugFileLease(relativePath: relativePath, byteCount: Int64(data.count))
         leases[lease.id] = lease
+        resourceIdentities[lease.id] = resourceIdentity
         currentBytes += lease.byteCount
         return lease
     }
@@ -288,9 +295,17 @@ public actor PTDebugFileLeaseStore {
         let url = try secureURL(for: lease.relativePath)
         do {
             if FileManager.default.fileExists(atPath: url.path) {
+                guard let expectedIdentity = resourceIdentities[lease.id],
+                      let currentIdentity = resourceIdentity(for: url) else {
+                    throw PTDebugFileLeaseError.resourceIdentityUnavailable
+                }
+                guard currentIdentity == expectedIdentity else {
+                    throw PTDebugFileLeaseError.staleLease
+                }
                 try FileManager.default.removeItem(at: url)
             }
             leases.removeValue(forKey: lease.id)
+            resourceIdentities.removeValue(forKey: lease.id)
             currentBytes = max(0, currentBytes - issued.byteCount)
         } catch {
             throw error
@@ -330,6 +345,18 @@ public actor PTDebugFileLeaseStore {
             }
         }
         return candidate
+    }
+
+    /// POSIX file identity survives content edits but changes when the path is
+    /// removed and replaced.  The lease must never delete a replacement file
+    /// that it did not create.
+    private func resourceIdentity(for url: URL) -> String? {
+        guard let attributes = try? FileManager.default.attributesOfItem(atPath: url.path),
+              let device = attributes[.systemNumber] as? NSNumber,
+              let inode = attributes[.systemFileNumber] as? NSNumber else {
+            return nil
+        }
+        return "device=" + device.stringValue + ":inode=" + inode.stringValue
     }
 }
 
