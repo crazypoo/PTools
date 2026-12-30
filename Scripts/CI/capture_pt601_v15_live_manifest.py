@@ -37,6 +37,34 @@ def fail(message: str) -> int:
     return 1
 
 
+def is_environment_failure(detail: str) -> bool:
+    normalized = detail.lower()
+    markers = (
+        "swift: command not found",
+        "pt6_swift_package: command not found",
+        "xcrun: error: active developer path",
+        "xcrun: error: unable to find utility",
+        "developer directory",
+        "unable to find utility",
+    )
+    return any(marker in normalized for marker in markers)
+
+
+def classify_live_manifest_failure(detail: str) -> int:
+    """Return 78 only for a confirmed environment block; command errors are 1."""
+    return 78 if is_environment_failure(detail) else 1
+
+
+def parse_manifest_output(payload: str) -> dict[str, object]:
+    try:
+        value = json.loads(payload)
+    except json.JSONDecodeError as error:
+        raise RuntimeError(f"dump-package returned invalid JSON: {error}") from error
+    if not isinstance(value, dict):
+        raise RuntimeError("dump-package root is not an object")
+    return value
+
+
 def canonical_hash(value: object) -> str:
     return semantic_hash(value)
 
@@ -71,14 +99,12 @@ def run_live_manifest() -> tuple[int, dict[str, object] | None, str]:
             check=False,
         )
     if result.returncode != 0:
-        return 78, None, (result.stderr or result.stdout).strip()
+        detail = (result.stderr or result.stdout).strip()
+        return classify_live_manifest_failure(detail), None, detail
     try:
-        value = json.loads(result.stdout)
-    except json.JSONDecodeError as error:
-        return 1, None, f"dump-package returned invalid JSON: {error}"
-    if not isinstance(value, dict):
-        return 1, None, "dump-package root is not an object"
-    return 0, value, ""
+        return 0, parse_manifest_output(result.stdout), ""
+    except RuntimeError as error:
+        return 1, None, str(error)
 
 
 def compare_fixtures(manifest: dict[str, object]) -> list[str]:

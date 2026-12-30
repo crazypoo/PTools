@@ -3453,6 +3453,7 @@
 				9B2B7D783E06BF23C29C9A33 /* PToolsFeedback */,
 				A5B4EE2A41C4B48BC80EF361 /* PToolsForm */,
 				F7E782007B9B149C2CED014B /* PToolsLogging */,
+				CC10538B71A81687473F89DC /* PToolsLocalization */,
 				87DB6258D7617B79948D234D /* PToolsRouteCore */,
 				B625D1A55FF450AA823F4A6C /* PToolsSimulationCore */,
 				C070C3A1873A566F950A3EA6 /* PToolsStorageCore */,
@@ -4496,6 +4497,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "PTools" */;
 			productName = PToolsLogging;
+		};
+		CC10538B71A81687473F89DC /* PToolsLocalization */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 3CA008DC9F95BD171C1DFC55 /* XCLocalSwiftPackageReference "PTools" */;
+			productName = PToolsLocalization;
 		};
 		FFC128A9451F0C9F2A335887 /* PooToolsImageEditor */ = {
 			isa = XCSwiftPackageProductDependency;

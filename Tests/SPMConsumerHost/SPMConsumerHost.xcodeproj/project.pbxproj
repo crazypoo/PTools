@@ -13,6 +13,7 @@
 		044A57C7F0FF166D484A1383 /* ImportSmoke.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3DC11EF5F166E3ECDCC8AE4F /* ImportSmoke.swift */; };
 		04DDF50A18B8F98C5CE9972B /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 7906EECBDB26284F8418190A /* Foundation.framework */; };
 		0504C2E054DBEF0697840403 /* ImportSmoke.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06311B04C45CC1793BE9A2BC /* ImportSmoke.swift */; };
+		0559431FDF04EAAADA00E1E1 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 7906EECBDB26284F8418190A /* Foundation.framework */; };
 		06497AF5E666401AA1777D53 /* ImportSmoke.swift in Sources */ = {isa = PBXBuildFile; fileRef = 500F67D1345B8D116DA41C3F /* ImportSmoke.swift */; };
 		06EFB8C25F566661D2143867 /* ImportSmoke.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72327D6B3FE3AF4704D8AD35 /* ImportSmoke.swift */; };
 		07936B9D9BD2A4E9FE2C582C /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 7906EECBDB26284F8418190A /* Foundation.framework */; };
@@ -139,6 +140,7 @@
 		730DB2DFDD7FFFB566322144 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 7906EECBDB26284F8418190A /* Foundation.framework */; };
 		73362D1B825B67395825047F /* ImportSmoke.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0261CF701DC7A770DBCE8C2C /* ImportSmoke.swift */; };
 		73E4E81206F0A9BCA09107DD /* ImportSmoke.swift in Sources */ = {isa = PBXBuildFile; fileRef = 454DFE863B07645D4FAD5E1F /* ImportSmoke.swift */; };
+		743278FCE7A9F5DD6248F4DA /* ImportSmoke.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75C7A4CB98596FEC7FBDE3D5 /* ImportSmoke.swift */; };
 		74F165974420D96691483460 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 7906EECBDB26284F8418190A /* Foundation.framework */; };
 		750CCD914C96D68B2726540D /* ImportSmoke.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3426013160F7F31651469EE6 /* ImportSmoke.swift */; };
 		75914F3245F4F631DD9D096D /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 7906EECBDB26284F8418190A /* Foundation.framework */; };
@@ -391,6 +393,7 @@
 		24E2B3222634D28B32D906FA /* ImportSmoke.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ImportSmoke.swift; path = ../SPMConsumerFixtures/Generated/PToolsObservabilityCore/ImportSmoke.swift; sourceTree = "<group>"; };
 		28CB84BA33990297F3F4618C /* ImportSmoke.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ImportSmoke.swift; path = ../SPMConsumerFixtures/Generated/PToolsAccessibility/ImportSmoke.swift; sourceTree = "<group>"; };
 		28FB469932143BF461DFC707 /* ImportSmoke.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ImportSmoke.swift; path = ../SPMConsumerFixtures/Generated/PToolsObservability/ImportSmoke.swift; sourceTree = "<group>"; };
+		29A2151EAA8A542546BBD321 /* SPMConsumer_PToolsLocalization.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SPMConsumer_PToolsLocalization.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		2A36E2BEEA9F88186DF3CEE3 /* SPMConsumer_PooToolsBanner.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SPMConsumer_PooToolsBanner.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		2BC941C3657156CCC7625B45 /* ImportSmoke.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ImportSmoke.swift; path = ../SPMConsumerFixtures/Generated/PToolsStorage/ImportSmoke.swift; sourceTree = "<group>"; };
 		2BDA694E1A486D19A35C987F /* SPMConsumer_PooToolsCheckDirtyWord.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SPMConsumer_PooToolsCheckDirtyWord.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -497,6 +500,7 @@
 		7342FFB667ECC2CE6FE1C875 /* SPMConsumer_PToolsAppIntents.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SPMConsumer_PToolsAppIntents.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		736063D9395F4BF4319010CB /* ImportSmoke.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ImportSmoke.swift; path = ../SPMConsumerFixtures/Generated/PooToolsOSSKitSpeech/ImportSmoke.swift; sourceTree = "<group>"; };
 		756815777C8757E714D7307D /* SPMConsumer_PToolsHTTPFilePortal.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SPMConsumer_PToolsHTTPFilePortal.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		75C7A4CB98596FEC7FBDE3D5 /* ImportSmoke.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ImportSmoke.swift; path = ../SPMConsumerFixtures/Generated/PToolsLocalization/ImportSmoke.swift; sourceTree = "<group>"; };
 		76B6C5FBF137E8F576B79D30 /* ImportSmoke.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ImportSmoke.swift; path = ../SPMConsumerFixtures/Generated/PToolsStoreKit/ImportSmoke.swift; sourceTree = "<group>"; };
 		76C40F19D9A4E7045541F3E8 /* SPMConsumer_PooToolsPopover.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SPMConsumer_PooToolsPopover.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		76E04E180BD97C45652944B8 /* ImportSmoke.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ImportSmoke.swift; path = ../SPMConsumerFixtures/Generated/PToolsDebugStudioBridge/ImportSmoke.swift; sourceTree = "<group>"; };
@@ -1994,6 +1998,14 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		FACA203A028982ADDFD75D98 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0559431FDF04EAAADA00E1E1 /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		FB5DAF3E7F54B9969A7EFB6D /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -2193,6 +2205,7 @@
 				9936A2372AB8245A9D764B90 /* ImportSmoke.swift */,
 				3132DDE0E66370B3B1C911E8 /* ImportSmoke.swift */,
 				4A3DE2CE66AB8C90E781CFCE /* ImportSmoke.swift */,
+				75C7A4CB98596FEC7FBDE3D5 /* ImportSmoke.swift */,
 			);
 			sourceTree = "<group>";
 		};
@@ -2382,6 +2395,7 @@
 				44EBFB8A4D914B3F68D3595A /* SPMConsumer_PooToolsDEBUGTrackingEyes.app */,
 				09B8F012978F7F90E7F93B44 /* SPMConsumer_PooToolsLaunchTimeProfiler.app */,
 				939CE2338FF7FFDCCAD9C8F4 /* SPMConsumer_PooToolsAll.app */,
+				29A2151EAA8A542546BBD321 /* SPMConsumer_PToolsLocalization.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -2487,6 +2501,26 @@
 			);
 			productName = SPMConsumer_PooToolsKeyboard;
 			productReference = 466212D1444B9667BC966FCC /* SPMConsumer_PooToolsKeyboard.app */;
+			productType = "com.apple.product-type.application";
+		};
+		0917B71D69157E9871CAB2B3 /* SPMConsumer_PToolsLocalization */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 71A053E17135C408E63EA6A5 /* Build configuration list for PBXNativeTarget "SPMConsumer_PToolsLocalization" */;
+			buildPhases = (
+				C00C8B257F7D954B9F1EB237 /* Sources */,
+				FACA203A028982ADDFD75D98 /* Frameworks */,
+				8319A7CDE241D02B72616BEB /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = SPMConsumer_PToolsLocalization;
+			packageProductDependencies = (
+				B609310C7FC7D21A475426FE /* PToolsLocalization */,
+			);
+			productName = SPMConsumer_PToolsLocalization;
+			productReference = 29A2151EAA8A542546BBD321 /* SPMConsumer_PToolsLocalization.app */;
 			productType = "com.apple.product-type.application";
 		};
 		091B02D92A8FFB4F9A1A76AB /* SPMConsumer_PToolsAudio */ = {
@@ -5923,6 +5957,7 @@
 				FA90D65613C6BB4A878D6831 /* SPMConsumer_PooToolsDEBUGTrackingEyes */,
 				4428FB3A22643D5055B31C47 /* SPMConsumer_PooToolsLaunchTimeProfiler */,
 				99D34C64D4B4B219A763436C /* SPMConsumer_PooToolsAll */,
+				0917B71D69157E9871CAB2B3 /* SPMConsumer_PToolsLocalization */,
 			);
 		};
 /* End PBXProject section */
@@ -6524,6 +6559,13 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		823E8BBAE28316EC255C6176 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8319A7CDE241D02B72616BEB /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -8036,6 +8078,14 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		C00C8B257F7D954B9F1EB237 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				743278FCE7A9F5DD6248F4DA /* ImportSmoke.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		C109E53793CC58F86601F40F /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -9279,6 +9329,26 @@
 			};
 			name = Release;
 		};
+		1BB03F91752E250FC9CA282E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGNING_ALLOWED = NO;
+				CODE_SIGNING_REQUIRED = NO;
+				INFOPLIST_FILE = Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = org.pootools.consumer.ptoolslocalization;
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = iphonesimulator;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
 		1BDDBBDF2E1B8D7A6BF4383E /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -9543,6 +9613,27 @@
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Debug;
+		};
+		23961DA70CCD985D4E357951 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGNING_ALLOWED = NO;
+				CODE_SIGNING_REQUIRED = NO;
+				INFOPLIST_FILE = Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = org.pootools.consumer.ptoolslocalization;
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = iphonesimulator;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
 		};
 		24A1FBE4EC9EE72D2255169C /* Debug */ = {
 			isa = XCBuildConfiguration;
@@ -16052,6 +16143,15 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
+		71A053E17135C408E63EA6A5 /* Build configuration list for PBXNativeTarget "SPMConsumer_PToolsLocalization" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				23961DA70CCD985D4E357951 /* Release */,
+				1BB03F91752E250FC9CA282E /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 		7616D24F4CA50BD8D5401E96 /* Build configuration list for PBXNativeTarget "SPMConsumer_PToolsDebugNetworkCore" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
@@ -17515,6 +17615,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 02F83DD4C9DF7B1E0992A9CE /* XCLocalSwiftPackageReference ".." */;
 			productName = PooToolsOSSKitSpeech;
+		};
+		B609310C7FC7D21A475426FE /* PToolsLocalization */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 02F83DD4C9DF7B1E0992A9CE /* XCLocalSwiftPackageReference ".." */;
+			productName = PToolsLocalization;
 		};
 		B628B566D543C8DF9BA81413 /* PToolsBackgroundTasks */ = {
 			isa = XCSwiftPackageProductDependency;

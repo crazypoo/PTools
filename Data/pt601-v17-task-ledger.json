@@ -1,0 +1,85 @@
+{
+  "schema": "PT601-V17-Task-Ledger/1",
+  "plan": "PT601-V17-001..002",
+  "version": "6.0.1",
+  "protectedTag": "4eb621ff583cb9ffb6f12a5a605ef81a31e18888",
+  "basedOn": {
+    "sha": "28156a7df22fec82313dacc7b1e8d4152cd3722c",
+    "tree": "5f448d8ce1444092ab723e26542c4620037780c0",
+    "version": "6.0.1",
+    "workingTreeAtBaseline": "CLEAN",
+    "source": "PT601-V16 current candidate"
+  },
+  "candidatePolicy": {
+    "attestation": "Scripts/CI/pt601_v16_provenance.py",
+    "requireCleanWorkingTreeForRelease": true,
+    "requireSameCandidateExternalEvidence": true,
+    "historicalLedgersImmutable": true,
+    "tagPolicy": "JAX_DECIDES"
+  },
+  "history": {
+    "v16Ledger": "Data/pt601-v16-task-ledger.json",
+    "protectedTag": "6.0.0 is immutable; historical ledgers are not rewritten"
+  },
+  "phases": {
+    "A": { "range": "001", "total": 1 },
+    "B": { "range": "002", "total": 1 }
+  },
+  "tasks": [
+    {
+      "id": "PT601-V17-001",
+      "number": 1,
+      "phase": "A",
+      "priority": "P0",
+      "title": "补齐 PToolsLocalization 独立 consumer target、scheme 与产品合同",
+      "sourceStatus": "CODE_DONE",
+      "staticStatus": "PASS",
+      "unitStatus": "NOT_RUN",
+      "consumerStatus": "PENDING_JAX",
+      "archiveStatus": "PENDING_JAX",
+      "runtimeStatus": "PENDING_JAX",
+      "deviceStatus": "PENDING_JAX",
+      "sourceEvidence": [
+        "Tests/SPMConsumerHost/SPMConsumerHost.xcodeproj/project.pbxproj",
+        "Tests/SPMConsumerHost/SPMConsumerHost.xcodeproj/xcshareddata/xcschemes/SPMConsumer_PToolsLocalization.xcscheme",
+        "Scripts/CI/validate_pt6_consumer_release_contract.py",
+        "report/spm/onepass/product_import_map.json",
+        "report/spm/spm_product_matrix.csv",
+        "PooTools.xcodeproj/project.pbxproj"
+      ],
+      "testEvidence": [
+        "171 products / 168 library products / 3 non-library products",
+        "168/168 consumer targets and schemes",
+        "PToolsLocalization direct-only linkage negative fixture"
+      ],
+      "blockers": []
+    },
+    {
+      "id": "PT601-V17-002",
+      "number": 2,
+      "phase": "B",
+      "priority": "P0",
+      "title": "区分 live manifest 的环境阻塞、真实命令失败与 JSON 失败",
+      "sourceStatus": "CODE_DONE",
+      "staticStatus": "PASS",
+      "unitStatus": "NOT_RUN",
+      "consumerStatus": "PENDING_JAX",
+      "archiveStatus": "PENDING_JAX",
+      "runtimeStatus": "PENDING_JAX",
+      "deviceStatus": "PENDING_JAX",
+      "sourceEvidence": [
+        "Scripts/CI/capture_pt601_v1_live_manifest.py",
+        "Scripts/CI/capture_pt601_v15_live_manifest.py",
+        "Scripts/CI/validate_pt601_v16_phase_b.py",
+        "Scripts/CI/validate_pt601_v17_phase_b.py"
+      ],
+      "testEvidence": [
+        "missing Swift tool -> exit 78",
+        "real dump-package command error -> exit 1",
+        "invalid JSON -> exit 1",
+        "root-only relocation passes; product mutation fails"
+      ],
+      "blockers": []
+    }
+  ]
+}

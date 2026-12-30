@@ -17,7 +17,10 @@ on:
       - "Scripts/CI/validate_pt601_v3_*.py"
       - "Scripts/CI/validate_pt601_v15_*.py"
       - "Scripts/CI/validate_pt601_v16_*.py"
+      - "Scripts/CI/validate_pt601_v17_*.py"
+      - "Scripts/CI/capture_pt601_v1_live_manifest.py"
       - "Scripts/CI/capture_pt601_v15_live_manifest.py"
+      - "Scripts/CI/validate_pt6_consumer_release_contract.py"
       - "Scripts/CI/pt601_manifest_normalizer.py"
       - "Scripts/CI/pt601_v15_provenance.py"
       - "Scripts/CI/generate_pt601_v11_*.py"
@@ -29,6 +32,10 @@ on:
       - "Data/pt601-v3-*.json"
       - "Data/pt601-v15-*.json"
       - "Data/pt601-v16-*.json"
+      - "Data/pt601-v17-*.json"
+      - "Tests/SPMConsumerHost/**"
+      - "Tests/SPMConsumerFixtures/**"
+      - "report/spm/**"
       - ".github/workflows/pt601-v3-safety.yml"
   pull_request:
     paths:
@@ -45,7 +52,10 @@ on:
       - "Scripts/CI/validate_pt601_v3_*.py"
       - "Scripts/CI/validate_pt601_v15_*.py"
       - "Scripts/CI/validate_pt601_v16_*.py"
+      - "Scripts/CI/validate_pt601_v17_*.py"
+      - "Scripts/CI/capture_pt601_v1_live_manifest.py"
       - "Scripts/CI/capture_pt601_v15_live_manifest.py"
+      - "Scripts/CI/validate_pt6_consumer_release_contract.py"
       - "Scripts/CI/pt601_manifest_normalizer.py"
       - "Scripts/CI/pt601_v15_provenance.py"
       - "Scripts/CI/generate_pt601_v11_*.py"
@@ -57,6 +67,10 @@ on:
       - "Data/pt601-v3-*.json"
       - "Data/pt601-v15-*.json"
       - "Data/pt601-v16-*.json"
+      - "Data/pt601-v17-*.json"
+      - "Tests/SPMConsumerHost/**"
+      - "Tests/SPMConsumerFixtures/**"
+      - "report/spm/**"
       - ".github/workflows/pt601-v3-safety.yml"
   workflow_dispatch:
 

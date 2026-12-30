@@ -13,6 +13,7 @@ import argparse
 import hashlib
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -25,6 +26,38 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "Scripts/CI"))
 
 from pt601_manifest_normalizer import normalize, semantic_differences, semantic_hash
+
+
+class ManifestEnvironmentError(RuntimeError):
+    """The live manifest cannot run because the host toolchain is unavailable."""
+
+
+def is_environment_failure(detail: str) -> bool:
+    normalized = detail.lower()
+    markers = (
+        "swift: command not found",
+        "pt6_swift_package: command not found",
+        "xcrun: error: active developer path",
+        "xcrun: error: unable to find utility",
+        "developer directory",
+        "unable to find utility",
+    )
+    return any(marker in normalized for marker in markers)
+
+
+def classify_live_manifest_failure(detail: str) -> int:
+    """Return 78 only for a confirmed environment block; command errors are 1."""
+    return 78 if is_environment_failure(detail) else 1
+
+
+def parse_manifest_output(payload: str) -> dict:
+    try:
+        value = json.loads(payload)
+    except json.JSONDecodeError as error:
+        raise RuntimeError(f"live SwiftPM manifest is not valid JSON: {error}") from error
+    if not isinstance(value, dict):
+        raise RuntimeError("live SwiftPM manifest root is not an object")
+    return value
 
 
 def git(*args: str) -> str:
@@ -66,6 +99,8 @@ def canonical(value: object) -> object:
 
 
 def run_live_manifest() -> dict:
+    if shutil.which("swift") is None:
+        raise ManifestEnvironmentError("swift executable is unavailable")
     with tempfile.TemporaryDirectory(prefix="pt601-v1-manifest-", dir="/tmp") as temp:
         environment = os.environ.copy()
         environment["PT6_REPO_ROOT"] = str(ROOT)
@@ -85,11 +120,10 @@ def run_live_manifest() -> dict:
         )
     if result.returncode != 0:
         message = (result.stdout + result.stderr).strip()
-        raise RuntimeError(f"live SwiftPM manifest blocked or failed: {message}")
-    try:
-        return json.loads(result.stdout)
-    except json.JSONDecodeError as error:
-        raise RuntimeError(f"live SwiftPM manifest is not valid JSON: {error}") from error
+        if classify_live_manifest_failure(message) == 78:
+            raise ManifestEnvironmentError(f"live SwiftPM manifest blocked by environment: {message}")
+        raise RuntimeError(f"live SwiftPM manifest command failed: {message}")
+    return parse_manifest_output(result.stdout)
 
 
 def compare(live: dict, snapshot: dict) -> list[str]:
@@ -146,9 +180,12 @@ def main() -> int:
 
     try:
         live = run_live_manifest()
-    except RuntimeError as error:
+    except ManifestEnvironmentError as error:
         print(f"BLOCKED_ENV [PT601_V1_LIVE_MANIFEST] {error}")
-        return 2
+        return 78
+    except RuntimeError as error:
+        print(f"FAIL [PT601_V1_LIVE_MANIFEST] {error}")
+        return 1
 
     snapshot = json.loads(args.snapshot.read_text(encoding="utf-8"))
     failures = compare(live, snapshot)

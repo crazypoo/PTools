@@ -6,6 +6,7 @@
 from __future__ import annotations
 
 import json
+import csv
 import re
 import subprocess
 from pathlib import Path
@@ -61,12 +62,14 @@ def main() -> int:
         provenance = load_json("report/spm/onepass/manifest.provenance.json")
         fixture = load_json("Tests/SPMConsumerFixtures/ProductImportMatrix.json")
         index = load_json("Tests/SPMConsumerFixtures/Generated/ProductIndex.json")
+        import_map = load_json("report/spm/onepass/product_import_map.json")
         aliases = load_json("Scripts/CI/yd1688_spm_products.json")
     except ValueError as error:
         failures.append(str(error))
         manifest = {}
         fixture = {}
         index = []
+        import_map = []
         aliases = {}
         provenance = {}
 
@@ -88,6 +91,38 @@ def main() -> int:
     if library_names != index_library_names:
         failures.append("generated ProductIndex library products do not match the one-pass manifest")
 
+    import_map_entries = import_map if isinstance(import_map, list) else []
+    import_map_library_names = {
+        item.get("product")
+        for item in import_map_entries
+        if item.get("kind") == "library"
+    }
+    if library_names != import_map_library_names:
+        failures.append("one-pass product_import_map library products do not match the manifest")
+
+    matrix_path = ROOT / "report/spm/spm_product_matrix.csv"
+    try:
+        with matrix_path.open(newline="") as handle:
+            matrix_rows = list(csv.DictReader(handle))
+    except OSError as error:
+        failures.append(f"consumer product matrix unreadable: {error}")
+        matrix_rows = []
+    matrix_names = {row.get("product") for row in matrix_rows if row.get("product")}
+    manifest_product_names = {item.get("name") for item in products if item.get("name")}
+    if matrix_names != manifest_product_names:
+        failures.append("consumer product matrix products do not match all manifest products")
+    matrix_library_names: set[str] = set()
+    for row in matrix_rows:
+        try:
+            kind_payload = json.loads(row.get("type", "{}"))
+        except json.JSONDecodeError:
+            failures.append(f"consumer product matrix has invalid type JSON: {row.get('product')}")
+            continue
+        if isinstance(kind_payload, dict) and "library" in kind_payload:
+            matrix_library_names.add(row.get("product", ""))
+    if matrix_library_names != library_names:
+        failures.append("consumer product matrix library/non-library kinds do not match the manifest")
+
     scheme_root = ROOT / "Tests/SPMConsumerHost/SPMConsumerHost.xcodeproj/xcshareddata/xcschemes"
     generated_root = ROOT / "Tests/SPMConsumerFixtures/Generated"
     for product in sorted(library_names):
@@ -99,6 +134,73 @@ def main() -> int:
         scheme = scheme_root / f"SPMConsumer_{safe_name(product)}.xcscheme"
         if not scheme.is_file():
             failures.append(f"consumer scheme missing: {product}")
+
+    project_path = ROOT / "Tests/SPMConsumerHost/SPMConsumerHost.xcodeproj/project.pbxproj"
+    try:
+        project_text = project_path.read_text(encoding="utf-8")
+    except OSError as error:
+        failures.append(f"consumer host project unreadable: {error}")
+        project_text = ""
+
+    native_section = ""
+    if "/* Begin PBXNativeTarget section */" in project_text:
+        native_section = project_text.split("/* Begin PBXNativeTarget section */", 1)[1].split(
+            "/* End PBXNativeTarget section */", 1
+        )[0]
+    project_target_names = set(
+        re.findall(
+            r"^\s*[0-9A-F]+ /\* (SPMConsumer_[^*]+) \*/ = \{\s*\n\s*isa = PBXNativeTarget;",
+            native_section,
+            re.MULTILINE,
+        )
+    )
+    expected_target_names = {f"SPMConsumer_{safe_name(product)}" for product in library_names}
+    if project_target_names != expected_target_names:
+        failures.append(
+            "consumer PBX target set does not match library products: "
+            f"missing={sorted(expected_target_names - project_target_names)} "
+            f"extra={sorted(project_target_names - expected_target_names)}"
+        )
+
+    scheme_names = {
+        path.stem.removeprefix("SPMConsumer_")
+        for path in scheme_root.glob("SPMConsumer_*.xcscheme")
+    }
+    expected_scheme_names = {safe_name(product) for product in library_names}
+    if scheme_names != expected_scheme_names:
+        failures.append(
+            "consumer scheme set does not match library products: "
+            f"missing={sorted(expected_scheme_names - scheme_names)} "
+            f"extra={sorted(scheme_names - expected_scheme_names)}"
+        )
+
+    def target_block(target_name: str) -> str | None:
+        pattern = re.compile(
+            rf"(?ms)^\s*[0-9A-F]+ /\* {re.escape(target_name)} \*/ = \{{(.*?)(?=^\s*[0-9A-F]+ /\* [^*]+ \*/ = \{{|\Z)"
+        )
+        match = pattern.search(native_section)
+        return match.group(1) if match else None
+
+    for product in sorted(library_names):
+        target_name = f"SPMConsumer_{safe_name(product)}"
+        block = target_block(target_name)
+        if block is None:
+            continue
+        dependency_match = re.search(
+            r"packageProductDependencies = \(\s*(.*?)\s*\);",
+            block,
+            re.DOTALL,
+        )
+        dependencies = (
+            re.findall(r"/\* ([^*]+) \*/", dependency_match.group(1))
+            if dependency_match
+            else []
+        )
+        if dependencies != [product]:
+            failures.append(
+                f"consumer target linkage must directly contain only {product}: "
+                f"{target_name} -> {dependencies}"
+            )
 
     scroll_banner = ROOT / "Tests/SPMConsumerFixtures/ScrollBannerPublicAPISmoke.swift"
     if "PooToolsScrollBanner" not in library_names:

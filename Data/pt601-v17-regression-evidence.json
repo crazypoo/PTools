@@ -1,0 +1,32 @@
+{
+  "schema": "PT601-V17-Regression-Evidence/1",
+  "plan": "PT601-V17-001..002",
+  "version": "6.0.1",
+  "candidateBaseline": "28156a7df22fec82313dacc7b1e8d4152cd3722c",
+  "protectedTag": "4eb621ff583cb9ffb6f12a5a605ef81a31e18888",
+  "tagPolicy": "JAX_DECIDES",
+  "staticContracts": {
+    "manifestProducts": 171,
+    "manifestLibraries": 168,
+    "manifestNonLibraries": 3,
+    "consumerTargets": 168,
+    "consumerSchemes": 168,
+    "productMatrixRows": 171,
+    "pToolsLocalizationDirectOnly": true
+  },
+  "negativeFixtures": {
+    "missingPToolsLocalizationTarget": "FAIL_EXPECTED",
+    "missingPToolsLocalizationScheme": "FAIL_EXPECTED",
+    "widenedConsumerLinkage": "FAIL_EXPECTED",
+    "missingSwift": 78,
+    "realManifestCommandFailure": 1,
+    "invalidManifestJSON": 1,
+    "rootOnlyRelocation": "PASS_EXPECTED",
+    "productMutation": "FAIL_EXPECTED"
+  },
+  "externalValidation": "PENDING_JAX",
+  "notes": [
+    "No Xcode consumer build or Archive is claimed by this evidence.",
+    "No runtime or real-device validation is claimed by this evidence."
+  ]
+}

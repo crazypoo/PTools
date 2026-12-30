@@ -68,6 +68,20 @@ def main() -> int:
     elif v15_code:
         failures.append("v15-source-gate")
 
+    # Keep the consumer contract in the canonical release entry point.  This
+    # is static-only: it proves the target/scheme/product inventory and direct
+    # linkage, but it never claims an Xcode consumer build or device result.
+    consumer_code, consumer_output = run((
+        sys.executable,
+        "Scripts/CI/validate_pt6_consumer_release_contract.py",
+    ))
+    if consumer_output:
+        print(consumer_output)
+    if consumer_code == 78:
+        blocked.append("pt6-consumer-release-contract")
+    elif consumer_code:
+        failures.append("pt6-consumer-release-contract")
+
     for phase in PHASES:
         code, output = run((sys.executable, phase))
         if output:
