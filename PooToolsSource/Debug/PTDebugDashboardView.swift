@@ -186,7 +186,7 @@ private struct PTDebugDashboardTimelinePayload: Codable, Sendable {
 }
 
 @MainActor
-public final class PTDebugDashboardViewController: UIViewController {
+public final class PTDebugDashboardViewController: PTBaseViewController {
     private let dashboardView = PTDebugDashboardView()
     private var eventObserverToken: UUID?
     private var refreshTask: Task<Void, Never>?
@@ -201,23 +201,36 @@ public final class PTDebugDashboardViewController: UIViewController {
     private var lastEnvironmentChange: PTDebugEnvironmentChange?
     private var exportTask: Task<Void, Never>?
 
+    lazy var settingButton : PTActionLayoutButton = {
+        let view = PTActionLayoutButton()
+        view.layoutStyle = .title
+        view.setTitle(localized("debug.dashboard.settings", fallback: "Settings"), state: .normal)
+        view.bounds = CGRectMake(0, 0, view.getKitCurrentDimension(), PTAppBaseConfig.share.navBarButtonSize)
+        view.addActionHandlers { sender in
+            self.showEnvironmentSettings()
+        }
+        return view
+    }()
+    
+    lazy var exportButton : PTActionLayoutButton = {
+        let view = PTActionLayoutButton()
+        view.layoutStyle = .title
+        view.setTitle(localized("debug.dashboard.export", fallback: "Export"), state: .normal)
+        view.bounds = CGRectMake(0, 0, view.getKitCurrentDimension(), PTAppBaseConfig.share.navBarButtonSize)
+        view.addActionHandlers { sender in
+            self.showExportOptions()
+        }
+        return view
+    }()
+    
     public override func loadView() {
         view = dashboardView
     }
 
     public override func viewDidLoad() {
         super.viewDidLoad()
-        navigationItem.title = localized("debug.dashboard.title", fallback: "Debug Dashboard")
-        navigationItem.leftBarButtonItem = UIBarButtonItem(
-            title: localized("debug.dashboard.settings", fallback: "Settings"),
-            style: .plain,
-            target: self,
-            action: #selector(showEnvironmentSettings))
-        navigationItem.rightBarButtonItem = UIBarButtonItem(
-            title: localized("debug.dashboard.export", fallback: "Export"),
-            style: .plain,
-            target: self,
-            action: #selector(showExportOptions))
+        pt_Title = localized("debug.dashboard.title", fallback: "Debug Dashboard")
+        setCustomRightButtons(buttons: [settingButton,exportButton])
     }
 
     public override func viewWillAppear(_ animated: Bool) {
