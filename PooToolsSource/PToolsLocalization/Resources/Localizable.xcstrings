@@ -11811,6 +11811,33 @@
         }
       }
     },
+    "debug.common.cancel": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Cancel" } },
+        "es": { "stringUnit": { "state": "translated", "value": "Cancelar" } },
+        "zh-HK": { "stringUnit": { "state": "translated", "value": "取消" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "取消" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "取消" } }
+      }
+    },
+    "debug.common.ok": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "OK" } },
+        "es": { "stringUnit": { "state": "translated", "value": "Aceptar" } },
+        "zh-HK": { "stringUnit": { "state": "translated", "value": "確定" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "确定" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "確定" } }
+      }
+    },
+    "debug.dashboard.settings.summary": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Log %d bytes · Timeline %d events · Network %d records" } },
+        "es": { "stringUnit": { "state": "translated", "value": "Registro %d bytes · Línea temporal %d eventos · Red %d registros" } },
+        "zh-HK": { "stringUnit": { "state": "translated", "value": "記錄 %d 位元組 · 時間線 %d 個事件 · 網絡 %d 筆記錄" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "日志 %d 字节 · 时间线 %d 个事件 · 网络 %d 条记录" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "記錄 %d 位元組 · 時間線 %d 個事件 · 網絡 %d 筆記錄" } }
+      }
+    },
     "debug.dashboard.export.createShare": {
       "localizations": {
         "en": {

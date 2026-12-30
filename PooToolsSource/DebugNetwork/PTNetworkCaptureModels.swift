@@ -437,6 +437,11 @@ public struct PTNetworkCaptureRecord: Identifiable, Sendable, Codable, Equatable
     public let redirects: [PTNetworkRedirectSnapshot]
     public let fetchSource: PTNetworkFetchSource?
     public let retryCount: Int
+    /// The generation that admitted this URLProtocol capture, when the record
+    /// came from the opt-in transport boundary.  Store commits use this token
+    /// as part of their linearization check; records created by other capture
+    /// adapters remain generation-neutral.
+    public let captureGeneration: UInt64?
 
     public init(id: UUID = UUID(),
                 sequence: UInt64 = 0,
@@ -450,7 +455,8 @@ public struct PTNetworkCaptureRecord: Identifiable, Sendable, Codable, Equatable
                 phase: PTNetworkCapturePhase = .created,
                 redirects: [PTNetworkRedirectSnapshot] = [],
                 fetchSource: PTNetworkFetchSource? = nil,
-                retryCount: Int = 0) {
+                retryCount: Int = 0,
+                captureGeneration: UInt64? = nil) {
         self.id = id
         self.sequence = sequence
         self.request = request
@@ -464,6 +470,7 @@ public struct PTNetworkCaptureRecord: Identifiable, Sendable, Codable, Equatable
         self.redirects = redirects
         self.fetchSource = fetchSource
         self.retryCount = max(0, retryCount)
+        self.captureGeneration = captureGeneration
     }
 
     public var isSuccessful: Bool {
@@ -489,7 +496,8 @@ public struct PTNetworkCaptureRecord: Identifiable, Sendable, Codable, Equatable
                                phase: phase,
                                redirects: redirects.map { policy.redact($0) },
                                fetchSource: fetchSource,
-                               retryCount: retryCount)
+                               retryCount: retryCount,
+                               captureGeneration: captureGeneration)
     }
 }
 

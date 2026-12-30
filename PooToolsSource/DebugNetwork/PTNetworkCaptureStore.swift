@@ -19,8 +19,9 @@ public actor PTNetworkCaptureStore {
     private var diskCost: Int64 = 0
     private var ownedFilesByRecordID: [UUID: Set<URL>] = [:]
     private var droppedRecordCount: UInt64 = 0
+    private var maximumRecordsRevision: UInt64 = 0
 
-    public init(maxRecords: Int = 500,
+    public init(maxRecords: Int = 512,
                 bodyMemoryBudget: Int = 64 * 1024 * 1024,
                 diskBudget: Int64 = 256 * 1024 * 1024) {
         self.maxRecords = max(1, maxRecords)
@@ -47,26 +48,35 @@ public actor PTNetworkCaptureStore {
     }
 
     /// Inserts only when the caller still owns the active URLProtocol
-    /// generation. The actor performs a second check and removes an obsolete
-    /// insertion before returning it to a consumer.
+    /// generation. The actor is the commit owner: the generation check and
+    /// the first store mutation happen in one actor-isolated turn. There is no
+    /// post-commit compensation, because a compensating remove could delete a
+    /// newer record that reused the same ID and would expose a transient
+    /// inserted/removed pair to observers.
     @discardableResult
     public func insertIfCurrent(_ record: PTNetworkCaptureRecord,
                                 generation: UInt64) -> PTNetworkCaptureRecord? {
         guard PTNetworkCaptureGenerationRegistry.isCurrent(generation) else {
             return nil
         }
-        let inserted = insert(record)
-        // The actor hop is the only suspension between the first check and
-        // insertion. Re-check and remove an obsolete A record before exposing
-        // it to a B-generation consumer.
-        guard PTNetworkCaptureGenerationRegistry.isCurrent(generation) else {
-            _ = remove(id: inserted.id)
+        guard record.captureGeneration == nil || record.captureGeneration == generation else {
             return nil
         }
-        return inserted
+        return insert(record)
     }
 
     public func setMaximumRecords(_ value: Int) {
+        maximumRecordsRevision &+= 1
+        maxRecords = max(1, value)
+        evictIfNeeded()
+    }
+
+    /// Budget commands carry the environment revision that issued them. A
+    /// delayed task from an older settings profile cannot restore an obsolete
+    /// network budget after a newer profile has been applied.
+    public func setMaximumRecords(_ value: Int, revision: UInt64) {
+        guard revision >= maximumRecordsRevision else { return }
+        maximumRecordsRevision = revision
         maxRecords = max(1, value)
         evictIfNeeded()
     }
@@ -304,6 +314,10 @@ public actor PTNetworkCaptureCenter {
         await store.setMaximumRecords(value)
     }
 
+    public func setMaximumRecords(_ value: Int, revision: UInt64) async {
+        await store.setMaximumRecords(value, revision: revision)
+    }
+
     public func finalize(id: UUID,
                          response: PTNetworkCaptureResponseSnapshot?,
                          timing: PTNetworkTiming,
@@ -339,7 +353,8 @@ private extension PTNetworkCaptureRecord {
                                phase: phase,
                                redirects: redirects,
                                fetchSource: fetchSource,
-                               retryCount: retryCount)
+                               retryCount: retryCount,
+                               captureGeneration: captureGeneration)
     }
 
     func replacing(response: PTNetworkCaptureResponseSnapshot?,
@@ -363,6 +378,7 @@ private extension PTNetworkCaptureRecord {
                                phase: phase,
                                redirects: redirects,
                                fetchSource: fetchSource,
-                               retryCount: retryCount)
+                               retryCount: retryCount,
+                               captureGeneration: captureGeneration)
     }
 }

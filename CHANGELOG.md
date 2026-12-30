@@ -6,6 +6,8 @@
 - `6.0.2 V3`：PT602-V3-001～014 完成 Debug 运行时、隐私与 release handoff 收尾，包含当前工作流路由、V2 001～032 交叉台账、日志/网络/Crash/typed redacted 诊断包/采样/Inspector/Dashboard 实时游标与环境 ABA 回滚边界；Xcode、宿主、Archive、真机和性能证据继续由 Jax 验收。
 - `6.0.2 V4`：PT602-V4-001～008 完成最小 Debug release gate、采样与 Network 记录代际隔离、typed 诊断包/环境设置/分享边界，以及 Dashboard 合并刷新、有限间隙重同步、滚动/Dynamic Type、Demo 入口和五语言 Debug 本地化；Xcode、宿主、Archive、真机和性能证据继续由 Jax 验收。
 
+- `6.0.2 V5`：PT602-V5-001～007 完成 URLProtocol transport/捕获准入解耦、generation 线性提交、settings policy/rollback、日志与网络预算、allowlisted diagnostic artifact、presenter-scoped sharing、Dashboard epoch cursor/有限 catch-up，以及 V4 closure、V5 ledger、candidate gate 和 CI release handoff；Xcode、宿主、Archive、真机和性能证据继续由 Jax 验收。
+
 ## 6.0.1 (candidate; tag pending Jax)
 
 - `6.0.1`：PT601-V1-001～128 完成全仓可靠性与发布闭环：HTTP Portal token、ConstraintLayout 事务、TreePicker 长名称、SwiftPM ownership、场景解析、生命周期门禁、产品覆盖矩阵、性能量测协议和 6.0.1 status ledger。Xcode consumer、Archive、真机、视觉和性能实测仍由 Jax 验证，未提前宣称 GA。

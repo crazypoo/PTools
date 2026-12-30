@@ -24,10 +24,11 @@ jobs:
         run: |
           source Scripts/CI/pt6_swiftpm_env.sh
           pt6_swift_package dump-package > /dev/null
-      - name: Validate current PT602 V4 ledger and candidate gate
+      - name: Validate current PT602 V5 ledger and candidate gate
         run: |
           python3 Scripts/CI/validate_pt602_v3_phase.py
           python3 Scripts/CI/validate_pt602_v4_phase.py --require-complete
+          python3 Scripts/CI/validate_pt602_v5_phase.py --require-complete
           python3 Scripts/CI/validate_pt602_release_gate.py --candidate "$GITHUB_SHA" --portable-source
       - name: Validate current PT6 consumer, privacy and documentation contracts
         run: |

@@ -63,7 +63,7 @@ public struct PTDebugDiagnosticPackageSelection: Codable, Sendable, Equatable {
         var sections = includedSections
         sections.insert(.metadata)
         self.includedSections = sections
-        self.maximumBytes = min(max(32_768, maximumBytes), 16_000_000)
+        self.maximumBytes = min(max(32_768, maximumBytes), 4_000_000)
     }
 
     public func includes(_ kind: PTDebugDiagnosticSectionKind) -> Bool {
@@ -98,6 +98,11 @@ public struct PTDebugDiagnosticSection: Codable, Sendable, Equatable {
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.kind = try container.decode(PTDebugDiagnosticSectionKind.self, forKey: .kind)
+        if try container.decodeIfPresent(Bool.self, forKey: .isRedacted) == false {
+            throw DecodingError.dataCorruptedError(forKey: .isRedacted,
+                                                   in: container,
+                                                   debugDescription: "Diagnostic sections must be redacted")
+        }
         self.redactedContent = PTDebugRedactedDiagnosticContent(
             try container.decode(String.self, forKey: .content))
     }
@@ -124,29 +129,82 @@ public struct PTDebugDiagnosticPackageDocument: Codable, Sendable, Equatable {
 
 public enum PTDebugDiagnosticPackageError: Error, Equatable, Sendable {
     case noSelectedSections
+    case missingMetadata
     case unredactedSection(PTDebugDiagnosticSectionKind)
     case duplicateSection(PTDebugDiagnosticSectionKind)
     case exceedsMaximumBytes
+    case invalidArtifact
+}
+
+/// An immutable package issued by the typed writer.  There is intentionally no
+/// public initializer: callers cannot turn arbitrary Data into an authorized
+/// share artifact without passing the allowlist, metadata and size checks.
+public struct PTDebugDiagnosticPackageArtifact: Sendable, Equatable {
+    public let data: Data
+    public let fileName: String
+
+    fileprivate init(data: Data, fileName: String) {
+        self.data = data
+        self.fileName = fileName
+    }
 }
 
 /// Creates one owned, bounded diagnostic package.  The caller must provide
 /// already-redacted sections; this writer refuses to become a second privacy
 /// implementation and never accepts a caller-selected filesystem path.
 public actor PTDebugDiagnosticPackageWriter {
+    public static let defaultMaximumBytes = 4_000_000
+
     private let leaseStore: PTDebugFileLeaseStore
     private let maximumBytes: Int
 
     public init(rootURL: URL? = nil, maximumBytes: Int = 4_000_000) {
         let resolvedRoot = rootURL ?? Self.defaultRootURL()
         self.leaseStore = PTDebugFileLeaseStore(rootURL: resolvedRoot)
-        self.maximumBytes = min(max(32_768, maximumBytes), 16_000_000)
+        self.maximumBytes = min(max(32_768, maximumBytes), Self.defaultMaximumBytes)
+    }
+
+    /// Builds the exact immutable bytes shown by the Dashboard preview and
+    /// later persisted/shared. No second free-form serialization path exists.
+    public func makeArtifact(selection: PTDebugDiagnosticPackageSelection,
+                             sections: [PTDebugDiagnosticSection],
+                             fileName: String = "DebugDiagnostic.json") throws -> PTDebugDiagnosticPackageArtifact {
+        let data = try encode(selection: selection, sections: sections)
+        return PTDebugDiagnosticPackageArtifact(data: data,
+                                                fileName: Self.sanitizeFileName(fileName))
     }
 
     public func write(selection: PTDebugDiagnosticPackageSelection,
                       sections: [PTDebugDiagnosticSection]) async throws -> PTDebugFileLease {
+        let artifact = try makeArtifact(selection: selection,
+                                        sections: sections,
+                                        fileName: "diagnostic-package-\(UUID().uuidString.lowercased()).json")
+        return try await write(artifact)
+    }
+
+    public func write(_ artifact: PTDebugDiagnosticPackageArtifact) async throws -> PTDebugFileLease {
+        try validate(artifact)
+        return try await leaseStore.create(relativePath: "\(UUID().uuidString.lowercased())-\(artifact.fileName)",
+                                           data: artifact.data)
+    }
+
+    public func artifact(from lease: PTDebugFileLease,
+                         fileName: String = "DebugDiagnostic.json") async throws -> PTDebugDiagnosticPackageArtifact {
+        let data = try await leaseStore.read(lease)
+        let artifact = PTDebugDiagnosticPackageArtifact(data: data,
+                                                        fileName: Self.sanitizeFileName(fileName))
+        try validate(artifact)
+        return artifact
+    }
+
+    private func encode(selection: PTDebugDiagnosticPackageSelection,
+                        sections: [PTDebugDiagnosticSection]) throws -> Data {
         var seen = Set<PTDebugDiagnosticSectionKind>()
         let selected = sections.filter { selection.includes($0.kind) }
         guard !selected.isEmpty else { throw PTDebugDiagnosticPackageError.noSelectedSections }
+        guard selected.filter({ $0.kind == .metadata }).count == 1 else {
+            throw PTDebugDiagnosticPackageError.missingMetadata
+        }
         for section in selected {
             guard section.isRedacted else {
                 throw PTDebugDiagnosticPackageError.unredactedSection(section.kind)
@@ -175,8 +233,33 @@ public actor PTDebugDiagnosticPackageWriter {
         guard data.count <= budget else {
             throw PTDebugDiagnosticPackageError.exceedsMaximumBytes
         }
-        let relativePath = "diagnostic-package-\(UUID().uuidString.lowercased()).json"
-        return try await leaseStore.create(relativePath: relativePath, data: data)
+        return data
+    }
+
+    private func validate(_ artifact: PTDebugDiagnosticPackageArtifact) throws {
+        guard !artifact.data.isEmpty,
+              artifact.data.count <= maximumBytes,
+              !artifact.fileName.isEmpty else {
+            throw PTDebugDiagnosticPackageError.invalidArtifact
+        }
+        do {
+            let document = try JSONDecoder().decode(PTDebugDiagnosticPackageDocument.self, from: artifact.data)
+            guard document.schema == "PTools.DebugDiagnosticPackage/1",
+                  document.sections.filter({ $0.kind == .metadata }).count == 1 else {
+                throw PTDebugDiagnosticPackageError.invalidArtifact
+            }
+        } catch let error as PTDebugDiagnosticPackageError {
+            throw error
+        } catch {
+            throw PTDebugDiagnosticPackageError.invalidArtifact
+        }
+    }
+
+    private static func sanitizeFileName(_ fileName: String) -> String {
+        let candidate = fileName.isEmpty ? "DebugDiagnostic.json" : fileName
+        return candidate
+            .replacingOccurrences(of: "/", with: "_")
+            .replacingOccurrences(of: "..", with: "_")
     }
 
     public func release(_ lease: PTDebugFileLease) async throws {

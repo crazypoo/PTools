@@ -256,4 +256,77 @@ final class PTDebugCoreTests: XCTestCase {
         XCTAssertEqual(store.current.maximumLogBytes, 1_000_000)
     }
 
+    func testEnvironmentSettingsDecodingClampsAndRejectsUnknownCapability() throws {
+        let payload = Data(#"{"maximumLogBytes":1,"maximumTimelineEvents":999999999,"maximumNetworkRecords":-1,"enabledCapabilities":["console"]}"#.utf8)
+        let decoded = try JSONDecoder().decode(PTDebugEnvironmentSettings.self, from: payload)
+        XCTAssertEqual(decoded.maximumLogBytes, 16_384)
+        XCTAssertEqual(decoded.maximumTimelineEvents, 100_000)
+        XCTAssertEqual(decoded.maximumNetworkRecords, 16)
+        XCTAssertEqual(decoded.enabledCapabilities, [.console])
+
+        let unknown = Data(#"{"enabledCapabilities":["futureCapability"]}"#.utf8)
+        XCTAssertThrowsError(try JSONDecoder().decode(PTDebugEnvironmentSettings.self, from: unknown))
+    }
+
+    func testEnvironmentRollbackRequiresExactReceiptAndPolicySnapshot() {
+        var store = PTDebugEnvironmentSettingsStore()
+        let beforePolicy = PTDebugCapabilityPolicy.safeDefault
+        let afterPolicy = PTDebugCapabilityPolicy(manuallyAllowed: [.console],
+                                                  automaticallyAllowed: [.console],
+                                                  access: beforePolicy.access)
+        let after = PTDebugEnvironmentSettings(enabledCapabilities: [.console])
+        let change = store.apply(after, beforePolicy: beforePolicy, afterPolicy: afterPolicy)
+        let forged = PTDebugEnvironmentChange(id: change.id,
+                                              ownerID: change.ownerID,
+                                              beforeRevision: change.beforeRevision,
+                                              afterRevision: change.afterRevision,
+                                              before: PTDebugEnvironmentSettings(maximumLogBytes: 16_384),
+                                              after: change.after,
+                                              beforePolicy: change.beforePolicy,
+                                              afterPolicy: change.afterPolicy)
+        XCTAssertFalse(store.rollback(forged))
+        XCTAssertTrue(store.rollback(change))
+    }
+
+    func testEnvironmentSynchronizeInvalidatesRollbackReceipts() {
+        var store = PTDebugEnvironmentSettingsStore()
+        let change = store.apply(PTDebugEnvironmentSettings(maximumLogBytes: 64_000))
+        store.synchronize(PTDebugEnvironmentSettings(maximumLogBytes: 128_000))
+        XCTAssertFalse(store.rollback(change))
+        XCTAssertEqual(store.current.maximumLogBytes, 128_000)
+    }
+
+    func testDiagnosticPackageRequiresExactlyOneMetadataSection() async throws {
+        let root = FileManager.default.temporaryDirectory
+            .appendingPathComponent("pt-debug-package-metadata-\(UUID().uuidString)")
+        defer { try? FileManager.default.removeItem(at: root) }
+        let writer = PTDebugDiagnosticPackageWriter(rootURL: root)
+        let selection = PTDebugDiagnosticPackageSelection(includedSections: [.logs])
+        do {
+            _ = try await writer.write(selection: selection,
+                                       sections: [.init(kind: .logs, content: .init("safe"))])
+            XCTFail("metadata must be required")
+        } catch let error as PTDebugDiagnosticPackageError {
+            XCTAssertEqual(error, .missingMetadata)
+        }
+    }
+
+    @MainActor
+    func testDebugEventReadUsesEpochAndExplicitEvictionGap() {
+        let center = PTDebugEventCenter.shared
+        center.resetHistory()
+        center.updateMaximumHistoryCount(1)
+        center.publish(PTDebugEvent(name: "debug.lifecycle", source: "test"))
+        let firstEpoch = center.read(after: 0).epoch
+        center.publish(PTDebugEvent(name: "network.request", source: "test"))
+        let evicted = center.read(after: 0)
+        XCTAssertEqual(evicted.epoch, firstEpoch)
+        XCTAssertTrue(evicted.hasGap)
+
+        center.resetHistory()
+        let reset = center.read(after: 0)
+        XCTAssertNotEqual(reset.epoch, firstEpoch)
+        center.updateMaximumHistoryCount(2_048)
+    }
+
 }

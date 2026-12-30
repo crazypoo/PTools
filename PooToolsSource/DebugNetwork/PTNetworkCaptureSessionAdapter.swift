@@ -5,12 +5,21 @@
 import Foundation
 
 public enum PTNetworkCaptureSessionAdapter {
+    /// Background sessions and launch-event sessions are outside the supported
+    /// URLProtocol observation boundary.  Returning the copied configuration
+    /// unchanged leaves those host flows on Foundation's native path.
+    public static func supports(_ configuration: URLSessionConfiguration) -> Bool {
+        configuration.identifier == nil &&
+            !configuration.isDiscretionary &&
+            !configuration.sessionSendsLaunchEvents
+    }
+
     /// Returns a copied configuration with the Debug protocol injected only for
     /// this session. The host must opt in after the network Debug capability is
     /// acquired; unrelated URLSession instances remain untouched.
     public static func configuration(from base: URLSessionConfiguration = .default) -> URLSessionConfiguration {
         let configuration = (base.copy() as? URLSessionConfiguration) ?? base
-        guard PTCustomHTTPProtocol.isCaptureEnabled else { return configuration }
+        guard supports(configuration), PTCustomHTTPProtocol.isCaptureEnabled else { return configuration }
         var protocolClasses = configuration.protocolClasses ?? []
         if !protocolClasses.contains(where: { $0 == PTCustomHTTPProtocol.self }) {
             protocolClasses.insert(PTCustomHTTPProtocol.self, at: .zero)

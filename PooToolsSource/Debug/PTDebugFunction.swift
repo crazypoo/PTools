@@ -632,40 +632,49 @@ public final class PTDebugManager {
     /// for a conditional rollback.
     @discardableResult
     public func applyEnvironmentSettings(_ settings: PTDebugEnvironmentSettings) -> PTDebugEnvironmentChange? {
-        guard capabilityLeases.activeCapabilities.isSubset(of: settings.enabledCapabilities) else {
+        guard capabilityLeases.count == 0,
+              settings.enabledCapabilities.isSubset(of: capabilityPolicy.manuallyAllowed) else {
             lastCapabilityError = .failedToStart
             return nil
         }
-        let change = environmentStore.apply(settings)
-        capabilityPolicy = PTDebugCapabilityPolicy(
+        let beforePolicy = capabilityPolicy
+        let afterPolicy = PTDebugCapabilityPolicy(
             manuallyAllowed: settings.enabledCapabilities,
             automaticallyAllowed: capabilityPolicy.automaticallyAllowed.intersection(settings.enabledCapabilities),
             access: capabilityPolicy.access)
+        let change = environmentStore.apply(settings,
+                                             beforePolicy: beforePolicy,
+                                             afterPolicy: afterPolicy)
+        capabilityPolicy = afterPolicy
         applyEnvironmentBudgets(settings)
         return change
     }
 
     @discardableResult
     public func rollbackEnvironmentSettings(_ change: PTDebugEnvironmentChange) -> Bool {
-        guard capabilityLeases.activeCapabilities.isSubset(of: change.before.enabledCapabilities) else {
+        guard capabilityLeases.count == 0,
+              let beforePolicy = change.beforePolicy,
+              let afterPolicy = change.afterPolicy,
+              capabilityPolicy == afterPolicy else {
             lastCapabilityError = .failedToStart
             return false
         }
         guard environmentStore.rollback(change) else { return false }
         let settings = environmentStore.current
-        capabilityPolicy = PTDebugCapabilityPolicy(
-            manuallyAllowed: settings.enabledCapabilities,
-            automaticallyAllowed: capabilityPolicy.automaticallyAllowed.intersection(settings.enabledCapabilities),
-            access: capabilityPolicy.access)
+        guard settings == change.before else { return false }
+        capabilityPolicy = beforePolicy
         applyEnvironmentBudgets(settings)
         return true
     }
 
     private func applyEnvironmentBudgets(_ settings: PTDebugEnvironmentSettings) {
+        let revision = environmentStore.revision
         PTDebugEventCenter.shared.updateMaximumHistoryCount(settings.maximumTimelineEvents)
-        PTDebugLogFileWriter.shared.updateBudget(maximumBytes: settings.maximumLogBytes)
+        PTDebugLogFileWriter.shared.updateBudget(maximumBytes: settings.maximumLogBytes,
+                                                 revision: revision)
         Task {
-            await PTNetworkCaptureCenter.shared.setMaximumRecords(settings.maximumNetworkRecords)
+            await PTNetworkCaptureCenter.shared.setMaximumRecords(settings.maximumNetworkRecords,
+                                                                  revision: revision)
         }
     }
 
@@ -720,6 +729,13 @@ public final class PTDebugManager {
     public func updateCapabilityPolicy(_ policy: PTDebugCapabilityPolicy) -> Bool {
         guard capabilityLeases.count == 0 else { return false }
         capabilityPolicy = policy
+        let current = environmentStore.current
+        let synchronized = PTDebugEnvironmentSettings(
+            maximumLogBytes: current.maximumLogBytes,
+            maximumTimelineEvents: current.maximumTimelineEvents,
+            maximumNetworkRecords: current.maximumNetworkRecords,
+            enabledCapabilities: current.enabledCapabilities.intersection(policy.manuallyAllowed))
+        environmentStore.synchronize(synchronized)
         return true
     }
 

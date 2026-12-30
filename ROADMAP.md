@@ -2,7 +2,7 @@
 
 > 当前代码基线：`6.0.2`（来自 `VERSION`，SwiftPM-only PT602 Debug 运行时、隐私与发布交接收尾线）
 >
-> 当前最新正式 Git tag：`5.67.3`；`6.0.0`/`6.0.1` 为受保护历史基线，`6.0.2` 为当前 PT602-V3 候选，真机/宿主回归与发布证据仍需由 Jax 完成。
+> 当前最新正式 Git tag：`5.67.3`；`6.0.0`/`6.0.1` 为受保护历史基线，`6.0.2` 为当前 PT602-V5 候选，真机/宿主回归与发布证据仍需由 Jax 完成。
 
 当前 6.x 的唯一后续路线入口是 [PT6 V6 Roadmap](docs/PT6/PT6_V6_ROADMAP.md)。本文件后面的 5.x
 章节保留为历史时间线，不代表新的 6.0.0 API 计划。
@@ -11,6 +11,13 @@
 
 - ✅ A～F 已完成源码、静态审计、ConstraintLayout/TreePicker fixture、SwiftPM ownership、风险与产品覆盖矩阵、性能协议和发布脚本收口。
 - ⬜ Xcode consumer、Archive、真机、视觉和性能实测仍由 Jax 完成；`PENDING_JAX` 不计为发布通过。
+
+## PTools 6.0.2 PT602-V5-001～007 Debug 最终收口线
+
+- ✅ PT602-V5-001～002 已完成 URLProtocol transport/capture admission 解耦、capture generation 线性提交和新旧代际淘汰边界。
+- ✅ PT602-V5-003～005 已完成 typed settings policy/rollback、revisioned log/network budget、bounded diagnostic artifact、allowlist 和 presenter-scoped sharing。
+- ✅ PT602-V5-006～007 已完成 Dashboard epoch cursor、有限 catch-up、生命周期安全本地化、V4 closure、V5 ledger、candidate gate、CI workflow 和 release handoff 静态收口。
+- ⬜ SwiftPM/Xcode consumer、Archive、宿主 runtime、真机、视觉、Instruments 性能证据和正式 tag 仍由 Jax 验收；未执行项保持 `PENDING_JAX`。
 
 ## PTools 6.0.2 PT602-V4-001～008 Debug 最小发布收口线
 

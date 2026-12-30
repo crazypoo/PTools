@@ -14,13 +14,14 @@ final class PTDebugLogFileWriter: @unchecked Sendable {
     private var isOpen = false
     private var pendingBytes: UInt64 = 0
     private var droppedBytes: UInt64 = 0
+    private var budgetRevision: UInt64 = 0
 
     private var fileURL: URL?
     private var fileHandle: FileHandle?
     private var fileSize: UInt64 = 0
 
     private let maximumFileSize: UInt64 = 5 * 1024 * 1024
-    private var maximumRetainedBytes: UInt64 = 20 * 1024 * 1024
+    private var maximumRetainedBytes: UInt64 = 1_000_000
     private let maximumRotatedFiles = 3
     private let retentionInterval: TimeInterval = 7 * 24 * 60 * 60
     private var maximumQueuedBytes: UInt64 = 256 * 1024
@@ -64,14 +65,20 @@ final class PTDebugLogFileWriter: @unchecked Sendable {
     /// Binds the typed Debug environment budget to the actual writer. The
     /// queue remains the only owner of disk I/O; this method only updates the
     /// bounded policy and schedules a trim.
-    func updateBudget(maximumBytes: Int) {
+    func updateBudget(maximumBytes: Int, revision: UInt64 = 0) {
         let budget = UInt64(min(max(16_384, maximumBytes), 16_000_000))
-        stateLock.withLock {
+        let acceptedRevision = stateLock.withLock { () -> UInt64? in
+            guard revision >= budgetRevision else { return nil }
+            budgetRevision = revision
             maximumRetainedBytes = budget
             maximumQueuedBytes = min(256 * 1024, budget)
+            return revision
         }
+        guard let acceptedRevision else { return }
         queue.async { [weak self] in
-            guard let self, let fileURL = self.fileURL else { return }
+            guard let self,
+                  self.stateLock.withLock({ self.budgetRevision == acceptedRevision }),
+                  let fileURL = self.fileURL else { return }
             self.trimRotations(for: fileURL)
         }
     }
@@ -98,7 +105,6 @@ final class PTDebugLogFileWriter: @unchecked Sendable {
             guard let self else { return }
             defer {
                 self.stateLock.withLock {
-                    guard expectedGeneration == self.generation else { return }
                     let count = UInt64(data.count)
                     self.pendingBytes = self.pendingBytes >= count ? self.pendingBytes - count : 0
                 }
@@ -146,11 +152,18 @@ final class PTDebugLogFileWriter: @unchecked Sendable {
             return
         }
         fileSize = value.uint64Value
-        if fileSize >= maximumFileSize {
+        let fileLimit = currentFileLimit()
+        if fileSize > fileLimit {
+            truncateCurrentFile(to: fileLimit)
+        }
+        if fileSize >= fileLimit {
+            closeFile()
             rotateCurrentFile()
+            FileManager.default.createFile(atPath: url.path, contents: nil)
         }
         fileHandle = try? FileHandle(forWritingTo: url)
         fileHandle?.seekToEndOfFile()
+        trimRotations(for: url)
     }
 
     private func write(_ data: Data) {
@@ -164,8 +177,9 @@ final class PTDebugLogFileWriter: @unchecked Sendable {
 
     private func writeChunk(_ data: Data) {
         guard !data.isEmpty, let fileURL else { return }
+        let fileLimit = currentFileLimit()
         let (projectedSize, overflow) = fileSize.addingReportingOverflow(UInt64(data.count))
-        if overflow || projectedSize > maximumFileSize {
+        if overflow || projectedSize > fileLimit {
             rotateCurrentFile()
             openFile(at: fileURL)
         }
@@ -227,18 +241,54 @@ final class PTDebugLogFileWriter: @unchecked Sendable {
 
     private func trimRotations(for url: URL) {
         let manager = FileManager.default
+        let budget = retentionBudget()
+        let fileLimit = currentFileLimit()
+        if manager.fileExists(atPath: url.path),
+           let currentSize = fileSize(at: url),
+           currentSize > fileLimit {
+            truncateCurrentFile(to: fileLimit)
+        }
         var urls = [url] + (1...maximumRotatedFiles).map { rotatedURL(for: url, index: $0) }
         urls = urls.filter { manager.fileExists(atPath: $0.path) }
         var total: UInt64 = 0
         for candidate in urls {
-            total += ((try? manager.attributesOfItem(atPath: candidate.path)[.size] as? NSNumber)?.uint64Value ?? 0)
+            let size = fileSize(at: candidate) ?? 0
+            let (next, overflow) = total.addingReportingOverflow(size)
+            total = overflow ? UInt64.max : next
         }
-        guard total > maximumRetainedBytes else { return }
+        guard total > budget else { return }
         for candidate in urls.dropFirst().reversed() {
-            guard total > maximumRetainedBytes else { break }
-            let size = ((try? manager.attributesOfItem(atPath: candidate.path)[.size] as? NSNumber)?.uint64Value ?? 0)
+            guard total > budget else { break }
+            let size = fileSize(at: candidate) ?? 0
             try? manager.removeItem(at: candidate)
             total = total > size ? total - size : 0
+        }
+    }
+
+    private func retentionBudget() -> UInt64 {
+        stateLock.withLock { maximumRetainedBytes }
+    }
+
+    private func currentFileLimit() -> UInt64 {
+        stateLock.withLock { min(maximumFileSize, maximumRetainedBytes) }
+    }
+
+    private func fileSize(at url: URL) -> UInt64? {
+        (try? FileManager.default.attributesOfItem(atPath: url.path)[.size] as? NSNumber)?.uint64Value
+    }
+
+    private func truncateCurrentFile(to limit: UInt64) {
+        guard let fileURL else { return }
+        let openedHandle = fileHandle == nil
+        let handle = fileHandle ?? (try? FileHandle(forWritingTo: fileURL))
+        guard let handle else { return }
+        do {
+            try handle.truncate(atOffset: limit)
+            try handle.seek(toOffset: limit)
+            if openedHandle { try? handle.close() }
+            fileSize = limit
+        } catch {
+            if openedHandle { try? handle.close() }
         }
     }
 }

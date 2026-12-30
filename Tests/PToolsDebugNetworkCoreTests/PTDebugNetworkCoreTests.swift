@@ -153,4 +153,35 @@ final class PTDebugNetworkCoreTests: XCTestCase {
         XCTAssertEqual(count, 1)
     }
 
+    func testStaleGenerationCannotRemoveOrReplaceNewerDuplicate() async {
+        let store = PTNetworkCaptureStore()
+        let id = UUID()
+        let generationA = PTNetworkCaptureGenerationRegistry.start()
+        PTNetworkCaptureGenerationRegistry.stop()
+        let generationB = PTNetworkCaptureGenerationRegistry.start()
+        defer { PTNetworkCaptureGenerationRegistry.stop() }
+
+        let newer = PTNetworkCaptureRecord(id: id,
+                                           request: PTNetworkRequestSnapshot(url: URL(string: "https://example.org/new")!),
+                                           timing: PTNetworkTiming(startedAt: .now),
+                                           source: .urlProtocol,
+                                           phase: .finalized,
+                                           captureGeneration: generationB)
+        _ = await store.insert(newer)
+
+        let stale = PTNetworkCaptureRecord(id: id,
+                                           request: PTNetworkRequestSnapshot(url: URL(string: "https://example.org/old")!),
+                                           timing: PTNetworkTiming(startedAt: .now),
+                                           source: .urlProtocol,
+                                           phase: .finalized,
+                                           captureGeneration: generationA)
+        let staleResult = await store.insertIfCurrent(stale, generation: generationA)
+        XCTAssertNil(staleResult)
+
+        let retained = await store.record(id: id)
+        XCTAssertEqual(retained?.request.url.absoluteString, "https://example.org/new")
+        let summaryCount = await store.summaries().count
+        XCTAssertEqual(summaryCount, 1)
+    }
+
 }

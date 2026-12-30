@@ -9,23 +9,14 @@
 import UIKit
 import os.lock
 #if SWIFT_PACKAGE
+import PToolsDebugCore
 import ptools
 import PooToolsShare
 #endif
 
-struct PTDebugAuthorizedDiagnosticPackage: Sendable {
-    fileprivate let data: Data
-    fileprivate let fileName: String
-
-    fileprivate init(data: Data, fileName: String) {
-        self.data = data
-        self.fileName = fileName
-    }
-}
-
 enum PTDebugShareManager {
     private static let folderName = "PTools/DebugShare"
-    private static let maximumShareBytes = 8 * 1024 * 1024
+    private static let maximumShareBytes = PTDebugDiagnosticPackageWriter.defaultMaximumBytes
     private static let ownedFiles = OSAllocatedUnfairLock(initialState: Set<URL>())
 
     static func redactedText(_ text: String) -> String {
@@ -69,29 +60,41 @@ enum PTDebugShareManager {
         }
     }
 
-    /// Shares an application-owned diagnostic artifact. Unlike the ordinary
-    /// user-file path below, this API accepts bytes produced by a typed
-    /// diagnostic exporter and never copies an arbitrary URL into the share
-    /// root. The ownership record lets the completion handler remove it.
-    @MainActor static func authorizedDiagnosticPackage(
-        data: Data,
-        fileName: String,
-        capability: PTDebugCapability = .console
-    ) -> PTDebugAuthorizedDiagnosticPackage? {
+    /// Shares only an artifact issued by PTDebugDiagnosticPackageWriter. The
+    /// originating Dashboard supplies the presenter, so a scene switch cannot
+    /// route a package to an unrelated global current controller.
+    @MainActor static func shareDiagnosticPackage(_ artifact: PTDebugDiagnosticPackageArtifact,
+                                                  presenter: UIViewController,
+                                                  capability: PTDebugCapability = .console) {
         guard PTDebugManager.shared.isAllowed(.share, capability: capability),
-              !data.isEmpty,
-              data.count <= maximumShareBytes else { return nil }
-        let safeName = (fileName.isEmpty ? "diagnostic" : fileName)
-            .replacingOccurrences(of: "/", with: "_")
-            .replacingOccurrences(of: "..", with: "_")
-        return PTDebugAuthorizedDiagnosticPackage(data: data, fileName: safeName)
+              !artifact.data.isEmpty,
+              artifact.data.count <= maximumShareBytes,
+              isVisiblePresenter(presenter) else { return }
+        let root = privateRoot()
+        let destination = root.appendingPathComponent("\(artifact.fileName)-\(UUID().uuidString)")
+        do {
+            try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
+            try artifact.data.write(to: destination, options: [.atomic, .withoutOverwriting])
+            registerOwnedFile(destination)
+            shareOwnedFile(destination, presenter: presenter)
+        } catch {
+            removeOwnedFile(destination)
+            PTNSLogConsole("Unable to persist diagnostic package: \(error.localizedDescription)")
+        }
     }
 
-    @MainActor static func shareDiagnosticPackage(_ package: PTDebugAuthorizedDiagnosticPackage) {
-        let data = package.data
-        let fileName = package.fileName
+    /// Crash details are exported as a PDF produced by PTPDFManager rather
+    /// than as a DebugDiagnosticPackage document. Keep that format-specific
+    /// path separate from the typed diagnostic artifact path.
+    @MainActor static func shareCrashPDF(data: Data,
+                                         fileName: String,
+                                         presenter: UIViewController) {
+        guard PTDebugManager.shared.isAllowed(.share, capability: .crash),
+              !data.isEmpty,
+              data.count <= maximumShareBytes,
+              isVisiblePresenter(presenter) else { return }
         let root = privateRoot()
-        let safeName = (fileName.isEmpty ? "diagnostic" : fileName)
+        let safeName = (fileName.isEmpty ? "Crash.pdf" : fileName)
             .replacingOccurrences(of: "/", with: "_")
             .replacingOccurrences(of: "..", with: "_")
         let destination = root.appendingPathComponent("\(safeName)-\(UUID().uuidString)")
@@ -99,9 +102,10 @@ enum PTDebugShareManager {
             try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
             try data.write(to: destination, options: [.atomic, .withoutOverwriting])
             registerOwnedFile(destination)
-            share(destination)
+            shareOwnedFile(destination, presenter: presenter)
         } catch {
-            PTNSLogConsole("Unable to persist diagnostic package: \(error.localizedDescription)")
+            removeOwnedFile(destination)
+            PTNSLogConsole("Unable to persist crash PDF: \(error.localizedDescription)")
         }
     }
 
@@ -115,16 +119,25 @@ enum PTDebugShareManager {
             return
         }
 
+        guard let presenter = PTUtils.getCurrentVC() else {
+            removeOwnedFile(ownedURL)
+            return
+        }
+        shareOwnedFile(ownedURL, presenter: presenter)
+    }
+
+    @MainActor private static func shareOwnedFile(_ ownedURL: URL,
+                                                 presenter: UIViewController) {
+        guard isVisiblePresenter(presenter) else {
+            removeOwnedFile(ownedURL)
+            return
+        }
         let activityViewController = PTActivityViewController(activityItems: [ownedURL])
         activityViewController.previewNumberOfLines = 10
         activityViewController.completionWithItemsHandler = { _, _, _, _ in
             removeOwnedFile(ownedURL)
         }
 
-        guard let presenter = PTUtils.getCurrentVC() else {
-            removeOwnedFile(ownedURL)
-            return
-        }
         if let sideMenu = presenter as? PTSideMenuControl,
            let content = sideMenu.contentViewController {
             let host = content.presentedViewController ?? content
@@ -133,6 +146,12 @@ enum PTDebugShareManager {
             let host = presenter.presentedViewController ?? presenter
             activityViewController.presentActionSheet(host, from: host.view)
         }
+    }
+
+    private static func isVisiblePresenter(_ presenter: UIViewController) -> Bool {
+        presenter.viewIfLoaded?.window != nil &&
+            !presenter.isBeingDismissed &&
+            !presenter.isMovingFromParent
     }
 
     private static func privateRoot() -> URL {

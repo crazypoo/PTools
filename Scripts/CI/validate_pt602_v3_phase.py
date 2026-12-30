@@ -70,6 +70,9 @@ APPROVED_DEBUG_KEYS = {
     "debug.dashboard.export.confirm.title",
     "debug.dashboard.export.confirm.message",
     "debug.dashboard.export.createShare",
+    "debug.common.cancel",
+    "debug.common.ok",
+    "debug.dashboard.settings.summary",
 }
 
 

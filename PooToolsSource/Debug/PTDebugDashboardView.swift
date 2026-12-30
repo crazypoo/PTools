@@ -150,20 +150,39 @@ public final class PTDebugDashboardView: UIView {
     }
 }
 
+private struct PTDebugDashboardModuleExport: Codable, Sendable {
+    let id: String
+    let capability: String
+    let state: String
+    let generation: UInt64
+    let remoteCapable: Bool
+}
+
 private struct PTDebugDashboardMetadataPayload: Codable, Sendable {
     let schema: String
     let generatedAt: Date
     let health: String
-    let lifecycle: PTDebugLifecycleSnapshot
-    let modules: [PTDebugModuleStatus]
+    let lifecycleState: String
+    let lifecycleGeneration: UInt64
+    let activeCapabilityCount: Int
+    let ownerCount: Int
+    let modules: [PTDebugDashboardModuleExport]
+}
+
+private struct PTDebugDashboardTimelineEventExport: Codable, Sendable {
+    let kind: String
+    let severity: String
+    let sequence: UInt64
+    let count: Int
 }
 
 private struct PTDebugDashboardTimelinePayload: Codable, Sendable {
     let schema: String
     let generatedAt: Date
-    let events: [PTDebugTimelineItem]
+    let events: [PTDebugDashboardTimelineEventExport]
     let hasGap: Bool
     let droppedEventCount: UInt64
+    let omittedUnknownEventCount: Int
 }
 
 @MainActor
@@ -171,12 +190,16 @@ public final class PTDebugDashboardViewController: UIViewController {
     private let dashboardView = PTDebugDashboardView()
     private var eventObserverToken: UUID?
     private var refreshTask: Task<Void, Never>?
+    private var liveUpdateGeneration: UInt64 = 0
+    private var catchUpPagesRemaining = 0
+    private var eventEpoch: UInt64?
     private var eventCursor: UInt64 = 0
     private var timeline: [PTDebugEvent] = []
     private var hasTimelineGap = false
     private var droppedEventCount: UInt64 = 0
     private var latestSnapshot: PTDebugDashboardSnapshot?
     private var lastEnvironmentChange: PTDebugEnvironmentChange?
+    private var exportTask: Task<Void, Never>?
 
     public override func loadView() {
         view = dashboardView
@@ -200,39 +223,38 @@ public final class PTDebugDashboardViewController: UIViewController {
     public override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         installLiveUpdates()
+        catchUpPagesRemaining = 8
         refresh()
     }
 
     public override func viewDidDisappear(_ animated: Bool) {
         super.viewDidDisappear(animated)
         removeLiveUpdates()
+        exportTask?.cancel()
+        exportTask = nil
     }
 
     public func refresh() {
         let lifecycle = PTDebugManager.shared.lifecycleSnapshot
-        let readResult = PTDebugEventCenter.shared.read(after: eventCursor,
-                                                        limit: eventCursor == 0 ? 2_048 : 512)
-        if eventCursor > 0, readResult.nextSequence <= eventCursor {
-            // PTDebugEventCenter can be reset by a test host or a new Debug
-            // session. Restart the cursor instead of permanently waiting for
-            // sequence numbers that no longer exist.
+        var readResult = PTDebugEventCenter.shared.read(after: eventCursor, limit: 512)
+
+        // Epoch is the explicit reset fence. A sequence number from a
+        // previous Debug session is never compared with the new session's
+        // producer head, so old and new windows cannot be mixed.
+        if let eventEpoch, eventEpoch != readResult.epoch {
             eventCursor = 0
             timeline.removeAll(keepingCapacity: true)
             hasTimelineGap = false
             droppedEventCount = 0
-            refresh()
-            return
+            readResult = PTDebugEventCenter.shared.read(after: 0, limit: 512)
         }
+        eventEpoch = readResult.epoch
+
         if eventCursor == 0 {
             timeline = readResult.events
-            // The first bounded read can already start after sequence 1 when
-            // the event ring has evicted older entries. Keep that evidence so
-            // the Dashboard does not present a partial history as complete.
-            hasTimelineGap = readResult.firstAvailableSequence > 1
+            hasTimelineGap = readResult.hasGap
         } else if !readResult.events.isEmpty {
-            let expected = eventCursor == UInt64.max ? UInt64.max : eventCursor + 1
-            if readResult.firstAvailableSequence > expected,
-               readResult.events[0].sequence > expected {
+            if readResult.hasGap {
                 hasTimelineGap = true
                 timeline = readResult.events
             } else {
@@ -244,16 +266,24 @@ public final class PTDebugDashboardViewController: UIViewController {
             eventCursor = max(eventCursor, last.sequence)
         }
         droppedEventCount = max(droppedEventCount, readResult.droppedCount)
+
+        let hasUnreadBacklog = !readResult.events.isEmpty && readResult.nextSequence > eventCursor
+        if hasUnreadBacklog, catchUpPagesRemaining > 0 {
+            catchUpPagesRemaining -= 1
+            scheduleRefresh()
+        } else if !hasUnreadBacklog {
+            catchUpPagesRemaining = 0
+        }
+
         let firstTimelineSequence = timeline.first?.sequence ?? eventCursor
-        let firstAvailableSequence = hasTimelineGap && firstTimelineSequence > 0
-            ? firstTimelineSequence - 1
-            : firstTimelineSequence
         let snapshot = PTDebugDashboardSnapshot.make(
             lifecycle: lifecycle,
             events: PTDebugEventReadResult(events: timeline,
-                                           firstAvailableSequence: firstAvailableSequence,
+                                           firstAvailableSequence: firstTimelineSequence,
                                            nextSequence: eventCursor == UInt64.max ? UInt64.max : eventCursor + 1,
-                                           droppedCount: droppedEventCount))
+                                           droppedCount: droppedEventCount,
+                                           epoch: eventEpoch ?? readResult.epoch,
+                                           hasGap: hasTimelineGap))
         latestSnapshot = snapshot
         dashboardView.render(snapshot: snapshot)
     }
@@ -265,7 +295,11 @@ public final class PTDebugDashboardViewController: UIViewController {
             return
         }
         let settings = PTDebugManager.shared.environmentSettings
-        let message = "Log \(settings.maximumLogBytes) bytes · Timeline \(settings.maximumTimelineEvents) events · Network \(settings.maximumNetworkRecords) records"
+        let message = String(format: localized("debug.dashboard.settings.summary",
+                                               fallback: "Log %d bytes · Timeline %d events · Network %d records"),
+                             settings.maximumLogBytes,
+                             settings.maximumTimelineEvents,
+                             settings.maximumNetworkRecords)
         let alert = UIAlertController(title: localized("debug.dashboard.settings.title", fallback: "Typed Debug settings"), message: message, preferredStyle: .actionSheet)
         alert.addAction(UIAlertAction(title: localized("debug.dashboard.settings.apply", fallback: "Apply bounded profile"), style: .default) { [weak self] _ in
             guard let self else { return }
@@ -295,7 +329,7 @@ public final class PTDebugDashboardViewController: UIViewController {
                 }
             })
         }
-        alert.addAction(UIAlertAction(title: "Cancel", style: .cancel))
+        alert.addAction(UIAlertAction(title: localized("debug.common.cancel", fallback: "Cancel"), style: .cancel))
         alert.popoverPresentationController?.barButtonItem = navigationItem.leftBarButtonItem
         present(alert, animated: true)
     }
@@ -315,7 +349,7 @@ public final class PTDebugDashboardViewController: UIViewController {
         alert.addAction(UIAlertAction(title: localized("debug.dashboard.export.metadataTimeline", fallback: "Metadata + timeline"), style: .default) { [weak self] _ in
             self?.previewDiagnosticPackage(includeTimeline: true)
         })
-        alert.addAction(UIAlertAction(title: "Cancel", style: .cancel))
+        alert.addAction(UIAlertAction(title: localized("debug.common.cancel", fallback: "Cancel"), style: .cancel))
         alert.popoverPresentationController?.barButtonItem = navigationItem.rightBarButtonItem
         present(alert, animated: true)
     }
@@ -326,23 +360,44 @@ public final class PTDebugDashboardViewController: UIViewController {
             return
         }
         let sections = diagnosticSections(snapshot: snapshot, includeTimeline: includeTimeline)
-        guard !sections.isEmpty,
-              let preview = try? JSONEncoder().encode(PTDebugDiagnosticPackageDocument(sections: sections)) else {
+        guard !sections.isEmpty else {
             presentMessage(title: localized("debug.dashboard.export.encodeFailed.title", fallback: "Export unavailable"), message: localized("debug.dashboard.export.encodeFailed.message", fallback: "The typed diagnostic snapshot could not be encoded."))
             return
         }
         let selection = PTDebugDiagnosticPackageSelection(
             includedSections: Set(sections.map(\.kind)),
-            maximumBytes: PTDebugManager.shared.environmentSettings.maximumLogBytes * 4)
-        let confirmationMessage = String(format: localized("debug.dashboard.export.confirm.message", fallback: "%d typed sections · %d preview bytes\nSensitive values are redacted before writing."), sections.count, preview.count)
+            maximumBytes: min(PTDebugManager.shared.environmentSettings.maximumLogBytes,
+                              PTDebugDiagnosticPackageWriter.defaultMaximumBytes))
+        exportTask?.cancel()
+        let writer = PTDebugDiagnosticPackageWriter(maximumBytes: selection.maximumBytes)
+        exportTask = Task { @MainActor [weak self] in
+            do {
+                let artifact = try await writer.makeArtifact(
+                    selection: selection,
+                    sections: sections,
+                    fileName: "DebugDiagnostic-\(UUID().uuidString).json")
+                guard let self, !Task.isCancelled, self.viewIfLoaded?.window != nil else { return }
+                self.presentDiagnosticConfirmation(artifact: artifact, writer: writer, sectionCount: sections.count)
+            } catch {
+                guard let self, !Task.isCancelled else { return }
+                self.presentMessage(title: self.localized("debug.dashboard.export.encodeFailed.title", fallback: "Export unavailable"),
+                                    message: self.localized("debug.dashboard.export.encodeFailed.message", fallback: "The typed diagnostic snapshot could not be encoded."))
+            }
+        }
+    }
+
+    private func presentDiagnosticConfirmation(artifact: PTDebugDiagnosticPackageArtifact,
+                                               writer: PTDebugDiagnosticPackageWriter,
+                                               sectionCount: Int) {
+        let confirmationMessage = String(format: localized("debug.dashboard.export.confirm.message", fallback: "%d typed sections · %d preview bytes\nSensitive values are redacted before writing."), sectionCount, artifact.data.count)
         let alert = UIAlertController(
             title: localized("debug.dashboard.export.confirm.title", fallback: "Confirm diagnostic package"),
             message: confirmationMessage,
             preferredStyle: .alert)
         alert.addAction(UIAlertAction(title: localized("debug.dashboard.export.createShare", fallback: "Create and share"), style: .default) { [weak self] _ in
-            self?.writeAndShareDiagnosticPackage(selection: selection, sections: sections)
+            self?.writeAndShareDiagnosticPackage(artifact: artifact, writer: writer)
         })
-        alert.addAction(UIAlertAction(title: "Cancel", style: .cancel))
+        alert.addAction(UIAlertAction(title: localized("debug.common.cancel", fallback: "Cancel"), style: .cancel))
         present(alert, animated: true)
     }
 
@@ -355,20 +410,37 @@ public final class PTDebugDashboardViewController: UIViewController {
             schema: "PTools.DebugDashboardMetadata/1",
             generatedAt: snapshot.generatedAt,
             health: snapshot.health,
-            lifecycle: snapshot.lifecycle,
-            modules: snapshot.modules)
+            lifecycleState: snapshot.lifecycle.state.rawValue,
+            lifecycleGeneration: snapshot.lifecycle.generation,
+            activeCapabilityCount: snapshot.lifecycle.activeCapabilities.count,
+            ownerCount: snapshot.lifecycle.ownerCount,
+            modules: snapshot.modules.map {
+                PTDebugDashboardModuleExport(id: $0.id,
+                                             capability: $0.capability.rawValue,
+                                             state: $0.state.rawValue,
+                                             generation: $0.generation,
+                                             remoteCapable: $0.isRemoteCapable)
+            })
         if let data = try? encoder.encode(metadata) {
             result.append(PTDebugDiagnosticSection(
                 kind: .metadata,
                 content: PTDebugRedactedDiagnosticContent(String(decoding: data, as: UTF8.self))))
         }
         if includeTimeline {
+            let allowedEvents: [PTDebugDashboardTimelineEventExport] = snapshot.timeline.compactMap { item in
+                guard let kind = Self.exportableEventKind(item.name) else { return nil }
+                return PTDebugDashboardTimelineEventExport(kind: kind,
+                                                           severity: item.severity.rawValue,
+                                                           sequence: item.sequence,
+                                                           count: 1)
+            }
             let timeline = PTDebugDashboardTimelinePayload(
                 schema: "PTools.DebugDashboardTimeline/1",
                 generatedAt: snapshot.generatedAt,
-                events: snapshot.timeline,
+                events: allowedEvents,
                 hasGap: snapshot.hasTimelineGap,
-                droppedEventCount: snapshot.droppedEventCount)
+                droppedEventCount: snapshot.droppedEventCount,
+                omittedUnknownEventCount: snapshot.timeline.count - allowedEvents.count)
             if let data = try? encoder.encode(timeline) {
                 result.append(PTDebugDiagnosticSection(
                     kind: .performance,
@@ -378,46 +450,62 @@ public final class PTDebugDashboardViewController: UIViewController {
         return result
     }
 
-    private func writeAndShareDiagnosticPackage(
-        selection: PTDebugDiagnosticPackageSelection,
-        sections: [PTDebugDiagnosticSection]
-    ) {
-        let writer = PTDebugDiagnosticPackageWriter(
-            maximumBytes: selection.maximumBytes)
-        Task { [sections] in
+    private func writeAndShareDiagnosticPackage(artifact: PTDebugDiagnosticPackageArtifact,
+                                                writer: PTDebugDiagnosticPackageWriter) {
+        exportTask?.cancel()
+        exportTask = Task { @MainActor [weak self] in
+            var lease: PTDebugFileLease?
             do {
-                let lease = try await writer.write(selection: selection, sections: sections)
-                let data = try await writer.read(lease)
-                try await writer.release(lease)
-                await MainActor.run {
-                    guard let package = PTDebugShareManager.authorizedDiagnosticPackage(
-                        data: data,
-                        fileName: "DebugDiagnostic-\(UUID().uuidString).json",
-                        capability: .console) else { return }
-                    PTDebugShareManager.shareDiagnosticPackage(package)
+                guard let self,
+                      !Task.isCancelled,
+                      self.viewIfLoaded?.window != nil,
+                      PTDebugManager.shared.isAllowed(.share, capability: .console) else { return }
+                lease = try await writer.write(artifact)
+                let persisted = try await writer.read(lease!)
+                guard persisted == artifact.data else {
+                    throw PTDebugDiagnosticPackageError.invalidArtifact
                 }
+                try await writer.release(lease!)
+                lease = nil
+                guard !Task.isCancelled,
+                      self.viewIfLoaded?.window != nil,
+                      PTDebugManager.shared.isAllowed(.share, capability: .console) else { return }
+                PTDebugShareManager.shareDiagnosticPackage(artifact, presenter: self)
             } catch {
-                await MainActor.run {
-                    PTNSLogConsole("Unable to create Debug diagnostic package: \(error.localizedDescription)", levelType: .error)
-                }
+                if let lease { try? await writer.release(lease) }
+                guard !Task.isCancelled else { return }
+                PTNSLogConsole("Unable to create Debug diagnostic package: \(error.localizedDescription)", levelType: .error)
             }
+        }
+    }
+
+    private static func exportableEventKind(_ name: String) -> String? {
+        switch name {
+        case "debug.lifecycle": return "lifecycle"
+        case "network.request": return "network"
+        case "debug.crash": return "crash"
+        case "debug.performance": return "performance"
+        case "debug.inspector": return "inspector"
+        default: return nil
         }
     }
 
     private func presentMessage(title: String, message: String) {
         let alert = UIAlertController(title: title, message: message, preferredStyle: .alert)
-        alert.addAction(UIAlertAction(title: "OK", style: .default))
+        alert.addAction(UIAlertAction(title: localized("debug.common.ok", fallback: "OK"), style: .default))
         present(alert, animated: true)
     }
 
     private func installLiveUpdates() {
         guard eventObserverToken == nil else { return }
+        liveUpdateGeneration &+= 1
+        let installationGeneration = liveUpdateGeneration
         eventObserverToken = PTDebugEventCenter.shared.addObserver { [weak self] _ in
-            // The event center owns a synchronous callback type. Hop once to
-            // MainActor, then let scheduleRefresh coalesce the actual render.
-            Task { @MainActor [weak self] in
-                self?.scheduleRefresh()
-            }
+            guard let self,
+                  self.liveUpdateGeneration == installationGeneration,
+                  self.eventObserverToken != nil else { return }
+            self.catchUpPagesRemaining = max(self.catchUpPagesRemaining, 8)
+            self.scheduleRefresh()
         }
     }
 
@@ -436,12 +524,14 @@ public final class PTDebugDashboardViewController: UIViewController {
     }
 
     private func removeLiveUpdates() {
+        liveUpdateGeneration &+= 1
         if let eventObserverToken {
             PTDebugEventCenter.shared.removeObserver(eventObserverToken)
             self.eventObserverToken = nil
         }
         refreshTask?.cancel()
         refreshTask = nil
+        catchUpPagesRemaining = 0
     }
 
     private func localized(_ key: String, fallback: String) -> String {

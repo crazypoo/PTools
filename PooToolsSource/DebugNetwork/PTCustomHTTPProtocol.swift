@@ -18,7 +18,7 @@ private enum PTURLProtocolCaptureState: Equatable {
 
 private struct PTURLProtocolFinalizationSnapshot {
     let request: URLRequest
-    let captureGeneration: UInt64
+    let captureGeneration: UInt64?
     let startedAt: Date
     let responseDate: Date?
     let endedAt: Date
@@ -36,6 +36,11 @@ final class PTCustomHTTPProtocol: URLProtocol, @unchecked Sendable {
     private static let requestProperty = "com.custom.http.protocol"
     private let bodyPolicy = PTNetworkBodyCapturePolicy()
     private let captureID = UUID()
+    /// URLProtocol does not expose the session configuration that admitted a
+    /// request.  Capturing the generation at instance creation gives an
+    /// admitted A request a stable identity, so an A request that starts after
+    /// a stop/restart cannot accidentally bind to generation B.
+    private let admittedGeneration: UInt64?
 
     private var session: URLSession?
     private var dataTask: URLSessionDataTask?
@@ -50,6 +55,13 @@ final class PTCustomHTTPProtocol: URLProtocol, @unchecked Sendable {
     private var captureState: PTURLProtocolCaptureState = .idle
     private var captureGeneration: UInt64?
     private let lifecycleLock = NSLock()
+
+    override init(request: URLRequest,
+                  cachedResponse: CachedURLResponse?,
+                  client: URLProtocolClient?) {
+        admittedGeneration = PTNetworkCaptureGenerationRegistry.currentGeneration
+        super.init(request: request, cachedResponse: cachedResponse, client: client)
+    }
 
     class func start() {
         _ = PTNetworkCaptureGenerationRegistry.start()
@@ -69,6 +81,10 @@ final class PTCustomHTTPProtocol: URLProtocol, @unchecked Sendable {
         // Ignore them even when URLSessionConfiguration was runtime-swizzled.
         guard request.value(forHTTPHeaderField: "X-PTStudio-Internal") != "1" else { return false }
         guard property(forKey: requestProperty, in: request) == nil else { return false }
+        // Consuming or replaying an HTTP body stream would change the host's
+        // upload semantics.  Leave stream-backed requests on Foundation's
+        // native path instead of trying to observe them here.
+        guard request.httpBodyStream == nil else { return false }
         guard let scheme = request.url?.scheme?.lowercased() else { return false }
         return scheme == "http" || scheme == "https"
     }
@@ -85,10 +101,6 @@ final class PTCustomHTTPProtocol: URLProtocol, @unchecked Sendable {
     override class func canonicalRequest(for request: URLRequest) -> URLRequest { request }
 
     override func startLoading() {
-        guard let generation = PTNetworkCaptureGenerationRegistry.currentGeneration else {
-            client?.urlProtocol(self, didFailWithError: URLError(.cancelled))
-            return
-        }
         guard let mutableRequest = (request as NSURLRequest).mutableCopy() as? NSMutableURLRequest else {
             client?.urlProtocol(self, didFailWithError: URLError(.badURL))
             return
@@ -97,18 +109,23 @@ final class PTCustomHTTPProtocol: URLProtocol, @unchecked Sendable {
         URLProtocol.setProperty(true, forKey: Self.requestProperty, in: mutableRequest)
         let requestToLaunch = mutableRequest as URLRequest
         lifecycleLock.lock()
-        guard captureState == .idle,
-              PTNetworkCaptureGenerationRegistry.isCurrent(generation) else {
+        guard captureState == .idle else {
             lifecycleLock.unlock()
             client?.urlProtocol(self, didFailWithError: URLError(.cancelled))
             return
         }
         startedAt = Date()
-        captureGeneration = generation
+        captureGeneration = admittedGeneration.flatMap {
+            PTNetworkCaptureGenerationRegistry.isCurrent($0) ? $0 : nil
+        }
         captureState = .running
         lifecycleLock.unlock()
 
-        let configuration = URLSessionConfiguration.ephemeral
+        // The forwarding session is deliberately default rather than
+        // ephemeral: the capture layer must not silently change the host's
+        // cookie/cache behavior.  The custom protocol is removed from this
+        // private session to avoid recursion.
+        let configuration = URLSessionConfiguration.default
         configuration.protocolClasses = (configuration.protocolClasses ?? []).filter { $0 != Self.self }
         let delegateQueue = OperationQueue()
         delegateQueue.maxConcurrentOperationCount = 1
@@ -134,7 +151,9 @@ final class PTCustomHTTPProtocol: URLProtocol, @unchecked Sendable {
 
     private func append(_ data: Data) {
         lifecycleLock.lock()
-        guard captureState == .running else {
+        guard captureState == .running,
+              let generation = captureGeneration,
+              PTNetworkCaptureGenerationRegistry.isCurrent(generation) else {
             lifecycleLock.unlock()
             return
         }
@@ -149,7 +168,6 @@ final class PTCustomHTTPProtocol: URLProtocol, @unchecked Sendable {
     private func finalize(error: Error?, completion: PTNetworkCaptureCompletion) {
         let finalization: PTURLProtocolFinalizationSnapshot? = lifecycleLock.withLock {
             guard captureState != .finalized else { return nil }
-            guard let captureGeneration else { return nil }
             captureState = .finalized
             let endedAt = Date()
             return PTURLProtocolFinalizationSnapshot(request: request,
@@ -185,7 +203,8 @@ final class PTCustomHTTPProtocol: URLProtocol, @unchecked Sendable {
         }
         sessionToInvalidate?.finishTasksAndInvalidate()
 
-        guard PTNetworkCaptureGenerationRegistry.isCurrent(finalization.captureGeneration) else {
+        guard let captureGeneration = finalization.captureGeneration,
+              PTNetworkCaptureGenerationRegistry.isCurrent(captureGeneration) else {
             return
         }
 
@@ -217,7 +236,8 @@ final class PTCustomHTTPProtocol: URLProtocol, @unchecked Sendable {
                                             source: .urlProtocol,
                                             completion: completion,
                                             phase: .finalized,
-                                            redirects: finalization.redirects)
+                                            redirects: finalization.redirects,
+                                            captureGeneration: captureGeneration)
         let redacted = record.redacted()
         let payload: [String: String] = [
             "requestID": record.id.uuidString,
@@ -230,14 +250,11 @@ final class PTCustomHTTPProtocol: URLProtocol, @unchecked Sendable {
             "completion": completion.rawValue
         ]
 
-        let captureGeneration = finalization.captureGeneration
         Task {
             guard await PTNetworkCaptureCenter.shared.recordIfCurrent(
                 record,
                 generation: captureGeneration) != nil else { return }
-            guard PTNetworkCaptureGenerationRegistry.isCurrent(captureGeneration) else { return }
             await MainActor.run {
-                guard PTNetworkCaptureGenerationRegistry.isCurrent(captureGeneration) else { return }
                 var payload = payload
                 payload["captureGeneration"] = String(captureGeneration)
                 PTDebugEventCenter.shared.publish(
@@ -286,7 +303,10 @@ extension PTCustomHTTPProtocol: URLSessionDataDelegate {
             self.response = response as? HTTPURLResponse
             responseDate = Date()
         }
-        client?.urlProtocol(self, didReceive: response, cacheStoragePolicy: .notAllowed)
+        // Let the host URLSession apply its normal cache policy.  The
+        // forwarding session is observational and must not force every
+        // response out of the URL cache.
+        client?.urlProtocol(self, didReceive: response, cacheStoragePolicy: .allowed)
         completionHandler(.allow)
     }
 

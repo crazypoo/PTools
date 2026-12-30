@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Candidate-aware current release gate for PTools 6.0.2 Debug V4.
+"""Candidate-aware current release gate for PTools 6.0.2 Debug V5.
 
 The gate compares an explicit candidate with the frozen V2 baseline. It never
 requires HEAD to remain equal to the baseline and it never treats a dirty
@@ -25,6 +25,8 @@ CURRENT_ALLOWED_PREFIXES = [
     "Scripts/CI/validate_pt602_v3",
     "Data/pt602-v4-",
     "Scripts/CI/validate_pt602_v4",
+    "Data/pt602-v5-",
+    "Scripts/CI/validate_pt602_v5",
 ]
 CURRENT_ALLOWED_EXACT = {
     "README.md",
@@ -189,6 +191,15 @@ def check_contracts(candidate: str, include_working_tree: bool) -> str | None:
         ".github/workflows/pt602-v4-safety.yml": [
             "PT602 V4 Minimal Debug Safety Gates", "validate_pt602_v4_phase.py", "--require-complete"
         ],
+        "Data/pt602-v5-task-ledger.json": [
+            "PT602-V5-Debug-Final-Task-Ledger/1", "PT602-V5-007", "v4Closure"
+        ],
+        "Scripts/CI/validate_pt602_v5_phase.py": [
+            "PT602_V5_LEDGER", "PT602-V5-001..007", "require-complete"
+        ],
+        ".github/workflows/pt602-v5-safety.yml": [
+            "PT602 V5 Final Debug Safety Gates", "validate_pt602_v5_phase.py", "--require-complete"
+        ],
     }
     for relative, markers in files.items():
         try:
@@ -204,8 +215,9 @@ def check_contracts(candidate: str, include_working_tree: bool) -> str | None:
         return "release-validation workflow is missing from the candidate"
     if ("validate_pt602_release_gate.py" not in workflow or
             "validate_pt602_v3_phase.py" not in workflow or
-            "validate_pt602_v4_phase.py" not in workflow):
-        return "release-validation workflow does not route to the current 6.0.2 V3/V4 gates"
+            "validate_pt602_v4_phase.py" not in workflow or
+            "validate_pt602_v5_phase.py" not in workflow):
+        return "release-validation workflow does not route to the current 6.0.2 V3/V4/V5 gates"
     try:
         ledger = json.loads(candidate_text(candidate, "Data/pt602-v2-task-ledger.json", include_working_tree))
     except (json.JSONDecodeError, subprocess.CalledProcessError):
@@ -244,9 +256,23 @@ def check_contracts(candidate: str, include_working_tree: bool) -> str | None:
         return "V4 task ledger contains incomplete code/static rows"
     if len(v4_ledger.get("v3Closure", [])) != 14:
         return "V4 task ledger must carry forward V3 001..014"
+    try:
+        v5_ledger = json.loads(candidate_text(candidate, "Data/pt602-v5-task-ledger.json", include_working_tree))
+    except (json.JSONDecodeError, subprocess.CalledProcessError):
+        return "V5 task ledger is not valid JSON"
+    expected_v5_ids = [f"PT602-V5-{index:03d}" for index in range(1, 8)]
+    v5_tasks = v5_ledger.get("tasks")
+    if v5_ledger.get("schema") != "PT602-V5-Debug-Final-Task-Ledger/1" or \
+            not isinstance(v5_tasks, list) or [task.get("id") for task in v5_tasks] != expected_v5_ids:
+        return "V5 task ledger must contain exactly PT602-V5-001..007"
+    if any(task.get("codeStatus") not in {"DONE", "NO_CHANGE_VERIFIED"} or
+           task.get("staticStatus") != "PASS" for task in v5_tasks):
+        return "V5 task ledger contains incomplete code/static rows"
+    if len(v5_ledger.get("v4Closure", [])) != 8:
+        return "V5 task ledger must carry forward V4 001..008"
     for relative in ("README.md", "ROADMAP.md", "CHANGELOG.md", "RELEASE.md"):
         text = candidate_text(candidate, relative, include_working_tree)
-        for marker in ("PT602-V3", "PT602-V4"):
+        for marker in ("PT602-V3", "PT602-V4", "PT602-V5"):
             if marker not in text:
                 return f"{relative} is missing {marker} release marker"
     return None
@@ -278,6 +304,12 @@ def check_parser(candidate: str, include_working_tree: bool) -> tuple[bool, str,
     sources = [
         "PooToolsSource/PToolsDebugCore/PTDebugCapabilityContracts.swift",
         "PooToolsSource/PToolsDebugCore/PTDebugSessionOwnerLedger.swift",
+        "PooToolsSource/PToolsDebugCore/PTDebugEvents.swift",
+        "PooToolsSource/PToolsDebugCore/PTDebugEnvironmentSettings.swift",
+        "PooToolsSource/PToolsDebugCore/PTDebugDiagnosticPackage.swift",
+        "PooToolsSource/DebugNetwork/PTNetworkCaptureModels.swift",
+        "PooToolsSource/DebugNetwork/PTNetworkCaptureStore.swift",
+        "PooToolsSource/Debug/PTDebugLogFileWriter.swift",
     ]
     try:
         swiftc = subprocess.run(["swiftc", "--version"], cwd=ROOT,

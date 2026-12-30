@@ -1,0 +1,167 @@
+{
+  "schema": "PT602-V5-Debug-Final-Task-Ledger/1",
+  "plan": "PT602-V5-001..007",
+  "version": "6.0.2",
+  "baseline": {
+    "commit": "7ab088a49d7cb92186266a5241202f49164c12ea",
+    "tree": "bf4e094bdb2457b9dbe5c5a76418cb58ab37246a"
+  },
+  "scope": "Debug transport, settings, log writer, diagnostic privacy, Dashboard lifecycle and release handoff only",
+  "statusVocabulary": {
+    "codeStatus": ["DONE", "NO_CHANGE_VERIFIED", "IN_PROGRESS", "BLOCKED"],
+    "staticStatus": ["PASS", "FAIL", "BLOCKED_ENV"],
+    "unitStatus": ["PASS", "FAIL", "NOT_RUN"],
+    "externalStatus": ["PENDING_JAX", "PASS", "FAIL"]
+  },
+  "tasks": [
+    {
+      "id": "PT602-V5-001",
+      "phase": "A",
+      "priority": "P0",
+      "title": "URLProtocol transport and capture admission decoupling",
+      "codeStatus": "DONE",
+      "staticStatus": "PASS",
+      "unitStatus": "NOT_RUN",
+      "consumerStatus": "PENDING_JAX",
+      "archiveStatus": "PENDING_JAX",
+      "runtimeStatus": "PENDING_JAX",
+      "deviceStatus": "PENDING_JAX",
+      "performanceStatus": "PENDING_JAX",
+      "evidencePaths": [
+        "PooToolsSource/DebugNetwork/PTCustomHTTPProtocol.swift",
+        "PooToolsSource/DebugNetwork/PTNetworkCaptureSessionAdapter.swift"
+      ]
+    },
+    {
+      "id": "PT602-V5-002",
+      "phase": "A",
+      "priority": "P0",
+      "title": "Generation-linearized capture commit and eviction",
+      "codeStatus": "DONE",
+      "staticStatus": "PASS",
+      "unitStatus": "NOT_RUN",
+      "consumerStatus": "PENDING_JAX",
+      "archiveStatus": "PENDING_JAX",
+      "runtimeStatus": "PENDING_JAX",
+      "deviceStatus": "PENDING_JAX",
+      "performanceStatus": "PENDING_JAX",
+      "evidencePaths": [
+        "PooToolsSource/DebugNetwork/PTNetworkCaptureModels.swift",
+        "PooToolsSource/DebugNetwork/PTNetworkCaptureStore.swift",
+        "Tests/PToolsDebugNetworkCoreTests/PTDebugNetworkCoreTests.swift"
+      ]
+    },
+    {
+      "id": "PT602-V5-003",
+      "phase": "B",
+      "priority": "P0",
+      "title": "Typed settings policy, rollback and ordered budgets",
+      "codeStatus": "DONE",
+      "staticStatus": "PASS",
+      "unitStatus": "NOT_RUN",
+      "consumerStatus": "PENDING_JAX",
+      "archiveStatus": "PENDING_JAX",
+      "runtimeStatus": "PENDING_JAX",
+      "deviceStatus": "PENDING_JAX",
+      "performanceStatus": "PENDING_JAX",
+      "evidencePaths": [
+        "PooToolsSource/PToolsDebugCore/PTDebugEnvironmentSettings.swift",
+        "PooToolsSource/Debug/PTDebugFunction.swift",
+        "PooToolsSource/DebugNetwork/PTNetworkCaptureStore.swift",
+        "Tests/PToolsDebugCoreTests/PTDebugCoreTests.swift"
+      ]
+    },
+    {
+      "id": "PT602-V5-004",
+      "phase": "B",
+      "priority": "P0",
+      "title": "Serial log writer ownership and bounded retention",
+      "codeStatus": "DONE",
+      "staticStatus": "PASS",
+      "unitStatus": "NOT_RUN",
+      "consumerStatus": "PENDING_JAX",
+      "archiveStatus": "PENDING_JAX",
+      "runtimeStatus": "PENDING_JAX",
+      "deviceStatus": "PENDING_JAX",
+      "performanceStatus": "PENDING_JAX",
+      "evidencePaths": [
+        "PooToolsSource/Debug/PTDebugLogFileWriter.swift"
+      ]
+    },
+    {
+      "id": "PT602-V5-005",
+      "phase": "B",
+      "priority": "P0",
+      "title": "Allowlisted diagnostic artifact and presenter-scoped sharing",
+      "codeStatus": "DONE",
+      "staticStatus": "PASS",
+      "unitStatus": "NOT_RUN",
+      "consumerStatus": "PENDING_JAX",
+      "archiveStatus": "PENDING_JAX",
+      "runtimeStatus": "PENDING_JAX",
+      "deviceStatus": "PENDING_JAX",
+      "performanceStatus": "PENDING_JAX",
+      "evidencePaths": [
+        "PooToolsSource/PToolsDebugCore/PTDebugDiagnosticPackage.swift",
+        "PooToolsSource/Debug/PTDebugDashboardView.swift",
+        "PooToolsSource/Debug/PTDebugShareManager.swift",
+        "PooToolsSource/DebugCrash/PTCrashDetailViewController.swift",
+        "Tests/PToolsDebugCoreTests/PTDebugCoreTests.swift"
+      ]
+    },
+    {
+      "id": "PT602-V5-006",
+      "phase": "C",
+      "priority": "P0",
+      "title": "Dashboard epoch cursor, finite catch-up and lifecycle-safe localization",
+      "codeStatus": "DONE",
+      "staticStatus": "PASS",
+      "unitStatus": "NOT_RUN",
+      "consumerStatus": "PENDING_JAX",
+      "archiveStatus": "PENDING_JAX",
+      "runtimeStatus": "PENDING_JAX",
+      "deviceStatus": "PENDING_JAX",
+      "performanceStatus": "PENDING_JAX",
+      "evidencePaths": [
+        "PooToolsSource/PToolsDebugCore/PTDebugEvents.swift",
+        "PooToolsSource/Debug/PTDebugDashboardView.swift",
+        "PooToolsSource/PToolsLocalization/Resources/Localizable.xcstrings",
+        "Tests/PToolsDebugCoreTests/PTDebugCoreTests.swift"
+      ]
+    },
+    {
+      "id": "PT602-V5-007",
+      "phase": "C",
+      "priority": "P1",
+      "title": "Final ledger, candidate gate and release handoff",
+      "codeStatus": "DONE",
+      "staticStatus": "PASS",
+      "unitStatus": "NOT_RUN",
+      "consumerStatus": "PENDING_JAX",
+      "archiveStatus": "PENDING_JAX",
+      "runtimeStatus": "PENDING_JAX",
+      "deviceStatus": "PENDING_JAX",
+      "performanceStatus": "PENDING_JAX",
+      "evidencePaths": [
+        "Data/pt602-v5-task-ledger.json",
+        "Scripts/CI/validate_pt602_v5_phase.py",
+        "Scripts/CI/validate_pt602_release_gate.py",
+        ".github/workflows/pt602-v5-safety.yml",
+        "README.md",
+        "ROADMAP.md",
+        "RELEASE.md",
+        "CHANGELOG.md"
+      ]
+    }
+  ],
+  "v4Closure": [
+    {"id":"PT602-V4-001","currentTaskId":"PT602-V5-007","disposition":"CLOSED_BY_V4_LEDGER"},
+    {"id":"PT602-V4-002","currentTaskId":"PT602-V5-007","disposition":"CLOSED_BY_V4_LEDGER"},
+    {"id":"PT602-V4-003","currentTaskId":"PT602-V5-007","disposition":"CLOSED_BY_V4_LEDGER"},
+    {"id":"PT602-V4-004","currentTaskId":"PT602-V5-007","disposition":"CLOSED_BY_V4_LEDGER"},
+    {"id":"PT602-V4-005","currentTaskId":"PT602-V5-001","disposition":"CARRIED_FORWARD_TO_V5"},
+    {"id":"PT602-V4-006","currentTaskId":"PT602-V5-005","disposition":"CARRIED_FORWARD_TO_V5"},
+    {"id":"PT602-V4-007","currentTaskId":"PT602-V5-006","disposition":"CARRIED_FORWARD_TO_V5"},
+    {"id":"PT602-V4-008","currentTaskId":"PT602-V5-007","disposition":"CARRIED_FORWARD_TO_V5"}
+  ]
+}

@@ -56,20 +56,26 @@ public struct PTDebugEventReadResult: Codable, Sendable, Equatable {
     public let firstAvailableSequence: UInt64
     public let nextSequence: UInt64
     public let droppedCount: UInt64
-
-    public var hasGap: Bool {
-        guard let first = events.first else { return false }
-        return first.sequence > firstAvailableSequence
-    }
+    public let epoch: UInt64
+    /// This is computed by the producer from the requested cursor and the
+    /// retained window. Consumers must not infer a gap from nextSequence.
+    public let hasGap: Bool
 
     public init(events: [PTDebugEvent],
                 firstAvailableSequence: UInt64,
                 nextSequence: UInt64,
-                droppedCount: UInt64) {
+                droppedCount: UInt64,
+                epoch: UInt64 = 0,
+                hasGap: Bool? = nil) {
         self.events = events
         self.firstAvailableSequence = firstAvailableSequence
         self.nextSequence = nextSequence
         self.droppedCount = droppedCount
+        self.epoch = epoch
+        self.hasGap = hasGap ?? {
+            guard let first = events.first else { return false }
+            return first.sequence > firstAvailableSequence
+        }()
     }
 }
 
@@ -80,18 +86,19 @@ public struct PTDebugEventReadResult: Codable, Sendable, Equatable {
 public final class PTDebugEventCenter {
     public static let shared = PTDebugEventCenter()
 
-    private var observers: [UUID: (PTDebugEvent) -> Void] = [:]
+    private var observers: [UUID: @MainActor (PTDebugEvent) -> Void] = [:]
     private var history: [PTDebugEvent] = []
     private var maxHistoryCount: Int
     private var nextSequence: UInt64 = 1
     private var droppedCount: UInt64 = 0
+    private var epoch: UInt64 = 0
 
     private init(maxHistoryCount: Int = 2_048) {
         self.maxHistoryCount = min(max(1, maxHistoryCount), 100_000)
     }
 
     @discardableResult
-    public func addObserver(_ observer: @escaping (PTDebugEvent) -> Void) -> UUID {
+    public func addObserver(_ observer: @escaping @MainActor (PTDebugEvent) -> Void) -> UUID {
         let token = UUID()
         observers[token] = observer
         return token
@@ -106,8 +113,9 @@ public final class PTDebugEventCenter {
         nextSequence &+= 1
         history.append(normalized)
         if history.count > maxHistoryCount {
-            history.removeFirst(history.count - maxHistoryCount)
-            droppedCount &+= 1
+            let removed = history.count - maxHistoryCount
+            history.removeFirst(removed)
+            droppedCount &+= UInt64(removed)
         }
         Array(observers.values).forEach { $0(normalized) }
     }
@@ -119,7 +127,13 @@ public final class PTDebugEventCenter {
         return PTDebugEventReadResult(events: Array(events),
                                       firstAvailableSequence: firstAvailable,
                                       nextSequence: nextSequence,
-                                      droppedCount: droppedCount)
+                                      droppedCount: droppedCount,
+                                      epoch: epoch,
+                                      hasGap: !history.isEmpty &&
+                                        (sequence == 0
+                                         ? droppedCount > 0
+                                         : sequence < firstAvailable &&
+                                           (sequence == UInt64.max || sequence + 1 < firstAvailable)))
     }
 
     public var bufferedEventCount: Int { history.count }
@@ -140,6 +154,7 @@ public final class PTDebugEventCenter {
         history.removeAll(keepingCapacity: true)
         droppedCount = 0
         nextSequence = 1
+        epoch &+= 1
     }
 }
 
