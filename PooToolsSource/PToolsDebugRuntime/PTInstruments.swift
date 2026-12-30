@@ -1707,6 +1707,11 @@ public final class PTInstrumentRecorder: NSObject {
         let stoppingGeneration = generation
         let stoppingOrder = transactionOrder
         let stoppingDisplayLinkSampler = displayLinkSampler
+        // Detach A's ownership before the first await. Main-actor
+        // re-entrancy may allow a new start (B) to install a new sampler
+        // while the old start tasks are draining; the tail of this stop must
+        // only stop the captured A reference and never clear B's property.
+        displayLinkSampler = nil
         state = .stopping
         isRecording = false
         self.session = nil
@@ -1722,7 +1727,6 @@ public final class PTInstrumentRecorder: NSObject {
             await task.value
         }
         stoppingDisplayLinkSampler?.stop()
-        displayLinkSampler = nil
         await resourceSampler.stop(generation: stoppingGeneration, order: stoppingOrder)
         await stallSampler.stop(generation: stoppingGeneration, order: stoppingOrder)
         removeBridges(generation: stoppingGeneration)

@@ -5,6 +5,48 @@
 import Foundation
 import os.lock
 
+/// Owns the generation boundary shared by the opt-in URLProtocol adapter and
+/// the Foundation-only capture store. A request started in generation A may
+/// finish normally after A is stopped, but it cannot be inserted or published
+/// once generation B owns the capture session.
+public enum PTNetworkCaptureGenerationRegistry {
+    private struct State: Sendable {
+        var enabled = false
+        var generation: UInt64 = 0
+    }
+
+    private static let state = OSAllocatedUnfairLock(initialState: State())
+
+    @discardableResult
+    public static func start() -> UInt64 {
+        state.withLock { value in
+            value.generation &+= 1
+            value.enabled = true
+            return value.generation
+        }
+    }
+
+    public static func stop() {
+        state.withLock { value in
+            value.enabled = false
+            value.generation &+= 1
+        }
+    }
+
+    public static var isEnabled: Bool {
+        state.withLock { $0.enabled }
+    }
+
+    public static var currentGeneration: UInt64? {
+        state.withLock { $0.enabled ? $0.generation : nil }
+    }
+
+    public static func isCurrent(_ generation: UInt64) -> Bool {
+        state.withLock { $0.enabled && $0.generation == generation }
+    }
+
+}
+
 /// Body files are registered at creation time and may only be removed after a
 /// capture store has claimed ownership.  A public `.file(url:)` value alone is
 /// never enough permission to delete a host file.

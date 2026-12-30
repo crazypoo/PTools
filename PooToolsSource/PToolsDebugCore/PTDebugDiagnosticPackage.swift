@@ -183,6 +183,10 @@ public actor PTDebugDiagnosticPackageWriter {
         try await leaseStore.release(lease)
     }
 
+    public func read(_ lease: PTDebugFileLease) async throws -> Data {
+        try await leaseStore.read(lease)
+    }
+
     public func activeLeases() async -> [PTDebugFileLease] {
         await leaseStore.activeLeases()
     }

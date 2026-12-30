@@ -12,6 +12,13 @@
 - ✅ A～F 已完成源码、静态审计、ConstraintLayout/TreePicker fixture、SwiftPM ownership、风险与产品覆盖矩阵、性能协议和发布脚本收口。
 - ⬜ Xcode consumer、Archive、真机、视觉和性能实测仍由 Jax 完成；`PENDING_JAX` 不计为发布通过。
 
+## PTools 6.0.2 PT602-V4-001～008 Debug 最小发布收口线
+
+- ✅ PT602-V4-001～003 已完成当前 6.0.2 release gate、历史/当前版本合同隔离、V3 精确交叉台账和 fail-closed 解析器边界。
+- ✅ PT602-V4-004～006 已完成采样器生命周期代际隔离、Network URLProtocol 记录代际门禁、typed 诊断包/环境设置/分享权限边界。
+- ✅ PT602-V4-007～008 已完成 Dashboard 合并刷新、有限间隙重同步、滚动与 Dynamic Type、五语言 Debug 目录、Demo 入口以及最终 release handoff 静态收口。
+- ⬜ SwiftPM/Xcode consumer、Archive、宿主 runtime、真机、视觉、Instruments 性能证据和正式 tag 仍由 Jax 验收；未执行项保持 `PENDING_JAX`。
+
 ## PTools 6.0.2 PT602-V3-001～014 Debug 收尾线
 
 - ✅ PT602-V3-001～004 已完成当前版本门禁、候选路径/资源目录范围、V2 001～032 交叉台账和历史门禁隔离。

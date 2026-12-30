@@ -5,17 +5,113 @@ from __future__ import annotations
 
 import argparse
 import json
+import subprocess
 from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[2]
 LEDGER = ROOT / "Data/pt602-v3-task-ledger.json"
 V2_LEDGER = ROOT / "Data/pt602-v2-task-ledger.json"
+V3_BASELINE_COMMIT = "e1b9b719e7acaa38076d5d7da40b5272d1fb197f"
+LOCALIZABLE_PATH = "PooToolsSource/PToolsLocalization/Resources/Localizable.xcstrings"
+APPROVED_DEBUG_KEYS = {
+    "debug.dashboard.title",
+    "debug.dashboard.settings",
+    "debug.dashboard.export",
+    "debug.dashboard.health",
+    "debug.dashboard.health.healthy",
+    "debug.dashboard.health.degraded",
+    "debug.dashboard.health.failed",
+    "debug.dashboard.health.idle",
+    "debug.dashboard.modules",
+    "debug.dashboard.events",
+    "debug.dashboard.timelineGap",
+    "debug.dashboard.droppedEvents",
+    "debug.dashboard.state.inactive",
+    "debug.dashboard.state.starting",
+    "debug.dashboard.state.running",
+    "debug.dashboard.state.failed",
+    "debug.dashboard.state.unavailable",
+    "debug.module.console",
+    "debug.module.lifecycle",
+    "debug.module.network",
+    "debug.module.crash",
+    "debug.module.leak",
+    "debug.module.mockLocation",
+    "debug.module.inspector",
+    "debug.module.performance",
+    "debug.module.fileInventory",
+    "debug.module.defaultsInventory",
+    "debug.module.trackingEyes",
+    "debug.module.studio",
+    "debug.dashboard.settings.title",
+    "debug.dashboard.settings.apply",
+    "debug.dashboard.settings.unavailable.title",
+    "debug.dashboard.settings.unavailable.message",
+    "debug.dashboard.settings.applyFailed.title",
+    "debug.dashboard.settings.applyFailed.message",
+    "debug.dashboard.settings.applied.title",
+    "debug.dashboard.settings.applied.message",
+    "debug.dashboard.settings.rollback",
+    "debug.dashboard.settings.rollbackSuccess.title",
+    "debug.dashboard.settings.rollbackSuccess.message",
+    "debug.dashboard.settings.rollbackFailed.title",
+    "debug.dashboard.settings.rollbackFailed.message",
+    "debug.dashboard.export.title",
+    "debug.dashboard.export.message",
+    "debug.dashboard.export.unavailable.title",
+    "debug.dashboard.export.unavailable.message",
+    "debug.dashboard.export.metadataOnly",
+    "debug.dashboard.export.metadataTimeline",
+    "debug.dashboard.export.nothing.title",
+    "debug.dashboard.export.nothing.message",
+    "debug.dashboard.export.encodeFailed.title",
+    "debug.dashboard.export.encodeFailed.message",
+    "debug.dashboard.export.confirm.title",
+    "debug.dashboard.export.confirm.message",
+    "debug.dashboard.export.createShare",
+}
 
 
 def fail(message: str) -> int:
     print(f"FAIL [PT602_V3_LEDGER] {message}")
     return 1
+
+
+def debug_catalog_errors() -> list[str]:
+    path = ROOT / LOCALIZABLE_PATH
+    try:
+        catalog = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as error:
+        return [f"{LOCALIZABLE_PATH}: invalid catalog ({error})"]
+    strings = catalog.get("strings")
+    if not isinstance(strings, dict):
+        return [f"{LOCALIZABLE_PATH}: strings is not an object"]
+    errors: list[str] = []
+    found = strings.get("Found %d results", {})
+    localizations = found.get("localizations", {})
+    if any("stringUnit" not in value for value in localizations.values()):
+        errors.append(f"{LOCALIZABLE_PATH}: plural structure drift remains for Found %d results")
+    if len(strings) != 291 + len(APPROVED_DEBUG_KEYS):
+        errors.append(f"{LOCALIZABLE_PATH}: expected 291 baseline keys plus {len(APPROVED_DEBUG_KEYS)} approved Debug keys")
+    baseline_keys: set[str] | None = None
+    try:
+        payload = subprocess.check_output(
+            ["git", "show", f"{V3_BASELINE_COMMIT}:{LOCALIZABLE_PATH}"],
+            cwd=ROOT, text=True)
+        baseline_keys = set(json.loads(payload).get("strings", {}))
+    except (OSError, subprocess.CalledProcessError, json.JSONDecodeError):
+        pass
+    if baseline_keys is not None:
+        if len(baseline_keys) != 291:
+            errors.append("V3 baseline Localizable catalog is not 291 keys")
+        if not baseline_keys.issubset(strings):
+            errors.append("V3 baseline Localizable keys were removed")
+        if set(strings) - baseline_keys != APPROVED_DEBUG_KEYS:
+            errors.append("Localizable catalog contains unapproved non-baseline Debug keys")
+    elif not APPROVED_DEBUG_KEYS.issubset(strings):
+        errors.append("approved Debug localization keys are incomplete")
+    return errors
 
 
 def main() -> int:
@@ -100,7 +196,6 @@ def main() -> int:
 
     for relative, expected_count in (
         ("PooToolsSource/Inspector/Resources/Inspector.xcstrings", 35),
-        ("PooToolsSource/PToolsLocalization/Resources/Localizable.xcstrings", 291),
     ):
         try:
             catalog = json.loads((ROOT / relative).read_text(encoding="utf-8"))
@@ -117,6 +212,8 @@ def main() -> int:
             localizations = found.get("localizations", {})
             if any("stringUnit" not in value for value in localizations.values()):
                 errors.append(f"{relative}: plural structure drift remains for Found %d results")
+
+    errors.extend(debug_catalog_errors())
 
     if errors:
         return fail("; ".join(errors))

@@ -203,6 +203,7 @@ class PTLoadedLibsViewController: PTBaseViewController {
     }
     
     @objc private func exportLibraries() {
+        guard PTDebugManager.shared.isAllowed(.share, capability: .fileInventory) else { return }
         let report = viewModel.generateReport()
         FileSharingManager.generateFileAndShare(
             text: report,

@@ -6,6 +6,7 @@ from __future__ import annotations
 import json
 import re
 import subprocess
+import argparse
 import sys
 from pathlib import Path
 
@@ -30,10 +31,23 @@ def run(command: list[str]) -> tuple[int, str]:
 
 
 def main() -> int:
+    parser = argparse.ArgumentParser(
+        description="Validate the PT6 V6 contract against an explicitly selected release version."
+    )
+    parser.add_argument(
+        "--expected-version",
+        default="6.0.1",
+        help="release version to assert; the historical default remains 6.0.1",
+    )
+    args = parser.parse_args()
+
     failures: list[str] = []
     current_version = (ROOT / "VERSION").read_text(encoding="utf-8").strip()
-    if current_version != "6.0.1":
-        failures.append(f"VERSION must be the PT601 current release 6.0.1, got {current_version}")
+    if current_version != args.expected_version:
+        failures.append(
+            f"VERSION must be the explicitly selected release {args.expected_version}, "
+            f"got {current_version}"
+        )
 
     package = (ROOT / "Package.swift").read_text(encoding="utf-8", errors="replace")
     project = (ROOT / "PooTools.xcodeproj/project.pbxproj").read_text(encoding="utf-8", errors="replace")
@@ -104,7 +118,10 @@ def main() -> int:
             print(f"FAIL [PT6_V6_CONTRACT] {failure}", file=sys.stderr)
         return 1
 
-    print(f"PASS [PT6_V6_CONTRACT] version={current_version} native-ptmodel=closed legacy-codecs=removed canonical-network=closed")
+    print(
+        f"PASS [PT6_V6_CONTRACT] version={current_version} expected={args.expected_version} "
+        "native-ptmodel=closed legacy-codecs=removed canonical-network=closed"
+    )
     print("NOTE: Xcode consumer builds and real-device evidence remain with Jax")
     return 0
 

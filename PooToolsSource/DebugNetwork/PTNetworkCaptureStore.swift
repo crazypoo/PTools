@@ -7,7 +7,7 @@ import Foundation
 public actor PTNetworkCaptureStore {
     public static let shared = PTNetworkCaptureStore()
 
-    public let maxRecords: Int
+    public private(set) var maxRecords: Int
     public let bodyMemoryBudget: Int
     public let diskBudget: Int64
 
@@ -44,6 +44,31 @@ public actor PTNetworkCaptureStore {
             emit(.inserted(assigned.id))
         }
         return assigned
+    }
+
+    /// Inserts only when the caller still owns the active URLProtocol
+    /// generation. The actor performs a second check and removes an obsolete
+    /// insertion before returning it to a consumer.
+    @discardableResult
+    public func insertIfCurrent(_ record: PTNetworkCaptureRecord,
+                                generation: UInt64) -> PTNetworkCaptureRecord? {
+        guard PTNetworkCaptureGenerationRegistry.isCurrent(generation) else {
+            return nil
+        }
+        let inserted = insert(record)
+        // The actor hop is the only suspension between the first check and
+        // insertion. Re-check and remove an obsolete A record before exposing
+        // it to a B-generation consumer.
+        guard PTNetworkCaptureGenerationRegistry.isCurrent(generation) else {
+            _ = remove(id: inserted.id)
+            return nil
+        }
+        return inserted
+    }
+
+    public func setMaximumRecords(_ value: Int) {
+        maxRecords = max(1, value)
+        evictIfNeeded()
     }
 
     @discardableResult
@@ -267,6 +292,16 @@ public actor PTNetworkCaptureCenter {
     @discardableResult
     public func record(_ record: PTNetworkCaptureRecord) async -> PTNetworkCaptureRecord {
         await store.insert(record)
+    }
+
+    @discardableResult
+    public func recordIfCurrent(_ record: PTNetworkCaptureRecord,
+                                generation: UInt64) async -> PTNetworkCaptureRecord? {
+        await store.insertIfCurrent(record, generation: generation)
+    }
+
+    public func setMaximumRecords(_ value: Int) async {
+        await store.setMaximumRecords(value)
     }
 
     public func finalize(id: UUID,

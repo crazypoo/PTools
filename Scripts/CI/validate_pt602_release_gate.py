@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Candidate-aware current release gate for PTools 6.0.2 Debug V3.
+"""Candidate-aware current release gate for PTools 6.0.2 Debug V4.
 
 The gate compares an explicit candidate with the frozen V2 baseline. It never
 requires HEAD to remain equal to the baseline and it never treats a dirty
@@ -20,15 +20,22 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 BASELINE = ROOT / "Data/pt602-v2-baseline.json"
 
-V3_ALLOWED_PREFIXES = [
+CURRENT_ALLOWED_PREFIXES = [
     "Data/pt602-v3-",
     "Scripts/CI/validate_pt602_v3",
+    "Data/pt602-v4-",
+    "Scripts/CI/validate_pt602_v4",
 ]
-V3_ALLOWED_EXACT = {
+CURRENT_ALLOWED_EXACT = {
+    "README.md",
     "ROADMAP.md",
+    "CHANGELOG.md",
+    "RELEASE.md",
+    "Scripts/CI/validate_pt6_v6_contract.py",
     "PooTools.xcodeproj/project.pbxproj",
     "PooToolsSource/Inspector/Resources/Inspector.xcstrings",
     "PooToolsSource/PToolsLocalization/Resources/Localizable.xcstrings",
+    "Tests/CI/test_validate_pt602_release_gate.py",
 }
 
 
@@ -130,8 +137,8 @@ def candidate_text(candidate: str, relative: str, include_working_tree: bool) ->
 def check_scope(paths: list[str], allowed: list[str]) -> str | None:
     outside = [
         path for path in paths
-        if path not in V3_ALLOWED_EXACT
-        and not any(path.startswith(prefix) for prefix in [*allowed, *V3_ALLOWED_PREFIXES])
+        if path not in CURRENT_ALLOWED_EXACT
+        and not any(path.startswith(prefix) for prefix in [*allowed, *CURRENT_ALLOWED_PREFIXES])
     ]
     return f"out-of-scope changes: {', '.join(outside)}" if outside else None
 
@@ -173,6 +180,15 @@ def check_contracts(candidate: str, include_working_tree: bool) -> str | None:
         "Data/pt602-v3-task-ledger.json": [
             "PT602-V3-Debug-Final-Task-Ledger/1", "PT602-V3-014", "PT602-V2-032"
         ],
+        "Data/pt602-v4-task-ledger.json": [
+            "PT602-V4-Debug-Minimal-Task-Ledger/1", "PT602-V4-008", "v3Closure"
+        ],
+        "Scripts/CI/validate_pt602_v4_phase.py": [
+            "PT602_V4_LEDGER", "PT602-V4-001..008", "require-complete"
+        ],
+        ".github/workflows/pt602-v4-safety.yml": [
+            "PT602 V4 Minimal Debug Safety Gates", "validate_pt602_v4_phase.py", "--require-complete"
+        ],
     }
     for relative, markers in files.items():
         try:
@@ -186,8 +202,10 @@ def check_contracts(candidate: str, include_working_tree: bool) -> str | None:
         workflow = candidate_text(candidate, ".github/workflows/release-validation.yml", include_working_tree)
     except subprocess.CalledProcessError:
         return "release-validation workflow is missing from the candidate"
-    if "validate_pt602_release_gate.py" not in workflow or "validate_pt602_v3_phase.py" not in workflow:
-        return "release-validation workflow does not route to the current 6.0.2 V3 gates"
+    if ("validate_pt602_release_gate.py" not in workflow or
+            "validate_pt602_v3_phase.py" not in workflow or
+            "validate_pt602_v4_phase.py" not in workflow):
+        return "release-validation workflow does not route to the current 6.0.2 V3/V4 gates"
     try:
         ledger = json.loads(candidate_text(candidate, "Data/pt602-v2-task-ledger.json", include_working_tree))
     except (json.JSONDecodeError, subprocess.CalledProcessError):
@@ -212,26 +230,87 @@ def check_contracts(candidate: str, include_working_tree: bool) -> str | None:
         return "V3 task ledger contains DONE tasks without static PASS"
     if len(v3_ledger.get("v2Closure", [])) != 32:
         return "V3 task ledger must carry forward V2 001..032"
+    try:
+        v4_ledger = json.loads(candidate_text(candidate, "Data/pt602-v4-task-ledger.json", include_working_tree))
+    except (json.JSONDecodeError, subprocess.CalledProcessError):
+        return "V4 task ledger is not valid JSON"
+    expected_v4_ids = [f"PT602-V4-{index:03d}" for index in range(1, 9)]
+    v4_tasks = v4_ledger.get("tasks")
+    if v4_ledger.get("schema") != "PT602-V4-Debug-Minimal-Task-Ledger/1" or \
+            not isinstance(v4_tasks, list) or [task.get("id") for task in v4_tasks] != expected_v4_ids:
+        return "V4 task ledger must contain exactly PT602-V4-001..008"
+    if any(task.get("codeStatus") not in {"DONE", "NO_CHANGE_VERIFIED"} or
+           task.get("staticStatus") != "PASS" for task in v4_tasks):
+        return "V4 task ledger contains incomplete code/static rows"
+    if len(v4_ledger.get("v3Closure", [])) != 14:
+        return "V4 task ledger must carry forward V3 001..014"
     for relative in ("README.md", "ROADMAP.md", "CHANGELOG.md", "RELEASE.md"):
-        if "PT602-V3" not in candidate_text(candidate, relative, include_working_tree):
-            return f"{relative} is missing PT602-V3 release marker"
+        text = candidate_text(candidate, relative, include_working_tree)
+        for marker in ("PT602-V3", "PT602-V4"):
+            if marker not in text:
+                return f"{relative} is missing {marker} release marker"
     return None
 
 
-def check_parser() -> tuple[bool, str, int]:
+def classify_tool_failure(error: BaseException) -> tuple[str, int]:
+    """Classify unavailable local tooling without leaking a traceback."""
+    if isinstance(error, (FileNotFoundError, PermissionError)):
+        return "swiftc unavailable or not executable", 78
+    message = str(error).strip() or error.__class__.__name__
+    lowered = message.lower()
+    if any(marker in lowered for marker in (
+        "no such file", "cannot find", "permission denied", "not found"
+    )):
+        return message, 78
+    return message, 1
+
+
+def candidate_source(candidate: str, relative: str, include_working_tree: bool) -> str:
+    try:
+        return candidate_text(candidate, relative, include_working_tree)
+    except subprocess.CalledProcessError as error:
+        detail = getattr(error, "stderr", "") or ""
+        raise RuntimeError(detail.strip() or f"candidate source is unavailable: {relative}") from error
+
+
+def check_parser(candidate: str, include_working_tree: bool) -> tuple[bool, str, int]:
+    """Parse only the selected candidate sources, never a mixed checkout."""
     sources = [
-        ROOT / "PooToolsSource/PToolsDebugCore/PTDebugCapabilityContracts.swift",
-        ROOT / "PooToolsSource/PToolsDebugCore/PTDebugSessionOwnerLedger.swift",
+        "PooToolsSource/PToolsDebugCore/PTDebugCapabilityContracts.swift",
+        "PooToolsSource/PToolsDebugCore/PTDebugSessionOwnerLedger.swift",
     ]
-    swiftc = subprocess.run(["swiftc", "--version"], cwd=ROOT,
-                            text=True, capture_output=True, check=False)
+    try:
+        swiftc = subprocess.run(["swiftc", "--version"], cwd=ROOT,
+                                text=True, capture_output=True, check=False)
+    except (FileNotFoundError, PermissionError) as error:
+        message, code = classify_tool_failure(error)
+        return False, message, code
     if swiftc.returncode != 0:
-        return False, "swiftc unavailable", 78
-    result = subprocess.run(
-        ["swiftc", "-swift-version", "6", "-parse",
-         "-enable-upcoming-feature", "StrictConcurrency", *map(str, sources)],
-        cwd=ROOT, text=True, capture_output=True, check=False,
-    )
+        message, code = classify_tool_failure(
+            RuntimeError(swiftc.stderr.strip() or "swiftc unavailable")
+        )
+        return False, message, code
+
+    import tempfile
+
+    try:
+        with tempfile.TemporaryDirectory(prefix="pt602-parser-") as temporary:
+            temporary_sources = []
+            for relative in sources:
+                destination = Path(temporary) / Path(relative).name
+                destination.write_text(
+                    candidate_source(candidate, relative, include_working_tree),
+                    encoding="utf-8",
+                )
+                temporary_sources.append(str(destination))
+            result = subprocess.run(
+                ["swiftc", "-swift-version", "6", "-parse",
+                 "-enable-upcoming-feature", "StrictConcurrency", *temporary_sources],
+                cwd=ROOT, text=True, capture_output=True, check=False,
+            )
+    except (FileNotFoundError, PermissionError, OSError) as error:
+        message, code = classify_tool_failure(error)
+        return False, message, code
     return result.returncode == 0, result.stderr.strip() or "Foundation parser passed", result.returncode or 0
 
 
@@ -269,9 +348,13 @@ def main() -> int:
         if version != "6.0.2":
             return fail(f"candidate VERSION is {version}, expected 6.0.2")
     except (OSError, RuntimeError, subprocess.CalledProcessError) as error:
-        return fail(str(error))
+        message, code = classify_tool_failure(error)
+        if code == 78:
+            print(f"BLOCKED_ENV [PT602_RELEASE_GATE] {message}")
+            return code
+        return fail(message, code)
 
-    parser_ok, parser_message, parser_code = check_parser()
+    parser_ok, parser_message, parser_code = check_parser(candidate, args.working_tree)
     if not parser_ok:
         if parser_code == 78:
             print(f"BLOCKED_ENV [PT602_RELEASE_GATE] {parser_message}")

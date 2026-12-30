@@ -14,6 +14,7 @@ import PToolsOverlay
 import ptools
 import PToolsStorage
 import PToolsDebugCore
+import PToolsDebugNetworkCore
 import PooToolsNetwork
 #endif
 import Kingfisher
@@ -422,6 +423,7 @@ public final class PTDebugManager {
     private var legacyLeases: [String: PTDebugCapabilityLease] = [:]
     private var generation: UInt64 = 0
     private var lifecycle = PTDebugLifecycleSnapshot()
+    private var environmentStore = PTDebugEnvironmentSettingsStore()
     public private(set) var capabilityPolicy = PTDebugCapabilityPolicy.safeDefault
     public private(set) var lastCapabilityError: PTDebugCapabilityLeaseError?
 
@@ -620,6 +622,52 @@ public final class PTDebugManager {
     }
 
     public var lifecycleSnapshot: PTDebugLifecycleSnapshot { lifecycle }
+
+    public var environmentSettings: PTDebugEnvironmentSettings {
+        environmentStore.current
+    }
+
+    /// Applies typed Debug budgets and capability enablement only while no
+    /// collector lease is active. The returned token is the only valid handle
+    /// for a conditional rollback.
+    @discardableResult
+    public func applyEnvironmentSettings(_ settings: PTDebugEnvironmentSettings) -> PTDebugEnvironmentChange? {
+        guard capabilityLeases.activeCapabilities.isSubset(of: settings.enabledCapabilities) else {
+            lastCapabilityError = .failedToStart
+            return nil
+        }
+        let change = environmentStore.apply(settings)
+        capabilityPolicy = PTDebugCapabilityPolicy(
+            manuallyAllowed: settings.enabledCapabilities,
+            automaticallyAllowed: capabilityPolicy.automaticallyAllowed.intersection(settings.enabledCapabilities),
+            access: capabilityPolicy.access)
+        applyEnvironmentBudgets(settings)
+        return change
+    }
+
+    @discardableResult
+    public func rollbackEnvironmentSettings(_ change: PTDebugEnvironmentChange) -> Bool {
+        guard capabilityLeases.activeCapabilities.isSubset(of: change.before.enabledCapabilities) else {
+            lastCapabilityError = .failedToStart
+            return false
+        }
+        guard environmentStore.rollback(change) else { return false }
+        let settings = environmentStore.current
+        capabilityPolicy = PTDebugCapabilityPolicy(
+            manuallyAllowed: settings.enabledCapabilities,
+            automaticallyAllowed: capabilityPolicy.automaticallyAllowed.intersection(settings.enabledCapabilities),
+            access: capabilityPolicy.access)
+        applyEnvironmentBudgets(settings)
+        return true
+    }
+
+    private func applyEnvironmentBudgets(_ settings: PTDebugEnvironmentSettings) {
+        PTDebugEventCenter.shared.updateMaximumHistoryCount(settings.maximumTimelineEvents)
+        PTDebugLogFileWriter.shared.updateBudget(maximumBytes: settings.maximumLogBytes)
+        Task {
+            await PTNetworkCaptureCenter.shared.setMaximumRecords(settings.maximumNetworkRecords)
+        }
+    }
 
     @discardableResult
     public func acquire(capability: PTDebugCapability,

@@ -1,0 +1,41 @@
+{
+  "schema": "PT602-V4-Debug-Minimal-Task-Ledger/1",
+  "plan": "PT602-V4-001..008",
+  "version": "6.0.2",
+  "baseline": {
+    "commit": "7e9bda3b1e930dbc45a3c0d6fda48568b7162cc6",
+    "tree": "2ce54a930f71cd0b8341e5635dc611b3704e4c8d"
+  },
+  "statusVocabulary": {
+    "codeStatus": ["DONE", "NO_CHANGE_VERIFIED", "IN_PROGRESS", "BLOCKED"],
+    "staticStatus": ["PASS", "FAIL", "BLOCKED_ENV"],
+    "unitStatus": ["PASS", "FAIL", "NOT_RUN"],
+    "externalStatus": ["PENDING_JAX", "PASS", "FAIL"]
+  },
+  "tasks": [
+    {"id":"PT602-V4-001","phase":"A","priority":"P0","codeStatus":"DONE","staticStatus":"PASS","unitStatus":"NOT_RUN","consumerStatus":"PENDING_JAX","archiveStatus":"PENDING_JAX","runtimeStatus":"PENDING_JAX","deviceStatus":"PENDING_JAX","performanceStatus":"PENDING_JAX","evidencePaths":["Scripts/CI/validate_pt6_v6_contract.py",".github/workflows/ptools-governance.yml",".github/workflows/release-validation.yml"]},
+    {"id":"PT602-V4-002","phase":"A","priority":"P0","codeStatus":"DONE","staticStatus":"PASS","unitStatus":"PASS","consumerStatus":"PENDING_JAX","archiveStatus":"PENDING_JAX","runtimeStatus":"PENDING_JAX","deviceStatus":"PENDING_JAX","performanceStatus":"PENDING_JAX","evidencePaths":["Scripts/CI/validate_pt602_release_gate.py","Tests/CI/test_validate_pt602_release_gate.py"]},
+    {"id":"PT602-V4-003","phase":"A","priority":"P0","codeStatus":"DONE","staticStatus":"PASS","unitStatus":"NOT_RUN","consumerStatus":"PENDING_JAX","archiveStatus":"PENDING_JAX","runtimeStatus":"PENDING_JAX","deviceStatus":"PENDING_JAX","performanceStatus":"PENDING_JAX","evidencePaths":["Data/pt602-v3-task-ledger.json","Data/pt602-v4-task-ledger.json","Scripts/CI/validate_pt602_v3_phase.py"]},
+    {"id":"PT602-V4-004","phase":"B","priority":"P0","codeStatus":"DONE","staticStatus":"PASS","unitStatus":"NOT_RUN","consumerStatus":"PENDING_JAX","archiveStatus":"PENDING_JAX","runtimeStatus":"PENDING_JAX","deviceStatus":"PENDING_JAX","performanceStatus":"PENDING_JAX","evidencePaths":["PooToolsSource/PToolsDebugRuntime/PTInstruments.swift"]},
+    {"id":"PT602-V4-005","phase":"B","priority":"P0","codeStatus":"DONE","staticStatus":"PASS","unitStatus":"NOT_RUN","consumerStatus":"PENDING_JAX","archiveStatus":"PENDING_JAX","runtimeStatus":"PENDING_JAX","deviceStatus":"PENDING_JAX","performanceStatus":"PENDING_JAX","evidencePaths":["PooToolsSource/DebugNetwork/PTCustomHTTPProtocol.swift","PooToolsSource/DebugNetwork/PTNetworkCaptureModels.swift","PooToolsSource/DebugNetwork/PTNetworkCaptureStore.swift","Tests/PToolsDebugNetworkCoreTests/PTDebugNetworkCoreTests.swift"]},
+    {"id":"PT602-V4-006","phase":"B","priority":"P0","codeStatus":"DONE","staticStatus":"PASS","unitStatus":"NOT_RUN","consumerStatus":"PENDING_JAX","archiveStatus":"PENDING_JAX","runtimeStatus":"PENDING_JAX","deviceStatus":"PENDING_JAX","performanceStatus":"PENDING_JAX","evidencePaths":["PooToolsSource/PToolsDebugCore/PTDebugDiagnosticPackage.swift","PooToolsSource/PToolsDebugCore/PTDebugCapabilityContracts.swift","PooToolsSource/PToolsDebugCore/PTDebugEnvironmentSettings.swift","PooToolsSource/Debug/PTDebugShareManager.swift","PooToolsSource/Debug/PTDebugDashboardView.swift","PooToolsSource/DebugCrash/PTCrashDetailViewController.swift"]},
+    {"id":"PT602-V4-007","phase":"C","priority":"P1","codeStatus":"DONE","staticStatus":"PASS","unitStatus":"NOT_RUN","consumerStatus":"PENDING_JAX","archiveStatus":"PENDING_JAX","runtimeStatus":"PENDING_JAX","deviceStatus":"PENDING_JAX","performanceStatus":"PENDING_JAX","evidencePaths":["PooToolsSource/Debug/PTDebugDashboardView.swift","PooToolsSource/PToolsLocalization/Resources/Localizable.xcstrings","PooTools/PTDemoCatalog.swift","PooTools/PTDemoSelectionCoordinator.swift"]},
+    {"id":"PT602-V4-008","phase":"C","priority":"P0","codeStatus":"DONE","staticStatus":"PASS","unitStatus":"NOT_RUN","consumerStatus":"PENDING_JAX","archiveStatus":"PENDING_JAX","runtimeStatus":"PENDING_JAX","deviceStatus":"PENDING_JAX","performanceStatus":"PENDING_JAX","evidencePaths":["RELEASE.md","README.md","CHANGELOG.md","ROADMAP.md","Scripts/CI/validate_pt602_release_gate.py","Scripts/CI/validate_pt602_v4_phase.py",".github/workflows/pt602-v4-safety.yml"]}
+  ],
+  "v3Closure": [
+    {"id":"PT602-V3-001","currentTaskId":"PT602-V4-001","disposition":"CARRIED_FORWARD_TO_V4"},
+    {"id":"PT602-V3-002","currentTaskId":"PT602-V4-002","disposition":"CARRIED_FORWARD_TO_V4"},
+    {"id":"PT602-V3-003","currentTaskId":"PT602-V4-007","disposition":"CARRIED_FORWARD_TO_V4"},
+    {"id":"PT602-V3-004","currentTaskId":"PT602-V4-003","disposition":"CARRIED_FORWARD_TO_V4"},
+    {"id":"PT602-V3-005","currentTaskId":"PT602-V4-006","disposition":"CARRIED_FORWARD_TO_V4"},
+    {"id":"PT602-V3-006","currentTaskId":"PT602-V4-006","disposition":"CARRIED_FORWARD_TO_V4"},
+    {"id":"PT602-V3-007","currentTaskId":"PT602-V4-005","disposition":"CARRIED_FORWARD_TO_V4"},
+    {"id":"PT602-V3-008","currentTaskId":"PT602-V4-006","disposition":"CARRIED_FORWARD_TO_V4"},
+    {"id":"PT602-V3-009","currentTaskId":"PT602-V4-004","disposition":"CARRIED_FORWARD_TO_V4"},
+    {"id":"PT602-V3-010","currentTaskId":"PT602-V4-003","disposition":"CARRIED_FORWARD_TO_V4"},
+    {"id":"PT602-V3-011","currentTaskId":"PT602-V4-003","disposition":"CARRIED_FORWARD_TO_V4"},
+    {"id":"PT602-V3-012","currentTaskId":"PT602-V4-007","disposition":"CARRIED_FORWARD_TO_V4"},
+    {"id":"PT602-V3-013","currentTaskId":"PT602-V4-006","disposition":"CARRIED_FORWARD_TO_V4"},
+    {"id":"PT602-V3-014","currentTaskId":"PT602-V4-008","disposition":"CARRIED_FORWARD_TO_V4"}
+  ]
+}

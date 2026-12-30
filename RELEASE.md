@@ -23,6 +23,13 @@
 - [x] PT602-V3-012～014：Dashboard 实时游标/间隙提示与 Demo 入口、typed redacted 诊断包/私有 lease/预算前置、环境 revision/ABA 回滚和最终 release handoff 静态收口已完成。
 - [ ] SwiftPM/Xcode consumer、Archive、宿主 runtime、真机、视觉、Instruments 性能证据和正式 tag 仍由 Jax 验收；未执行项保持 `PENDING_JAX`，不提前视为发布通过。
 
+## 6.0.2 Debug V4
+
+- [x] PT602-V4-001～003：6.0.2 当前 release gate、历史/当前 contract 隔离、V3 交叉台账和解析器错误分类已完成。
+- [x] PT602-V4-004～006：采样器与 Network URLProtocol 代际生命周期、typed 诊断包、环境设置、预算和分享 capability 边界已完成。
+- [x] PT602-V4-007～008：Dashboard observer 合并刷新、有限间隙重同步、滚动/Dynamic Type、五语言 Debug 目录、Demo 入口和 release handoff 静态门禁已完成。
+- [ ] SwiftPM/Xcode consumer、Archive、宿主 runtime、真机、视觉、Instruments 性能证据和正式 tag 仍由 Jax 验收；未执行项保持 `PENDING_JAX`，不提前视为发布通过。
+
 ## 6.0.0
 
 - [x] `VERSION` 已切换到 `6.0.0`，当前主线仅通过 SwiftPM 分发 PTools。

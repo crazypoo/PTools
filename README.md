@@ -15,7 +15,7 @@ PTools 支持中文、粤语、英文和西班牙语资源。当前代码基线�
 
 ### 6.0.2 Debug 专项 release boundary
 
-6.0.2 本轮范围锁定在 Debug 产品（PT602-V1-001～100、PT602-V2-001～027、PT602-V3-001～014），包括 Debug Dashboard、Inspector/Studio 诊断边界、性能/日志/Crash/Network 诊断和诊断包安全。业务模块、TabBar、Media、Auth、Database、YD1688 与 NeonOcean 不在本轮范围内。PT602-V3-001～014 的源码和静态门禁已完成；当前发行入口为 `Scripts/CI/validate_pt602_release_gate.py`，正式 `6.0.2` tag 需等待宿主工程、Archive、真机和性能验收后由 Jax 决定。
+6.0.2 本轮范围锁定在 Debug 产品（PT602-V1-001～100、PT602-V2-001～027、PT602-V3-001～014、PT602-V4-001～008），包括 Debug Dashboard、Inspector/Studio 诊断边界、性能/日志/Crash/Network 诊断和诊断包安全。业务模块、TabBar、Media、Auth、Database、YD1688 与 NeonOcean 不在本轮范围内。PT602-V4-001～008 的源码和静态门禁已完成；当前发行入口为 `Scripts/CI/validate_pt602_release_gate.py`，正式 `6.0.2` tag 需等待宿主工程、Archive、真机和性能验收后由 Jax 决定。
 
 ### 6.0.1 V1 release boundary
 

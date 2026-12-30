@@ -10,15 +10,6 @@ import ptools
 #endif
 import os.lock
 
-private enum PTNetworkCaptureState {
-    private static let lock = OSAllocatedUnfairLock<Bool>(initialState: false)
-
-    static var isEnabled: Bool {
-        get { lock.withLock { $0 } }
-        set { lock.withLock { $0 = newValue } }
-    }
-}
-
 private enum PTURLProtocolCaptureState: Equatable {
     case idle
     case running
@@ -27,6 +18,7 @@ private enum PTURLProtocolCaptureState: Equatable {
 
 private struct PTURLProtocolFinalizationSnapshot {
     let request: URLRequest
+    let captureGeneration: UInt64
     let startedAt: Date
     let responseDate: Date?
     let endedAt: Date
@@ -56,22 +48,23 @@ final class PTCustomHTTPProtocol: URLProtocol, @unchecked Sendable {
     private var metrics: PTNetworkTaskMetricsSnapshot?
     private var redirects: [PTNetworkRedirectSnapshot] = []
     private var captureState: PTURLProtocolCaptureState = .idle
+    private var captureGeneration: UInt64?
     private let lifecycleLock = NSLock()
 
     class func start() {
-        PTNetworkCaptureState.isEnabled = true
+        _ = PTNetworkCaptureGenerationRegistry.start()
     }
 
     class func stop() {
-        PTNetworkCaptureState.isEnabled = false
+        PTNetworkCaptureGenerationRegistry.stop()
     }
 
     class var isCaptureEnabled: Bool {
-        PTNetworkCaptureState.isEnabled
+        PTNetworkCaptureGenerationRegistry.isEnabled
     }
 
     private class func canServeRequest(_ request: URLRequest) -> Bool {
-        guard PTNetworkCaptureState.isEnabled else { return false }
+        guard PTNetworkCaptureGenerationRegistry.isEnabled else { return false }
         // Studio batches are diagnostic transport, not business requests.
         // Ignore them even when URLSessionConfiguration was runtime-swizzled.
         guard request.value(forHTTPHeaderField: "X-PTStudio-Internal") != "1" else { return false }
@@ -92,6 +85,10 @@ final class PTCustomHTTPProtocol: URLProtocol, @unchecked Sendable {
     override class func canonicalRequest(for request: URLRequest) -> URLRequest { request }
 
     override func startLoading() {
+        guard let generation = PTNetworkCaptureGenerationRegistry.currentGeneration else {
+            client?.urlProtocol(self, didFailWithError: URLError(.cancelled))
+            return
+        }
         guard let mutableRequest = (request as NSURLRequest).mutableCopy() as? NSMutableURLRequest else {
             client?.urlProtocol(self, didFailWithError: URLError(.badURL))
             return
@@ -100,12 +97,14 @@ final class PTCustomHTTPProtocol: URLProtocol, @unchecked Sendable {
         URLProtocol.setProperty(true, forKey: Self.requestProperty, in: mutableRequest)
         let requestToLaunch = mutableRequest as URLRequest
         lifecycleLock.lock()
-        guard captureState == .idle else {
+        guard captureState == .idle,
+              PTNetworkCaptureGenerationRegistry.isCurrent(generation) else {
             lifecycleLock.unlock()
             client?.urlProtocol(self, didFailWithError: URLError(.cancelled))
             return
         }
         startedAt = Date()
+        captureGeneration = generation
         captureState = .running
         lifecycleLock.unlock()
 
@@ -150,9 +149,11 @@ final class PTCustomHTTPProtocol: URLProtocol, @unchecked Sendable {
     private func finalize(error: Error?, completion: PTNetworkCaptureCompletion) {
         let finalization: PTURLProtocolFinalizationSnapshot? = lifecycleLock.withLock {
             guard captureState != .finalized else { return nil }
+            guard let captureGeneration else { return nil }
             captureState = .finalized
             let endedAt = Date()
             return PTURLProtocolFinalizationSnapshot(request: request,
+                                                     captureGeneration: captureGeneration,
                                                      startedAt: startedAt,
                                                      responseDate: responseDate,
                                                      endedAt: endedAt,
@@ -184,7 +185,9 @@ final class PTCustomHTTPProtocol: URLProtocol, @unchecked Sendable {
         }
         sessionToInvalidate?.finishTasksAndInvalidate()
 
-        guard PTNetworkCaptureState.isEnabled else { return }
+        guard PTNetworkCaptureGenerationRegistry.isCurrent(finalization.captureGeneration) else {
+            return
+        }
 
         let requestSnapshot = PTNetworkRequestSnapshot(request: finalization.request,
                                                        startedAt: finalization.startedAt,
@@ -227,9 +230,16 @@ final class PTCustomHTTPProtocol: URLProtocol, @unchecked Sendable {
             "completion": completion.rawValue
         ]
 
+        let captureGeneration = finalization.captureGeneration
         Task {
-            _ = await PTNetworkCaptureCenter.shared.record(record)
+            guard await PTNetworkCaptureCenter.shared.recordIfCurrent(
+                record,
+                generation: captureGeneration) != nil else { return }
+            guard PTNetworkCaptureGenerationRegistry.isCurrent(captureGeneration) else { return }
             await MainActor.run {
+                guard PTNetworkCaptureGenerationRegistry.isCurrent(captureGeneration) else { return }
+                var payload = payload
+                payload["captureGeneration"] = String(captureGeneration)
                 PTDebugEventCenter.shared.publish(
                     PTDebugEvent(name: "network.request", source: "urlprotocol", payload: payload)
                 )

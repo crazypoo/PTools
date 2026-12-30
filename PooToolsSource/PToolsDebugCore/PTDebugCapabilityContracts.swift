@@ -312,6 +312,17 @@ public actor PTDebugFileLeaseStore {
         }
     }
 
+    public func read(_ lease: PTDebugFileLease) throws -> Data {
+        guard let issued = leases[lease.id], issued == lease else {
+            throw PTDebugFileLeaseError.staleLease
+        }
+        let url = try secureURL(for: lease.relativePath)
+        guard FileManager.default.fileExists(atPath: url.path) else {
+            throw PTDebugFileLeaseError.leaseNotFound
+        }
+        return try Data(contentsOf: url)
+    }
+
     public func activeLeases() -> [PTDebugFileLease] {
         leases.values.sorted { $0.relativePath < $1.relativePath }
     }

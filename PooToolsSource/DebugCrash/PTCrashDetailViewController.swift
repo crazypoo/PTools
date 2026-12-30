@@ -89,8 +89,11 @@ class PTCrashDetailViewController: PTBaseViewController {
                 PTNSLogConsole("Failure in create PDF")
                 return
             }
-            PTDebugShareManager.shareDiagnosticPackage(data: pdf,
-                                                       fileName: "Crash-\(UUID().uuidString).pdf")
+            guard let package = PTDebugShareManager.authorizedDiagnosticPackage(
+                data: pdf,
+                fileName: "Crash-\(UUID().uuidString).pdf",
+                capability: .crash) else { return }
+            PTDebugShareManager.shareDiagnosticPackage(package)
         }
         return shareButton
     }()

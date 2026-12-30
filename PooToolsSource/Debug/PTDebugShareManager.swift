@@ -13,6 +13,16 @@ import ptools
 import PooToolsShare
 #endif
 
+struct PTDebugAuthorizedDiagnosticPackage: Sendable {
+    fileprivate let data: Data
+    fileprivate let fileName: String
+
+    fileprivate init(data: Data, fileName: String) {
+        self.data = data
+        self.fileName = fileName
+    }
+}
+
 enum PTDebugShareManager {
     private static let folderName = "PTools/DebugShare"
     private static let maximumShareBytes = 8 * 1024 * 1024
@@ -33,7 +43,12 @@ enum PTDebugShareManager {
         return value
     }
 
-    @MainActor static func generateFileAndShare(text: String, fileName: String) {
+    @MainActor static func generateFileAndShare(
+        text: String,
+        fileName: String,
+        capability: PTDebugCapability = .console
+    ) {
+        guard PTDebugManager.shared.isAllowed(.share, capability: capability) else { return }
         let root = privateRoot()
         // Redact at the final file boundary as well as at call sites. A new
         // diagnostic screen must not be able to accidentally share raw
@@ -58,8 +73,23 @@ enum PTDebugShareManager {
     /// user-file path below, this API accepts bytes produced by a typed
     /// diagnostic exporter and never copies an arbitrary URL into the share
     /// root. The ownership record lets the completion handler remove it.
-    @MainActor static func shareDiagnosticPackage(data: Data, fileName: String) {
-        guard !data.isEmpty, data.count <= maximumShareBytes else { return }
+    @MainActor static func authorizedDiagnosticPackage(
+        data: Data,
+        fileName: String,
+        capability: PTDebugCapability = .console
+    ) -> PTDebugAuthorizedDiagnosticPackage? {
+        guard PTDebugManager.shared.isAllowed(.share, capability: capability),
+              !data.isEmpty,
+              data.count <= maximumShareBytes else { return nil }
+        let safeName = (fileName.isEmpty ? "diagnostic" : fileName)
+            .replacingOccurrences(of: "/", with: "_")
+            .replacingOccurrences(of: "..", with: "_")
+        return PTDebugAuthorizedDiagnosticPackage(data: data, fileName: safeName)
+    }
+
+    @MainActor static func shareDiagnosticPackage(_ package: PTDebugAuthorizedDiagnosticPackage) {
+        let data = package.data
+        let fileName = package.fileName
         let root = privateRoot()
         let safeName = (fileName.isEmpty ? "diagnostic" : fileName)
             .replacingOccurrences(of: "/", with: "_")

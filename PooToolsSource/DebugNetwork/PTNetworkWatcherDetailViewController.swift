@@ -134,7 +134,9 @@ class PTNetworkWatcherDetailViewController: PTBaseViewController {
             let logText = self.formatLog(model: self.viewModel)
             var fileName = self.viewModel.url?.path.replacingOccurrences(of: "/", with: "-") ?? "-log"
             if !fileName.isEmpty { fileName.removeFirst() }
-            PTDebugShareManager.generateFileAndShare(text: logText, fileName: fileName)
+            PTDebugShareManager.generateFileAndShare(text: logText,
+                                                     fileName: fileName,
+                                                     capability: .network)
         }
         return shareButton
     }()

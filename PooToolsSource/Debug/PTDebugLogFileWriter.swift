@@ -20,10 +20,10 @@ final class PTDebugLogFileWriter: @unchecked Sendable {
     private var fileSize: UInt64 = 0
 
     private let maximumFileSize: UInt64 = 5 * 1024 * 1024
-    private let maximumRetainedBytes: UInt64 = 20 * 1024 * 1024
+    private var maximumRetainedBytes: UInt64 = 20 * 1024 * 1024
     private let maximumRotatedFiles = 3
     private let retentionInterval: TimeInterval = 7 * 24 * 60 * 60
-    private let maximumQueuedBytes: UInt64 = 256 * 1024
+    private var maximumQueuedBytes: UInt64 = 256 * 1024
     private let maximumWriteChunkSize = 16 * 1024
 
     private init() {}
@@ -59,6 +59,21 @@ final class PTDebugLogFileWriter: @unchecked Sendable {
 
     var droppedByteCount: UInt64 {
         stateLock.withLock { droppedBytes }
+    }
+
+    /// Binds the typed Debug environment budget to the actual writer. The
+    /// queue remains the only owner of disk I/O; this method only updates the
+    /// bounded policy and schedules a trim.
+    func updateBudget(maximumBytes: Int) {
+        let budget = UInt64(min(max(16_384, maximumBytes), 16_000_000))
+        stateLock.withLock {
+            maximumRetainedBytes = budget
+            maximumQueuedBytes = min(256 * 1024, budget)
+        }
+        queue.async { [weak self] in
+            guard let self, let fileURL = self.fileURL else { return }
+            self.trimRotations(for: fileURL)
+        }
     }
 
     /// Appends only to the exact open generation.  There is intentionally no

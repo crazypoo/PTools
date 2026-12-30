@@ -137,4 +137,20 @@ final class PTDebugNetworkCoreTests: XCTestCase {
         XCTAssertEqual(latest.last?.id, ids[9])
     }
 
+    func testCaptureGenerationRejectsOldRecordsAfterRestart() async {
+        let store = PTNetworkCaptureStore()
+        let generationA = PTNetworkCaptureGenerationRegistry.start()
+        PTNetworkCaptureGenerationRegistry.stop()
+        let generationB = PTNetworkCaptureGenerationRegistry.start()
+        defer { PTNetworkCaptureGenerationRegistry.stop() }
+
+        let oldRecord = await store.insertIfCurrent(record(), generation: generationA)
+        XCTAssertNil(oldRecord)
+
+        let newRecord = await store.insertIfCurrent(record(), generation: generationB)
+        XCTAssertNotNil(newRecord)
+        let count = await store.summaries().count
+        XCTAssertEqual(count, 1)
+    }
+
 }

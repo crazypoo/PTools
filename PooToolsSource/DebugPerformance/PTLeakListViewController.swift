@@ -96,7 +96,9 @@ class PTLeakListViewController: PTBaseViewController {
         let shareButton = baseButtonCreate(image: UIImage(.square.andArrowUp))
         shareButton.addActionHandlers { sender in
             let allLeaks = PTPerformanceLeakDetector.leaks.reduce("") { $0 + "\n\n\($1.symbol)\($1.details)" }
-            PTDebugShareManager.generateFileAndShare(text: allLeaks, fileName: "leaks")
+            PTDebugShareManager.generateFileAndShare(text: allLeaks,
+                                                     fileName: "leaks",
+                                                     capability: .leak)
         }
         return shareButton
     }()

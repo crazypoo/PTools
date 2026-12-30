@@ -82,7 +82,7 @@ public final class PTDebugEventCenter {
 
     private var observers: [UUID: (PTDebugEvent) -> Void] = [:]
     private var history: [PTDebugEvent] = []
-    private let maxHistoryCount: Int
+    private var maxHistoryCount: Int
     private var nextSequence: UInt64 = 1
     private var droppedCount: UInt64 = 0
 
@@ -124,6 +124,17 @@ public final class PTDebugEventCenter {
 
     public var bufferedEventCount: Int { history.count }
     public var totalDroppedCount: UInt64 { droppedCount }
+
+    /// Applies the typed Debug environment budget without replacing the
+    /// singleton or invalidating existing observers.
+    public func updateMaximumHistoryCount(_ value: Int) {
+        maxHistoryCount = min(max(1, value), 100_000)
+        if history.count > maxHistoryCount {
+            let removed = history.count - maxHistoryCount
+            history.removeFirst(removed)
+            droppedCount &+= UInt64(removed)
+        }
+    }
 
     public func resetHistory() {
         history.removeAll(keepingCapacity: true)
