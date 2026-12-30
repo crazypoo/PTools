@@ -1,0 +1,5 @@
+{
+  "schema": "PT601-V16-Resource-Language-Fixture/1",
+  "resourceLanguages": ["en", "es", "zh-Hans", "zh-Hant", "zh-HK"],
+  "purpose": "preview PTools resources without claiming host app selectability"
+}

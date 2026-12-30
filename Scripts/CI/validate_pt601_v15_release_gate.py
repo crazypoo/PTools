@@ -67,13 +67,19 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--allow-dirty", action="store_true")
     parser.add_argument("--source-only", action="store_true", help="tag push mode; do not run external evidence")
+    parser.add_argument(
+        "--portable-source",
+        action="store_true",
+        help="portable source mode; do not require Apple SDK or external evidence",
+    )
     parser.add_argument("--require-complete", action="store_true")
     parser.add_argument("--evidence", type=Path)
     parser.add_argument("--write-report", type=Path)
     args = parser.parse_args()
 
-    if args.source_only and (args.require_complete or args.evidence):
-        print("FAIL [PT601_V15_RELEASE] --source-only cannot be combined with external evidence", file=sys.stderr)
+    source_mode = args.source_only or args.portable_source
+    if source_mode and (args.require_complete or args.evidence):
+        print("FAIL [PT601_V15_RELEASE] source-only/portable-source cannot be combined with external evidence", file=sys.stderr)
         return 1
 
     failures: list[str] = []
@@ -94,6 +100,15 @@ def main() -> int:
             blocked.append(name)
         elif code != 0:
             failures.append(name)
+
+    if args.require_complete:
+        code, output = run((sys.executable, "Scripts/CI/validate_pt601_v15_toolchain.py", "--apple"))
+        if output:
+            print(output)
+        if code == 78:
+            blocked.append("apple-toolchain")
+        elif code != 0:
+            failures.append("apple-toolchain")
 
     provenance_code, attestation, provenance_output = load_provenance(require_clean=args.require_complete)
     if provenance_output and provenance_code:
@@ -120,13 +135,13 @@ def main() -> int:
         if task.get("staticStatus") != "PASS":
             failures.append(f"static task is not PASS {task.get('id')}")
 
-    evidence_status = "NOT_RUN_TAG_SOURCE_ONLY" if args.source_only else "PENDING_JAX"
+    evidence_status = "NOT_RUN_PORTABLE_SOURCE" if source_mode else "PENDING_JAX"
     evidence_message = (
-        "tag push intentionally ran source-only; external validation was not run"
-        if args.source_only
+        "portable source mode intentionally skipped Apple SDK and external validation"
+        if source_mode
         else "consumer/archive/runtime/device evidence remains PENDING_JAX"
     )
-    if not args.source_only and args.evidence:
+    if not source_mode and args.evidence:
         if attestation is None:
             failures.append("cannot validate external evidence without provenance")
         else:
@@ -137,7 +152,7 @@ def main() -> int:
                 failures.append(f"external evidence: {evidence_message}")
             else:
                 evidence_status = "PASS"
-    elif not args.source_only and args.require_complete:
+    elif not source_mode and args.require_complete:
         failures.append("--require-complete needs --evidence from the same SHA/tree/digest")
 
     report = {

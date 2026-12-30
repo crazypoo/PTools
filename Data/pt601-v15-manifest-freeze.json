@@ -2,8 +2,8 @@
   "schema": "PT601-V15-SPM-Manifest-Freeze/1",
   "plan": "PT601-V15-006",
   "generatedFrom": "swift package dump-package via Scripts/CI/pt6_swiftpm_env.sh",
-  "sourceRevision": "0fd042b7ae91a11a42279bf56c766b6094efd031",
-  "manifestSHA256": "33a24fbba657862776387bca60904a7765ef680615ba5b3238d262bbdc7152e8",
+  "sourceRevision": "ca83bfd8f5f6b1feeea76d4011c625a8a8e45c62",
+  "manifestSHA256": "cd71fd3c19718d54d064aa9fe9897eda4c2a9f36ee82c96dcd3415e526762135",
   "targetNamesSHA256": "0bc7ce9307fae3485809a194564125b8cb796dac90b189cd7abdf7666082cb0e",
   "productCount": 171,
   "libraryProductCount": 168,
@@ -22,6 +22,8 @@
   "policy": {
     "liveDumpRequired": true,
     "staleSnapshotIsFailure": true,
+    "portableSourceRequires": ["swift", "swiftc", "ruby"],
+    "fullReleaseRequires": ["swift", "swiftc", "ruby", "xcrun", "iPhoneSimulatorSDK"],
     "missingSwiftOrSDKIsBlockedEnv": true
   }
 }

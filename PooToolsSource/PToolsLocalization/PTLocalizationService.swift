@@ -88,9 +88,10 @@ public final class PTLocalizationService: @unchecked Sendable {
 
         let requestedHostLanguages = hostAvailableLanguages ?? Bundle.main.localizations
         let normalizedHostLanguages = Self.normalizedLanguages(requestedHostLanguages)
-        self.hostLanguages = normalizedHostLanguages.isEmpty
-            ? self.libraryLanguages
-            : normalizedHostLanguages
+        self.hostLanguages = PTLocalizationCore.selectableLanguages(
+            hostAvailable: normalizedHostLanguages,
+            libraryAvailable: self.libraryLanguages
+        )
 
         let storedLanguage = persistence.loadLanguage()
         let requested = storedLanguage ?? initialLanguage ?? PTLocalizationCore.defaultLanguage

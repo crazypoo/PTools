@@ -16,7 +16,9 @@ on:
       - "Scripts/CI/validate_pt601_v2_phase_e.py"
       - "Scripts/CI/validate_pt601_v3_*.py"
       - "Scripts/CI/validate_pt601_v15_*.py"
+      - "Scripts/CI/validate_pt601_v16_*.py"
       - "Scripts/CI/capture_pt601_v15_live_manifest.py"
+      - "Scripts/CI/pt601_manifest_normalizer.py"
       - "Scripts/CI/pt601_v15_provenance.py"
       - "Scripts/CI/generate_pt601_v11_*.py"
       - "Scripts/CI/validate_pt601_release_gate.py"
@@ -26,6 +28,7 @@ on:
       - "Data/pt601-v2-*.json"
       - "Data/pt601-v3-*.json"
       - "Data/pt601-v15-*.json"
+      - "Data/pt601-v16-*.json"
       - ".github/workflows/pt601-v3-safety.yml"
   pull_request:
     paths:
@@ -41,7 +44,9 @@ on:
       - "Scripts/CI/validate_pt601_v2_phase_e.py"
       - "Scripts/CI/validate_pt601_v3_*.py"
       - "Scripts/CI/validate_pt601_v15_*.py"
+      - "Scripts/CI/validate_pt601_v16_*.py"
       - "Scripts/CI/capture_pt601_v15_live_manifest.py"
+      - "Scripts/CI/pt601_manifest_normalizer.py"
       - "Scripts/CI/pt601_v15_provenance.py"
       - "Scripts/CI/generate_pt601_v11_*.py"
       - "Scripts/CI/validate_pt601_release_gate.py"
@@ -51,6 +56,7 @@ on:
       - "Data/pt601-v2-*.json"
       - "Data/pt601-v3-*.json"
       - "Data/pt601-v15-*.json"
+      - "Data/pt601-v16-*.json"
       - ".github/workflows/pt601-v3-safety.yml"
   workflow_dispatch:
 
@@ -95,5 +101,5 @@ jobs:
       # Historical V2 Phase F remains available for explicit replay only. It is
       # intentionally not an active precommit step in the current Safety gate.
       # PT601_V2_PHASE_F_ATTESTATION / validate_pt601_v2_phase_f.py
-      - name: Validate current PT601-V15 source release gate
-        run: python3 Scripts/CI/validate_pt601_release_gate.py --source-only
+      - name: Validate current PT601-V16 portable source release gate
+        run: python3 Scripts/CI/validate_pt601_release_gate.py --portable-source

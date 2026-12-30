@@ -14,6 +14,7 @@ import hashlib
 import json
 import os
 import subprocess
+import sys
 import tempfile
 from datetime import datetime
 from pathlib import Path
@@ -21,6 +22,9 @@ from zoneinfo import ZoneInfo
 
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "Scripts/CI"))
+
+from pt601_manifest_normalizer import normalize, semantic_differences, semantic_hash
 
 
 def git(*args: str) -> str:
@@ -56,12 +60,9 @@ def source_digest() -> str:
 
 
 def canonical(value: object) -> object:
-    if isinstance(value, dict):
-        return {key: canonical(value[key]) for key in sorted(value)}
-    if isinstance(value, list):
-        normalized = [canonical(item) for item in value]
-        return sorted(normalized, key=lambda item: json.dumps(item, sort_keys=True, ensure_ascii=False))
-    return value
+    # Keep this compatibility name for V2 callers, but use one shared
+    # checkout-path normalizer.  Array order is semantic and is preserved.
+    return normalize(value)
 
 
 def run_live_manifest() -> dict:
@@ -113,6 +114,7 @@ def compare(live: dict, snapshot: dict) -> list[str]:
             failures.append(
                 "target mismatch: " f"missing={missing_targets} extra={extra_targets}"
             )
+        failures.extend(semantic_differences(live, snapshot))
         if not failures:
             failures.append("live manifest differs from committed snapshot")
     return failures
@@ -166,9 +168,7 @@ def main() -> int:
         "workingTree": "DIRTY" if git("status", "--short") else "CLEAN",
         "generatedAt": datetime.now(ZoneInfo("Asia/Shanghai")).isoformat(timespec="seconds"),
         "snapshot": str(args.snapshot.relative_to(ROOT)) if args.snapshot.is_relative_to(ROOT) else str(args.snapshot),
-        "manifestSha256": hashlib.sha256(
-            json.dumps(canonical(live), ensure_ascii=False, sort_keys=True).encode("utf-8")
-        ).hexdigest(),
+        "manifestSha256": semantic_hash(live),
         "productCount": len(live.get("products", [])),
         "targetCount": len(live.get("targets", [])),
         "comparison": "match" if not failures else failures,

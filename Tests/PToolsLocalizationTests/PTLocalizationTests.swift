@@ -37,6 +37,37 @@ final class PTLocalizationTests: XCTestCase {
         )
     }
 
+    func testSelectableLanguagesPreferTheHostInventory() {
+        XCTAssertEqual(
+            PTLocalizationCore.selectableLanguages(
+                hostAvailable: ["Base", "en"],
+                libraryAvailable: PTLocalizationCore.supportedLanguages
+            ),
+            ["en"]
+        )
+        XCTAssertEqual(
+            PTLocalizationCore.selectableLanguages(
+                hostAvailable: ["en", "ja", "km"],
+                libraryAvailable: PTLocalizationCore.supportedLanguages
+            ),
+            ["en", "ja", "km"]
+        )
+    }
+
+    func testResourceLanguagesRemainSeparateForStandalonePreview() {
+        XCTAssertEqual(
+            PTLocalizationCore.selectableLanguages(
+                hostAvailable: [],
+                libraryAvailable: PTLocalizationCore.supportedLanguages
+            ),
+            PTLocalizationCore.supportedLanguages
+        )
+        XCTAssertEqual(
+            PTLocalizationCore.supportedLanguages,
+            ["en", "es", "zh-Hans", "zh-Hant", "zh-HK"]
+        )
+    }
+
     func testChineseFallbackIsExplicit() {
         let available = PTLocalizationCore.supportedLanguages
         XCTAssertEqual(PTLocalizationCore.matchingLanguage("zh-TW", available: available), "zh-Hant")

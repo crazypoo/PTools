@@ -33,6 +33,11 @@ jobs:
         run: |
           python3 Scripts/CI/capture_pt601_v15_live_manifest.py \
             --output "$RUNNER_TEMP/pt601-v15-live-manifest.json"
+      - name: Validate PT601 V16 portability and language contracts
+        run: |
+          python3 Scripts/CI/validate_pt601_v16_phase_a.py
+          python3 Scripts/CI/validate_pt601_v16_phase_b.py
+          python3 Scripts/CI/validate_pt601_v16_phase_c.py
       - name: Validate PT6 static release contracts
         run: |
           python3 Scripts/CI/validate_pt601_v1_phase_f_contract.py

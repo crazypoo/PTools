@@ -381,9 +381,12 @@ enum PTDemoSelectionCoordinator {
                 }
             } else if descriptor.id.rawValue == "theme.language" {
                 PTGCDManager.shared.runOnMain {
-                    UIAlertController.baseActionSheet(title: .language,subTitle: controller.currentSelectedLanguage, titles: PTFuncNameViewController.LanguageKey.allNames, otherBlock: { sheet,index,title in
-                        controller.currentSelectedLanguage = PTFuncNameViewController.LanguageKey.allValues[index].desc
-                        PTLanguage.share.language = PTFuncNameViewController.LanguageKey.allValues[index].rawValue
+                    let availableLanguages = PTLanguage.availableLanguages(true)
+                    let languageTitles = availableLanguages.map(PTLanguage.displayNameForLanguage)
+                    UIAlertController.baseActionSheet(title: .language,subTitle: controller.currentSelectedLanguage, titles: languageTitles, otherBlock: { sheet,index,title in
+                        guard availableLanguages.indices.contains(index) else { return }
+                        controller.currentSelectedLanguage = languageTitles[index]
+                        PTLanguage.share.language = availableLanguages[index]
                     })
                 }
             } else if descriptor.id.rawValue == "theme.dark-mode" {

@@ -1,0 +1,83 @@
+{
+  "schema": "PT601-V16-Task-Ledger/1",
+  "plan": "PT601-V16-001..003",
+  "version": "6.0.1",
+  "protectedTag": "4eb621ff583cb9ffb6f12a5a605ef81a31e18888",
+  "basedOn": {
+    "sha": "ca83bfd8f5f6b1feeea76d4011c625a8a8e45c62",
+    "tree": "4874141bc51747256d7d6ae35e1628393f7acfba",
+    "version": "6.0.1",
+    "workingTreeAtBaseline": "CLEAN",
+    "source": "PT601-V15 current candidate"
+  },
+  "candidatePolicy": {
+    "attestation": "Scripts/CI/pt601_v16_provenance.py",
+    "requireCleanWorkingTreeForRelease": true,
+    "requireSameCandidateExternalEvidence": true,
+    "historicalLedgersImmutable": true,
+    "tagPolicy": "JAX_DECIDES"
+  },
+  "history": {
+    "v15Ledger": "Data/pt601-v15-task-ledger.json",
+    "v14Ledger": "Data/pt601-v14-task-ledger.json",
+    "protectedTag": "6.0.0 is immutable; historical ledgers are not rewritten"
+  },
+  "phases": {
+    "A": { "range": "001", "total": 1 },
+    "B": { "range": "002", "total": 1 },
+    "C": { "range": "003", "total": 1 }
+  },
+  "tasks": [
+    {
+      "id": "PT601-V16-001",
+      "number": 1,
+      "phase": "A",
+      "priority": "P0",
+      "title": "CI source-only 与 Apple release toolchain 分层",
+      "sourceStatus": "CODE_DONE",
+      "staticStatus": "PASS",
+      "unitStatus": "NOT_RUN",
+      "consumerStatus": "PENDING_JAX",
+      "archiveStatus": "PENDING_JAX",
+      "runtimeStatus": "PENDING_JAX",
+      "deviceStatus": "PENDING_JAX",
+      "sourceEvidence": ["Scripts/CI/validate_pt601_v15_toolchain.py", "Scripts/CI/validate_pt601_v15_phase_b.py", "Scripts/CI/validate_pt601_release_gate.py", ".github/workflows/pt601-v3-safety.yml"],
+      "testEvidence": ["portable source mode 不要求 xcrun；negative structured evidence 在 toolchain preflight 前独立运行"],
+      "blockers": []
+    },
+    {
+      "id": "PT601-V16-002",
+      "number": 2,
+      "phase": "B",
+      "priority": "P0",
+      "title": "跨 checkout 路径的 SwiftPM manifest semantic freeze",
+      "sourceStatus": "CODE_DONE",
+      "staticStatus": "PASS",
+      "unitStatus": "NOT_RUN",
+      "consumerStatus": "PENDING_JAX",
+      "archiveStatus": "PENDING_JAX",
+      "runtimeStatus": "PENDING_JAX",
+      "deviceStatus": "PENDING_JAX",
+      "sourceEvidence": ["Scripts/CI/pt601_manifest_normalizer.py", "Scripts/CI/capture_pt601_v1_live_manifest.py", "Scripts/CI/capture_pt601_v15_live_manifest.py", "Data/pt601-v15-manifest-freeze.json"],
+      "testEvidence": ["不同 packageKind.root 只改变 checkout 路径时比较通过；产品语义变化输出 JSON path 并失败"],
+      "blockers": []
+    },
+    {
+      "id": "PT601-V16-003",
+      "number": 3,
+      "phase": "C",
+      "priority": "P1",
+      "title": "公共可选语言列表与宿主实际语言选择一致",
+      "sourceStatus": "CODE_DONE",
+      "staticStatus": "PASS",
+      "unitStatus": "NOT_RUN",
+      "consumerStatus": "PENDING_JAX",
+      "archiveStatus": "PENDING_JAX",
+      "runtimeStatus": "PENDING_JAX",
+      "deviceStatus": "PENDING_JAX",
+      "sourceEvidence": ["PooToolsSource/PToolsLocalization/PTLocalizationCore.swift", "PooToolsSource/PToolsLocalization/PTLocalizationService.swift", "PooToolsSource/Language/PTLanguage.swift", "PooTools/PTDemoSelectionCoordinator.swift"],
+      "testEvidence": ["en-only 宿主只显示 en 并将 es 回退到 en；resourceLanguages 独立保留五种 PTools 资源语言"],
+      "blockers": []
+    }
+  ]
+}

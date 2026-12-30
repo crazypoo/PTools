@@ -22,6 +22,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 FREEZE = ROOT / "Data/pt601-v15-manifest-freeze.json"
+sys.path.insert(0, str(ROOT / "Scripts/CI"))
+
+from pt601_manifest_normalizer import semantic_hash
 
 
 def blocked(message: str) -> int:
@@ -35,9 +38,7 @@ def fail(message: str) -> int:
 
 
 def canonical_hash(value: object) -> str:
-    return hashlib.sha256(
-        json.dumps(value, ensure_ascii=False, sort_keys=True).encode("utf-8")
-    ).hexdigest()
+    return semantic_hash(value)
 
 
 def target_names_hash(manifest: dict[str, object]) -> str:

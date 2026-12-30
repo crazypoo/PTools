@@ -138,8 +138,7 @@ class PTFuncNameViewController: PTBaseViewController {
     var cacheSize = ""
     
     lazy var currentSelectedLanguage : String = {
-        let string = LanguageKey(rawValue: PTLanguage.share.language)?.desc ?? LanguageKey.ChineseHans.desc
-        return string
+        PTLanguage.displayNameForLanguage(PTLanguage.share.language)
     }()
 
     enum LanguageKey : String {

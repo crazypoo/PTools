@@ -55,13 +55,14 @@ manifest_rc=$?
 if [[ "$manifest_rc" -eq 0 ]]; then
   mv "$manifest_tmp" "$onepass/manifest.json"
   python3 - "$onepass/manifest.json" "$onepass/manifest.provenance.json" <<'PY'
-import hashlib
 import json
 import subprocess
 import sys
 from pathlib import Path
 
 manifest, output = map(Path, sys.argv[1:])
+sys.path.insert(0, str(Path("Scripts/CI").resolve()))
+from pt601_manifest_normalizer import semantic_hash
 def run(*args):
     result = subprocess.run(args, capture_output=True, text=True, check=False)
     return result.stdout.strip()
@@ -79,7 +80,7 @@ payload = {
     "sourceRevision": run("git", "rev-parse", "HEAD") or "working-tree",
     "sourceInputsDigest": digest(),
     "workingTree": "DIRTY" if run("git", "status", "--short") else "CLEAN",
-    "manifestSHA256": hashlib.sha256(manifest.read_bytes()).hexdigest(),
+    "manifestSHA256": semantic_hash(json.loads(manifest.read_text())),
     "productCount": len(json.loads(manifest.read_text()).get("products", [])),
     "targetCount": len(json.loads(manifest.read_text()).get("targets", [])),
 }

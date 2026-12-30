@@ -21,9 +21,9 @@ def fail(message: str) -> int:
     return 1
 
 
-def run_script(relative: str) -> tuple[int, str]:
+def run_script(relative: str, *arguments: str) -> tuple[int, str]:
     result = subprocess.run(
-        [sys.executable, str(ROOT / relative)],
+        [sys.executable, str(ROOT / relative), *arguments],
         cwd=ROOT,
         capture_output=True,
         text=True,
@@ -88,6 +88,93 @@ def write_structured_row(directory: Path, key: str, index: int, candidate: dict[
     }
 
 
+def run_structured_evidence_fixture(gate) -> None:
+    """Exercise evidence rejection before any Apple toolchain preflight.
+
+    This fixture is intentionally source-only.  Ubuntu must still verify that
+    malformed evidence is rejected even though it cannot provide xcrun or an
+    iPhoneSimulator SDK.
+    """
+    with tempfile.TemporaryDirectory(prefix="pt601-v15-evidence-") as temporary:
+        directory = Path(temporary)
+        candidate = {"sha": "a" * 40, "tree": "b" * 40, "digest": "c" * 64}
+        rows = {
+            key: write_structured_row(directory, key, index, candidate)
+            for index, key in enumerate(("consumer", "archive", "runtime", "device"), 1)
+        }
+        valid_path = directory / "valid.json"
+        valid_path.write_text(json.dumps({
+            "schema": "PT601-V15-External-Evidence/1",
+            "candidate": candidate,
+            "statuses": rows,
+        }), encoding="utf-8")
+        valid, message = gate.validate_external(valid_path, {"candidate": candidate})
+        if not valid:
+            raise RuntimeError(f"structured same-candidate evidence was rejected: {message}")
+
+        text_path = directory / "ordinary-text.json"
+        text_path.write_text("ordinary text artifact\n", encoding="utf-8")
+        text_row = dict(rows["consumer"])
+        text_row["artifactPath"] = str(text_path)
+        text_row["sha256"] = hashlib.sha256(text_path.read_bytes()).hexdigest()
+        text_evidence = {
+            "schema": "PT601-V15-External-Evidence/1",
+            "candidate": candidate,
+            "statuses": {**rows, "consumer": text_row},
+        }
+        text_evidence_path = directory / "text-evidence.json"
+        text_evidence_path.write_text(json.dumps(text_evidence), encoding="utf-8")
+        valid, _ = gate.validate_external(text_evidence_path, {"candidate": candidate})
+        if valid:
+            raise RuntimeError("ordinary text artifact was accepted as structured evidence")
+
+        matrix_artifact = directory / "runtime-3.json"
+        matrix_payload = json.loads(matrix_artifact.read_text(encoding="utf-8"))
+        matrix_payload["matrix"] = ["runtime-result"]
+        matrix_artifact.write_text(json.dumps(matrix_payload, sort_keys=True), encoding="utf-8")
+        matrix_row = dict(rows["runtime"])
+        matrix_row["sha256"] = hashlib.sha256(matrix_artifact.read_bytes()).hexdigest()
+        matrix_evidence_path = directory / "matrix-evidence.json"
+        matrix_evidence_path.write_text(json.dumps({
+            "schema": "PT601-V15-External-Evidence/1",
+            "candidate": candidate,
+            "statuses": {**rows, "runtime": matrix_row},
+        }), encoding="utf-8")
+        valid, _ = gate.validate_external(matrix_evidence_path, {"candidate": candidate})
+        if valid:
+            raise RuntimeError("arbitrary string matrix evidence was accepted")
+
+        failed_log = directory / "failed.log"
+        failed_log.write_text(
+            "PT601-V15-LOG/1\nRESULT=PASS\nEXIT_CODE=0\n"
+            f"CANDIDATE_SHA={candidate['sha']}\nCANDIDATE_TREE={candidate['tree']}\n"
+            f"CANDIDATE_DIGEST={candidate['digest']}\nBUILD FAILED\n",
+            encoding="utf-8",
+        )
+        failed_row = dict(rows["archive"])
+        failed_row["logPath"] = str(failed_log)
+        failed_row["logSha256"] = hashlib.sha256(failed_log.read_bytes()).hexdigest()
+        failed_evidence_path = directory / "failed-log-evidence.json"
+        failed_evidence_path.write_text(json.dumps({
+            "schema": "PT601-V15-External-Evidence/1",
+            "candidate": candidate,
+            "statuses": {**rows, "archive": failed_row},
+        }), encoding="utf-8")
+        valid, _ = gate.validate_external(failed_evidence_path, {"candidate": candidate})
+        if valid:
+            raise RuntimeError("BUILD FAILED log was accepted as PASS evidence")
+
+        mismatch_path = directory / "mismatch.json"
+        mismatch_path.write_text(json.dumps({
+            "schema": "PT601-V15-External-Evidence/1",
+            "candidate": {**candidate, "sha": "d" * 40},
+            "statuses": rows,
+        }), encoding="utf-8")
+        valid, _ = gate.validate_external(mismatch_path, {"candidate": candidate})
+        if valid:
+            raise RuntimeError("candidate-mismatched evidence was accepted")
+
+
 def main() -> int:
     try:
         workflow = (ROOT / ".github/workflows/release-validation.yml").read_text(encoding="utf-8")
@@ -100,7 +187,7 @@ def main() -> int:
 
     for marker in (
         "if: ${{ github.event_name == 'push' }}",
-        "validate_pt601_release_gate.py --source-only",
+        "validate_pt601_release_gate.py --portable-source",
         "if: ${{ github.event_name == 'workflow_dispatch' }}",
         "evidence_run_id",
         "evidence_artifact_name",
@@ -117,7 +204,7 @@ def main() -> int:
     for marker in (
         "PT601_V2_PHASE_F_ATTESTATION",
         "validate_pt601_v2_phase_f.py",
-        "validate_pt601_release_gate.py --source-only",
+        "validate_pt601_release_gate.py --portable-source",
     ):
         if marker not in safety:
             return fail(f"Safety workflow is missing current/historical policy marker {marker!r}")
@@ -136,7 +223,13 @@ def main() -> int:
     if "PToolsDebugInspectorLegacyUI" not in freeze.get("forbiddenProducts", []):
         return fail("manifest freeze does not forbid PToolsDebugInspectorLegacyUI")
 
-    code, output = run_script("Scripts/CI/validate_pt601_v15_toolchain.py")
+    try:
+        gate = load_external_validator()
+        run_structured_evidence_fixture(gate)
+    except (OSError, RuntimeError, ValueError) as error:
+        return fail(f"strict structured evidence tests failed before toolchain preflight: {error}")
+
+    code, output = run_script("Scripts/CI/validate_pt601_v15_toolchain.py", "--portable")
     if output:
         print(output)
     if code:
@@ -147,86 +240,7 @@ def main() -> int:
     if code:
         return code
 
-    try:
-        gate = load_external_validator()
-        with tempfile.TemporaryDirectory(prefix="pt601-v15-evidence-") as temporary:
-            directory = Path(temporary)
-            candidate = {"sha": "a" * 40, "tree": "b" * 40, "digest": "c" * 64}
-            rows = {
-                key: write_structured_row(directory, key, index, candidate)
-                for index, key in enumerate(("consumer", "archive", "runtime", "device"), 1)
-            }
-            valid_path = directory / "valid.json"
-            valid_path.write_text(json.dumps({
-                "schema": "PT601-V15-External-Evidence/1",
-                "candidate": candidate,
-                "statuses": rows,
-            }), encoding="utf-8")
-            valid, message = gate.validate_external(valid_path, {"candidate": candidate})
-            if not valid:
-                return fail(f"structured same-candidate evidence was rejected: {message}")
-
-            text_path = directory / "ordinary-text.json"
-            text_path.write_text("ordinary text artifact\n", encoding="utf-8")
-            text_row = dict(rows["consumer"])
-            text_row["artifactPath"] = str(text_path)
-            text_row["sha256"] = hashlib.sha256(text_path.read_bytes()).hexdigest()
-            text_evidence = {"schema": "PT601-V15-External-Evidence/1", "candidate": candidate, "statuses": {**rows, "consumer": text_row}}
-            text_evidence_path = directory / "text-evidence.json"
-            text_evidence_path.write_text(json.dumps(text_evidence), encoding="utf-8")
-            valid, _ = gate.validate_external(text_evidence_path, {"candidate": candidate})
-            if valid:
-                return fail("ordinary text artifact was accepted as structured evidence")
-
-            matrix_artifact = directory / "runtime-3.json"
-            matrix_payload = json.loads(matrix_artifact.read_text(encoding="utf-8"))
-            matrix_payload["matrix"] = ["runtime-result"]
-            matrix_artifact.write_text(json.dumps(matrix_payload, sort_keys=True), encoding="utf-8")
-            matrix_row = dict(rows["runtime"])
-            matrix_row["sha256"] = hashlib.sha256(matrix_artifact.read_bytes()).hexdigest()
-            matrix_evidence_path = directory / "matrix-evidence.json"
-            matrix_evidence_path.write_text(json.dumps({
-                "schema": "PT601-V15-External-Evidence/1",
-                "candidate": candidate,
-                "statuses": {**rows, "runtime": matrix_row},
-            }), encoding="utf-8")
-            valid, _ = gate.validate_external(matrix_evidence_path, {"candidate": candidate})
-            if valid:
-                return fail("arbitrary string matrix evidence was accepted")
-
-            failed_log = directory / "failed.log"
-            failed_log.write_text(
-                "PT601-V15-LOG/1\nRESULT=PASS\nEXIT_CODE=0\n"
-                f"CANDIDATE_SHA={candidate['sha']}\nCANDIDATE_TREE={candidate['tree']}\n"
-                f"CANDIDATE_DIGEST={candidate['digest']}\nBUILD FAILED\n",
-                encoding="utf-8",
-            )
-            failed_row = dict(rows["archive"])
-            failed_row["logPath"] = str(failed_log)
-            failed_row["logSha256"] = hashlib.sha256(failed_log.read_bytes()).hexdigest()
-            failed_evidence_path = directory / "failed-log-evidence.json"
-            failed_evidence_path.write_text(json.dumps({
-                "schema": "PT601-V15-External-Evidence/1",
-                "candidate": candidate,
-                "statuses": {**rows, "archive": failed_row},
-            }), encoding="utf-8")
-            valid, _ = gate.validate_external(failed_evidence_path, {"candidate": candidate})
-            if valid:
-                return fail("BUILD FAILED log was accepted as PASS evidence")
-
-            mismatch_path = directory / "mismatch.json"
-            mismatch_path.write_text(json.dumps({
-                "schema": "PT601-V15-External-Evidence/1",
-                "candidate": {**candidate, "sha": "d" * 40},
-                "statuses": rows,
-            }), encoding="utf-8")
-            valid, _ = gate.validate_external(mismatch_path, {"candidate": candidate})
-            if valid:
-                return fail("candidate-mismatched evidence was accepted")
-    except (OSError, RuntimeError, ValueError) as error:
-        return fail(f"strict structured evidence tests failed: {error}")
-
-    print("PASS [PT601_V15_PHASE_B] tasks=5 splitTagWorkflow=true structuredEvidence=true safetyUsesCurrentRules=true manifest=171/168/216 toolchain=classified")
+    print("PASS [PT601_V15_PHASE_B] tasks=5 splitTagWorkflow=true structuredEvidence=true safetyUsesCurrentRules=true manifest=171/168/216 toolchain=portable-classified")
     print("NOTE: consumer, Archive, runtime and device evidence remain PENDING_JAX")
     return 0
 

@@ -27,10 +27,10 @@ jobs:
         with:
           fetch-depth: 0
       # A pushed tag has no workflow_dispatch inputs. It therefore runs the
-      # source-only gate and never pretends that external validation happened.
+      # portable source gate and never pretends that external validation happened.
       - name: Validate tagged source candidate
         if: ${{ github.event_name == 'push' }}
-        run: python3 Scripts/CI/validate_pt601_release_gate.py --source-only
+        run: python3 Scripts/CI/validate_pt601_release_gate.py --portable-source
       - name: Require manually approved evidence source
         if: ${{ github.event_name == 'workflow_dispatch' }}
         env:

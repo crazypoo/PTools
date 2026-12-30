@@ -17,6 +17,43 @@ public enum PTLocalizationCore {
             .replacingOccurrences(of: "_", with: "-")
     }
 
+    /// Normalize a bundle language inventory while preserving the host's
+    /// declared order. `Base` is only removed when the caller asks for the
+    /// selectable (non-Base) inventory.
+    public static func normalizedLanguages(
+        _ languages: [String],
+        excludingBase: Bool = true
+    ) -> [String] {
+        var result: [String] = []
+        var seen = Set<String>()
+        for language in languages {
+            let normalizedLanguage = normalized(language)
+            guard !normalizedLanguage.isEmpty,
+                  !(excludingBase && normalizedLanguage.caseInsensitiveCompare("Base") == .orderedSame),
+                  seen.insert(normalizedLanguage).inserted else {
+                continue
+            }
+            result.append(normalizedLanguage)
+        }
+        return result
+    }
+
+    /// The public app language inventory is the host application's actual
+    /// selectable set. PTools' resource locales are only the fallback when a
+    /// standalone package consumer has not declared a host inventory.
+    public static func selectableLanguages(
+        hostAvailable: [String],
+        libraryAvailable: [String] = PTLocalizationCore.supportedLanguages,
+        excludingBase: Bool = true
+    ) -> [String] {
+        let host = normalizedLanguages(hostAvailable, excludingBase: excludingBase)
+        if !host.isEmpty {
+            return host
+        }
+        let library = normalizedLanguages(libraryAvailable, excludingBase: excludingBase)
+        return library.isEmpty ? normalizedLanguages(supportedLanguages, excludingBase: excludingBase) : library
+    }
+
     /// Resolve exact locale first, then apply explicit Chinese script/region
     /// policy, and only then use a same-language fallback for non-Chinese
     /// locales. This prevents zh-HK from depending on bundle ordering.

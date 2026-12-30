@@ -1,0 +1,7 @@
+{
+  "schema": "PT601-V16-Host-Language-Fixture/1",
+  "hostLocalizations": ["Base", "en"],
+  "expectedSelectableLanguages": ["en"],
+  "requestedUnsupportedLanguage": "es",
+  "expectedResolvedLanguage": "en"
+}

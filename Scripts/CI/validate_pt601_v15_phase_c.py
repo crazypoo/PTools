@@ -11,6 +11,9 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "Scripts/CI"))
+
+from pt601_manifest_normalizer import semantic_hash
 PROTECTED_TAG = "4eb621ff583cb9ffb6f12a5a605ef81a31e18888"
 BASELINE_SHA = "0fd042b7ae91a11a42279bf56c766b6094efd031"
 BASELINE_TREE = "aaf7d5ae9f4f6c6980686afa8f6e5dddf439a3d1"
@@ -119,9 +122,8 @@ def main() -> int:
     for name in freeze.get("forbiddenProducts", []):
         if name in product_names:
             return fail(f"committed manifest contains forbidden product: {name}")
-    raw_manifest_hash = hashlib.sha256((ROOT / "report/spm/onepass/manifest.json").read_bytes()).hexdigest()
-    if provenance.get("manifestSHA256") != raw_manifest_hash:
-        return fail("manifest provenance hash does not match the committed report")
+    if provenance.get("manifestSHA256") != semantic_hash(manifest):
+        return fail("manifest provenance semantic hash does not match the committed report")
     if provenance.get("productCount") != 171 or provenance.get("targetCount") != 216:
         return fail("manifest provenance counts are stale")
 

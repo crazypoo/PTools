@@ -202,7 +202,7 @@ run_named_gate() {
         python3 Scripts/CI/validate_pt601_v3_phase_b.py
         python3 Scripts/CI/validate_pt601_v4_contract.py --phase all
         python3 Scripts/CI/validate_pt601_v4_release_gate.py
-        python3 Scripts/CI/validate_pt601_release_gate.py --source-only
+        python3 Scripts/CI/validate_pt601_release_gate.py --portable-source
         git diff --check
       '
       ;;

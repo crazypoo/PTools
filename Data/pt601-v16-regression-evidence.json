@@ -1,0 +1,27 @@
+{
+  "schema": "PT601-V16-Regression-Evidence/1",
+  "plan": "PT601-V16-003",
+  "purpose": "Portable source-side V16 handoff evidence; external validation remains user-owned.",
+  "sourceChecks": [
+    "Scripts/CI/validate_pt601_v16_phase_a.py",
+    "Scripts/CI/validate_pt601_v16_phase_b.py",
+    "Scripts/CI/validate_pt601_v16_phase_c.py",
+    "Scripts/CI/validate_pt601_release_gate.py --portable-source",
+    "Scripts/CI/capture_pt601_v1_live_manifest.py",
+    "Scripts/CI/capture_pt601_v15_live_manifest.py",
+    "Scripts/CI/validate_pt601_spm_graph.py",
+    "git diff --check"
+  ],
+  "externalValidation": {
+    "consumer": "PENDING_JAX",
+    "archive": "PENDING_JAX",
+    "runtime": "PENDING_JAX",
+    "device": "PENDING_JAX"
+  },
+  "tagPolicy": "JAX_DECIDES",
+  "notes": [
+    "This file does not claim a consumer build, Archive, runtime or device PASS.",
+    "Full Apple simulator SDK preflight is reserved for --require-complete on a macOS runner.",
+    "The public language list follows hostAvailableLanguages; resourceLanguages is an explicit preview/catalog API."
+  ]
+}

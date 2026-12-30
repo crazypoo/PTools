@@ -31,6 +31,11 @@ def require(text: str, needle: str, owner: str) -> None:
         fail(f"missing {needle!r} in {owner}")
 
 
+def require_any(text: str, needles: tuple[str, ...], owner: str) -> None:
+    if not any(needle in text for needle in needles):
+        fail(f"missing one of {needles!r} in {owner}")
+
+
 def require_absent(text: str, needle: str, owner: str) -> None:
     if needle in text:
         fail(f"forbidden {needle!r} remains in {owner}")
@@ -84,7 +89,11 @@ def main() -> int:
     if "- name: Validate PT601-V2 Phase F" in workflow or "run: python3 Scripts/CI/validate_pt601_v2_phase_f.py" in workflow:
         fail("historical V2 Phase F is still an active Safety step")
     require(workflow, "validate_pt601_v3_phase_b.py", "pt601-v3-safety.yml")
-    require(workflow, "validate_pt601_release_gate.py --source-only", "pt601-v3-safety.yml")
+    require_any(
+        workflow,
+        ("validate_pt601_release_gate.py --portable-source", "validate_pt601_release_gate.py --source-only"),
+        "pt601-v3-safety.yml",
+    )
     require(workflow, "paths:", "pt601-v3-safety.yml")
 
     quality_gate = read("Scripts/CI/quality_gate.sh")
@@ -92,7 +101,11 @@ def main() -> int:
     require(quality_gate, "for phase in a b c d e", "quality_gate.sh")
     require(quality_gate, "validate_pt601_v2_phase_${phase}.py", "quality_gate.sh")
     require(quality_gate, "validate_pt601_v3_phase_b.py", "quality_gate.sh")
-    require(quality_gate, "validate_pt601_release_gate.py --source-only", "quality_gate.sh")
+    require_any(
+        quality_gate,
+        ("validate_pt601_release_gate.py --portable-source", "validate_pt601_release_gate.py --source-only"),
+        "quality_gate.sh",
+    )
     require(read("Scripts/CI/quality_gates.yml"), "PT601_V3", "quality_gates.yml")
 
     image = read("PooToolsSource/Category/UIImage+PTEX.swift")

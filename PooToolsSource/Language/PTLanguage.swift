@@ -147,28 +147,41 @@ private enum PTLocalizationResolver {
         return result
     }()
 
+    static func resourceLanguages(excludeBase: Bool) -> [String] {
+#if SWIFT_PACKAGE
+        let identifiers = PTLocalizationResourceBundle.supportedLanguages
+#else
+        let identifiers = coreBundle.localizations
+#endif
+        return orderedLanguages(identifiers, excludeBase: excludeBase)
+    }
+
     static func availableLanguages(excludeBase: Bool) -> [String] {
+        let hostLanguages = hostAvailableLanguages(excludeBase: excludeBase)
+#if SWIFT_PACKAGE
+        return PTLocalizationCore.selectableLanguages(
+            hostAvailable: hostLanguages,
+            libraryAvailable: resourceLanguages(excludeBase: excludeBase),
+            excludingBase: excludeBase
+        )
+#else
+        return hostLanguages.isEmpty
+            ? resourceLanguages(excludeBase: excludeBase)
+            : hostLanguages
+#endif
+    }
+
+    private static func orderedLanguages(_ identifiers: [String], excludeBase: Bool) -> [String] {
         var result = [String]()
         var seen = Set<String>()
-        let bundles = [coreBundle, Bundle.main]
-
-        for (index, bundle) in bundles.enumerated() {
-#if SWIFT_PACKAGE
-            let identifiers = index == 0
-                ? PTLocalizationResourceBundle.supportedLanguages
-                : bundle.localizations
-#else
-            let identifiers = bundle.localizations
-#endif
-            for identifier in identifiers {
-                let normalizedIdentifier = normalized(identifier)
-                guard !normalizedIdentifier.isEmpty,
-                      !(excludeBase && isBase(normalizedIdentifier)),
-                      seen.insert(normalizedIdentifier).inserted else {
-                    continue
-                }
-                result.append(normalizedIdentifier)
+        for identifier in identifiers {
+            let normalizedIdentifier = normalized(identifier)
+            guard !normalizedIdentifier.isEmpty,
+                  !(excludeBase && isBase(normalizedIdentifier)),
+                  seen.insert(normalizedIdentifier).inserted else {
+                continue
             }
+            result.append(normalizedIdentifier)
         }
         return result.sorted { lhs, rhs in
             let leftRank = supportedLanguageOrder.firstIndex(of: lhs) ?? supportedLanguageOrder.count
@@ -412,6 +425,12 @@ public final class PTLanguage: NSObject, Sendable {
     /// 获取支持的语言列表
     public class func availableLanguages(_ excludeBase: Bool = false) -> [String] {
         return PTLocalizationResolver.availableLanguages(excludeBase: excludeBase)
+    }
+
+    /// 获取 PTools 资源包声明的语言列表，不代表宿主 App 可以切换到的语言。
+    /// Use `availableLanguages` for the actual host-selectable inventory.
+    public class func resourceLanguages(_ excludeBase: Bool = true) -> [String] {
+        return PTLocalizationResolver.resourceLanguages(excludeBase: excludeBase)
     }
     
     /// 获取默认语言
