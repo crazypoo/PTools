@@ -26,7 +26,8 @@ public class PTFileBrowserViewController: PTBaseViewController {
     var extensionDirectoryPath = "" //选择的相对路径
     var operateFilePath: URL?  //操作的文件路径，例如复制、粘贴等
     var currentDirectoryPath: URL { //当前的文件夹
-        PTFileBrowser.shared.rootDirectoryPath.appendingPathComponent(extensionDirectoryPath, isDirectory: true)
+        let candidate = PTFileBrowser.shared.rootDirectoryPath.appendingPathComponent(extensionDirectoryPath, isDirectory: true)
+        return PTFileBrowser.shared.validatedURL(candidate) ?? PTFileBrowser.shared.rootDirectoryPath
     }
 
     lazy var newCollectionView: PTCollectionView = {
@@ -63,10 +64,10 @@ public class PTFileBrowserViewController: PTBaseViewController {
                 
                 var actionSheetDatas = [String]()
                 if cellRealModel.fileType == .folder {
-                    self.operateFilePath = self.currentDirectoryPath.appendingPathComponent(cellRealModel.name, isDirectory: true)
+                    self.operateFilePath = PTFileBrowser.shared.childURL(named: cellRealModel.name, in: self.currentDirectoryPath, isDirectory: true)
                     actionSheetDatas = ["PT Screen share".localized(), "PT File copy".localized(), "PT File move".localized(), "PT Button delete".localized()]
                 } else {
-                    self.operateFilePath = self.currentDirectoryPath.appendingPathComponent(cellRealModel.name, isDirectory: false)
+                    self.operateFilePath = PTFileBrowser.shared.childURL(named: cellRealModel.name, in: self.currentDirectoryPath, isDirectory: false)
                     actionSheetDatas = ["PT Screen share".localized(), "PT File copy".localized(), "PT File move".localized(), "PT Button delete".localized(), "PT File hash".localized()]
                 }
                 // Read the logging preference on MainActor before entering the concurrent hash task.
@@ -83,12 +84,15 @@ public class PTFileBrowserViewController: PTBaseViewController {
                             self.showAction = false
                             
                             // 提前提取 operateFilePath，避免在每个 case 中重复 guard let
-                            guard let filePath = self.operateFilePath else { return }
-                            let currentPath = self.currentDirectoryPath.appendingPathComponent(filePath.lastPathComponent, isDirectory: false)
+                            guard let filePath = self.operateFilePath,
+                                  let safeFilePath = PTFileBrowser.shared.validatedURL(filePath),
+                                  let currentPath = PTFileBrowser.shared.childURL(named: filePath.lastPathComponent,
+                                                                                  in: self.currentDirectoryPath,
+                                                                                  isDirectory: cellRealModel.fileType == .folder) else { return }
                             
                             switch index {
                             case 0: // Share
-                                let activityVC = PTActivityViewController(activityItems: [filePath])
+                                let activityVC = PTActivityViewController(activityItems: [safeFilePath])
                                 if deviceInfo.isPad {
                                     activityVC.modalPresentationStyle = UIModalPresentationStyle.popover
                                     activityVC.popoverPresentationController?.sourceView = self.view
@@ -101,7 +105,8 @@ public class PTFileBrowserViewController: PTBaseViewController {
                             case 2: // Move
                                 self.copyAndMovefileAction(copy: false, filePath: filePath, currentPath: currentPath, shouldWriteLog: shouldWriteLog)
                             case 3: // Delete
-                                let result = FileManager.pt.removefile(filePath: filePath.description)
+                                guard PTFileBrowser.shared.validatedURL(safeFilePath) != nil else { return }
+                                let result = FileManager.pt.removefile(filePath: safeFilePath.path)
                                 if result.isSuccess {
                                     self.loadData()
                                 } else {
@@ -112,7 +117,7 @@ public class PTFileBrowserViewController: PTBaseViewController {
                                 PTGCDManager.shared.runOnBackground(priority: .userInitiated) {
                                     let hashValue: String
                                     do {
-                                        let data = try Data(contentsOf: filePath, options: [])
+                                        let data = try Data(contentsOf: safeFilePath, options: [])
                                         hashValue = "MD5: \n\(data.pt.hashString(hashType: .md5))\n\n" +
                                                     "SHA1: \n\(data.pt.hashString(hashType: .sha1))\n\n" +
                                                     "SHA256: \n\(data.pt.hashString(hashType: .sha256))\n\n" +
@@ -150,10 +155,14 @@ public class PTFileBrowserViewController: PTBaseViewController {
             let cellModel = self.dataList[indexPath.row]
             switch cellModel.fileType {
             case .folder:
-                self.extensionDirectoryPath = self.extensionDirectoryPath + "/" + cellModel.name
+                self.extensionDirectoryPath = self.extensionDirectoryPath.isEmpty
+                    ? cellModel.name
+                    : self.extensionDirectoryPath + "/" + cellModel.name
                 self.loadData()
             default:
-                self.operateFilePath = self.currentDirectoryPath.appendingPathComponent(cellModel.name, isDirectory: false)
+                self.operateFilePath = PTFileBrowser.shared.childURL(named: cellModel.name,
+                                                                       in: self.currentDirectoryPath,
+                                                                       isDirectory: false)
                 let previewVC = QLPreviewController()
                 previewVC.dataSource = self
                 self.navigationController?.pushViewController(previewVC, animated: true)
@@ -165,16 +174,20 @@ public class PTFileBrowserViewController: PTBaseViewController {
     func copyAndMovefileAction(copy:Bool,filePath:URL,currentPath:URL,shouldWriteLog:Bool) {
         Task { @MainActor in
             var result:(isSuccess: Bool, error: String) = (false,"Unknown")
+            guard let source = PTFileBrowser.shared.validatedURL(filePath),
+                  let destination = PTFileBrowser.shared.validatedURL(currentPath, allowMissingLeaf: true) else {
+                return
+            }
             if copy {
                 result = await FileManager.pt.copyFile(type: .file,
-                                                       fromeFilePath: filePath.description,
-                                                       toFilePath: currentPath.description,
-                                                       isOverwrite: true)
+                                                       fromeFilePath: source.path,
+                                                       toFilePath: destination.path,
+                                                       isOverwrite: false)
             } else {
                 result = await FileManager.pt.moveFile(type: .file,
-                                                            fromeFilePath: filePath.description,
-                                                            toFilePath: currentPath.description,
-                                                            isOverwrite: true)
+                                                            fromeFilePath: source.path,
+                                                            toFilePath: destination.path,
+                                                            isOverwrite: false)
             }
             if result.isSuccess {
                 self.loadData()
@@ -240,16 +253,19 @@ public class PTFileBrowserViewController: PTBaseViewController {
                 guard let self = self else { return }
                 
                 var tempFileList = [PTFileModel]()
-                let fileDirectoryPth = self.currentDirectoryPath
+                guard let fileDirectoryPth = PTFileBrowser.shared.validatedURL(self.currentDirectoryPath) else { return }
                 
                 if FileManager.pt.judgeFileOrFolderExists(filePath: fileDirectoryPth.path),
                    let subPath = FileManager.pt.shallowSearchAllFiles(folderPath: fileDirectoryPth.path) {
                     
                     for fileName in subPath {
-                        let filePath = fileDirectoryPth.path.appending("/\(fileName)")
+                        guard let safeURL = PTFileBrowser.shared.childURL(named: fileName,
+                                                                         in: fileDirectoryPth,
+                                                                         isDirectory: false) else { continue }
+                        let filePath = safeURL.path
                         let fileModel = PTFileModel()
                         fileModel.name = fileName
-                        fileModel.fileURL = URL(fileURLWithPath: filePath) // 记录 URL 供后续使用
+                        fileModel.fileURL = safeURL // 记录 URL 供后续使用
                         
                         var isDirectory: ObjCBool = false
                         if FileManager.default.fileExists(atPath: filePath, isDirectory: &isDirectory) {
@@ -334,10 +350,11 @@ extension PTFileBrowserViewController: QLPreviewControllerDataSource {
     
     public func previewController(_ controller: QLPreviewController, previewItemAt index: Int) -> QLPreviewItem {
         // 优化6：安全解包，防止发生意料之外的 Crash
-        guard let url = operateFilePath else {
+        guard let url = operateFilePath,
+              let safeURL = PTFileBrowser.shared.validatedURL(url) else {
             return URL(fileURLWithPath: "") as QLPreviewItem
         }
-        return url as QLPreviewItem
+        return safeURL as QLPreviewItem
     }
 }
 

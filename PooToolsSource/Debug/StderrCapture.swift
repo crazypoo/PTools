@@ -11,11 +11,16 @@ import Foundation
 import ptools
 #endif
 
+/// stderr uses the same generation-bound relay and writer as stdout.  The
+/// readability callback never touches UIKit or waits on MainActor.
 enum StderrCapture {
     @MainActor static var isCapturing = false
     @MainActor private static var inputPipe: Pipe?
     @MainActor private static var outputPipe: Pipe?
     @MainActor private static var originalDescriptor: Int32?
+    @MainActor private static var mirrorGeneration: UInt64?
+    private static let outputMirror = PTDebugOutputMirror()
+    private static let readQueue = DispatchQueue(label: "com.pootools.debug.stderr-reader", qos: .utility)
 
     @MainActor static func startCapturing() {
         guard !isCapturing else { return }
@@ -24,37 +29,53 @@ enum StderrCapture {
         let outputPipe = Pipe()
         let descriptor = dup(STDERR_FILENO)
         guard descriptor >= 0 else { return }
+
+        let inputDescriptor = inputPipe.fileHandleForWriting.fileDescriptor
+        let outputDescriptor = outputPipe.fileHandleForWriting.fileDescriptor
+        guard dup2(descriptor, outputDescriptor) >= 0,
+              dup2(inputDescriptor, STDERR_FILENO) >= 0 else {
+            dup2(descriptor, STDERR_FILENO)
+            inputPipe.fileHandleForReading.closeFile()
+            inputPipe.fileHandleForWriting.closeFile()
+            outputPipe.fileHandleForReading.closeFile()
+            outputPipe.fileHandleForWriting.closeFile()
+            close(descriptor)
+            return
+        }
+
         self.inputPipe = inputPipe
         self.outputPipe = outputPipe
-        originalDescriptor = descriptor
+        self.originalDescriptor = descriptor
+        let mirrorGeneration = outputMirror.begin(descriptor: outputDescriptor)
+        self.mirrorGeneration = mirrorGeneration
 
-        inputPipe.fileHandleForReading.readabilityHandler = { fileHandle in
+        let pipeReadHandle = inputPipe.fileHandleForReading
+        let outputMirror = self.outputMirror
+        let writer = PTDebugLogFileWriter.shared
+        let readQueue = Self.readQueue
+        pipeReadHandle.readabilityHandler = { [outputMirror, writer, mirrorGeneration, readQueue] fileHandle in
             let data = fileHandle.availableData
             guard !data.isEmpty else { return }
-
-            // Write input back to stderr
-            outputPipe.fileHandleForWriting.write(data)
+            readQueue.async {
+                outputMirror.write(data, generation: mirrorGeneration)
+                writer.append(data)
+            }
         }
         setvbuf(stderr, nil, _IONBF, 0)
-
-        // Copy STDERR file descriptor to outputPipe for writing strings back to STDERR
-        dup2(descriptor, outputPipe.fileHandleForWriting.fileDescriptor)
-
-        // Intercept STDERR with inputPipe
-        dup2(inputPipe.fileHandleForWriting.fileDescriptor, FileHandle.standardError.fileDescriptor)
-
         isCapturing = true
     }
 
     @MainActor static func syncData() {
-        // 可读性回调已经负责消费数据，这里不再主动读取，避免启动时丢日志。
+        // The readability callback consumes data continuously.  No synchronous
+        // drain is performed here, avoiding startup loss and MainActor stalls.
     }
 
     @MainActor static func stopCapturing() {
         guard isCapturing else { return }
-
         isCapturing = false
         inputPipe?.fileHandleForReading.readabilityHandler = nil
+        outputMirror.end(generation: mirrorGeneration)
+        mirrorGeneration = nil
         if let originalDescriptor {
             dup2(originalDescriptor, STDERR_FILENO)
             close(originalDescriptor)

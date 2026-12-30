@@ -108,6 +108,10 @@ public struct PTStudioPairingView: View {
                         if let ack = bridgeStatus.lastAcknowledgedSequence {
                             Text("Last ACK sequence: \(ack)")
                         }
+                        if bridgeStatus.requiresResync {
+                            Text("Queue gap detected — requesting an authoritative resync.")
+                                .foregroundStyle(.orange)
+                        }
                         if let lastError = bridgeStatus.lastSendError {
                             Text(lastError).foregroundStyle(.orange)
                                 .textSelection(.enabled)

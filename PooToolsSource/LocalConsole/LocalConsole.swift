@@ -202,6 +202,8 @@ public final class PTLogBuffer {
 
     private var logs: [LogItem] = []
     private let maxCount: Int
+    private let maxBytes: Int
+    private var byteCount = 0
     private var nextSequence: UInt64 = 0
 
     struct Entry {
@@ -214,15 +216,27 @@ public final class PTLogBuffer {
         let latestSequence: UInt64
     }
     
-    init(maxCount: Int = 1000) {
-        self.maxCount = maxCount
+    init(maxCount: Int = 1000, maxBytes: Int = 4 * 1024 * 1024) {
+        self.maxCount = max(1, maxCount)
+        self.maxBytes = max(1, maxBytes)
     }
     
     func append(_ text: String, level: PTLogLevel = .info, category: String = "") {
-        logs.append(LogItem(text: text, level: level, category: category))
+        let safeText: String
+        if text.utf8.count > maxBytes {
+            let suffix = text.suffix(maxBytes)
+            safeText = "[truncated] " + String(suffix)
+        } else {
+            safeText = text
+        }
+        let item = LogItem(text: safeText, level: level, category: category)
+        logs.append(item)
+        byteCount += safeText.utf8.count
         nextSequence &+= 1
-        if logs.count > maxCount {
-            logs.removeFirst(logs.count - maxCount)
+        while logs.count > maxCount || byteCount > maxBytes {
+            guard let removed = logs.first else { break }
+            logs.removeFirst()
+            byteCount = max(0, byteCount - removed.text.utf8.count)
         }
     }
 
@@ -236,6 +250,7 @@ public final class PTLogBuffer {
     
     func clear() {
         logs.removeAll()
+        byteCount = 0
     }
     
     var latestSequence: UInt64 {
@@ -384,6 +399,8 @@ public class LocalConsole: NSObject {
 #if canImport(PToolsLogging) || POOTOOLS_LOGGING
     private var memoryLogDestination: PTMemoryLogDestination?
     private var memoryLogTask: Task<Void, Never>?
+    private var memoryLogGeneration = UUID()
+    private var memoryLogCursor: UInt64 = 0
 #endif
 
     // English: These filters are applied to the bounded buffer before any text reaches the console view.
@@ -575,11 +592,16 @@ public class LocalConsole: NSObject {
 #if canImport(PToolsLogging) || POOTOOLS_LOGGING
         let destination = PTLogger.memoryDestination() ?? PTLogger.installMemoryDestination()
         memoryLogDestination = destination
-        memoryLogTask = Task { @MainActor [weak self, destination] in
+        let generation = memoryLogGeneration
+        memoryLogTask = Task { @MainActor [weak self, destination, generation] in
             let stream = await destination.subscribe()
             for await record in stream {
                 guard !Task.isCancelled else { return }
-                guard let self, self.isVisiable else { continue }
+                guard let self,
+                      self.memoryLogGeneration == generation,
+                      self.isVisiable else { continue }
+                guard record.sequence > self.memoryLogCursor else { continue }
+                self.memoryLogCursor = record.sequence
                 self.print(record)
             }
         }
@@ -599,6 +621,7 @@ public class LocalConsole: NSObject {
     // 中文：在拆除控制台场景视图层级前，先移除控制台自己的订阅。
     private func removeLogSink() {
 #if canImport(PToolsLogging) || POOTOOLS_LOGGING
+        memoryLogGeneration = UUID()
         memoryLogTask?.cancel()
         memoryLogTask = nil
 #endif
@@ -614,7 +637,12 @@ public class LocalConsole: NSObject {
         PTDebugRuntimeAdapter.install()
         PTNetworkHelper.shared.setPreferredHostWindow(consoleOverlayWindow)
         PTDebugManager.shared.setLeakHandler(leakCallback)
-        PTDebugManager.shared.startSession(owner: monitoringOwnerIdentifier)
+        PTDebugManager.shared.startSession(
+            owner: monitoringOwnerIdentifier,
+            capabilities: [.console],
+            sceneID: consoleOverlayWindow?.windowScene?.session.persistentIdentifier,
+            automatic: false
+        )
     }
 
     @MainActor private func stopMonitoringIfNeeded() {
@@ -913,16 +941,16 @@ public class LocalConsole: NSObject {
     // 中文：控制台重新显示时，重新加载内存日志目标中保留的快照。
     private func refreshMemoryLogSnapshot() {
         guard let destination = memoryLogDestination else { return }
-        Task { @MainActor [weak self, destination] in
+        let generation = memoryLogGeneration
+        Task { @MainActor [weak self, destination, generation] in
             let records = await destination.snapshot()
-            guard let self, self.isVisiable else { return }
-            self.logBuffer.clear()
-            records.forEach { self.logBuffer.append($0) }
-            self.lastFlushedSequence = 0
-            self.terminal?.systemText?.text = ""
-            self.pendingUpdateTask?.cancel()
-            self.pendingUpdateTask = nil
-            self.pendingUpdate = false
+            guard let self,
+                  self.memoryLogGeneration == generation,
+                  self.isVisiable else { return }
+            for record in records where record.sequence > self.memoryLogCursor {
+                self.memoryLogCursor = record.sequence
+                self.logBuffer.append(record)
+            }
             self.scheduleUIUpdate()
         }
     }
@@ -1057,9 +1085,8 @@ extension LocalConsole {
     func shareAction() {
         Task { @MainActor in
             guard let text = terminal?.systemText?.pt_fullText, !text.isEmpty else { return }
-            let activityViewController = PTActivityViewController(text: text)
-            activityViewController.previewNumberOfLines = 10
-            PTUtils.getCurrentVC()?.present(activityViewController, animated: true)
+            PTDebugShareManager.generateFileAndShare(text: PTDebugShareManager.redactedText(text),
+                                                     fileName: "debug-console")
         }
     }
     
@@ -1071,12 +1098,17 @@ extension LocalConsole {
         pendingUpdateTask?.cancel()
         pendingUpdateTask = nil
         pendingUpdate = false
-#if canImport(PToolsLogging) || POOTOOLS_LOGGING
-        if let memoryLogDestination {
-            Task { await memoryLogDestination.clear() }
-        }
-#endif
     }
+
+#if canImport(PToolsLogging) || POOTOOLS_LOGGING
+    /// Explicitly clears the process-wide shared destination.  The regular
+    /// console clear action intentionally clears only this Scene projection.
+    public func clearSharedMemoryLogs() {
+        guard let memoryLogDestination else { return }
+        Task { await memoryLogDestination.clear() }
+        memoryLogCursor = PTLogger.latestSequence
+    }
+#endif
     
     func loadedLibs() {
         let vc = PTLoadedLibsViewController()
@@ -1089,11 +1121,17 @@ extension LocalConsole {
     }
     
     func mockLocationOpen() {
+        _ = PTDebugManager.shared.acquire(capability: .mockLocation,
+                                          owner: monitoringOwnerIdentifier,
+                                          sceneID: consoleOverlayWindow?.windowScene?.session.persistentIdentifier)
         let vc = PTDebugLocationViewController()
         consoleSheetPresent(vc: vc)
     }
     
     func networkWatcherOpen() {
+        _ = PTDebugManager.shared.acquire(capability: .network,
+                                          owner: monitoringOwnerIdentifier,
+                                          sceneID: consoleOverlayWindow?.windowScene?.session.persistentIdentifier)
         let vc = PTNetworkWatcherViewController()
         consoleSheetPresent(vc: vc)
     }
@@ -1114,6 +1152,9 @@ extension LocalConsole {
     }
     
     func crashLogControlOpen() {
+        _ = PTDebugManager.shared.acquire(capability: .crash,
+                                          owner: monitoringOwnerIdentifier,
+                                          sceneID: consoleOverlayWindow?.windowScene?.session.persistentIdentifier)
         let vc = PTCrashLogViewController()
         consoleSheetPresent(vc: vc)
     }
@@ -1170,7 +1211,7 @@ extension LocalConsole {
     }
     
     func copyTextAction() {
-        let text = terminal?.systemText?.pt_fullText
+        let text = (terminal?.systemText?.pt_fullText).map(PTDebugShareManager.redactedText)
         Task { @MainActor in
             text?.copyToPasteboard()
         }
@@ -1254,7 +1295,13 @@ extension LocalConsole {
         
         // 2.2 常规工具操作集合
         var normalActions: [UIAction] = [
-            UIAction(title: "Inspectors", image: UIImage.InspectorImage) { _ in Task { Inspector.present(animated: true) } },
+            UIAction(title: "Inspectors", image: UIImage.InspectorImage) { [weak self] _ in
+                guard let self else { return }
+                _ = PTDebugManager.shared.acquire(capability: .inspector,
+                                                  owner: self.monitoringOwnerIdentifier,
+                                                  sceneID: self.consoleOverlayWindow?.windowScene?.session.persistentIdentifier)
+                Task { @MainActor in Inspector.present(animated: true) }
+            },
             UIAction(title: .log, image: UIImage.logFile) { [weak self] _ in self?.logFileOpen() },
             UIAction(title: .mockLocation, image: UIImage.mockLocationImage) { [weak self] _ in self?.mockLocationOpen() },
             UIAction(title: .network, image: UIImage.networkImage) { [weak self] _ in self?.networkWatcherOpen() },
@@ -1273,6 +1320,10 @@ extension LocalConsole {
             // 中文：将平台服务诊断统一放在一个可选的控制台入口中。
             UIAction(title: "Platform Diagnostics", image: UIImage.performanceImage) { _ in
                 let controller = PTPlatformDiagnosticsViewController()
+                PTUtils.getCurrentVC()?.present(UINavigationController(rootViewController: controller), animated: true)
+            },
+            UIAction(title: "Debug Dashboard", image: UIImage.performanceImage) { _ in
+                let controller = PTDebugDashboardViewController()
                 PTUtils.getCurrentVC()?.present(UINavigationController(rootViewController: controller), animated: true)
             },
             UIAction(title: PTColorPickPlugin.share.showed ? .hideColorCheck : .showColorCheck, image: UIImage.colorImage()) { [weak self] _ in self?.colorAction() },

@@ -42,6 +42,7 @@ public struct PTStudioBridgeStatus: Sendable, Equatable {
     public let lastAcknowledgedSequence: UInt64?
     public let deliveryState: PTStudioDeliveryState
     public let consecutiveSendFailures: Int
+    public let requiresResync: Bool
     /// Sanitized diagnostic; never includes tokens, bodies, or full URLs.
     public let lastSendError: String?
 }
@@ -64,6 +65,7 @@ public actor PTStudioBridge {
     private var consecutiveSendFailures = 0
     private var lastSendError: String?
     private var generation: UInt64 = 0
+    private var resyncRequired = false
     private var queue: [PTStudioEnvelope] = []
     private var pending: [UUID: PTStudioMessageKind] = [:]
     private var pendingOrder: [UUID] = []
@@ -92,7 +94,7 @@ public actor PTStudioBridge {
                                     droppedEvents: droppedEvents, lastAcknowledgedSequence: lastAck,
                                     deliveryState: state,
                                     consecutiveSendFailures: consecutiveSendFailures,
-                                    lastSendError: lastSendError)
+                                    requiresResync: resyncRequired, lastSendError: lastSendError)
     }
 
     /// Call only after a user explicitly switches on diagnostics in a Debug build.
@@ -115,12 +117,14 @@ public actor PTStudioBridge {
         retryExponent = 0
         consecutiveSendFailures = 0
         lastSendError = nil
+        resyncRequired = false
         queue.removeAll()
         pending.removeAll()
         pendingOrder.removeAll()
 
         // Register before the initial snapshot; any overlap is coalesced by requestID.
         let changes = await store.changes(bufferingNewest: configuration.maximumPendingRequests * 2)
+        let startGeneration = generation
         enqueue(kind: .hello, payload: .init(message: "ptools-debug-studio/1"))
         enqueue(kind: .capabilities, payload: .init(capabilities: .current))
         for record in await store.records() {
@@ -129,17 +133,17 @@ public actor PTStudioBridge {
         streamTask = Task { [weak self] in
             for await change in changes {
                 if Task.isCancelled { break }
-                await self?.consume(change)
+                await self?.consume(change, generation: startGeneration)
             }
         }
         heartbeatTask = Task { [weak self] in
             while !Task.isCancelled {
                 try? await Task.sleep(for: .seconds(30))
                 if Task.isCancelled { break }
-                await self?.heartbeat()
+                await self?.heartbeat(generation: startGeneration)
             }
         }
-        scheduleFlush(after: .zero)
+        scheduleFlush(after: .zero, generation: startGeneration)
         #endif
     }
 
@@ -160,17 +164,19 @@ public actor PTStudioBridge {
         retryExponent = 0
         consecutiveSendFailures = 0
         lastSendError = nil
+        resyncRequired = false
         await previous?.close()
     }
 
-    private func heartbeat() {
-        guard transport != nil else { return }
+    private func heartbeat(generation expectedGeneration: UInt64) {
+        guard expectedGeneration == generation, transport != nil else { return }
         enqueue(kind: .heartbeat)
-        scheduleFlush(after: .zero)
+        scheduleFlush(after: .zero, generation: expectedGeneration)
     }
 
-    private func consume(_ change: PTNetworkCaptureChange) async {
-        guard transport != nil else { return }
+    private func consume(_ change: PTNetworkCaptureChange,
+                         generation expectedGeneration: UInt64) async {
+        guard expectedGeneration == generation, transport != nil else { return }
         switch change {
         case .inserted(let id), .updated(let id):
             if let record = await store.record(id: id) {
@@ -180,21 +186,11 @@ public actor PTStudioBridge {
             await materializePending()
             enqueue(kind: .recordDelete, requestID: id)
         case .reset:
-            let abandoned = queue.count + pending.count
-            droppedEvents &+= UInt64(abandoned)
-            queue.removeAll()
-            pending.removeAll()
-            pendingOrder.removeAll()
-            enqueue(kind: .sessionReset)
+            requestResync(clearPending: true)
         case .resyncRequired:
-            // The store remains authoritative. Rebuild the pending projection
-            // from a fresh snapshot after a bounded delta queue replacement.
-            await materializePending()
-            for record in await store.records() {
-                mark(record.id, kind: record.phase == .finalized ? .recordFinalize : .recordUpsert)
-            }
+            requestResync(clearPending: true)
         }
-        scheduleFlush(after: config.batchInterval)
+        scheduleFlush(after: config.batchInterval, generation: expectedGeneration)
     }
 
     private func mark(_ id: UUID, kind: PTStudioMessageKind) {
@@ -243,31 +239,46 @@ public actor PTStudioBridge {
             let removed = queue.count - config.maximumQueuedEvents
             queue.removeFirst(removed)
             droppedEvents &+= UInt64(removed)
+            resyncRequired = true
         }
     }
 
-    private func scheduleFlush(after delay: Duration) {
+    private func scheduleFlush(after delay: Duration,
+                               generation expectedGeneration: UInt64) {
         guard transport != nil, flushTask == nil else { return }
         flushTask = Task { [weak self] in
             try? await Task.sleep(for: delay)
             if Task.isCancelled { return }
-            await self?.flush()
+            await self?.flush(generation: expectedGeneration)
         }
     }
 
-    private func flush() async {
+    private func flush(generation expectedGeneration: UInt64) async {
         flushTask = nil
-        guard transport != nil, !isSending else { return }
-        await materializePending()
-        guard let transport, !queue.isEmpty else { return }
-        let batch = Array(queue.prefix(config.maximumBatchCount))
+        guard expectedGeneration == generation, transport != nil, !isSending else { return }
         let sendingGeneration = generation
+        prepareResyncIfNeeded()
         isSending = true
+        if !resyncRequired {
+            // Claim the unique send slot before awaiting the store. A change
+            // notification may arrive while records are materialized, but it
+            // cannot start a second send or invalidate this batch owner.
+            await materializePending()
+        }
+        guard sendingGeneration == generation,
+              let transport,
+              !queue.isEmpty else {
+            isSending = false
+            return
+        }
+        let batch = Array(queue.prefix(config.maximumBatchCount))
         do {
             let acknowledgement = try await transport.send(batch)
             guard acknowledgement.schemaVersion == PTStudioEnvelope.currentSchemaVersion,
                   acknowledgement.sessionID == sessionID,
-                  acknowledgement.acceptedSequence >= batch[batch.count - 1].sequence else {
+                  acknowledgement.acceptedSequence == batch[batch.count - 1].sequence,
+                  acknowledgement.acceptedSequence >= batch[0].sequence,
+                  lastAck == nil || acknowledgement.acceptedSequence > lastAck! else {
                 throw PTStudioBridgeError.invalidAcknowledgement
             }
             // A stopped or restarted bridge must never mutate the new session.
@@ -278,20 +289,65 @@ public actor PTStudioBridge {
                 queue.removeFirst(batch.count)
                 lastAck = acknowledgement.acceptedSequence
             }
+            let sentReset = batch.contains { $0.kind == .sessionReset }
+            if sentReset {
+                resyncRequired = false
+                for record in await store.records() {
+                    mark(record.id, kind: record.phase == .finalized ? .recordFinalize : .recordUpsert)
+                }
+            }
             retryExponent = 0
             consecutiveSendFailures = 0
             lastSendError = nil
             isSending = false
-            if !queue.isEmpty || !pending.isEmpty { scheduleFlush(after: .zero) }
+            if !queue.isEmpty || !pending.isEmpty {
+                scheduleFlush(after: .zero, generation: sendingGeneration)
+            }
         } catch {
             guard sendingGeneration == generation else { return }
             isSending = false
             guard self.transport != nil else { return }
+            requestResync(clearPending: false)
             retryExponent = min(retryExponent + 1, 5)
             consecutiveSendFailures = min(consecutiveSendFailures + 1, Int.max - 1)
             lastSendError = Self.safeDiagnostic(for: error)
             // Retain the same eventIDs and sequences across retries for deduplication.
-            scheduleFlush(after: .seconds(1 << retryExponent))
+            scheduleFlush(after: .seconds(1 << retryExponent), generation: sendingGeneration)
+        }
+    }
+
+    private func requestResync(clearPending: Bool) {
+        let abandoned = queue.count + (clearPending ? pending.count : 0)
+        droppedEvents &+= UInt64(abandoned)
+        queue.removeAll(keepingCapacity: true)
+        if clearPending {
+            pending.removeAll(keepingCapacity: true)
+            pendingOrder.removeAll(keepingCapacity: true)
+        }
+        resyncRequired = true
+        enqueueSessionReset()
+    }
+
+    private func prepareResyncIfNeeded() {
+        guard resyncRequired,
+              !queue.contains(where: { $0.kind == .sessionReset }) else { return }
+        requestResync(clearPending: false)
+    }
+
+    private func enqueueSessionReset() {
+        nextSequence &+= 1
+        queue.append(PTStudioEnvelope(
+            sessionID: sessionID,
+            deviceID: deviceID,
+            requestID: nil,
+            sequence: nextSequence,
+            monotonicTime: ProcessInfo.processInfo.systemUptime,
+            source: "ptoolsDebugNetwork",
+            kind: .sessionReset,
+            payload: PTStudioPayload(message: "authoritative snapshot required",
+                                     droppedEvents: droppedEvents)))
+        if queue.count > config.maximumQueuedEvents {
+            queue.removeFirst(queue.count - config.maximumQueuedEvents)
         }
     }
     private static func safeDiagnostic(for error: Error) -> String {
@@ -302,7 +358,7 @@ public actor PTStudioBridge {
             case .serverStatus(let status): return "Collector returned HTTP \(status)."
             case .tlsUntrustedCertificate: return "TLS certificate is not trusted. Install and fully trust the Studio Development CA on this iPhone."
             case .tlsPinMismatch: return "TLS leaf fingerprint mismatch. Compare Studio's current fingerprint and approve pairing again."
-            case .invalidAcknowledgement: return "Collector ACK was invalid."
+            case .invalidAcknowledgement: return "Collector ACK was invalid; requesting a bounded resync."
             case .transportRejected: return "Collector rejected the request."
             default: return "Bridge setup failed."
             }

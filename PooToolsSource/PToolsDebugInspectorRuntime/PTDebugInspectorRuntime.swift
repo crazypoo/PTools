@@ -26,6 +26,7 @@ public enum PTDebugInspectorMutationError: String, Error, Sendable {
     case unsupportedProperty
     case invalidValue
     case conflict
+    case nothingToUndo
 }
 
 /// Hosts may opt a view into the fail-closed Inspector privacy boundary.
@@ -472,6 +473,7 @@ public final class PTDebugInspectorRuntime {
     public var highlightHandler: (@MainActor (UIView) -> Void)?
     private var snapshotTask: Task<PTDebugInspectorSnapshotEnvelope?, Never>?
     private var snapshotGeneration = 0
+    private var mutationHistory: [PTDebugInspectorMutationReceipt] = []
 
     public init() {}
 
@@ -492,6 +494,7 @@ public final class PTDebugInspectorRuntime {
             sceneIdentifier = requestedSceneIdentifier
             snapshotRevision = 0
             registry.clear()
+            mutationHistory.removeAll(keepingCapacity: true)
             collector.sensitiveViewPredicate = sensitiveViewPredicate
         }
         return sessionID ?? UUID()
@@ -507,6 +510,7 @@ public final class PTDebugInspectorRuntime {
         sceneIdentifier = nil
         snapshotRevision = 0
         registry.clear()
+        mutationHistory.removeAll(keepingCapacity: true)
         highlightHandler = nil
     }
 
@@ -586,10 +590,12 @@ public final class PTDebugInspectorRuntime {
                 throw PTDebugInspectorMutationError.conflict
             }
             view.isHidden = newValue
-            return PTDebugInspectorMutationReceipt(
+            let receipt = PTDebugInspectorMutationReceipt(
                 sessionID: requestedSessionID, nodeID: nodeID,
                 snapshotRevision: requestedRevision, property: property,
                 previousValue: currentValue, appliedValue: String(newValue))
+            recordMutation(receipt)
+            return receipt
 
         case .alpha:
             guard let newValue = Double(value), newValue.isFinite,
@@ -601,11 +607,29 @@ public final class PTDebugInspectorRuntime {
                 throw PTDebugInspectorMutationError.conflict
             }
             view.alpha = CGFloat(newValue)
-            return PTDebugInspectorMutationReceipt(
+            let receipt = PTDebugInspectorMutationReceipt(
                 sessionID: requestedSessionID, nodeID: nodeID,
                 snapshotRevision: requestedRevision, property: property,
                 previousValue: currentValue, appliedValue: ptInspectorAlphaString(CGFloat(newValue)))
+            recordMutation(receipt)
+            return receipt
         }
+    }
+
+    /// Restores the latest typed mutation owned by this Inspector session.
+    /// The same session, snapshot membership and current-value fence used by a
+    /// direct restore are enforced; a stale remote Undo cannot touch a new UI.
+    @discardableResult
+    public func undoLastMutation(sessionID requestedSessionID: UUID,
+                                 expectedNodeID: String? = nil) throws -> PTDebugInspectorMutationReceipt {
+        guard let receipt = mutationHistory.last,
+              receipt.sessionID == requestedSessionID,
+              expectedNodeID == nil || receipt.nodeID == expectedNodeID else {
+            throw PTDebugInspectorMutationError.nothingToUndo
+        }
+        try restoreMutation(receipt, expectedCurrentValue: receipt.appliedValue)
+        mutationHistory.removeLast()
+        return receipt
     }
 
     /// Restores a previous value only if the target is still the same session,
@@ -665,6 +689,13 @@ public final class PTDebugInspectorRuntime {
         return view
     }
 
+    private func recordMutation(_ receipt: PTDebugInspectorMutationReceipt) {
+        mutationHistory.append(receipt)
+        if mutationHistory.count > 32 {
+            mutationHistory.removeFirst(mutationHistory.count - 32)
+        }
+    }
+
     private static func parseBool(_ value: String) -> Bool? {
         switch value.trimmingCharacters(in: .whitespacesAndNewlines).lowercased() {
         case "true", "1": return true
@@ -691,13 +722,20 @@ public final class PTDebugInspectorRuntime {
         let task: Task<PTDebugInspectorSnapshotEnvelope?, Never> = Task { @MainActor in
             await Task.yield()
             guard !Task.isCancelled else { return nil }
-            snapshotRevision &+= 1
-            let revision = snapshotRevision
             let snapshot = collector.collect(sessionID: sessionID, options: options,
                                              sceneIdentifier: sceneIdentifier)
-            registry.replaceSnapshotMembership(Set(snapshot.nodes.map(\.id)))
             await Task.yield()
-            guard !Task.isCancelled else { return nil }
+            // Collection may have been superseded while yielding.  Do not
+            // publish its revision or membership: those are the authorization
+            // fence used by Studio mutations.
+            guard !Task.isCancelled,
+                  generation == snapshotGeneration,
+                  isRunning,
+                  self.sessionID == sessionID,
+                  self.sceneIdentifier == sceneIdentifier else { return nil }
+            snapshotRevision &+= 1
+            let revision = snapshotRevision
+            registry.replaceSnapshotMembership(Set(snapshot.nodes.map(\.id)))
             return PTDebugInspectorSnapshotEnvelope(snapshot: snapshot,
                                                     revision: revision,
                                                     sceneIdentifier: sceneIdentifier)
@@ -707,5 +745,16 @@ public final class PTDebugInspectorRuntime {
         guard generation == snapshotGeneration else { return nil }
         snapshotTask = nil
         return result
+    }
+
+    /// Returns a bounded sequence for UI/transport consumers that do not want
+    /// to materialize a second full hierarchy representation.
+    public func snapshotLatestChunks(options: PTDebugInspectorSnapshotOptions = .init(),
+                                     maxNodesPerChunk: Int = 128) async
+        -> [PTDebugInspectorSnapshotChunk]? {
+        guard let envelope = await snapshotLatestEnvelope(options: options) else { return nil }
+        return envelope.snapshot.chunked(maxNodesPerChunk: maxNodesPerChunk,
+                                        revision: envelope.revision,
+                                        sceneIdentifier: envelope.sceneIdentifier)
     }
 }

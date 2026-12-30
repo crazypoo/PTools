@@ -20,6 +20,25 @@ import SnapKit
 /// 冷启动耗时分析器
 @MainActor
 public class PTLaunchProfiler {
+
+    public enum LaunchKind: String, Sendable {
+        case cold
+        case warm
+        case unknown
+    }
+
+    public struct LaunchSpan: Sendable, Equatable {
+        public let id: UUID
+        public let name: String
+        public let startMonotonicNanoseconds: UInt64
+        public let endMonotonicNanoseconds: UInt64?
+
+        public var duration: TimeInterval? {
+            guard let endMonotonicNanoseconds,
+                  endMonotonicNanoseconds >= startMonotonicNanoseconds else { return nil }
+            return Double(endMonotonicNanoseconds - startMonotonicNanoseconds) / 1_000_000_000
+        }
+    }
     
     /// 全局单例
     public static let shared = PTLaunchProfiler()
@@ -29,6 +48,8 @@ public class PTLaunchProfiler {
         public let name: String
         public let timestamp: TimeInterval
         public let threadName: String
+        public let monotonicNanoseconds: UInt64?
+        public let isProcessStartKnown: Bool
         /// 距离进程启动的相对时间
         public var timeOffsetFromStart: TimeInterval = 0
         /// 距离上一个里程碑的间距时间
@@ -38,8 +59,13 @@ public class PTLaunchProfiler {
     // MARK: - 私有属性
     private let lock = NSRecursiveLock()
     private var milestones: [Milestone] = []
-    
-    private var processStartTime: TimeInterval = 0
+    private var processStartTime: TimeInterval?
+    private var processStartKnown = false
+    private var mainStartMonotonicNanoseconds: UInt64? = nil
+    private var didFinishLaunchingMonotonicNanoseconds: UInt64? = nil
+    private var firstScreenRenderMonotonicNanoseconds: UInt64? = nil
+    private var spans: [UUID: LaunchSpan] = [:]
+    public private(set) var launchKind: LaunchKind = .unknown
     private var mainStartTime: TimeInterval = 0
     private var didFinishLaunchingTime: TimeInterval = 0
     private var firstScreenRenderTime: TimeInterval = 0
@@ -51,11 +77,17 @@ public class PTLaunchProfiler {
     // Español: El host puede poseer un profiler explícito; shared conserva la instancia compatible de inicio de proceso.
     // 中文：宿主可以显式持有性能分析器，shared 继续作为进程启动兼容实例。
     public init() {
-        // 单例初始化时，立即通过系统内核获取进程启动时间
+        // sysctl is the only accepted source for the process creation wall time.
+        // If it is unavailable, keep the process-start milestone unknown rather
+        // than substituting the profiler construction time.
         self.processStartTime = fetchProcessStartTime()
-        
-        // 默认自动注入第一个里程碑：进程创建
-        appendMilestone(name: "📌 [System] Process Created (Pre-Main Start)")
+        self.processStartKnown = processStartTime != nil
+        self.launchKind = processStartKnown ? .cold : .unknown
+        if let processStartTime {
+            appendMilestone(name: "📌 [System] Process Created (Pre-Main Start)",
+                            timestamp: processStartTime,
+                            monotonicNanoseconds: nil)
+        }
     }
     
     // MARK: - 核心生命周期打点 API
@@ -65,6 +97,7 @@ public class PTLaunchProfiler {
         lock.lock(); defer { lock.unlock() }
         guard mainStartTime == 0 else { return }
         mainStartTime = Date().timeIntervalSince1970
+        mainStartMonotonicNanoseconds = DispatchTime.now().uptimeNanoseconds
         appendMilestone(name: "🎬 [Lifecycle] Main() Started (App Delegate Init)")
     }
     
@@ -73,6 +106,7 @@ public class PTLaunchProfiler {
         lock.lock(); defer { lock.unlock() }
         guard didFinishLaunchingTime == 0 else { return }
         didFinishLaunchingTime = Date().timeIntervalSince1970
+        didFinishLaunchingMonotonicNanoseconds = DispatchTime.now().uptimeNanoseconds
         appendMilestone(name: "📦 [Lifecycle] Did Finish Launching")
     }
     
@@ -82,6 +116,7 @@ public class PTLaunchProfiler {
         guard !isFinished else { return }
         
         firstScreenRenderTime = Date().timeIntervalSince1970
+        firstScreenRenderMonotonicNanoseconds = DispatchTime.now().uptimeNanoseconds
         appendMilestone(name: "📱 [Lifecycle] First Screen Rendered (viewDidAppear)")
         
         isFinished = true
@@ -96,6 +131,34 @@ public class PTLaunchProfiler {
         lock.lock(); defer { lock.unlock() }
         guard !isFinished else { return }
         appendMilestone(name: "🏷️ \(name)")
+    }
+
+    public func markWarmLaunch() {
+        lock.lock(); defer { lock.unlock() }
+        guard !isFinished else { return }
+        launchKind = .warm
+    }
+
+    public func beginSpan(named name: String) -> UUID {
+        lock.lock(); defer { lock.unlock() }
+        let id = UUID()
+        spans[id] = LaunchSpan(id: id,
+                               name: name,
+                               startMonotonicNanoseconds: DispatchTime.now().uptimeNanoseconds,
+                               endMonotonicNanoseconds: nil)
+        return id
+    }
+
+    @discardableResult
+    public func endSpan(_ id: UUID) -> LaunchSpan? {
+        lock.lock(); defer { lock.unlock() }
+        guard let span = spans[id], span.endMonotonicNanoseconds == nil else { return spans[id] }
+        let ended = LaunchSpan(id: span.id,
+                               name: span.name,
+                               startMonotonicNanoseconds: span.startMonotonicNanoseconds,
+                               endMonotonicNanoseconds: DispatchTime.now().uptimeNanoseconds)
+        spans[id] = ended
+        return ended
     }
     
     /// 测量特定代码块的耗时，并自动生成开始/结束的里程碑数据
@@ -119,16 +182,22 @@ public class PTLaunchProfiler {
     // MARK: - 私有辅助方法
     
     /// 内部安全的追加里程碑记录
-    private func appendMilestone(name: String) {
+    private func appendMilestone(name: String,
+                                 timestamp: TimeInterval = Date().timeIntervalSince1970,
+                                 monotonicNanoseconds: UInt64? = DispatchTime.now().uptimeNanoseconds) {
         let currentThread = Thread.current
         let threadDesc = currentThread.isMainThread ? "Main Thread" : (currentThread.name ?? "Sub Thread-\(Unmanaged.passUnretained(currentThread).toOpaque())")
         
-        let milestone = Milestone(name: name, timestamp: Date().timeIntervalSince1970, threadName: threadDesc)
+        let milestone = Milestone(name: name,
+                                  timestamp: timestamp,
+                                  threadName: threadDesc,
+                                  monotonicNanoseconds: monotonicNanoseconds,
+                                  isProcessStartKnown: processStartKnown)
         milestones.append(milestone)
     }
     
     /// 获取进程启动绝对时间（C语言系统底层 API）
-    private func fetchProcessStartTime() -> TimeInterval {
+    private func fetchProcessStartTime() -> TimeInterval? {
         var kinfo = kinfo_proc()
         var size = MemoryLayout<kinfo_proc>.stride
         var mib: [Int32] = [CTL_KERN, KERN_PROC, KERN_PROC_PID, getpid()]
@@ -138,7 +207,7 @@ public class PTLaunchProfiler {
             let startTime = kinfo.kp_proc.p_un.__p_starttime
             return TimeInterval(startTime.tv_sec) + TimeInterval(startTime.tv_usec) / 1_000_000.0
         }
-        return Date().timeIntervalSince1970
+        return nil
     }
     
     /// 数据二次加工与控制台报告打印
@@ -147,42 +216,63 @@ public class PTLaunchProfiler {
         
         // 1. 数据计算
         for i in 0..<milestones.count {
-            milestones[i].timeOffsetFromStart = milestones[i].timestamp - processStartTime
-            if i == 0 {
-                milestones[i].timeOffsetFromPrevious = milestones[i].timestamp - processStartTime
+            if let processStartTime {
+                milestones[i].timeOffsetFromStart = milestones[i].timestamp - processStartTime
             } else {
-                milestones[i].timeOffsetFromPrevious = milestones[i].timestamp - milestones[i-1].timestamp
+                milestones[i].timeOffsetFromStart = 0
+            }
+            if i == 0, let processStartTime {
+                milestones[i].timeOffsetFromPrevious = milestones[i].timestamp - processStartTime
+            } else if i > 0,
+                      let current = milestones[i].monotonicNanoseconds,
+                      let previous = milestones[i - 1].monotonicNanoseconds,
+                      current >= previous {
+                milestones[i].timeOffsetFromPrevious = Double(current - previous) / 1_000_000_000
+            } else if i > 0 {
+                milestones[i].timeOffsetFromPrevious = milestones[i].timestamp - milestones[i - 1].timestamp
+            } else {
+                milestones[i].timeOffsetFromPrevious = 0
             }
         }
         
         // 2. 阶段总计计算
-        let preMainDuration = mainStartTime > 0 ? (mainStartTime - processStartTime) : 0
-        let mainDuration = (didFinishLaunchingTime > 0 && mainStartTime > 0) ? (didFinishLaunchingTime - mainStartTime) : 0
-        let renderDuration = (firstScreenRenderTime > 0 && didFinishLaunchingTime > 0) ? (firstScreenRenderTime - didFinishLaunchingTime) : 0
-        let totalDuration = firstScreenRenderTime - processStartTime
+        let preMainDuration: TimeInterval? = {
+            guard let processStartTime, mainStartTime > 0 else { return nil }
+            return mainStartTime - processStartTime
+        }()
+        let mainDuration = monotonicDuration(from: mainStartMonotonicNanoseconds,
+                                             to: didFinishLaunchingMonotonicNanoseconds)
+            ?? ((didFinishLaunchingTime > 0 && mainStartTime > 0) ? didFinishLaunchingTime - mainStartTime : nil)
+        let renderDuration = monotonicDuration(from: didFinishLaunchingMonotonicNanoseconds,
+                                               to: firstScreenRenderMonotonicNanoseconds)
+            ?? ((firstScreenRenderTime > 0 && didFinishLaunchingTime > 0) ? firstScreenRenderTime - didFinishLaunchingTime : nil)
+        let totalDuration: TimeInterval? = {
+            guard let processStartTime, firstScreenRenderTime > 0 else { return nil }
+            return firstScreenRenderTime - processStartTime
+        }()
         
         // 3. 打印控制台美化日志
         var reportLines: [String] = []
             
         reportLines.append("\n=========================================================================")
-        reportLines.append("🚀 [ptools.LaunchProfiler] APP 冷启动全链路耗时分析报告")
+        reportLines.append("🚀 [ptools.LaunchProfiler] APP \(launchKind.rawValue) 启动全链路耗时分析报告")
         reportLines.append("=========================================================================")
-        reportLines.append(String(format: "📊 启动总耗时: %.4f 秒", totalDuration))
+        reportLines.append("📌 进程创建时间: \(processStartKnown ? "known" : "unknown")")
+        reportLines.append("📊 启动总耗时: \(formattedDuration(totalDuration))")
         reportLines.append("-------------------------------------------------------------------------")
-        reportLines.append(String(format: "⏳ [阶段 1] Pre-Main (系统及动态库加载) : %.4f 秒", preMainDuration))
-        reportLines.append(String(format: "⏳ [阶段 2] Main 业务初始化 (AppD init)  : %.4f 秒", mainDuration))
-        reportLines.append(String(format: "⏳ [阶段 3] UI 首屏渲染 (呈现给用户)       : %.4f 秒", renderDuration))
+        reportLines.append("⏳ [阶段 1] Pre-Main (系统及动态库加载) : \(formattedDuration(preMainDuration))")
+        reportLines.append("⏳ [阶段 2] Main 业务初始化 (AppD init)  : \(formattedDuration(mainDuration))")
+        reportLines.append("⏳ [阶段 3] UI 首屏渲染 (呈现给用户)       : \(formattedDuration(renderDuration))")
         reportLines.append("-------------------------------------------------------------------------")
         reportLines.append("📋 详细时间线节点流水 (Timeline Milestones):")
         reportLines.append("-------------------------------------------------------------------------")
         
         for (index, entry) in milestones.enumerated() {
-            let line = String(format: "[#%02d] 相对起点: +%.4fs  |  距上节点: +%.4fs  |  线程: [%@]  |  事件: %@",
-                              index,
-                              entry.timeOffsetFromStart,
-                              entry.timeOffsetFromPrevious,
-                              entry.threadName,
-                              entry.name)
+            let startOffset = entry.isProcessStartKnown
+                ? String(format: "+%.4fs", entry.timeOffsetFromStart)
+                : "unknown"
+            let previousOffset = String(format: "+%.4fs", entry.timeOffsetFromPrevious)
+            let line = "[#\(String(format: "%02d", index))] 相对起点: \(startOffset)  |  距上节点: \(previousOffset)  |  线程: [\(entry.threadName)]  |  事件: \(entry.name)"
             reportLines.append(line)
         }
         reportLines.append("=========================================================================\n")
@@ -190,6 +280,16 @@ public class PTLaunchProfiler {
         // 4. 将所有行拼接并一次性打印，避免被其他线程日志打断
         let finalReport = reportLines.joined(separator: "\n")
         PTNSLogConsole(finalReport)
+    }
+
+    private func monotonicDuration(from start: UInt64?, to end: UInt64?) -> TimeInterval? {
+        guard let start, let end, end >= start else { return nil }
+        return Double(end - start) / 1_000_000_000
+    }
+
+    private func formattedDuration(_ duration: TimeInterval?) -> String {
+        guard let duration else { return "unknown" }
+        return String(format: "%.4f 秒", duration)
     }
 }
 
@@ -474,7 +574,10 @@ private class MilestoneCell: UITableViewCell {
     func configure(index: Int, milestone: PTLaunchProfiler.Milestone) {
         indexLabel.text = "POINT #\(index)"
         nameLabel.text = milestone.name
-        timeLabel.text = "Offset: +\(String(format: "%.4f", milestone.timeOffsetFromStart))s (\(milestone.threadName))"
+        let offset = milestone.isProcessStartKnown
+            ? "+\(String(format: "%.4f", milestone.timeOffsetFromStart))s"
+            : "unknown"
+        timeLabel.text = "Offset: \(offset) (\(milestone.threadName))"
         deltaLabel.text = "Interval: +\(String(format: "%.4f", milestone.timeOffsetFromPrevious))s"
     }
 }

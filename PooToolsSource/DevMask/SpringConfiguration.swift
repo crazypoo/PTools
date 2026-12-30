@@ -21,7 +21,9 @@ public struct SpringConfiguration : Sendable {
     public static let `default` = Self(angularFrequency: 7.5, dampingRatio: 0.5)
     
     public init(angularFrequency: Float, dampingRatio: Float) {
-        self.angularFrequency = angularFrequency
-        self.dampingRatio = dampingRatio
+        self.angularFrequency = angularFrequency.isFinite ? max(0.1, min(100, angularFrequency)) : Self.default.angularFrequency
+        // The closed-form solver below is for the under-damped case.  Clamp
+        // invalid/critical values instead of producing NaN coefficients.
+        self.dampingRatio = dampingRatio.isFinite ? max(0, min(0.99, dampingRatio)) : Self.default.dampingRatio
     }
 }

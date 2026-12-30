@@ -110,6 +110,11 @@ class TouchOverlayView: UIView {
     
     // MARK: - Presentation
     func present() {
+        guard UIAccessibility.isReduceMotionEnabled == false else {
+            alpha = 1
+            touchIndicatorView.transform = .identity
+            return
+        }
         alpha = 0
         touchIndicatorView.transform = CGAffineTransform(scaleX: 0.8, y: 0.8)
         
@@ -122,6 +127,11 @@ class TouchOverlayView: UIView {
     }
     
     func hide(completion: @escaping PTActionTask) {
+        guard UIAccessibility.isReduceMotionEnabled == false else {
+            alpha = 0
+            completion()
+            return
+        }
         animateBlock {
             Task { @MainActor in
                 self.alpha = 0

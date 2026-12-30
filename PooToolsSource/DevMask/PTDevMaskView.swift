@@ -28,6 +28,11 @@ public class PTDevMaskView: PTBaseMaskView {
     open var showTouch:Bool? {
     didSet {
             viewConfig.showTouch = showTouch ?? false
+            if viewConfig.showTouch {
+                if springMotionView.superview == nil { addSubview(springMotionView) }
+            } else {
+                springMotionView.removeFromSuperview()
+            }
         }
     }
     
@@ -162,22 +167,16 @@ public class PTDevMaskView: PTBaseMaskView {
     
     public override func hitTest(_ point: CGPoint, with event: UIEvent?) -> UIView? {
         if viewConfig.showTouch {
-             subviews.enumerated().forEach({ index,value in
-                if value is SpringMotionView {
-                    springMotionView.move(to: point)
-                } else {
-                    addSubview(springMotionView)
-                }
-            })
+            if springMotionView.superview == nil { addSubview(springMotionView) }
+            springMotionView.move(to: point)
             
             let touchPointSize:CGFloat = 64
             let animation = PTTouchAnimationView(touchPoint: point)
             addSubview(animation)
-            animation.snp.makeConstraints { make in
-                make.width.height.equalTo(touchPointSize)
-                make.left.equalTo(point.x / 2)
-                make.top.equalTo(point.y / 2)
-            }
+            animation.frame = CGRect(x: point.x - touchPointSize / 2,
+                                     y: point.y - touchPointSize / 2,
+                                     width: touchPointSize,
+                                     height: touchPointSize)
             UIView.animate(withDuration: 0.5) {
                 animation.transform = CGAffineTransformScale(animation.transform, 4, 4)
                 animation.alpha = 0
@@ -199,6 +198,7 @@ fileprivate class PTTouchAnimationView :UIView {
     init(touchPoint:CGPoint) {
         super.init(frame: .zero)
         self.touchPoint = touchPoint
+        isUserInteractionEnabled = false
     }
     
     required init?(coder: NSCoder) {
@@ -208,7 +208,7 @@ fileprivate class PTTouchAnimationView :UIView {
     override func draw(_ rect: CGRect) {
         let redbius:CGFloat = 40
         let startAngle:CGFloat = 0
-        let point = CGPoint(x: touchPoint.x / 2, y: touchPoint.y / 2)
+        let point = CGPoint(x: rect.midX, y: rect.midY)
         let endAngle = 2 * Double.pi
         
         let path = UIBezierPath(arcCenter: point, radius: redbius, startAngle: startAngle, endAngle: endAngle, clockwise: true)

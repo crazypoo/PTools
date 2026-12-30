@@ -53,12 +53,31 @@ open class SpringMotionView: UIView {
     private let timeStep: Float = 0.008
     private var currentMotionState: SpringMotionState?
     private var displayLink: CADisplayLink?
+    private var motionTimeStep: Float = 1.0 / 60.0
     private lazy var displayLinkProxy: SpringMotionDisplayLinkProxy = {
         let proxy = SpringMotionDisplayLinkProxy()
         proxy.owner = self
         return proxy
     }()
     private var anchorWindowFrameObservation: NSKeyValueObservation?
+
+    public convenience init() {
+        self.init(frame: .zero)
+    }
+
+    override public init(frame: CGRect) {
+        super.init(frame: frame)
+        installLifecycleObservers()
+    }
+
+    required public init?(coder: NSCoder) {
+        super.init(coder: coder)
+        installLifecycleObservers()
+    }
+
+    deinit {
+        NotificationCenter.default.removeObserver(self)
+    }
 }
 
 // MARK: - Start/stop motion
@@ -77,6 +96,12 @@ private extension SpringMotionView {
             return
         }
         
+        let frameInterval = displayLink?.duration ?? (1.0 / 60.0)
+        let safeInterval = frameInterval.isFinite ? max(1.0 / 240.0, min(1.0 / 15.0, frameInterval)) : 1.0 / 60.0
+        if abs(Float(safeInterval) - motionTimeStep) > 0.0005 {
+            motionTimeStep = Float(safeInterval)
+            motionPhysics = .init(configuration: configuration, timeStep: motionTimeStep)
+        }
         let currentState = currentMotionState ?? .init(position: frame.center, velocity: .zero)
         let nextState = motionPhysics.calculateNextState(from: currentState, destinationPoint: destinationPoint)
         
@@ -93,6 +118,27 @@ private extension SpringMotionView {
         displayLink?.invalidate()
         displayLink = nil
         currentMotionState = nil
+    }
+
+    func installLifecycleObservers() {
+        NotificationCenter.default.addObserver(self,
+                                               selector: #selector(handleBackground),
+                                               name: UIApplication.didEnterBackgroundNotification,
+                                               object: nil)
+        NotificationCenter.default.addObserver(self,
+                                               selector: #selector(handleForeground),
+                                               name: UIApplication.willEnterForegroundNotification,
+                                               object: nil)
+    }
+
+    @objc func handleBackground() {
+        stopMotion()
+    }
+
+    @objc func handleForeground() {
+        if destinationPoint != nil, window != nil {
+            startMotion()
+        }
     }
 }
 

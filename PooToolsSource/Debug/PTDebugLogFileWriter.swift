@@ -1,0 +1,205 @@
+import Foundation
+#if canImport(Darwin)
+import Darwin
+#endif
+
+/// Owns Debug log files on a private serial queue.  The writer is deliberately
+/// independent from LocalConsole so a visible console cannot block on disk I/O.
+final class PTDebugLogFileWriter: @unchecked Sendable {
+    static let shared = PTDebugLogFileWriter()
+
+    private let queue = DispatchQueue(label: "com.pootools.debug.log-writer", qos: .utility)
+    private let stateLock = NSLock()
+    private var generation: UInt64 = 0
+    private var isOpen = false
+
+    private var fileURL: URL?
+    private var fileHandle: FileHandle?
+    private var fileSize: UInt64 = 0
+
+    private let maximumFileSize: UInt64 = 5 * 1024 * 1024
+    private let maximumRetainedBytes: UInt64 = 20 * 1024 * 1024
+    private let maximumRotatedFiles = 3
+    private let retentionInterval: TimeInterval = 7 * 24 * 60 * 60
+
+    private init() {}
+
+    func begin(fileURL: URL) -> UInt64 {
+        let nextGeneration: UInt64 = stateLock.withLock {
+            generation &+= 1
+            isOpen = true
+            return generation
+        }
+        queue.sync {
+            closeFile()
+            self.fileURL = fileURL.standardizedFileURL
+            prepareDirectory(for: fileURL)
+            removeExpiredRotations(for: fileURL)
+            openFile(at: fileURL)
+        }
+        return nextGeneration
+    }
+
+    func append(_ data: Data, generation expectedGeneration: UInt64? = nil) {
+        guard !data.isEmpty else { return }
+        let accepted = stateLock.withLock {
+            guard isOpen else { return false }
+            if let expectedGeneration, expectedGeneration != generation { return false }
+            return true
+        }
+        guard accepted else { return }
+        queue.async { [weak self] in
+            guard let self else { return }
+            let stillOpen = self.stateLock.withLock {
+                guard self.isOpen else { return false }
+                if let expectedGeneration, expectedGeneration != self.generation { return false }
+                return true
+            }
+            guard stillOpen else { return }
+            self.write(data)
+        }
+    }
+
+    func end(generation expectedGeneration: UInt64? = nil) {
+        let shouldClose = stateLock.withLock {
+            guard isOpen else { return false }
+            if let expectedGeneration, expectedGeneration != generation { return false }
+            isOpen = false
+            generation &+= 1
+            return true
+        }
+        guard shouldClose else { return }
+        queue.sync {
+            closeFile()
+            fileURL = nil
+            fileSize = 0
+        }
+    }
+
+    private func prepareDirectory(for url: URL) {
+        try? FileManager.default.createDirectory(at: url.deletingLastPathComponent(),
+                                                 withIntermediateDirectories: true)
+    }
+
+    private func openFile(at url: URL) {
+        if !FileManager.default.fileExists(atPath: url.path) {
+            FileManager.default.createFile(atPath: url.path, contents: nil)
+        }
+        guard let attributes = try? FileManager.default.attributesOfItem(atPath: url.path),
+              let value = attributes[.size] as? NSNumber else {
+            return
+        }
+        fileSize = value.uint64Value
+        if fileSize >= maximumFileSize {
+            rotateCurrentFile()
+        }
+        fileHandle = try? FileHandle(forWritingTo: url)
+        fileHandle?.seekToEndOfFile()
+    }
+
+    private func write(_ data: Data) {
+        guard let fileURL else { return }
+        if fileSize + UInt64(data.count) > maximumFileSize {
+            rotateCurrentFile()
+            openFile(at: fileURL)
+        }
+        guard let fileHandle else { return }
+        fileHandle.seekToEndOfFile()
+        fileHandle.write(data)
+        fileSize += UInt64(data.count)
+        trimRotations(for: fileURL)
+    }
+
+    private func rotateCurrentFile() {
+        guard let fileURL else { return }
+        closeFile()
+        let manager = FileManager.default
+        for index in stride(from: maximumRotatedFiles - 1, through: 1, by: -1) {
+            let oldURL = rotatedURL(for: fileURL, index: index)
+            let newURL = rotatedURL(for: fileURL, index: index + 1)
+            try? manager.removeItem(at: newURL)
+            try? manager.moveItem(at: oldURL, to: newURL)
+        }
+        try? manager.removeItem(at: rotatedURL(for: fileURL, index: 1))
+        try? manager.moveItem(at: fileURL, to: rotatedURL(for: fileURL, index: 1))
+        fileSize = 0
+    }
+
+    private func closeFile() {
+        fileHandle?.synchronizeFile()
+        fileHandle?.closeFile()
+        fileHandle = nil
+    }
+
+    private func rotatedURL(for url: URL, index: Int) -> URL {
+        url.deletingPathExtension().appendingPathExtension("log.\(index)")
+    }
+
+    private func removeExpiredRotations(for url: URL) {
+        let manager = FileManager.default
+        let cutoff = Date().addingTimeInterval(-retentionInterval)
+        for index in 1...maximumRotatedFiles {
+            let rotated = rotatedURL(for: url, index: index)
+            guard let modified = try? manager.attributesOfItem(atPath: rotated.path)[.modificationDate] as? Date,
+                  modified < cutoff else { continue }
+            try? manager.removeItem(at: rotated)
+        }
+    }
+
+    private func trimRotations(for url: URL) {
+        let manager = FileManager.default
+        var urls = [url] + (1...maximumRotatedFiles).map { rotatedURL(for: url, index: $0) }
+        urls = urls.filter { manager.fileExists(atPath: $0.path) }
+        var total: UInt64 = 0
+        for candidate in urls {
+            total += ((try? manager.attributesOfItem(atPath: candidate.path)[.size] as? NSNumber)?.uint64Value ?? 0)
+        }
+        guard total > maximumRetainedBytes else { return }
+        for candidate in urls.dropFirst().reversed() {
+            guard total > maximumRetainedBytes else { break }
+            let size = ((try? manager.attributesOfItem(atPath: candidate.path)[.size] as? NSNumber)?.uint64Value ?? 0)
+            try? manager.removeItem(at: candidate)
+            total = total > size ? total - size : 0
+        }
+    }
+}
+
+final class PTDebugOutputMirror: @unchecked Sendable {
+    private let lock = NSLock()
+    private var descriptor: Int32 = -1
+    private var generation: UInt64 = 0
+
+    func begin(descriptor: Int32) -> UInt64 {
+        lock.withLock {
+            generation &+= 1
+            self.descriptor = descriptor
+            return generation
+        }
+    }
+
+    func end(generation expectedGeneration: UInt64? = nil) {
+        lock.withLock {
+            if let expectedGeneration, expectedGeneration != generation { return }
+            descriptor = -1
+            generation &+= 1
+        }
+    }
+
+    func write(_ data: Data, generation expectedGeneration: UInt64) {
+        lock.withLock {
+            guard descriptor >= 0, expectedGeneration == generation else { return }
+            data.withUnsafeBytes { pointer in
+                guard let baseAddress = pointer.baseAddress else { return }
+                _ = Darwin.write(descriptor, baseAddress, data.count)
+            }
+        }
+    }
+}
+
+private extension NSLock {
+    func withLock<T>(_ body: () throws -> T) rethrows -> T {
+        lock()
+        defer { unlock() }
+        return try body()
+    }
+}

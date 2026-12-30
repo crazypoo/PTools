@@ -101,6 +101,24 @@ final class PTStudioBridgeTests: XCTestCase {
         XCTAssertEqual(decoded.entries.first?.id, "node")
     }
 
+    func testDiagnosticProtocolCarriesOptionalSceneFence() throws {
+        let command = PTStudioDiagnosticCommand(
+            sessionID: UUID(), sceneIdentifier: "scene-a",
+            domain: .inspector, operation: "snapshot")
+        let decodedCommand = try JSONDecoder().decode(
+            PTStudioDiagnosticCommand.self,
+            from: JSONEncoder().encode(command))
+        XCTAssertEqual(decodedCommand.sceneIdentifier, "scene-a")
+
+        let reply = PTStudioDiagnosticReply(
+            id: command.id, sessionID: command.sessionID,
+            sceneIdentifier: "scene-a", success: true)
+        let decodedReply = try JSONDecoder().decode(
+            PTStudioDiagnosticReply.self,
+            from: JSONEncoder().encode(reply))
+        XCTAssertEqual(decodedReply.sceneIdentifier, "scene-a")
+    }
+
     #if os(iOS)
     @MainActor
     func testBonjourRejectsInternetAndMalformedTXTEndpoints() {

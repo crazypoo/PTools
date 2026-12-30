@@ -3,6 +3,22 @@
 // 中文：不可变、类型化的记录构成网络观测器的公开边界。
 
 import Foundation
+import os.lock
+
+/// Body files are registered at creation time and may only be removed after a
+/// capture store has claimed ownership.  A public `.file(url:)` value alone is
+/// never enough permission to delete a host file.
+enum PTNetworkCaptureOwnedFileRegistry {
+    private static let urls = OSAllocatedUnfairLock(initialState: Set<URL>())
+
+    static func register(_ url: URL) {
+        _ = urls.withLock { $0.insert(url.standardizedFileURL) }
+    }
+
+    static func claim(_ url: URL) -> Bool {
+        urls.withLock { $0.remove(url.standardizedFileURL) != nil }
+    }
+}
 
 public enum PTNetworkCaptureSource: String, Codable, Sendable {
     case ptoolsNetwork
@@ -43,10 +59,13 @@ public struct PTNetworkBodyCapturePolicy: Sendable, Codable, Equatable {
                 fileThreshold: Int = 2 * 1024 * 1024,
                 absoluteCaptureLimit: Int = 50 * 1024 * 1024,
                 totalStoreMemoryBudget: Int = 64 * 1024 * 1024) {
-        self.memoryPreviewLimit = max(0, memoryPreviewLimit)
-        self.fileThreshold = max(self.memoryPreviewLimit, fileThreshold)
-        self.absoluteCaptureLimit = max(self.fileThreshold, absoluteCaptureLimit)
-        self.totalStoreMemoryBudget = max(self.memoryPreviewLimit, totalStoreMemoryBudget)
+        let safePreview = min(max(0, memoryPreviewLimit), 8 * 1024 * 1024)
+        let safeFileThreshold = min(max(safePreview, fileThreshold), 64 * 1024 * 1024)
+        let safeAbsoluteLimit = min(max(safeFileThreshold, absoluteCaptureLimit), 128 * 1024 * 1024)
+        self.memoryPreviewLimit = safePreview
+        self.fileThreshold = safeFileThreshold
+        self.absoluteCaptureLimit = safeAbsoluteLimit
+        self.totalStoreMemoryBudget = min(max(safePreview, totalStoreMemoryBudget), 256 * 1024 * 1024)
     }
 }
 
@@ -107,6 +126,7 @@ public enum PTNetworkBodyCapture: Sendable, Codable, Equatable {
                                                      withIntermediateDirectories: true)
             let fileURL = directoryURL.appendingPathComponent("\(fileNamespace)-\(UUID().uuidString).body")
             if (try? Data(boundedData).write(to: fileURL, options: [.atomic])) != nil {
+                PTNetworkCaptureOwnedFileRegistry.register(fileURL)
                 return .file(url: fileURL, preview: preview, totalBytes: totalBytes)
             }
         }

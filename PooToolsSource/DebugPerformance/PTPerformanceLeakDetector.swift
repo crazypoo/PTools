@@ -21,11 +21,25 @@ public struct PTPerformanceLeak {
     public let controller: UIViewController?
     public let view: UIView?
     public let message: String
+    public let observationDate: Date
+    public let classification: String
+    public let identityStrength: String
+    public let generation: UUID
 
-    init(controller: UIViewController? = nil, view: UIView? = nil, message: String) {
+    init(controller: UIViewController? = nil,
+         view: UIView? = nil,
+         message: String,
+         observationDate: Date = Date(),
+         classification: String = "suspected",
+         identityStrength: String = "objectIdentifier",
+         generation: UUID = UUID()) {
         self.controller = controller
         self.view = view
         self.message = message
+        self.observationDate = observationDate
+        self.classification = classification
+        self.identityStrength = identityStrength
+        self.generation = generation
     }
 
     public var isDeallocation: Bool { controller == nil && view == nil }
@@ -39,6 +53,10 @@ public struct LeakModel: Sendable {
 
     public var hasDeallocated = false
     public var timeAllocated: String?
+    public var classification = "suspected"
+    public var observationDate = Date()
+    public var identityStrength = "objectIdentifier"
+    public var generation = UUID()
 
     public var isActive: Bool { !hasDeallocated }
     public var symbol: String { hasDeallocated ? "✳️" : "⚠️" }
@@ -58,8 +76,16 @@ public final class PTPerformanceLeakDetector {
     public static var lastBackgroundedDate = Date(timeIntervalSince1970: 0)
     public static var leaks = [LeakModel]()
     private static var didInstallBackgroundObserver = false
+    private static var detectionGeneration = UUID()
+
+    static var currentGeneration: UUID { detectionGeneration }
+
+    static func isCurrent(_ generation: UUID) -> Bool {
+        detectionGeneration == generation
+    }
 
     public static func setup() {
+        detectionGeneration = UUID()
         guard !didInstallBackgroundObserver else { return }
         didInstallBackgroundObserver = true
         NotificationCenter.default.addObserver(self, selector: #selector(toBackground), name: UIApplication.didEnterBackgroundNotification, object: nil)
@@ -69,6 +95,7 @@ public final class PTPerformanceLeakDetector {
     // Español: Elimina solo la notificación del collector de fugas; los swizzles irreversibles permanecen registrados.
     // 中文：只移除泄漏 Collector 自己注册的通知；不可逆方法交换继续保留注册状态。
     public static func teardown() {
+        detectionGeneration = UUID()
         guard didInstallBackgroundObserver else { return }
         NotificationCenter.default.removeObserver(self,
                                                   name: UIApplication.didEnterBackgroundNotification,
@@ -78,6 +105,7 @@ public final class PTPerformanceLeakDetector {
 
     @objc private static func toBackground() {
         lastBackgroundedDate = Date()
+        detectionGeneration = UUID()
     }
 
     private static var _ignoredWindowClassNames = [
@@ -135,10 +163,12 @@ extension UIView {
 
         iterateTopSubviews { topSubview in
             let startTime = Date()
+            let generation = PTPerformanceLeakDetector.currentGeneration
             
             // 4. 在闭包中保持 @MainActor 上下文
             PTGCDManager.shared.delayOnMain(time: delay) { [weak topSubview, weak self] in
                 guard let self = self, let topSubview = topSubview else { return }
+                guard PTPerformanceLeakDetector.isCurrent(generation) else { return }
                 
                 if self.superview == nil,
                    self.firstViewController == nil,
@@ -157,7 +187,11 @@ extension UIView {
                     }
 
                     PTPerformanceLeakDetector.callback?(
-                        .init(view: leakedView, message: "\(errorTitle) \(errorMessage)")
+                        .init(view: leakedView,
+                              message: "\(errorTitle) \(errorMessage)",
+                              observationDate: Date(),
+                              classification: "suspected",
+                              generation: generation)
                     )
                     
                     PTNSLogConsole("\(errorTitle) \(errorMessage)")
@@ -165,7 +199,11 @@ extension UIView {
                     let screenshot = leakedView.makeScreenshot()
 
                     PTPerformanceLeakDetector.leaks.append(
-                        .init(details: errorMessage, screenshot: screenshot, id: Int(bitPattern: ObjectIdentifier(leakedView)))
+                        .init(details: errorMessage,
+                              screenshot: screenshot,
+                              id: Int(bitPattern: ObjectIdentifier(leakedView)),
+                              observationDate: Date(),
+                              generation: generation)
                     )
 
                     let deallocator = LVCDDeallocator()
@@ -173,6 +211,7 @@ extension UIView {
                     deallocator.errorMessage = errorMessage
                     deallocator.objectIdentifier = Int(bitPattern: ObjectIdentifier(leakedView))
                     deallocator.objectType = "VIEW"
+                    deallocator.generation = generation
                     deallocator.subviews = leakedView.subviews
                     deallocator.weakView = leakedView
                     // 5. 传入 &LVCDDeallocator.key 替代旧的 malloc 指针
@@ -469,10 +508,12 @@ extension UIViewController {
             }
 
             let startTime = Date()
+            let generation = PTPerformanceLeakDetector.currentGeneration
             let delay = PTPerformanceLeakDetector.delay
             
             PTGCDManager.shared.delayOnMain(time: delay) { [weak self = self] in
                 guard let self = self else { return }
+                guard PTPerformanceLeakDetector.isCurrent(generation) else { return }
                 
                 if UIApplication.shared.applicationState != .active || PTPerformanceLeakDetector.lastBackgroundedDate > startTime {
                     return
@@ -517,14 +558,22 @@ extension UIViewController {
                         errorMessage = errorMessage.replacingOccurrences(of: ",;", with: ";")
                     }
 
-                    PTPerformanceLeakDetector.callback?( .init(controller: self, message: "\(errorTitle) \(errorMessage)"))
+                    PTPerformanceLeakDetector.callback?(.init(controller: self,
+                                                               message: "\(errorTitle) \(errorMessage)",
+                                                               observationDate: Date(),
+                                                               classification: "suspected",
+                                                               generation: generation))
                     PTNSLogConsole("\(errorTitle) \(errorMessage)")
 
                     let screenshot = self.view?.rootView.makeScreenshot()
                     let id = Int(bitPattern: ObjectIdentifier(self))
 
                     if !PTPerformanceLeakDetector.leaks.contains(where: { $0.id == id }) {
-                        PTPerformanceLeakDetector.leaks.append( .init(details: errorMessage, screenshot: screenshot, id: id))
+                        PTPerformanceLeakDetector.leaks.append(.init(details: errorMessage,
+                                                                     screenshot: screenshot,
+                                                                     id: id,
+                                                                     observationDate: Date(),
+                                                                     generation: generation))
                     }
 
                     deallocator.memoryLeakDetectionDate = Date().timeIntervalSince1970 - delay
@@ -532,6 +581,7 @@ extension UIViewController {
                     deallocator.objectIdentifier = Int(bitPattern: ObjectIdentifier(self))
                     deallocator.objectType = "VIEWCONTROLLER"
                     deallocator.screenshot = screenshot
+                    deallocator.generation = generation
                 }
             }
         }
@@ -548,7 +598,10 @@ extension UIViewController {
         }
 
         PTPerformanceLeakDetector.callback?(
-            .init(message: "\(errorTitle) \(errorMessage)")
+            .init(message: "\(errorTitle) \(errorMessage)",
+                  observationDate: Date(),
+                  classification: "resolved",
+                  identityStrength: "objectIdentifier")
         )
         PTNSLogConsole("\(errorTitle) \(errorMessage)")
     }
@@ -586,7 +639,9 @@ extension UIViewController {
                 vc.addCheckForMemoryLeakObserver()
 
                 // 3. 将局部变量 currentSplitVC 和 vc 弱引用传入延时任务
+                let generation = PTPerformanceLeakDetector.currentGeneration
                 PTGCDManager.shared.delayOnMain(time: PTPerformanceLeakDetector.delay) { [weak currentSplitVC = currentSplitVC, weak vc = vc] in
+                    guard PTPerformanceLeakDetector.isCurrent(generation) else { return }
                     
                     if currentSplitVC == nil {
                         // 4. 这里的闭包已经被我们升级为 @MainActor 了，所以不需要再嵌套 Task
@@ -614,6 +669,7 @@ private class LVCDDeallocator {
     var objectIdentifier = 0
     var objectType = ""
     var screenshot: UIImage?
+    var generation = UUID()
 
     var strongView: UIView?
     var subviews: [UIView]?
@@ -646,8 +702,10 @@ private class LVCDDeallocator {
         let date = memoryLeakDetectionDate
         let type = objectType
         let image = screenshot
+        let currentGeneration = generation
         
-        Task { @MainActor in
+        Task { @MainActor [viewToRelease, subviewsToRelease, id, msg, date, type, image, currentGeneration] in
+            guard PTPerformanceLeakDetector.isCurrent(currentGeneration) else { return }
             viewToRelease?.checkForLeakedSubViews()
             for subview in subviewsToRelease ?? [] {
                 subview.checkForLeakedSubViews()

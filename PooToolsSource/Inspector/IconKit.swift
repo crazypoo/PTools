@@ -2004,7 +2004,10 @@ class IconKit: NSObject {
         let format = UIGraphicsImageRendererFormat()
         format.opaque = false
 #if SWIFT_PACKAGE
-        format.scale = max(PTUIKitSceneResolver.activeWindow()?.screen.scale ?? UIScreen.main.scale, 1)
+        // Inspector resources belong to the presenting Scene. Falling back to
+        // UIScreen.main can render the wrong scale in split-screen/multi-scene
+        // hosts, so use a conservative 1x fallback instead.
+        format.scale = max(PTUIKitSceneResolver.activeWindow()?.screen.scale ?? 1, 1)
 #else
         format.scale = max(UIScreen.main.scale, 1)
 #endif

@@ -110,5 +110,7 @@ public class PTFPSTool: NSObject {
         if let dp = displayLink {
             dp.isPaused = true
         }
+        lastTime = 0
+        count = 0
     }
 }

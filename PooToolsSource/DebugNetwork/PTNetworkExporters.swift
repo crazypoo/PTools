@@ -104,7 +104,7 @@ public enum PTNetworkHARExporter {
         let document: [String: Any] = [
             "log": [
                 "version": "1.2",
-                "creator": ["name": "PTools DebugNetwork", "version": "5.59.0"],
+                "creator": ["name": "PTools DebugNetwork", "version": "6.0.2"],
                 "entries": entries
             ]
         ]

@@ -104,6 +104,17 @@ final class PTLoadedLibrariesViewModel {
         }
     }
 
+    /// UI callers request a small page instead of copying the complete class
+    /// list for every scroll event.  The inspector itself also caps the total
+    /// enumeration in PTLoadedLibsConfiguration.
+    func classPage(for id: String, offset: Int, limit: Int = 100) -> [String] {
+        guard let library = allLibraries.first(where: { $0.id == id }) else { return [] }
+        let safeOffset = max(0, offset)
+        let safeLimit = min(max(1, limit), 500)
+        guard safeOffset < library.classes.count else { return [] }
+        return Array(library.classes.dropFirst(safeOffset).prefix(safeLimit))
+    }
+
     func generateReport() -> String {
         let diagnostics = diagnostics
         var report = "=== PTools Loaded Libraries Report ===\n"

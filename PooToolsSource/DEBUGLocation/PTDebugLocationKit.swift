@@ -20,7 +20,11 @@ final class PTDebugLocationKit {
         get {
             let latitude = PTDebugPreferences.shared.mockLocationLatitude
             let longitude = PTDebugPreferences.shared.mockLocationLongitude
-            guard !latitude.isZero, !longitude.isZero else { return nil }
+            guard PTDebugPreferences.shared.hasMockLocationCoordinate,
+                  CLLocationCoordinate2DIsValid(CLLocationCoordinate2D(
+                    latitude: CLLocationDegrees(latitude), longitude: CLLocationDegrees(longitude))) else {
+                return nil
+            }
 
             return .init(latitude: latitude, longitude: longitude)
         }
@@ -47,6 +51,10 @@ final class PTDebugLocationKit {
         }
 
         return -1
+    }
+
+    var isEnabled: Bool {
+        PTDebugPreferences.shared.isMockLocationEnabled
     }
 
     let presetLocations: [PresetLocation] = {

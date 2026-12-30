@@ -29,6 +29,8 @@ public struct PTNetworkSensitiveKeyRegistry: Sendable, Codable, Equatable {
 }
 
 public struct PTNetworkPrivacyPolicy: Sendable, Codable, Equatable {
+    public static let redactedBinaryMarker = Data("[REDACTED_BINARY]".utf8)
+
     public var registry: PTNetworkSensitiveKeyRegistry
     public var replacement: String
 
@@ -79,10 +81,14 @@ public struct PTNetworkPrivacyPolicy: Sendable, Codable, Equatable {
             return .truncated(preview: redact(preview, mimeType: mimeType),
                               capturedBytes: capturedBytes,
                               totalBytes: totalBytes)
-        case let .file(url, preview, totalBytes):
-            return .file(url: redact(url),
-                         preview: preview.map { redact($0, mimeType: mimeType) },
-                         totalBytes: totalBytes)
+        case let .file(_, preview, totalBytes):
+            // A file URL is a storage capability, not a safe export value.
+            // Convert it to a bounded preview so redacted records cannot leak
+            // local paths or hand an exporter a live file handle.
+            return .truncated(preview: preview.map { redact($0, mimeType: mimeType) }
+                                ?? Self.redactedBinaryMarker,
+                              capturedBytes: Int64(preview?.count ?? 0),
+                              totalBytes: totalBytes)
         }
     }
 
@@ -107,14 +113,19 @@ public struct PTNetworkPrivacyPolicy: Sendable, Codable, Equatable {
     }
 
     public func redact(_ data: Data, mimeType: String?) -> Data {
-        guard let mimeType else { return data }
+        guard let mimeType else { return Self.redactedBinaryMarker }
         if mimeType.localizedCaseInsensitiveContains("json") {
-            guard var object = try? JSONSerialization.jsonObject(with: data) else { return data }
+            guard var object = try? JSONSerialization.jsonObject(with: data) else {
+                return Self.redactedBinaryMarker
+            }
             redactJSON(&object)
-            return (try? JSONSerialization.data(withJSONObject: object, options: [.sortedKeys])) ?? data
+            return (try? JSONSerialization.data(withJSONObject: object, options: [.sortedKeys]))
+                ?? Self.redactedBinaryMarker
         }
         guard mimeType.localizedCaseInsensitiveContains("text") || mimeType.localizedCaseInsensitiveContains("urlencoded"),
-              let text = String(data: data, encoding: .utf8) else { return data }
+              let text = String(data: data, encoding: .utf8) else {
+            return Self.redactedBinaryMarker
+        }
         return Data(redactText(text).utf8)
     }
 

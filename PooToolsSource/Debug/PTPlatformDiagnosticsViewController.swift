@@ -10,12 +10,13 @@ import ptools
 import PToolsBackgroundTasks
 import PToolsConnectivity
 import PToolsNotifications
+import PToolsDebugCore
 #endif
 
 @MainActor
 public final class PTPlatformDiagnosticsViewController: UIViewController, UITableViewDataSource {
     private let tableView = UITableView(frame: .zero, style: .insetGrouped)
-    private var rows: [String] = []
+    private var snapshot = PTDebugPlatformDiagnosticsSnapshot(items: [])
     private var refreshTask: Task<Void, Never>?
 
     public override func viewDidLoad() {
@@ -41,16 +42,18 @@ public final class PTPlatformDiagnosticsViewController: UIViewController, UITabl
 
     public func tableView(_ tableView: UITableView,
                           numberOfRowsInSection section: Int) -> Int {
-        rows.count
+        snapshot.items.count
     }
 
     public func tableView(_ tableView: UITableView,
                           cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         let cell = tableView.dequeueReusableCell(withIdentifier: "PTPlatformDiagnosticCell")
             ?? UITableViewCell(style: .subtitle, reuseIdentifier: "PTPlatformDiagnosticCell")
-        cell.textLabel?.text = rows[indexPath.row]
+        let item = snapshot.items[indexPath.row]
+        cell.textLabel?.text = item.titleKey.localized()
         cell.textLabel?.numberOfLines = 0
-        cell.detailTextLabel?.text = nil
+        cell.detailTextLabel?.text = item.value
+        cell.detailTextLabel?.numberOfLines = 0
         return cell
     }
 
@@ -61,18 +64,18 @@ public final class PTPlatformDiagnosticsViewController: UIViewController, UITabl
             let connectivityDiagnostics = await PTConnectivityMonitor.shared.diagnostics()
             let background = PTBackgroundTasks.shared.diagnosticsSnapshot()
             let notificationStatus = await PTNotificationCenter.shared.authorizationStatus()
-            let values = [
-                "Connectivity: \(connectivity.status.rawValue)",
-                "Interfaces: \(connectivity.interfaces.map(\.rawValue).sorted().joined(separator: ", "))",
-                "Expensive: \(connectivity.isExpensive), Constrained: \(connectivity.isConstrained)",
-                "Connectivity transitions: \(connectivityDiagnostics.transitionCount)",
-                "Background registrations: \(background.count)",
-                "Notifications authorization: \(notificationStatus.rawValue)",
-                "Storage: typed actor backends available",
-                "Routing: use PooToolsRouter registered route handlers"
+            let items = [
+                PTDebugPlatformDiagnosticItem(id: "connectivity.status", titleKey: "platform.connectivity.status", value: connectivity.status.rawValue),
+                PTDebugPlatformDiagnosticItem(id: "connectivity.interfaces", titleKey: "platform.connectivity.interfaces", value: connectivity.interfaces.map(\.rawValue).sorted().joined(separator: ", ")),
+                PTDebugPlatformDiagnosticItem(id: "connectivity.constraints", titleKey: "platform.connectivity.constraints", value: "expensive=\(connectivity.isExpensive), constrained=\(connectivity.isConstrained)"),
+                PTDebugPlatformDiagnosticItem(id: "connectivity.transitions", titleKey: "platform.connectivity.transitions", value: String(connectivityDiagnostics.transitionCount)),
+                PTDebugPlatformDiagnosticItem(id: "background.registrations", titleKey: "platform.background.registrations", value: String(background.count)),
+                PTDebugPlatformDiagnosticItem(id: "notifications.authorization", titleKey: "platform.notifications.authorization", value: String(notificationStatus.rawValue)),
+                PTDebugPlatformDiagnosticItem(id: "storage.backends", titleKey: "platform.storage.backends", value: "typed actor backends available"),
+                PTDebugPlatformDiagnosticItem(id: "routing.handlers", titleKey: "platform.routing.handlers", value: "registered route handlers")
             ]
             guard !Task.isCancelled else { return }
-            self?.rows = values
+            self?.snapshot = PTDebugPlatformDiagnosticsSnapshot(items: items)
             self?.tableView.reloadData()
         }
     }

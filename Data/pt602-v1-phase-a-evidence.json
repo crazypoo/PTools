@@ -1,0 +1,47 @@
+{
+  "schema": "PT602-V1-Phase-A-Evidence/1",
+  "plan": "PT602-V1-001..100",
+  "phase": "A",
+  "tasks": {
+    "range": "001..020",
+    "completed": 20,
+    "total": 20,
+    "sourceStatus": "CODE_DONE",
+    "staticStatus": "PASS"
+  },
+  "staticChecks": [
+    {
+      "name": "frozen baseline and protected tags",
+      "status": "PASS",
+      "command": "python3 Scripts/CI/validate_pt602_v1_phase_a.py"
+    },
+    {
+      "name": "Foundation-only capability/event/lease parser",
+      "status": "PASS",
+      "command": "swiftc -parse -enable-upcoming-feature StrictConcurrency <PTDebugCore sources>"
+    },
+    {
+      "name": "Debug-only working-tree scope",
+      "status": "PASS",
+      "command": "PT602 phase A static gate"
+    },
+    {
+      "name": "git diff whitespace",
+      "status": "PENDING_RUN",
+      "command": "git diff --check"
+    }
+  ],
+  "externalEvidence": {
+    "unitTests": "NOT_RUN",
+    "consumerBuild": "PENDING_JAX",
+    "archive": "PENDING_JAX",
+    "runtime": "PENDING_JAX",
+    "realDevice": "PENDING_JAX"
+  },
+  "policy": {
+    "spmOnly": true,
+    "automaticReleaseDiagnostics": false,
+    "automaticRemoteTransport": false,
+    "tagPolicy": "JAX_DECIDES"
+  }
+}

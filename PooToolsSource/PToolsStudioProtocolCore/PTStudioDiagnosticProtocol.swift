@@ -108,16 +108,21 @@ public struct PTStudioDiagnosticCommand: Codable, Sendable, Equatable, Identifia
     public var schemaVersion: Int
     public var id: UUID
     public var sessionID: UUID
+    /// Optional scene fence.  Older Studio clients may omit it; newer clients
+    /// should echo the scene identifier returned by the snapshot reply.
+    public var sceneIdentifier: String?
     public var domain: PTStudioDiagnosticDomain
     public var operation: String
     public var targetID: String?
     public var arguments: [String: String]
 
     public init(id: UUID = UUID(), sessionID: UUID,
+                sceneIdentifier: String? = nil,
                 domain: PTStudioDiagnosticDomain, operation: String,
                 targetID: String? = nil, arguments: [String: String] = [:]) {
         self.schemaVersion = Self.schemaVersion
         self.id = id; self.sessionID = sessionID
+        self.sceneIdentifier = sceneIdentifier
         self.domain = domain; self.operation = operation
         self.targetID = targetID; self.arguments = arguments
     }
@@ -127,6 +132,7 @@ public struct PTStudioDiagnosticReply: Codable, Sendable, Equatable {
     public var schemaVersion: Int
     public var id: UUID
     public var sessionID: UUID
+    public var sceneIdentifier: String?
     public var success: Bool
     public var message: String?
     /// Present on tree snapshots so a later typed mutation can prove which
@@ -135,10 +141,12 @@ public struct PTStudioDiagnosticReply: Codable, Sendable, Equatable {
     public var entries: [PTStudioDiagnosticEntry]
 
     public init(id: UUID, sessionID: UUID, success: Bool,
+                sceneIdentifier: String? = nil,
                 message: String? = nil, snapshotRevision: UInt64? = nil,
                 entries: [PTStudioDiagnosticEntry] = []) {
         self.schemaVersion = PTStudioDiagnosticCommand.schemaVersion
         self.id = id; self.sessionID = sessionID
+        self.sceneIdentifier = sceneIdentifier
         self.success = success; self.message = message
         self.snapshotRevision = snapshotRevision
         self.entries = entries

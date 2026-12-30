@@ -67,6 +67,16 @@ public struct PTInstrumentSamplingPolicy: Codable, Sendable, Equatable {
     public var captureNetworkBodies: Bool
     public var logRetention: Int
 
+    public var profile: String {
+        if fpsSampleInterval < 0.1 || cpuMemoryInterval < 0.25 || mainThreadStallInterval < 0.1 {
+            return "high"
+        }
+        if fpsSampleInterval <= 0.25 || cpuMemoryInterval <= 1 {
+            return "balanced"
+        }
+        return "low"
+    }
+
     public init(cpuMemoryInterval: TimeInterval = 1,
                 fpsSampleInterval: TimeInterval = 0.25,
                 mainThreadStallInterval: TimeInterval = 0.25,
@@ -77,16 +87,16 @@ public struct PTInstrumentSamplingPolicy: Codable, Sendable, Equatable {
                 maxTraceSizeBytes: Int = 10 * 1024 * 1024,
                 captureNetworkBodies: Bool = false,
                 logRetention: Int = 1_000) {
-        self.cpuMemoryInterval = max(0.1, cpuMemoryInterval)
-        self.fpsSampleInterval = max(0.05, fpsSampleInterval)
-        self.mainThreadStallInterval = max(0.1, mainThreadStallInterval)
-        self.mainThreadStallThreshold = max(0.01, mainThreadStallThreshold)
-        self.maxEventCount = max(1, maxEventCount)
-        self.maxSampleCount = max(1, maxSampleCount)
-        self.maxSessionDuration = max(1, maxSessionDuration)
-        self.maxTraceSizeBytes = max(1_024, maxTraceSizeBytes)
+        self.cpuMemoryInterval = min(86_400, max(0.1, cpuMemoryInterval.isFinite ? cpuMemoryInterval : 1))
+        self.fpsSampleInterval = min(60, max(0.05, fpsSampleInterval.isFinite ? fpsSampleInterval : 0.25))
+        self.mainThreadStallInterval = min(86_400, max(0.1, mainThreadStallInterval.isFinite ? mainThreadStallInterval : 0.25))
+        self.mainThreadStallThreshold = min(60, max(0.01, mainThreadStallThreshold.isFinite ? mainThreadStallThreshold : 0.1))
+        self.maxEventCount = min(100_000, max(1, maxEventCount))
+        self.maxSampleCount = min(100_000, max(1, maxSampleCount))
+        self.maxSessionDuration = min(86_400, max(1, maxSessionDuration.isFinite ? maxSessionDuration : 300))
+        self.maxTraceSizeBytes = min(50 * 1024 * 1024, max(1_024, maxTraceSizeBytes))
         self.captureNetworkBodies = captureNetworkBodies
-        self.logRetention = max(1, logRetention)
+        self.logRetention = min(50_000, max(1, logRetention))
     }
 }
 
@@ -128,6 +138,12 @@ public struct PTInstrumentSample: Codable, Sendable, Equatable, Identifiable {
     public let id: UUID
     public let kind: PTInstrumentKind
     public let timestamp: Date
+    /// Monotonic sample time used for duration and ordering calculations. It is
+    /// optional so traces written before PT602 remain importable.
+    public let monotonicNanoseconds: UInt64?
+    public let sessionID: UUID?
+    public let sceneID: String?
+    public let spanID: UUID?
     public let value: Double
     public let unit: String
     public let duration: TimeInterval?
@@ -136,6 +152,10 @@ public struct PTInstrumentSample: Codable, Sendable, Equatable, Identifiable {
     public init(id: UUID = UUID(),
                 kind: PTInstrumentKind,
                 timestamp: Date = Date(),
+                monotonicNanoseconds: UInt64? = nil,
+                sessionID: UUID? = nil,
+                sceneID: String? = nil,
+                spanID: UUID? = nil,
                 value: Double,
                 unit: String,
                 duration: TimeInterval? = nil,
@@ -143,6 +163,10 @@ public struct PTInstrumentSample: Codable, Sendable, Equatable, Identifiable {
         self.id = id
         self.kind = kind
         self.timestamp = timestamp
+        self.monotonicNanoseconds = monotonicNanoseconds
+        self.sessionID = sessionID
+        self.sceneID = sceneID
+        self.spanID = spanID
         self.value = value
         self.unit = unit
         self.duration = duration
@@ -154,6 +178,10 @@ public struct PTInstrumentEvent: Codable, Sendable, Equatable, Identifiable {
     public let id: UUID
     public let kind: PTInstrumentKind
     public let timestamp: Date
+    public let monotonicNanoseconds: UInt64?
+    public let sessionID: UUID?
+    public let sceneID: String?
+    public let spanID: UUID?
     public let name: String
     public let duration: TimeInterval?
     public let severity: String?
@@ -163,6 +191,10 @@ public struct PTInstrumentEvent: Codable, Sendable, Equatable, Identifiable {
     public init(id: UUID = UUID(),
                 kind: PTInstrumentKind,
                 timestamp: Date = Date(),
+                monotonicNanoseconds: UInt64? = nil,
+                sessionID: UUID? = nil,
+                sceneID: String? = nil,
+                spanID: UUID? = nil,
                 name: String,
                 duration: TimeInterval? = nil,
                 severity: String? = nil,
@@ -171,6 +203,10 @@ public struct PTInstrumentEvent: Codable, Sendable, Equatable, Identifiable {
         self.id = id
         self.kind = kind
         self.timestamp = timestamp
+        self.monotonicNanoseconds = monotonicNanoseconds
+        self.sessionID = sessionID
+        self.sceneID = sceneID
+        self.spanID = spanID
         self.name = name
         self.duration = duration
         self.severity = severity
@@ -259,13 +295,29 @@ public struct PTInstrumentTimeline: Codable, Sendable, Equatable {
                             tolerance: TimeInterval = 0.25) -> PTInstrumentCorrelation? {
         guard let event = tracks.flatMap(\.events).first(where: { $0.id == eventID }) else { return nil }
         let distance = max(0, tolerance)
+        let isNear: (UInt64?, UInt64?) -> Bool = { lhs, rhs in
+            if let lhs, let rhs {
+                let delta = lhs >= rhs ? lhs - rhs : rhs - lhs
+                return Double(delta) / 1_000_000_000 <= distance
+            }
+            return false
+        }
         let relatedEvents = tracks
             .flatMap(\.events)
-            .filter { $0.id != event.id && abs($0.timestamp.timeIntervalSince(event.timestamp)) <= distance }
+            .filter {
+                $0.id != event.id
+                    && (isNear($0.monotonicNanoseconds, event.monotonicNanoseconds)
+                        || ($0.monotonicNanoseconds == nil || event.monotonicNanoseconds == nil)
+                        && abs($0.timestamp.timeIntervalSince(event.timestamp)) <= distance)
+            }
             .sorted { $0.timestamp < $1.timestamp }
         let relatedSamples = tracks
             .flatMap(\.samples)
-            .filter { abs($0.timestamp.timeIntervalSince(event.timestamp)) <= distance }
+            .filter {
+                isNear($0.monotonicNanoseconds, event.monotonicNanoseconds)
+                    || ($0.monotonicNanoseconds == nil || event.monotonicNanoseconds == nil)
+                    && abs($0.timestamp.timeIntervalSince(event.timestamp)) <= distance
+            }
             .sorted { $0.timestamp < $1.timestamp }
         return PTInstrumentCorrelation(event: event,
                                        relatedEvents: relatedEvents,
@@ -282,6 +334,8 @@ public struct PTInstrumentSessionSnapshot: Codable, Sendable, Equatable {
     public let selectedInstruments: [PTInstrumentKind]
     public let timeline: PTInstrumentTimeline
     public let summary: [String: Double]
+    /// The policy is optional for backward compatibility with 6.0.1 traces.
+    public let samplingPolicy: PTInstrumentSamplingPolicy?
 
     public init(formatVersion: Int = 1,
                 id: UUID,
@@ -290,7 +344,8 @@ public struct PTInstrumentSessionSnapshot: Codable, Sendable, Equatable {
                 metadata: PTInstrumentSessionMetadata,
                 selectedInstruments: [PTInstrumentKind],
                 timeline: PTInstrumentTimeline,
-                summary: [String: Double]) {
+                summary: [String: Double],
+                samplingPolicy: PTInstrumentSamplingPolicy? = nil) {
         self.formatVersion = formatVersion
         self.id = id
         self.startDate = startDate
@@ -299,6 +354,7 @@ public struct PTInstrumentSessionSnapshot: Codable, Sendable, Equatable {
         self.selectedInstruments = selectedInstruments
         self.timeline = timeline
         self.summary = summary
+        self.samplingPolicy = samplingPolicy
     }
 }
 
@@ -312,19 +368,22 @@ public struct PTInstrumentTraceComparison: Codable, Sendable, Equatable {
     public let eventCountDelta: Int
     public let sampleCountDelta: Int
     public let droppedCountDelta: Int
+    public let configurationChanged: Bool
 
     public init(leftID: UUID,
                 rightID: UUID,
                 durationDelta: TimeInterval,
                 eventCountDelta: Int,
                 sampleCountDelta: Int,
-                droppedCountDelta: Int) {
+                droppedCountDelta: Int,
+                configurationChanged: Bool = false) {
         self.leftID = leftID
         self.rightID = rightID
         self.durationDelta = durationDelta
         self.eventCountDelta = eventCountDelta
         self.sampleCountDelta = sampleCountDelta
         self.droppedCountDelta = droppedCountDelta
+        self.configurationChanged = configurationChanged
     }
 }
 
@@ -339,6 +398,8 @@ public struct PTInstrumentNetworkRecord: Codable, Sendable, Equatable {
     public let requestBytes: Int64?
     public let responseBytes: Int64?
     public let duration: TimeInterval
+    public let startedAtMonotonicNanoseconds: UInt64?
+    public let endedAtMonotonicNanoseconds: UInt64?
     public let dnsDuration: TimeInterval?
     public let connectDuration: TimeInterval?
     public let tlsDuration: TimeInterval?
@@ -354,6 +415,8 @@ public struct PTInstrumentNetworkRecord: Codable, Sendable, Equatable {
                 requestBytes: Int64? = nil,
                 responseBytes: Int64? = nil,
                 duration: TimeInterval,
+                startedAtMonotonicNanoseconds: UInt64? = nil,
+                endedAtMonotonicNanoseconds: UInt64? = nil,
                 dnsDuration: TimeInterval? = nil,
                 connectDuration: TimeInterval? = nil,
                 tlsDuration: TimeInterval? = nil,
@@ -368,6 +431,8 @@ public struct PTInstrumentNetworkRecord: Codable, Sendable, Equatable {
         self.requestBytes = requestBytes
         self.responseBytes = responseBytes
         self.duration = max(0, duration)
+        self.startedAtMonotonicNanoseconds = startedAtMonotonicNanoseconds
+        self.endedAtMonotonicNanoseconds = endedAtMonotonicNanoseconds
         self.dnsDuration = dnsDuration
         self.connectDuration = connectDuration
         self.tlsDuration = tlsDuration
@@ -448,6 +513,10 @@ public enum PTInstrumentRedactor {
                     PTInstrumentSample(id: $0.id,
                                        kind: $0.kind,
                                        timestamp: $0.timestamp,
+                                       monotonicNanoseconds: $0.monotonicNanoseconds,
+                                       sessionID: $0.sessionID,
+                                       sceneID: $0.sceneID,
+                                       spanID: $0.spanID,
                                        value: $0.value,
                                        unit: $0.unit,
                                        duration: $0.duration,
@@ -457,6 +526,10 @@ public enum PTInstrumentRedactor {
                     PTInstrumentEvent(id: $0.id,
                                       kind: $0.kind,
                                       timestamp: $0.timestamp,
+                                      monotonicNanoseconds: $0.monotonicNanoseconds,
+                                      sessionID: $0.sessionID,
+                                      sceneID: $0.sceneID,
+                                      spanID: $0.spanID,
                                       name: redactText($0.name),
                                       duration: $0.duration,
                                       severity: $0.severity,
@@ -475,7 +548,8 @@ public enum PTInstrumentRedactor {
             timeline: PTInstrumentTimeline(startDate: snapshot.timeline.startDate,
                                            endDate: snapshot.timeline.endDate,
                                            tracks: tracks),
-            summary: snapshot.summary
+            summary: snapshot.summary,
+            samplingPolicy: snapshot.samplingPolicy
         )
     }
 }
@@ -485,7 +559,7 @@ public struct PTInstrumentTraceDocument: Codable, Sendable, Equatable {
     public let exportedAt: Date
     public let session: PTInstrumentSessionSnapshot
 
-    public init(schemaVersion: Int = 1,
+    public init(schemaVersion: Int = 2,
                 exportedAt: Date = Date(),
                 session: PTInstrumentSessionSnapshot) {
         self.schemaVersion = schemaVersion
@@ -532,7 +606,7 @@ public enum PTInstrumentTraceStore {
         let decoder = JSONDecoder()
         decoder.dateDecodingStrategy = .iso8601
         guard let document = try? decoder.decode(PTInstrumentTraceDocument.self, from: data),
-              document.schemaVersion == 1 else {
+              document.schemaVersion == 1 || document.schemaVersion == 2 else {
             throw PTInstrumentSessionError.invalidArchive
         }
         return PTInstrumentRedactor.redact(document.session)
@@ -585,7 +659,8 @@ public enum PTInstrumentTraceStore {
                                     sampleCountDelta: Int(right.summary["sampleCount"] ?? 0)
                                         - Int(left.summary["sampleCount"] ?? 0),
                                     droppedCountDelta: Int(right.summary["droppedCount"] ?? 0)
-                                        - Int(left.summary["droppedCount"] ?? 0))
+                                        - Int(left.summary["droppedCount"] ?? 0),
+                                    configurationChanged: left.samplingPolicy != right.samplingPolicy)
     }
 
     public static func history() -> [URL] {
@@ -622,13 +697,19 @@ public actor PTInstrumentSession {
     public let policy: PTInstrumentSamplingPolicy
 
     private let startDate: Date
+    private let startMonotonicNanoseconds: UInt64
     private var endDate: Date?
+    private var endMonotonicNanoseconds: UInt64?
     private var state: State = .recording
     private var sampleBuffers: [PTInstrumentKind: PTInstrumentRingBuffer<PTInstrumentSample>] = [:]
     private var eventBuffers: [PTInstrumentKind: PTInstrumentRingBuffer<PTInstrumentEvent>] = [:]
     private var eventCount = 0
     private var sampleCount = 0
     private var droppedCount = 0
+    private var droppedByKind: [PTInstrumentKind: Int] = [:]
+    private var overflowKinds: Set<PTInstrumentKind> = []
+    private var samplerTickCount = 0
+    private var samplerOverheadNanoseconds: UInt64 = 0
 
     public init(id: UUID = UUID(),
                 selectedInstruments: [PTInstrumentKind] = PTInstrumentKind.allCases,
@@ -639,19 +720,20 @@ public actor PTInstrumentSession {
         self.metadata = metadata
         self.policy = policy
         self.startDate = Date()
+        self.startMonotonicNanoseconds = DispatchTime.now().uptimeNanoseconds
     }
 
     public func start() {
-        if state == .stopped {
-            state = .recording
-            endDate = nil
-        }
+        // A stopped session is terminal; create a new session for a new
+        // generation instead of reusing buffers with an old clock origin.
+        guard state == .recording else { return }
     }
 
     @discardableResult
     public func stop() -> PTInstrumentSessionSnapshot {
         state = .stopped
         endDate = endDate ?? Date()
+        endMonotonicNanoseconds = endMonotonicNanoseconds ?? DispatchTime.now().uptimeNanoseconds
         return makeSnapshot()
     }
 
@@ -663,8 +745,26 @@ public actor PTInstrumentSession {
         guard shouldRecord(kind: sample.kind) else { return }
         var buffer = sampleBuffers[sample.kind]
             ?? PTInstrumentRingBuffer(capacity: capacity(for: sample.kind,
-                                                         totalLimit: policy.maxSampleCount))
-        if buffer.append(sample) { droppedCount += 1 }
+                                                         totalLimit: policy.maxSampleCount),
+                                          maxBytes: byteBudget(for: sample.kind))
+        let normalized = sample.monotonicNanoseconds == nil || sample.sessionID == nil
+            ? PTInstrumentSample(id: sample.id,
+                                 kind: sample.kind,
+                                 timestamp: sample.timestamp,
+                                 monotonicNanoseconds: sample.monotonicNanoseconds ?? DispatchTime.now().uptimeNanoseconds,
+                                 sessionID: id,
+                                 sceneID: sample.sceneID,
+                                 spanID: sample.spanID,
+                                 value: sample.value,
+                                 unit: sample.unit,
+                                 duration: sample.duration,
+                                 metadata: sample.metadata)
+            : sample
+        if buffer.append(normalized, estimatedBytes: estimatedBytes(for: normalized)) {
+            droppedCount += 1
+            droppedByKind[sample.kind, default: 0] += 1
+            overflowKinds.insert(sample.kind)
+        }
         sampleBuffers[sample.kind] = buffer
         sampleCount += 1
     }
@@ -674,10 +774,49 @@ public actor PTInstrumentSession {
         let totalLimit = event.kind == .logs ? policy.logRetention : policy.maxEventCount
         var buffer = eventBuffers[event.kind]
             ?? PTInstrumentRingBuffer(capacity: capacity(for: event.kind,
-                                                         totalLimit: totalLimit))
-        if buffer.append(event) { droppedCount += 1 }
+                                                         totalLimit: totalLimit),
+                                          maxBytes: byteBudget(for: event.kind))
+        let normalized = event.monotonicNanoseconds == nil
+            ? PTInstrumentEvent(id: event.id,
+                                kind: event.kind,
+                                timestamp: event.timestamp,
+                                monotonicNanoseconds: DispatchTime.now().uptimeNanoseconds,
+                                sessionID: id,
+                                sceneID: event.sceneID,
+                                spanID: event.spanID,
+                                name: event.name,
+                                duration: event.duration,
+                                severity: event.severity,
+                                metadata: event.metadata,
+                                parentID: event.parentID)
+            : (event.sessionID == nil
+                ? PTInstrumentEvent(id: event.id,
+                                    kind: event.kind,
+                                    timestamp: event.timestamp,
+                                    monotonicNanoseconds: event.monotonicNanoseconds,
+                                    sessionID: id,
+                                    sceneID: event.sceneID,
+                                    spanID: event.spanID,
+                                    name: event.name,
+                                    duration: event.duration,
+                                    severity: event.severity,
+                                    metadata: event.metadata,
+                                    parentID: event.parentID)
+                : event)
+        if buffer.append(normalized, estimatedBytes: estimatedBytes(for: normalized)) {
+            droppedCount += 1
+            droppedByKind[event.kind, default: 0] += 1
+            overflowKinds.insert(event.kind)
+        }
         eventBuffers[event.kind] = buffer
         eventCount += 1
+    }
+
+    /// Records sampler self-cost without creating a second high-frequency track.
+    public func recordSamplerCost(nanoseconds: UInt64) {
+        guard state == .recording else { return }
+        samplerTickCount += 1
+        samplerOverheadNanoseconds += nanoseconds
     }
 
     /// Cheap point-in-time read for remote Debug consumers.
@@ -706,9 +845,14 @@ public actor PTInstrumentSession {
 
     private func shouldRecord(kind: PTInstrumentKind) -> Bool {
         guard state == .recording, selectedInstruments.contains(kind) else { return false }
-        guard Date().timeIntervalSince(startDate) <= policy.maxSessionDuration else {
+        let now = DispatchTime.now().uptimeNanoseconds
+        let elapsed = Double(now >= startMonotonicNanoseconds
+                             ? now - startMonotonicNanoseconds
+                             : 0) / 1_000_000_000
+        guard elapsed <= policy.maxSessionDuration else {
             state = .stopped
             endDate = Date()
+            endMonotonicNanoseconds = now
             return false
         }
         return true
@@ -751,6 +895,19 @@ public actor PTInstrumentSession {
         }
         summary["hitchCount"] = Double(timeline.events(kinds: [.hitch]).count)
         summary["mainThreadStallCount"] = Double(timeline.events(kinds: [.mainThreadStall]).count)
+        summary["bufferBytes"] = Double(sampleBuffers.values.reduce(0) { $0 + $1.estimatedByteCount }
+            + eventBuffers.values.reduce(0) { $0 + $1.estimatedByteCount })
+        summary["samplerTickCount"] = Double(samplerTickCount)
+        summary["samplerOverheadMs"] = Double(samplerOverheadNanoseconds) / 1_000_000
+        summary["samplingProfileCode"] = policy.profile == "high" ? 2 : (policy.profile == "balanced" ? 1 : 0)
+        if timeline.duration > 0 {
+            summary["samplerOverheadPercent"] = min(100,
+                Double(samplerOverheadNanoseconds) / 1_000_000_000 / timeline.duration * 100)
+        }
+        for (kind, count) in droppedByKind {
+            summary["dropped.\(kind.rawValue)"] = Double(count)
+        }
+        summary["overflowKindCount"] = Double(overflowKinds.count)
         return PTInstrumentSessionSnapshot(
             id: id,
             startDate: startDate,
@@ -758,12 +915,29 @@ public actor PTInstrumentSession {
             metadata: metadata,
             selectedInstruments: selectedInstruments,
             timeline: timeline,
-            summary: summary
+            summary: summary,
+            samplingPolicy: policy
         )
     }
 
     private func capacity(for kind: PTInstrumentKind, totalLimit: Int) -> Int {
         max(1, totalLimit / max(1, selectedInstruments.count))
+    }
+
+    private func byteBudget(for _: PTInstrumentKind) -> Int {
+        max(64 * 1024, 4 * 1024 * 1024 / max(1, selectedInstruments.count))
+    }
+
+    private func estimatedBytes(for sample: PTInstrumentSample) -> Int {
+        sample.unit.utf8.count
+            + sample.metadata.reduce(0) { $0 + $1.key.utf8.count + $1.value.utf8.count }
+            + 64
+    }
+
+    private func estimatedBytes(for event: PTInstrumentEvent) -> Int {
+        event.name.utf8.count
+            + event.metadata.reduce(0) { $0 + $1.key.utf8.count + $1.value.utf8.count }
+            + 96
     }
 }
 
@@ -834,6 +1008,8 @@ public struct PTTraceToken: Sendable {
         let event = PTInstrumentEvent(id: id,
                                       kind: .custom,
                                       timestamp: endDate,
+                                      monotonicNanoseconds: endNanos,
+                                      spanID: id,
                                       name: name,
                                       duration: elapsed,
                                       metadata: PTInstrumentRedactor.redactMetadata(mergedMetadata),
@@ -894,6 +1070,7 @@ private final class PTInstrumentDisplayLinkSampler: NSObject {
     private var displayLink: CADisplayLink?
     private var windowStart: CFTimeInterval?
     private var frameCount = 0
+    private var isPausedForLifecycle = false
 
     init(session: PTInstrumentSession, policy: PTInstrumentSamplingPolicy, window: UIWindow?) {
         self.session = session
@@ -904,6 +1081,25 @@ private final class PTInstrumentDisplayLinkSampler: NSObject {
         // documented hardware fallback; this sampler simply remains stopped.
         self.refreshRate = Double((window?.windowScene?.screen ?? window?.screen)?.maximumFramesPerSecond ?? 0)
         super.init()
+        let center = NotificationCenter.default
+        center.addObserver(self,
+                           selector: #selector(applicationDidEnterBackground),
+                           name: UIApplication.didEnterBackgroundNotification,
+                           object: nil)
+        center.addObserver(self,
+                           selector: #selector(applicationWillEnterForeground),
+                           name: UIApplication.willEnterForegroundNotification,
+                           object: nil)
+        if let scene = window?.windowScene {
+            center.addObserver(self,
+                               selector: #selector(sceneWillDeactivate(_:)),
+                               name: UIScene.willDeactivateNotification,
+                               object: scene)
+            center.addObserver(self,
+                               selector: #selector(sceneDidActivate(_:)),
+                               name: UIScene.didActivateNotification,
+                               object: scene)
+        }
     }
 
     func start() {
@@ -919,9 +1115,42 @@ private final class PTInstrumentDisplayLinkSampler: NSObject {
         displayLink = nil
         windowStart = nil
         frameCount = 0
+        isPausedForLifecycle = false
+        NotificationCenter.default.removeObserver(self)
+    }
+
+    @objc private func applicationDidEnterBackground() {
+        pauseForLifecycle()
+    }
+
+    @objc private func applicationWillEnterForeground() {
+        resumeForLifecycle()
+    }
+
+    @objc private func sceneWillDeactivate(_ notification: Notification) {
+        pauseForLifecycle()
+    }
+
+    @objc private func sceneDidActivate(_ notification: Notification) {
+        resumeForLifecycle()
+    }
+
+    private func pauseForLifecycle() {
+        isPausedForLifecycle = true
+        displayLink?.isPaused = true
+        windowStart = nil
+        frameCount = 0
+    }
+
+    private func resumeForLifecycle() {
+        isPausedForLifecycle = false
+        windowStart = nil
+        frameCount = 0
+        displayLink?.isPaused = false
     }
 
     @objc private func tick(_ link: CADisplayLink) {
+        guard !isPausedForLifecycle else { return }
         guard let start = windowStart else {
             windowStart = link.timestamp
             return
@@ -933,15 +1162,18 @@ private final class PTInstrumentDisplayLinkSampler: NSObject {
         let frameTime = elapsed / Double(max(1, frameCount))
         let frameBudget = 1 / refreshRate
         let date = Date()
+        let monotonicNanoseconds = UInt64(max(0, link.timestamp) * 1_000_000_000)
         let session = session
         Task {
             await session.recordSample(PTInstrumentSample(kind: .fps,
                                                           timestamp: date,
+                                                          monotonicNanoseconds: monotonicNanoseconds,
                                                           value: fps,
                                                           unit: "frames/s",
                                                           metadata: ["refreshRate": String(refreshRate)]))
             await session.recordSample(PTInstrumentSample(kind: .frameTime,
                                                           timestamp: date,
+                                                          monotonicNanoseconds: monotonicNanoseconds,
                                                           value: frameTime * 1_000,
                                                           unit: "ms",
                                                           metadata: ["refreshRate": String(refreshRate)]))
@@ -949,6 +1181,7 @@ private final class PTInstrumentDisplayLinkSampler: NSObject {
                 let severity = frameTime > frameBudget * 4 ? "severe" : "hitch"
                 await session.recordEvent(PTInstrumentEvent(kind: .hitch,
                                                             timestamp: date,
+                                                            monotonicNanoseconds: monotonicNanoseconds,
                                                             name: severity,
                                                             duration: frameTime,
                                                             metadata: ["refreshRate": String(refreshRate)]))
@@ -963,7 +1196,7 @@ private final class PTInstrumentDisplayLinkSampler: NSObject {
 // Español: El muestreo de recursos se ejecuta fuera de MainActor y solo registra snapshots baratos del proceso.
 // 中文：资源采样在 MainActor 之外执行，只记录低成本的进程快照。
 private enum PTInstrumentResourceReader {
-    static func memoryMB() -> Double {
+    static func memoryMB() -> Double? {
         var info = mach_task_basic_info()
         var count = mach_msg_type_number_t(MemoryLayout<mach_task_basic_info>.size / MemoryLayout<integer_t>.size)
         let result = withUnsafeMutablePointer(to: &info) {
@@ -971,87 +1204,133 @@ private enum PTInstrumentResourceReader {
                 task_info(mach_task_self_, task_flavor_t(MACH_TASK_BASIC_INFO), $0, &count)
             }
         }
-        return result == KERN_SUCCESS ? Double(info.resident_size) / 1_048_576 : 0
+        return result == KERN_SUCCESS ? Double(info.resident_size) / 1_048_576 : nil
     }
 
-    static func cpuPercent() -> Double {
-        var threads: thread_act_array_t?
-        var threadCount = mach_msg_type_number_t(0)
-        guard task_threads(mach_task_self_, &threads, &threadCount) == KERN_SUCCESS,
-              let threads else { return 0 }
-        defer {
-            vm_deallocate(mach_task_self_,
-                          vm_address_t(UInt(bitPattern: threads)),
-                          vm_size_t(Int(threadCount) * MemoryLayout<thread_t>.stride))
+    static func footprintMB() -> Double? {
+        var info = task_vm_info_data_t()
+        var count = mach_msg_type_number_t(MemoryLayout<task_vm_info_data_t>.size / MemoryLayout<natural_t>.size)
+        let result = withUnsafeMutablePointer(to: &info) {
+            $0.withMemoryRebound(to: integer_t.self, capacity: Int(count)) {
+                task_info(mach_task_self_, task_flavor_t(TASK_VM_INFO), $0, &count)
+            }
         }
+        return result == KERN_SUCCESS ? Double(info.phys_footprint) / 1_048_576 : nil
+    }
+
+    static func cpuPercent() -> Double? {
+        guard let threads = withThreadPorts({ $0 }) else { return nil }
         var total = 0.0
-        for index in 0..<Int(threadCount) {
+        for thread in threads {
             var info = thread_basic_info()
             var infoCount = mach_msg_type_number_t(THREAD_INFO_MAX)
             let result = withUnsafeMutablePointer(to: &info) {
                 $0.withMemoryRebound(to: integer_t.self, capacity: 1) {
-                    thread_info(threads[index], thread_flavor_t(THREAD_BASIC_INFO), $0, &infoCount)
+                    thread_info(thread, thread_flavor_t(THREAD_BASIC_INFO), $0, &infoCount)
                 }
             }
-            guard result == KERN_SUCCESS, info.flags & TH_FLAGS_IDLE == 0 else { continue }
+            guard result == KERN_SUCCESS else { continue }
+            guard info.flags & TH_FLAGS_IDLE == 0 else { continue }
             total += Double(info.cpu_usage) / Double(TH_USAGE_SCALE) * 100
         }
         return total / Double(max(1, ProcessInfo.processInfo.activeProcessorCount))
     }
 
-    static func freeDiskMB() -> Double {
+    static func freeDiskMB() -> Double? {
         guard let attributes = try? FileManager.default.attributesOfFileSystem(forPath: NSHomeDirectory()),
-              let bytes = attributes[.systemFreeSize] as? NSNumber else { return 0 }
+              let bytes = attributes[.systemFreeSize] as? NSNumber else { return nil }
         return bytes.doubleValue / 1_048_576
     }
 
-    static func threadCount() -> Double {
+    static func threadCount() -> Double? {
+        guard let threads = withThreadPorts({ $0 }) else { return nil }
+        return Double(threads.count)
+    }
+
+    private static func withThreadPorts<T>(_ body: ([thread_t]) -> T) -> T? {
         var threads: thread_act_array_t?
         var count = mach_msg_type_number_t(0)
         guard task_threads(mach_task_self_, &threads, &count) == KERN_SUCCESS,
-              let threads else { return 0 }
-        vm_deallocate(mach_task_self_,
-                      vm_address_t(UInt(bitPattern: threads)),
-                      vm_size_t(Int(count) * MemoryLayout<thread_t>.stride))
-        return Double(count)
+              let threads else { return nil }
+        let ports = Array(UnsafeBufferPointer(start: threads, count: Int(count)))
+        defer {
+            for port in ports {
+                mach_port_deallocate(mach_task_self_, port)
+            }
+            vm_deallocate(mach_task_self_,
+                          vm_address_t(UInt(bitPattern: threads)),
+                          vm_size_t(Int(count) * MemoryLayout<thread_t>.stride))
+        }
+        return body(ports)
     }
 }
 
 private actor PTInstrumentResourceSampler {
     private var task: Task<Void, Never>?
+    private var generation: UUID?
 
     func start(session: PTInstrumentSession,
                policy: PTInstrumentSamplingPolicy,
-               instruments: Set<PTInstrumentKind>) {
-        guard task == nil else { return }
+               instruments: Set<PTInstrumentKind>,
+               generation: UUID) {
+        task?.cancel()
+        self.generation = generation
+        let generationMarker = generation.uuidString
         task = Task {
             while !Task.isCancelled {
+                let tickStart = DispatchTime.now().uptimeNanoseconds
                 let timestamp = Date()
+                let monotonicNanoseconds = DispatchTime.now().uptimeNanoseconds
                 if instruments.contains(.cpu) {
+                    let value = PTInstrumentResourceReader.cpuPercent()
                     await session.recordSample(PTInstrumentSample(kind: .cpu,
                                                                    timestamp: timestamp,
-                                                                   value: PTInstrumentResourceReader.cpuPercent(),
-                                                                   unit: "%"))
+                                                                   monotonicNanoseconds: monotonicNanoseconds,
+                                                                   value: value ?? 0,
+                                                                   unit: value == nil ? "unavailable" : "%",
+                                                                   metadata: (value == nil ? ["availability": "unavailable"] : [:])
+                                                                       .merging(["generation": generationMarker]) { _, new in new }))
                 }
                 if instruments.contains(.memory) {
+                    let value = PTInstrumentResourceReader.memoryMB()
                     await session.recordSample(PTInstrumentSample(kind: .memory,
                                                                    timestamp: timestamp,
-                                                                   value: PTInstrumentResourceReader.memoryMB(),
-                                                                   unit: "MB"))
+                                                                   monotonicNanoseconds: monotonicNanoseconds,
+                                                                   value: value ?? 0,
+                                                                   unit: value == nil ? "unavailable" : "MB",
+                                                                   metadata: (value == nil ? ["availability": "unavailable"] : [:])
+                                                                       .merging(["generation": generationMarker]) { _, new in new }))
+                    let footprint = PTInstrumentResourceReader.footprintMB()
+                    await session.recordSample(PTInstrumentSample(kind: .memory,
+                                                                   timestamp: timestamp,
+                                                                   monotonicNanoseconds: monotonicNanoseconds,
+                                                                   value: footprint ?? 0,
+                                                                   unit: footprint == nil ? "unavailable" : "footprintMB",
+                                                                   metadata: ["metric": "phys_footprint", "generation": generationMarker]
+                                                                       .merging(footprint == nil ? ["availability": "unavailable"] : [:]) { _, new in new }))
                 }
                 if instruments.contains(.disk) {
+                    let value = PTInstrumentResourceReader.freeDiskMB()
                     await session.recordSample(PTInstrumentSample(kind: .disk,
                                                                    timestamp: timestamp,
-                                                                   value: PTInstrumentResourceReader.freeDiskMB(),
-                                                                   unit: "MB",
-                                                                   metadata: ["scope": "filesystem-free"]))
+                                                                   monotonicNanoseconds: monotonicNanoseconds,
+                                                                   value: value ?? 0,
+                                                                   unit: value == nil ? "unavailable" : "MB",
+                                                                   metadata: ["scope": "filesystem-free", "generation": generationMarker]
+                                                                       .merging(value == nil ? ["availability": "unavailable"] : [:]) { _, new in new }))
                 }
                 if instruments.contains(.threads) {
+                    let value = PTInstrumentResourceReader.threadCount()
                     await session.recordSample(PTInstrumentSample(kind: .threads,
                                                                    timestamp: timestamp,
-                                                                   value: PTInstrumentResourceReader.threadCount(),
-                                                                   unit: "threads"))
+                                                                   monotonicNanoseconds: monotonicNanoseconds,
+                                                                   value: value ?? 0,
+                                                                   unit: value == nil ? "unavailable" : "threads",
+                                                                   metadata: (value == nil ? ["availability": "unavailable"] : [:])
+                                                                       .merging(["generation": generationMarker]) { _, new in new }))
                 }
+                let tickEnd = DispatchTime.now().uptimeNanoseconds
+                await session.recordSamplerCost(nanoseconds: tickEnd >= tickStart ? tickEnd - tickStart : 0)
                 do {
                     try await Task.sleep(nanoseconds: Self.nanoseconds(policy.cpuMemoryInterval))
                 } catch {
@@ -1061,9 +1340,11 @@ private actor PTInstrumentResourceSampler {
         }
     }
 
-    func stop() {
+    func stop(generation expectedGeneration: UUID? = nil) {
+        if let expectedGeneration, generation != expectedGeneration { return }
         task?.cancel()
         task = nil
+        generation = nil
     }
 
     private static func nanoseconds(_ interval: TimeInterval) -> UInt64 {
@@ -1076,9 +1357,12 @@ private actor PTInstrumentResourceSampler {
 // 中文：卡顿采样器测量 MainActor 执行空操作所需的时间，并支持完整取消。
 private actor PTMainThreadStallSampler {
     private var task: Task<Void, Never>?
+    private var generation: UUID?
 
-    func start(session: PTInstrumentSession, policy: PTInstrumentSamplingPolicy) {
-        guard task == nil else { return }
+    func start(session: PTInstrumentSession, policy: PTInstrumentSamplingPolicy, generation: UUID) {
+        task?.cancel()
+        self.generation = generation
+        let generationMarker = generation.uuidString
         task = Task {
             while !Task.isCancelled {
                 do {
@@ -1094,20 +1378,26 @@ private actor PTMainThreadStallSampler {
                 let date = Date()
                 await session.recordSample(PTInstrumentSample(kind: .mainThreadStall,
                                                               timestamp: date,
+                                                              monotonicNanoseconds: begin,
                                                               value: duration * 1_000,
                                                               unit: "ms",
-                                                              duration: duration))
+                                                              duration: duration,
+                                                              metadata: ["generation": generationMarker]))
                 await session.recordEvent(PTInstrumentEvent(kind: .mainThreadStall,
                                                             timestamp: date,
+                                                            monotonicNanoseconds: end,
                                                             name: "main-thread-stall",
-                                                            duration: duration))
+                                                            duration: duration,
+                                                            metadata: ["generation": generationMarker]))
             }
         }
     }
 
-    func stop() {
+    func stop(generation expectedGeneration: UUID? = nil) {
+        if let expectedGeneration, generation != expectedGeneration { return }
         task?.cancel()
         task = nil
+        generation = nil
     }
 
     private static func nanoseconds(_ interval: TimeInterval) -> UInt64 {
@@ -1124,6 +1414,8 @@ public final class PTInstrumentRecorder: NSObject {
 
     public private(set) var session: PTInstrumentSession?
     public private(set) var isRecording = false
+    public private(set) var generation = UUID()
+    public var currentProfile: String { policy.profile }
 
     private var selectedInstruments: Set<PTInstrumentKind> = []
     private var policy = PTInstrumentSamplingPolicy()
@@ -1136,6 +1428,12 @@ public final class PTInstrumentRecorder: NSObject {
     private var memoryLogDestination: PTMemoryLogDestination?
 #endif
     private var durationTask: Task<Void, Never>?
+    private enum State {
+        case idle
+        case recording
+        case stopping
+    }
+    private var state: State = .idle
     // A remote Studio session can lazily start instruments, but another local
     // consumer taking over must not be stopped when the Studio disconnects.
     private var studioOwnsSession = false
@@ -1166,6 +1464,9 @@ public final class PTInstrumentRecorder: NSObject {
             return session
         }
         studioOwnsSession = false
+        let generation = UUID()
+        self.generation = generation
+        state = .recording
         let instrumentSet = Set(instruments)
         let metadata = PTInstrumentSessionMetadata.current(window: window)
         let session = PTInstrumentSession(selectedInstruments: instruments,
@@ -1177,8 +1478,8 @@ public final class PTInstrumentRecorder: NSObject {
         self.isRecording = true
 
         Task { await PTTraceRuntime.shared.set(session) }
-        installEventBridgeIfNeeded()
-        installLogBridgeIfNeeded()
+        installEventBridgeIfNeeded(generation: generation)
+        installLogBridgeIfNeeded(generation: generation)
 
         if instrumentSet.contains(.fps) || instrumentSet.contains(.frameTime) || instrumentSet.contains(.hitch) {
             let sampler = PTInstrumentDisplayLinkSampler(session: session, policy: policy, window: window)
@@ -1189,22 +1490,22 @@ public final class PTInstrumentRecorder: NSObject {
             || instrumentSet.contains(.memory)
             || instrumentSet.contains(.disk)
             || instrumentSet.contains(.threads) {
-            Task { await resourceSampler.start(session: session, policy: policy, instruments: instrumentSet) }
+            Task { await resourceSampler.start(session: session, policy: policy, instruments: instrumentSet, generation: generation) }
         }
         if instrumentSet.contains(.mainThreadStall) {
-            Task { await stallSampler.start(session: session, policy: policy) }
+            Task { await stallSampler.start(session: session, policy: policy, generation: generation) }
         }
         installLifecycleBridgeIfNeeded()
         if instrumentSet.contains(.launch) {
             recordEvent(kind: .launch, name: "instrument-session-start")
         }
-        durationTask = Task { @MainActor [weak self] in
+        durationTask = Task { @MainActor [weak self, generation] in
             do {
                 try await Task.sleep(nanoseconds: Self.nanoseconds(policy.maxSessionDuration))
             } catch {
                 return
             }
-            guard let self, self.isRecording else { return }
+            guard let self, self.isRecording, self.generation == generation else { return }
             _ = await self.stop()
         }
         return session
@@ -1212,42 +1513,50 @@ public final class PTInstrumentRecorder: NSObject {
 
     public func stop() async -> PTInstrumentSessionSnapshot? {
         guard let session else { return nil }
+        let stoppingGeneration = generation
+        state = .stopping
+        isRecording = false
+        self.session = nil
         studioOwnsSession = false
         durationTask?.cancel()
         durationTask = nil
         displayLinkSampler?.stop()
         displayLinkSampler = nil
-        await resourceSampler.stop()
-        await stallSampler.stop()
+        await resourceSampler.stop(generation: stoppingGeneration)
+        await stallSampler.stop(generation: stoppingGeneration)
         removeBridges()
-        await PTTraceRuntime.shared.set(nil)
-        isRecording = false
-        self.session = nil
-        return await session.stop()
+        if generation == stoppingGeneration {
+            await PTTraceRuntime.shared.set(nil)
+        }
+        let snapshot = await session.stop()
+        if generation == stoppingGeneration {
+            state = .idle
+        }
+        return snapshot
     }
 
-    private func installEventBridgeIfNeeded() {
+    private func installEventBridgeIfNeeded(generation: UUID) {
         guard eventObserverToken == nil,
               selectedInstruments.contains(where: {
                   [.network, .lifecycle, .viewControllerLifecycle, .leak, .crash,
                    .appLifecycle, .sceneLifecycle, .custom].contains($0)
               }) else { return }
-        eventObserverToken = PTDebugEventCenter.shared.addObserver { [weak self] event in
-            self?.record(event: event)
+        eventObserverToken = PTDebugEventCenter.shared.addObserver { [weak self, generation] event in
+            self?.record(event: event, generation: generation)
         }
     }
 
-    private func installLogBridgeIfNeeded() {
+    private func installLogBridgeIfNeeded(generation: UUID) {
         guard selectedInstruments.contains(.logs) else { return }
 #if canImport(PToolsLogging) || POOTOOLS_LOGGING
         guard logSubscriptionTask == nil else { return }
         let destination = PTLogger.memoryDestination() ?? PTLogger.installMemoryDestination()
         memoryLogDestination = destination
-        logSubscriptionTask = Task { @MainActor [weak self, destination] in
+        logSubscriptionTask = Task { @MainActor [weak self, destination, generation] in
             let stream = await destination.subscribe()
             for await record in stream {
                 guard !Task.isCancelled else { return }
-                self?.record(log: record)
+                self?.record(log: record, generation: generation)
             }
         }
 #endif
@@ -1276,7 +1585,8 @@ public final class PTInstrumentRecorder: NSObject {
         NotificationCenter.default.removeObserver(self)
     }
 
-    private func record(event: PTDebugEvent) {
+    private func record(event: PTDebugEvent, generation: UUID) {
+        guard self.generation == generation else { return }
         guard let session else { return }
         let kind = Self.instrumentKind(for: event.name)
         guard selectedInstruments.contains(kind) else { return }
@@ -1293,7 +1603,8 @@ public final class PTInstrumentRecorder: NSObject {
     // English: Record the immutable PTLogger snapshot so Instruments receives source, category and level metadata.
     // Español: Registra el snapshot inmutable de PTLogger para que Instruments reciba origen, categoría y nivel.
     // 中文：记录 PTLogger 的不可变快照，让 Instruments 保留来源、分类和等级信息。
-    private func record(log: PTLogRecord) {
+    private func record(log: PTLogRecord, generation: UUID) {
+        guard self.generation == generation else { return }
         guard let session, selectedInstruments.contains(.logs) else { return }
         let message = PTInstrumentRedactor.redactText(log.message)
         var metadata = PTInstrumentRedactor.redactMetadata(log.metadata)
@@ -1329,9 +1640,13 @@ public final class PTInstrumentRecorder: NSObject {
         if let connectDuration = network.connectDuration { metadata["connectDuration"] = String(connectDuration) }
         if let tlsDuration = network.tlsDuration { metadata["tlsDuration"] = String(tlsDuration) }
         if let timeToFirstByte = network.timeToFirstByte { metadata["timeToFirstByte"] = String(timeToFirstByte) }
+        if let started = network.startedAtMonotonicNanoseconds { metadata["startedAtMonotonicNanoseconds"] = String(started) }
+        if let ended = network.endedAtMonotonicNanoseconds { metadata["endedAtMonotonicNanoseconds"] = String(ended) }
+        let endedAt = network.endedAtMonotonicNanoseconds ?? DispatchTime.now().uptimeNanoseconds
         Task {
             await session.recordEvent(PTInstrumentEvent(kind: .network,
                                                         timestamp: Date(),
+                                                        monotonicNanoseconds: endedAt,
                                                         name: "network.request",
                                                         duration: network.duration,
                                                         metadata: PTInstrumentRedactor.redactMetadata(metadata)))
@@ -1388,6 +1703,13 @@ public final class PTInstrumentRecorder: NSObject {
     public func liveSnapshot() async -> PTInstrumentSessionSnapshot? {
         guard let session else { return nil }
         return await session.snapshot()
+    }
+
+    /// Cheap shared-sampler read used by the legacy performance screen. It
+    /// avoids starting a second CPU/memory/FPS collector for that screen.
+    public func latestSamples(for kinds: Set<PTInstrumentKind>) async -> [PTInstrumentKind: PTInstrumentSample] {
+        guard let session else { return [:] }
+        return await session.latestSamples(for: kinds)
     }
 
     public func importTrace(from url: URL,

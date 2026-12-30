@@ -18,7 +18,9 @@ import PToolsSymbols
 import PToolsUIFoundation
 #endif
 
+@MainActor
 class PTLogConsoleViewController: PTBaseViewController {
+    private var reloadGeneration = UUID()
 
     lazy var valueSwitch:PTSwitch = {
         let view = PTSwitch()
@@ -93,18 +95,42 @@ class PTLogConsoleViewController: PTBaseViewController {
     }
     
     func reloadText() {
-        let handler = FileManager.pt.readFromFile(readType: .TextType, readPath: filePath)
-        if let content = handler.content as? String {
-            let infoAtt:PTRichText = """
+        let generation = UUID()
+        reloadGeneration = generation
+        let path = filePath
+        Task { @MainActor [weak self] in
+            let content = await Task.detached(priority: .utility) {
+                Self.readTextInChunks(atPath: path)
+            }.value
+
+            guard let self,
+                  self.reloadGeneration == generation,
+                  let content else { return }
+
+            let infoAtt: PTRichText = """
                         \(wrap: .embedding("""
                         \(content,.font(.appfont(size: 14)),.paragraph(.alignment(.left),.lineSpacing(2.5)),.foreground(UIColor { traits in traits.userInterfaceStyle == .dark ? .white : .black }))
                         """))
                         """
-            infoLabel.attributedText = infoAtt.value
-            infoLabel.layoutIfNeeded()
-            let bottomOffset = max(-infoLabel.adjustedContentInset.top,
-                                   infoLabel.contentSize.height - infoLabel.bounds.height + infoLabel.adjustedContentInset.bottom)
-            infoLabel.setContentOffset(CGPoint(x: 0, y: bottomOffset), animated: false)
+            self.infoLabel.attributedText = infoAtt.value
+            self.infoLabel.layoutIfNeeded()
+            let bottomOffset = max(-self.infoLabel.adjustedContentInset.top,
+                                    self.infoLabel.contentSize.height - self.infoLabel.bounds.height + self.infoLabel.adjustedContentInset.bottom)
+            self.infoLabel.setContentOffset(CGPoint(x: 0, y: bottomOffset), animated: false)
         }
+    }
+
+    private nonisolated static func readTextInChunks(atPath path: String) -> String? {
+        guard let handle = FileHandle(forReadingAtPath: path) else { return nil }
+        defer { try? handle.close() }
+        let chunkSize = 64 * 1024
+        let maximumBytes = 16 * 1024 * 1024
+        var data = Data()
+        while data.count < maximumBytes {
+            guard let chunk = try? handle.read(upToCount: min(chunkSize, maximumBytes - data.count)),
+                  !chunk.isEmpty else { break }
+            data.append(chunk)
+        }
+        return String(decoding: data, as: UTF8.self)
     }
 }

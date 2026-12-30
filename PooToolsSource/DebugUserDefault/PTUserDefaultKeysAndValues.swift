@@ -43,10 +43,10 @@ class PTUserDefaultKeysAndValues: NSObject {
         }()
         
         for key in keys.sorted(by: { $0.lowercased() < $1.lowercased() }) {
-            guard !key.contains("LocalConsole_") else {
-                UserDefaults.standard.removeObject(forKey: key)
-                continue
-            }
+            // Browsing must be read-only.  Legacy code deleted LocalConsole_
+            // keys while enumerating, which made opening this Debug screen a
+            // destructive operation.
+            guard !key.contains("LocalConsole_") else { continue }
             
             if let value = UserDefaults.standard.value(forKey: key) {
                 kAndV.append([key:value])

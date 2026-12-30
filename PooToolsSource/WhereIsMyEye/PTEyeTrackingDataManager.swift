@@ -156,6 +156,13 @@ class PTEyeTrackingDataManager {
         }
     }
 
+    /// Clears transient face-derived samples when a session is paused or its
+    /// scene changes.  No anchor or coordinate is persisted by this manager.
+    func trackingSessionDidPause() {
+        eyeLookAtPositionXs.removeAll(keepingCapacity: true)
+        eyeLookAtPositionYs.removeAll(keepingCapacity: true)
+    }
+
     // English: Return nil for an unusable calibration instead of using (0, 0) as a sentinel.
     // Español: Devuelve nil para una calibración no utilizable en vez de usar (0, 0) como marcador.
     // 中文：无效标定返回 nil，不再用 (0, 0) 充当无效哨兵。

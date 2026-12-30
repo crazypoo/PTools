@@ -48,9 +48,7 @@ public class PTDebugFunction: NSObject {
                 }
             }
             UserDefaults.standard.register(defaults: defaultsToRegister)
-            UserDefaults.standard.synchronize()
         } else {
-            PTCoreUserDefaultsWrapper.shared.AppServiceIdentifier = "1"
             PTNSLogConsole("没有发现Settings.bundle",levelType: PTLogMode,loggerType: .settings)
         }
     }
@@ -103,6 +101,7 @@ public final class PTDebugPreferences {
     public static let shared = PTDebugPreferences()
 
     private let defaults: UserDefaults
+    private let limits = PTDebugConfigurationLimits.default
 
     private enum Key {
         static let migrationMarker = "PTools.Debug.preferencesMigrated"
@@ -191,8 +190,16 @@ public final class PTDebugPreferences {
     }
 
     public var consoleFontSize: CGFloat {
-        get { number(canonical: Key.fontSize, legacy: Key.legacyFontSize, defaultValue: 7.5) }
-        set { set(newValue, canonical: Key.fontSize, legacy: Key.legacyFontSize) }
+        get {
+            let value = number(canonical: Key.fontSize, legacy: Key.legacyFontSize, defaultValue: 7.5)
+            return CGFloat(PTDebugConfigurationValidation.bounded(Double(value), fallback: 7.5,
+                                                                  range: limits.minimumFontSize...limits.maximumFontSize))
+        }
+        set {
+            let value = PTDebugConfigurationValidation.bounded(Double(newValue), fallback: 7.5,
+                                                               range: limits.minimumFontSize...limits.maximumFontSize)
+            set(CGFloat(value), canonical: Key.fontSize, legacy: Key.legacyFontSize)
+        }
     }
 
     public var consoleFontColorHex: String {
@@ -201,33 +208,90 @@ public final class PTDebugPreferences {
     }
 
     public var consoleWidth: CGFloat? {
-        get { optionalNumber(canonical: Key.width, legacy: Key.legacyWidth) }
-        set { set(newValue, canonical: Key.width, legacy: Key.legacyWidth) }
+        get {
+            optionalNumber(canonical: Key.width, legacy: Key.legacyWidth).flatMap {
+                PTDebugConfigurationValidation.optionalBounded(Double($0), range: 1...limits.maximumDimension).map { CGFloat($0) }
+            }
+        }
+        set {
+            let value = newValue.flatMap { PTDebugConfigurationValidation.optionalBounded(Double($0), range: 1...limits.maximumDimension) }
+            set(value.map { CGFloat($0) }, canonical: Key.width, legacy: Key.legacyWidth)
+        }
     }
 
     public var consoleHeight: CGFloat? {
-        get { optionalNumber(canonical: Key.height, legacy: Key.legacyHeight) }
-        set { set(newValue, canonical: Key.height, legacy: Key.legacyHeight) }
+        get {
+            optionalNumber(canonical: Key.height, legacy: Key.legacyHeight).flatMap {
+                PTDebugConfigurationValidation.optionalBounded(Double($0), range: 1...limits.maximumDimension).map { CGFloat($0) }
+            }
+        }
+        set {
+            let value = newValue.flatMap { PTDebugConfigurationValidation.optionalBounded(Double($0), range: 1...limits.maximumDimension) }
+            set(value.map { CGFloat($0) }, canonical: Key.height, legacy: Key.legacyHeight)
+        }
     }
 
     public var consoleX: CGFloat? {
-        get { optionalNumber(canonical: Key.x, legacy: Key.legacyX) }
-        set { set(newValue, canonical: Key.x, legacy: Key.legacyX) }
+        get {
+            optionalNumber(canonical: Key.x, legacy: Key.legacyX).flatMap {
+                PTDebugConfigurationValidation.optionalBounded(Double($0), range: -limits.maximumCoordinate...limits.maximumCoordinate).map { CGFloat($0) }
+            }
+        }
+        set {
+            let value = newValue.flatMap { PTDebugConfigurationValidation.optionalBounded(Double($0), range: -limits.maximumCoordinate...limits.maximumCoordinate) }
+            set(value.map { CGFloat($0) }, canonical: Key.x, legacy: Key.legacyX)
+        }
     }
 
     public var consoleY: CGFloat? {
-        get { optionalNumber(canonical: Key.y, legacy: Key.legacyY) }
-        set { set(newValue, canonical: Key.y, legacy: Key.legacyY) }
+        get {
+            optionalNumber(canonical: Key.y, legacy: Key.legacyY).flatMap {
+                PTDebugConfigurationValidation.optionalBounded(Double($0), range: -limits.maximumCoordinate...limits.maximumCoordinate).map { CGFloat($0) }
+            }
+        }
+        set {
+            let value = newValue.flatMap { PTDebugConfigurationValidation.optionalBounded(Double($0), range: -limits.maximumCoordinate...limits.maximumCoordinate) }
+            set(value.map { CGFloat($0) }, canonical: Key.y, legacy: Key.legacyY)
+        }
     }
 
     public var mockLocationLatitude: CGFloat {
-        get { number(canonical: Key.latitude, legacy: Key.legacyLatitude, defaultValue: 0) }
-        set { set(newValue, canonical: Key.latitude, legacy: Key.legacyLatitude) }
+        get {
+            let value = number(canonical: Key.latitude, legacy: Key.legacyLatitude, defaultValue: 0)
+            return CGFloat(PTDebugConfigurationValidation.bounded(Double(value), fallback: 0,
+                                                                  range: limits.latitudeRange))
+        }
+        set {
+            let value = PTDebugConfigurationValidation.bounded(Double(newValue), fallback: 0,
+                                                               range: limits.latitudeRange)
+            set(CGFloat(value), canonical: Key.latitude, legacy: Key.legacyLatitude)
+        }
     }
 
     public var mockLocationLongitude: CGFloat {
-        get { number(canonical: Key.longitude, legacy: Key.legacyLongitude, defaultValue: 0) }
-        set { set(newValue, canonical: Key.longitude, legacy: Key.legacyLongitude) }
+        get {
+            let value = number(canonical: Key.longitude, legacy: Key.legacyLongitude, defaultValue: 0)
+            return CGFloat(PTDebugConfigurationValidation.bounded(Double(value), fallback: 0,
+                                                                  range: limits.longitudeRange))
+        }
+        set {
+            let value = PTDebugConfigurationValidation.bounded(Double(newValue), fallback: 0,
+                                                               range: limits.longitudeRange)
+            set(CGFloat(value), canonical: Key.longitude, legacy: Key.legacyLongitude)
+        }
+    }
+
+    /// Coordinates are optional state, not a pair of sentinel doubles.  This
+    /// deliberately allows the valid equator/prime-meridian point (0, 0).
+    public var hasMockLocationCoordinate: Bool {
+        guard let latitude = optionalNumber(canonical: Key.latitude, legacy: Key.legacyLatitude),
+              let longitude = optionalNumber(canonical: Key.longitude, legacy: Key.legacyLongitude) else {
+            return false
+        }
+        return PTDebugConfigurationValidation.bounded(Double(latitude), fallback: .nan,
+                                                       range: limits.latitudeRange).isFinite
+            && PTDebugConfigurationValidation.bounded(Double(longitude), fallback: .nan,
+                                                       range: limits.longitudeRange).isFinite
     }
 
     public var isMockLocationEnabled: Bool {
@@ -349,7 +413,11 @@ public final class PTDebugManager {
     private var plugins: [String: PTDebugPlugin] = [:]
     private var collectors: [String: PTDebugCollector] = [:]
     private var collectorOrder: [String] = []
-    private var sessionOwners = PTDebugSessionOwnerLedger()
+    private var capabilityLeases = PTDebugCapabilityLeaseLedger()
+    private var sessionIDs: [String: UUID] = [:]
+    private var generation: UInt64 = 0
+    private var lifecycle = PTDebugLifecycleSnapshot()
+    public private(set) var capabilityPolicy = PTDebugCapabilityPolicy.safeDefault
 
     private init() {
         register(collector: PTConsoleCollector())
@@ -368,8 +436,18 @@ public final class PTDebugManager {
         plugins.keys.sorted().compactMap { plugins[$0] }
     }
 
-    public func register(plugin: PTDebugPlugin) {
+    @discardableResult
+    public func register(plugin: PTDebugPlugin) -> Bool {
+        guard plugins[plugin.identifier] == nil else { return false }
         plugins[plugin.identifier] = plugin
+        return true
+    }
+
+    @discardableResult
+    public func replace(plugin: PTDebugPlugin) -> Bool {
+        plugins.removeValue(forKey: plugin.identifier)?.stop()
+        plugins[plugin.identifier] = plugin
+        return true
     }
 
     public func unregister(pluginIdentifier: String) {
@@ -381,9 +459,11 @@ public final class PTDebugManager {
         plugins.removeAll()
     }
 
-    public func register(collector: PTDebugCollector) {
+    @discardableResult
+    public func register(collector: PTDebugCollector) -> Bool {
         if let previous = collectors[collector.identifier], previous !== collector {
             PTDebugHookRegistry.shared.unregister(identifier: Self.hookIdentifier(for: previous.identifier))
+            previous.stop()
         }
         if collectors[collector.identifier] == nil {
             collectorOrder.append(collector.identifier)
@@ -398,6 +478,7 @@ public final class PTDebugManager {
                                             uninstall: { [weak collector] in
                                                 collector?.stop()
                                             })
+        return true
     }
 
     public func start(identifier: String) {
@@ -410,37 +491,50 @@ public final class PTDebugManager {
         plugins[identifier]?.stop()
     }
 
+    /// Legacy explicit entry point.  It is no longer used by opening the
+    /// console; callers must consciously request every capability.
     public func startAll() {
-        collectorOrder.forEach { identifier in
-            PTDebugHookRegistry.shared.install(identifier: Self.hookIdentifier(for: identifier))
-        }
+        let capabilities: Set<PTDebugCapability> = [
+            .console, .lifecycle, .network, .crash, .leak, .mockLocation, .inspector
+        ]
+        _ = acquire(capabilities: capabilities,
+                    owner: "legacy-all",
+                    sceneID: nil,
+                    automatic: false)
         plugins.values.forEach { $0.start() }
     }
 
-    // English: Keep collectors alive until the last visible scene releases its Debug session.
-    // Español: Mantén los collectors activos hasta que la última escena visible libere su sesión de Debug.
-    // 中文：只有最后一个可见场景释放 Debug 会话后，才停止所有 Collector。
-    public func startSession(owner: String) {
-        if sessionOwners.acquire(owner) == .activate {
-            startAll()
-        }
+    /// Opens a local Debug session with only the requested capabilities.  The
+    /// default is deliberately console-only; network/crash/leak/location and
+    /// Inspector collectors are never started as a side effect of showing UI.
+    public func startSession(owner: String,
+                             capabilities: Set<PTDebugCapability> = [.console],
+                             sceneID: String? = nil,
+                             automatic: Bool = false) {
+        let sessionID = sessionIDs[owner] ?? UUID()
+        sessionIDs[owner] = sessionID
+        _ = acquire(capabilities: capabilities,
+                    owner: owner,
+                    sceneID: sceneID,
+                    sessionID: sessionID,
+                    automatic: automatic)
     }
 
-    // English: Scene-scoped release prevents one console from stopping another scene's diagnostics.
-    // Español: La liberación por escena evita que una consola detenga los diagnósticos de otra escena.
-    // 中文：按场景释放会话，避免一个控制台关闭时误停另一个场景的诊断能力。
     public func stopSession(owner: String) {
-        if sessionOwners.release(owner) == .deactivate {
-            stopAll()
-        }
+        guard sessionIDs.removeValue(forKey: owner) != nil else { return }
+        capabilityLeases.keys(for: owner).forEach { release($0) }
     }
 
     public func stopAll() {
-        sessionOwners.reset()
+        capabilityLeases.reset()
+        sessionIDs.removeAll()
         plugins.values.forEach { $0.stop() }
         collectorOrder.reversed().forEach { identifier in
             PTDebugHookRegistry.shared.uninstall(identifier: Self.hookIdentifier(for: identifier))
         }
+        generation &+= 1
+        lifecycle = PTDebugLifecycleSnapshot(state: .stopped, generation: generation)
+        publishLifecycleEvent()
     }
 
     public func collector(identifier: String) -> PTDebugCollector? {
@@ -449,6 +543,116 @@ public final class PTDebugManager {
 
     public func setLeakHandler(_ handler: (@MainActor @Sendable (PTPerformanceLeak) -> Void)?) {
         (collectors["leak"] as? PTLeakCollector)?.handler = handler
+    }
+
+    public var lifecycleSnapshot: PTDebugLifecycleSnapshot { lifecycle }
+
+    @discardableResult
+    public func acquire(capability: PTDebugCapability,
+                        owner: String,
+                        sceneID: String? = nil,
+                        sessionID: UUID = UUID(),
+                        automatic: Bool = false) -> Bool {
+        acquire(capabilities: [capability],
+                owner: owner,
+                sceneID: sceneID,
+                sessionID: sessionID,
+                automatic: automatic)
+    }
+
+    @discardableResult
+    public func acquire(capabilities: Set<PTDebugCapability>,
+                        owner: String,
+                        sceneID: String? = nil,
+                        sessionID: UUID = UUID(),
+                        automatic: Bool = false) -> Bool {
+        guard !owner.isEmpty else { return false }
+        let requested = capabilities.filter { capabilityPolicy.permits($0, automatic: automatic) }
+        guard !requested.isEmpty else { return false }
+
+        lifecycle = PTDebugLifecycleSnapshot(state: .starting,
+                                             generation: lifecycle.generation,
+                                             activeCapabilities: capabilityLeases.activeCapabilities,
+                                             ownerCount: capabilityLeases.ownerCount)
+        for capability in requested.sorted(by: { $0.rawValue < $1.rawValue }) {
+            let key = PTDebugCapabilityLeaseKey(owner: owner,
+                                                sceneID: sceneID,
+                                                sessionID: sessionID,
+                                                capability: capability)
+            if capabilityLeases.contains(key) { continue }
+            let transition = capabilityLeases.acquire(key)
+            if transition == .activate, !startCollectors(for: capability) {
+                capabilityLeases.release(key)
+                lifecycle = PTDebugLifecycleSnapshot(state: .failed,
+                                                     generation: lifecycle.generation,
+                                                     activeCapabilities: capabilityLeases.activeCapabilities,
+                                                     ownerCount: capabilityLeases.ownerCount,
+                                                     lastError: PTDebugHookRegistry.shared.lastError)
+                publishLifecycleEvent()
+                return false
+            }
+        }
+        generation &+= 1
+        lifecycle = PTDebugLifecycleSnapshot(state: .running,
+                                             generation: generation,
+                                             activeCapabilities: capabilityLeases.activeCapabilities,
+                                             ownerCount: capabilityLeases.ownerCount)
+        publishLifecycleEvent()
+        return true
+    }
+
+    @discardableResult
+    private func release(_ key: PTDebugCapabilityLeaseKey) -> Bool {
+        guard capabilityLeases.contains(key) else { return false }
+        if capabilityLeases.release(key) == .deactivate {
+            stopCollectors(for: key.capability)
+        }
+        generation &+= 1
+        lifecycle = PTDebugLifecycleSnapshot(state: capabilityLeases.count == 0 ? .stopped : .running,
+                                             generation: generation,
+                                             activeCapabilities: capabilityLeases.activeCapabilities,
+                                             ownerCount: capabilityLeases.ownerCount)
+        publishLifecycleEvent()
+        return true
+    }
+
+    private func startCollectors(for capability: PTDebugCapability) -> Bool {
+        let identifiers = Self.collectorIdentifiers(for: capability).map(Self.hookIdentifier)
+        guard identifiers.isEmpty || PTDebugHookRegistry.shared.installTransaction(identifiers) else { return false }
+        return true
+    }
+
+    private func stopCollectors(for capability: PTDebugCapability) {
+        Self.collectorIdentifiers(for: capability).reversed().map(Self.hookIdentifier).forEach {
+            PTDebugHookRegistry.shared.uninstall(identifier: $0)
+        }
+    }
+
+    private func publishLifecycleEvent() {
+        PTDebugEventCenter.shared.publish(
+            PTDebugEvent(name: "debug.lifecycle",
+                         source: "PTDebugManager",
+                         payload: [
+                            "state": lifecycle.state.rawValue,
+                            "generation": String(lifecycle.generation),
+                            "owners": String(lifecycle.ownerCount),
+                            "capabilities": lifecycle.activeCapabilities.map(\.rawValue).sorted().joined(separator: ",")
+                         ])
+        )
+    }
+
+    private static func collectorIdentifiers(for capability: PTDebugCapability) -> [String] {
+        switch capability {
+        case .console: return ["console"]
+        case .lifecycle: return ["lifecycle"]
+        case .network: return ["network"]
+        case .crash: return ["crash"]
+        case .leak: return ["leak"]
+        case .mockLocation: return ["mock-location"]
+        case .inspector: return ["inspector"]
+        case .performance, .fileInventory, .defaultsInventory, .trackingEyes, .studio:
+            return []
+        }
     }
 
     private static func hookIdentifier(for collectorIdentifier: String) -> String {
@@ -491,16 +695,18 @@ public final class PTDebugWindowCoordinator {
 
     private init() {}
 
-    public func hideAuxiliaryWindows() {
-        PTSceneContext.connectedWindowScenes()
-            .flatMap { $0.windows }
+    public func hideAuxiliaryWindows(in scene: UIWindowScene? = nil) {
+        let targetScene = scene ?? PTSceneContext.activeWindow()?.windowScene
+        guard let targetScene else { return }
+        PTSceneContext.windows(in: targetScene)
             .compactMap { $0 as? PTConsoleWindow }
             .forEach { $0.isHidden = true }
     }
 
-    public func restoreAuxiliaryWindows() {
-        PTSceneContext.connectedWindowScenes()
-            .flatMap { $0.windows }
+    public func restoreAuxiliaryWindows(in scene: UIWindowScene? = nil) {
+        let targetScene = scene ?? PTSceneContext.activeWindow()?.windowScene
+        guard let targetScene else { return }
+        PTSceneContext.windows(in: targetScene)
             .compactMap { $0 as? PTConsoleWindow }
             .forEach { window in
                 guard window.rootViewController != nil else { return }
@@ -509,8 +715,14 @@ public final class PTDebugWindowCoordinator {
             }
     }
 
-    public func bringConsoleContentToFront() {
-        LocalConsole.knownConsoles.forEach { console in
+    public func bringConsoleContentToFront(in scene: UIWindowScene? = nil) {
+        let targetScene = scene ?? PTSceneContext.activeWindow()?.windowScene
+        guard let targetScene else { return }
+        LocalConsole.knownConsoles
+            .filter { console in
+                return console.consoleOverlayWindow?.windowScene === targetScene
+            }
+            .forEach { console in
             guard console.isVisiable,
                   let window = console.consoleOverlayWindow else { return }
             if let maskView = console.maskView {
@@ -529,6 +741,7 @@ public final class PTDebugWindowCoordinator {
 @MainActor
 public enum PTDebugRuntimeAdapter {
     private static var isInstalled = false
+    private static var lifecycleGeneration: UInt64 = 0
     private static let hookIdentifier = "runtime-adapter"
 
     public static func install() {
@@ -548,6 +761,8 @@ public enum PTDebugRuntimeAdapter {
     private static func installNow() {
         guard !isInstalled else { return }
         isInstalled = true
+        lifecycleGeneration &+= 1
+        let installedGeneration = lifecycleGeneration
 
         PTUIKitRuntimeHooks.makeApplicationWindow = { scene in
             switch UIApplication.shared.inferredEnvironment_PT {
@@ -598,6 +813,7 @@ public enum PTDebugRuntimeAdapter {
         }
         PTUIKitRuntimeHooks.presentationDidComplete = {
             PTMainActorBridge.after(0.35) {
+                guard isInstalled, lifecycleGeneration == installedGeneration else { return }
                 PTDebugWindowCoordinator.shared.restoreAuxiliaryWindows()
                 PTDebugWindowCoordinator.shared.bringConsoleContentToFront()
             }
@@ -618,6 +834,7 @@ public enum PTDebugRuntimeAdapter {
     }
 
     private static func uninstallNow() {
+        lifecycleGeneration &+= 1
         PTUIKitRuntimeHooks.makeApplicationWindow = nil
         PTUIKitRuntimeHooks.consoleVisibilityHandler = nil
         PTUIKitRuntimeHooks.restoreConsoleState = nil
@@ -666,15 +883,21 @@ final class PTNetworkCollector: PTDebugCollector {
     let identifier = "network"
     private(set) var isRunning = false
     private var statusTask: Task<Void, Never>?
+    private var lifecycleGeneration: UInt64 = 0
 
     func start() {
         guard !isRunning else { return }
         isRunning = true
+        lifecycleGeneration &+= 1
+        let startedGeneration = lifecycleGeneration
         URLSessionConfiguration.swizzleMethods()
         PTNetworkHelper.shared.enable()
         statusTask = Task { @MainActor [weak self] in
             for await status in PTNetWorkStatus.shared.statusStream {
-                guard !Task.isCancelled, let self, self.isRunning else { return }
+                guard !Task.isCancelled,
+                      let self,
+                      self.isRunning,
+                      self.lifecycleGeneration == startedGeneration else { return }
                 let value = NetworkStatus.valueName(type: status)
                 PTDebugEventCenter.shared.publish(
                     PTDebugEvent(name: "network.status",
@@ -688,6 +911,7 @@ final class PTNetworkCollector: PTDebugCollector {
     func stop() {
         guard isRunning else { return }
         isRunning = false
+        lifecycleGeneration &+= 1
         statusTask?.cancel()
         statusTask = nil
         PTNetworkHelper.shared.disable()

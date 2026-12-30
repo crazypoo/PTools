@@ -17,6 +17,8 @@ public actor PTNetworkCaptureStore {
     private var continuations: [UUID: AsyncStream<PTNetworkCaptureChange>.Continuation] = [:]
     private var bodyMemoryCost = 0
     private var diskCost: Int64 = 0
+    private var ownedFilesByRecordID: [UUID: Set<URL>] = [:]
+    private var droppedRecordCount: UInt64 = 0
 
     public init(maxRecords: Int = 500,
                 bodyMemoryBudget: Int = 64 * 1024 * 1024,
@@ -33,9 +35,14 @@ public actor PTNetworkCaptureStore {
         nextSequence &+= 1
         recordsByID[assigned.id] = assigned
         order.append(assigned.id)
+        claimOwnedFiles(for: assigned)
         addCost(for: assigned)
         evictIfNeeded()
-        emit(.inserted(assigned.id))
+        if recordsByID[assigned.id] == nil {
+            emit(.resyncRequired)
+        } else {
+            emit(.inserted(assigned.id))
+        }
         return assigned
     }
 
@@ -94,11 +101,16 @@ public actor PTNetworkCaptureStore {
     }
 
     public func clear() {
-        recordsByID.values.forEach(cleanupFile)
+        recordsByID.values.forEach {
+            removeCost(for: $0)
+            cleanupFile(for: $0)
+        }
         recordsByID.removeAll(keepingCapacity: true)
         order.removeAll(keepingCapacity: true)
         bodyMemoryCost = 0
         diskCost = 0
+        droppedRecordCount = 0
+        ownedFilesByRecordID.removeAll(keepingCapacity: true)
         emit(.reset)
     }
 
@@ -131,6 +143,7 @@ public actor PTNetworkCaptureStore {
 
     public func currentBodyMemoryCost() -> Int { bodyMemoryCost }
     public func currentDiskCost() -> Int64 { diskCost }
+    public func currentDroppedRecordCount() -> UInt64 { droppedRecordCount }
 
     private func removeContinuation(_ token: UUID) {
         continuations.removeValue(forKey: token)
@@ -143,12 +156,18 @@ public actor PTNetworkCaptureStore {
             // snapshot-driven consumers reload the authoritative actor state.
             // `resyncRequired` remains available for a future transport that
             // cannot guarantee a newest notification after overflow.
-            _ = continuation.yield(change)
+            if case .dropped = continuation.yield(change) {
+                _ = continuation.yield(.resyncRequired)
+            }
         }
     }
 
     private func replace(_ record: PTNetworkCaptureRecord, change: PTNetworkCaptureChange) {
-        if let old = recordsByID[record.id] { removeCost(for: old) }
+        if let old = recordsByID[record.id] {
+            removeCost(for: old)
+            releaseOwnedFiles(for: old, retaining: record)
+        }
+        claimOwnedFiles(for: record)
         recordsByID[record.id] = record
         addCost(for: record)
         evictIfNeeded()
@@ -157,7 +176,7 @@ public actor PTNetworkCaptureStore {
 
     private func evictIfNeeded() {
         while order.count > maxRecords || bodyMemoryCost > bodyMemoryBudget || diskCost > diskBudget {
-            guard let candidateID = order.first(where: { recordsByID[$0]?.phase == .finalized }) else { return }
+            guard let candidateID = order.first else { return }
             guard let candidate = recordsByID.removeValue(forKey: candidateID) else {
                 order.removeAll { $0 == candidateID }
                 continue
@@ -165,6 +184,7 @@ public actor PTNetworkCaptureStore {
             order.removeAll { $0 == candidateID }
             removeCost(for: candidate)
             cleanupFile(for: candidate)
+            droppedRecordCount &+= 1
             emit(.removed(candidateID))
         }
     }
@@ -187,9 +207,30 @@ public actor PTNetworkCaptureStore {
     }
 
     private func cleanupFile(for record: PTNetworkCaptureRecord) {
-        for url in [record.request.body.diskURL, record.response?.body.diskURL].compactMap({ $0 }) {
+        guard let ownedFiles = ownedFilesByRecordID.removeValue(forKey: record.id) else { return }
+        for url in ownedFiles {
             try? FileManager.default.removeItem(at: url)
         }
+    }
+
+    private func claimOwnedFiles(for record: PTNetworkCaptureRecord) {
+        let urls = [record.request.body.diskURL, record.response?.body.diskURL].compactMap { $0 }
+        for url in urls where PTNetworkCaptureOwnedFileRegistry.claim(url) {
+            ownedFilesByRecordID[record.id, default: []].insert(url.standardizedFileURL)
+        }
+    }
+
+    private func releaseOwnedFiles(for old: PTNetworkCaptureRecord,
+                                   retaining new: PTNetworkCaptureRecord) {
+        let retained = Set([new.request.body.diskURL, new.response?.body.diskURL]
+            .compactMap { $0?.standardizedFileURL })
+        guard var owned = ownedFilesByRecordID[old.id] else { return }
+        let stale = owned.filter { !retained.contains($0) }
+        for url in stale {
+            try? FileManager.default.removeItem(at: url)
+            owned.remove(url)
+        }
+        ownedFilesByRecordID[old.id] = owned
     }
 }
 

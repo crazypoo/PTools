@@ -71,7 +71,7 @@ public enum PTStudioDiagnosticPrivacy {
         }
         return PTStudioDiagnosticReply(
             id: reply.id, sessionID: reply.sessionID,
-            success: reply.success, message: reply.message.map(scrub),
+            success: reply.success, sceneIdentifier: reply.sceneIdentifier, message: reply.message.map(scrub),
             snapshotRevision: reply.snapshotRevision,
             entries: entries)
     }

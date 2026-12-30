@@ -91,6 +91,35 @@ public struct PTDebugInspectorSnapshotEnvelope: Sendable, Equatable {
     }
 }
 
+/// Bounded transport/display unit for a hierarchy snapshot.  UIKit collection
+/// still happens on MainActor, but consumers can render or transmit one small
+/// unit at a time instead of retaining a second full-tree copy.
+public struct PTDebugInspectorSnapshotChunk: Codable, Equatable, Sendable {
+    public let sessionID: UUID
+    public let sceneIdentifier: String?
+    public let revision: UInt64
+    public let index: Int
+    public let total: Int
+    public let nodes: [PTDebugInspectorNode]
+    public let wasTruncated: Bool
+
+    public init(sessionID: UUID,
+                sceneIdentifier: String?,
+                revision: UInt64,
+                index: Int,
+                total: Int,
+                nodes: [PTDebugInspectorNode],
+                wasTruncated: Bool) {
+        self.sessionID = sessionID
+        self.sceneIdentifier = sceneIdentifier
+        self.revision = revision
+        self.index = max(0, index)
+        self.total = max(1, total)
+        self.nodes = nodes
+        self.wasTruncated = wasTruncated
+    }
+}
+
 /// UI-neutral property descriptors derived from a node's sanitized attributes.
 /// The descriptor deliberately carries a localization key instead of a UI
 /// string so UIKit and SwiftUI panels can localize independently.
@@ -234,6 +263,19 @@ public struct PTDebugInspectorConstraintSnapshot: Codable, Equatable, Sendable, 
     public let canEditPriority: Bool
     public let canEditIdentifier: Bool
 
+    /// UI-neutral diagnostics used by Inspector and Studio to explain why a
+    /// constraint deserves attention.  This is intentionally descriptive only;
+    /// it never authorizes a remote layout mutation.
+    public var diagnosticTags: [String] {
+        var tags: [String] = []
+        if !isActive { tags.append("inactive") }
+        if priority < 1 { tags.append("veryLowPriority") }
+        else if priority < 750 { tags.append("lowerPriority") }
+        if multiplier == 0 || !multiplier.isFinite { tags.append("invalidMultiplier") }
+        if secondItem == nil && axis == .unknown { tags.append("ambiguousItem") }
+        return tags
+    }
+
     public init?(identifier: String?,
                  firstItem: String,
                  secondItem: String?,
@@ -368,6 +410,33 @@ public struct PTDebugInspectorSnapshot: Codable, Equatable, Sendable {
     }
 
     public var isValid: Bool { validationErrors.isEmpty }
+
+    /// Splits a validated snapshot into deterministic, bounded chunks.  The
+    /// returned chunks carry the same session/revision/scope fence as the
+    /// envelope, so a consumer cannot combine chunks from different sessions.
+    public func chunked(maxNodesPerChunk: Int = 128,
+                        revision: UInt64 = 0,
+                        sceneIdentifier: String? = nil) -> [PTDebugInspectorSnapshotChunk] {
+        let limit = min(max(1, maxNodesPerChunk), 2_000)
+        let groups: [[PTDebugInspectorNode]]
+        if nodes.isEmpty {
+            groups = [[]]
+        } else {
+            groups = stride(from: 0, to: nodes.count, by: limit).map { start in
+                Array(nodes[start..<min(nodes.count, start + limit)])
+            }
+        }
+        return groups.enumerated().map { index, group in
+            PTDebugInspectorSnapshotChunk(
+                sessionID: sessionID,
+                sceneIdentifier: sceneIdentifier,
+                revision: revision,
+                index: index,
+                total: groups.count,
+                nodes: group,
+                wasTruncated: wasTruncated)
+        }
+    }
 
     init(sessionID: UUID, sceneCount: Int, nodes: [PTDebugInspectorNode], wasTruncated: Bool,
          validating: Bool) throws {

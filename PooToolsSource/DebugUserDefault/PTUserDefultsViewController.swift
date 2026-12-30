@@ -117,9 +117,10 @@ class PTUserDefultsViewController: PTBaseViewController {
         UIAlertController.base_alertVC(title: "PT Alert Opps".localized(),msg: "PT UserDefault delete".localized(),okBtns: ["PT Button comfirm".localized()],cancelBtn: "PT Button cancel".localized()) {
             
         } moreBtn: { index, title in
-            if let bundleIdentifier = Bundle.main.bundleIdentifier,!bundleIdentifier.stringIsEmpty() {
-                UserDefaults.standard.removePersistentDomain(forName: bundleIdentifier)
-            }
+            // Never remove the whole persistent domain from a Debug browser.
+            // Delete only the explicitly displayed keys after confirmation.
+            let keys = self.userdefaultShares.keyAndValues().compactMap { $0.keys.first }
+            keys.forEach { UserDefaults.standard.removeObject(forKey: $0) }
             self.showDetail()
         }
     }

@@ -11,7 +11,11 @@ PooTools 是面向 iOS 应用的 UIKit、Foundation、媒体、网络、权限�
 基础边界，其他功能按需安装。
 
 PTools 支持中文、粤语、英文和西班牙语资源。当前代码基线为 iOS 17+ / Swift 6+，版本事实
-以 `VERSION` 和正式 Git tag 为准；当前版本为 `6.0.1`，真机/宿主回归与发布证据仍由 Jax 验收。
+以 `VERSION` 和正式 Git tag 为准；当前版本为 `6.0.2`，Debug 专项的真机/宿主回归与发布证据仍由 Jax 验收。
+
+### 6.0.2 Debug 专项 release boundary
+
+6.0.2 本轮范围锁定在 Debug 产品（PT602-V1-001～100），包括 Debug Dashboard、Inspector/Studio 诊断边界、性能/日志/Crash/Network 诊断和诊断包安全。业务模块、TabBar、Media、Auth、Database、YD1688 与 NeonOcean 不在本轮范围内。正式 `6.0.2` tag 需等待宿主工程、Archive、真机和性能验收后由 Jax 决定。
 
 ### 6.0.1 V1 release boundary
 

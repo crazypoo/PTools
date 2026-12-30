@@ -17,6 +17,32 @@ public class PTFileBrowser: NSObject {
     
     public static let shared = PTFileBrowser()
     public var rootDirectoryPath = FileManager.pt.getFileDirectory(type: .Directory)
+
+    /// Returns a canonical path only when it remains inside the configured
+    /// Debug root and none of its path components is a symlink.
+    public func validatedURL(_ url: URL, allowMissingLeaf: Bool = false) -> URL? {
+        let root = rootDirectoryPath.standardizedFileURL
+        let candidate = url.standardizedFileURL
+        guard candidate.path == root.path || candidate.path.hasPrefix(root.path + "/") else { return nil }
+        let components = candidate.pathComponents
+        let rootCount = root.pathComponents.count
+        for index in rootCount..<components.count {
+            let partial = URL(fileURLWithPath: components.prefix(index + 1).joined(separator: "/"))
+            if let values = try? partial.resourceValues(forKeys: [.isSymbolicLinkKey]),
+               values.isSymbolicLink == true {
+                return nil
+            }
+        }
+        if !allowMissingLeaf && !FileManager.default.fileExists(atPath: candidate.path) { return nil }
+        return candidate
+    }
+
+    public func childURL(named name: String, in directory: URL, isDirectory: Bool) -> URL? {
+        guard !name.isEmpty,
+              !name.contains("/"),
+              let parent = validatedURL(directory) else { return nil }
+        return validatedURL(parent.appendingPathComponent(name, isDirectory: isDirectory), allowMissingLeaf: true)
+    }
     
     lazy var navigationController: PTBaseNavControl = {
         let rootViewController = PTFileBrowserViewController()

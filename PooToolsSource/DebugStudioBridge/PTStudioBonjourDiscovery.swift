@@ -3,6 +3,7 @@
 @preconcurrency import Foundation
 
 #if os(iOS)
+import UIKit
 
 public struct PTStudioDiscoveredPeer: Identifiable, Equatable, Sendable {
     /// Persistent, public Studio installation UUID. Not a credential.
@@ -170,6 +171,8 @@ public final class PTStudioAutoConnectionManager {
     private var generation = 0
     private var transition: Task<Void, Never>?
     private var peerLossTask: Task<Void, Never>?
+    private var isSuspendedForBackground = false
+    private var lifecycleObservers: [NSObjectProtocol] = []
 
     public init() {
         discovery.onChange = { [weak self] peers in
@@ -177,6 +180,23 @@ public final class PTStudioAutoConnectionManager {
             self?.onPeersChanged?(peers)
         }
         discovery.onError = { [weak self] message in self?.onError?(message) }
+        let center = NotificationCenter.default
+        lifecycleObservers = [
+            center.addObserver(forName: UIApplication.didEnterBackgroundNotification,
+                               object: nil, queue: .main) { [weak self] _ in
+                Task { @MainActor in self?.suspendForBackground() }
+            },
+            center.addObserver(forName: UIApplication.willEnterForegroundNotification,
+                               object: nil, queue: .main) { [weak self] _ in
+                Task { @MainActor in self?.resumeAfterForeground() }
+            }
+        ]
+    }
+
+    deinit {
+        for observer in lifecycleObservers {
+            NotificationCenter.default.removeObserver(observer)
+        }
     }
 
     public func start() throws {
@@ -184,6 +204,7 @@ public final class PTStudioAutoConnectionManager {
         throw PTStudioDiscoveryError.disabledInRelease
         #else
         guard !enabled else { return }
+        isSuspendedForBackground = false
         try discovery.start()
         enabled = true
         reconcile()
@@ -212,11 +233,33 @@ public final class PTStudioAutoConnectionManager {
 
     public func revokePairing(peerID: String) {
         PTStudioPairingKeychain.revoke(account: peerID)
-        reconcile(force: true)
+        UserDefaults.standard.set(false, forKey: "PTStudio.diagnosticsEnabled")
+        UserDefaults.standard.set(false, forKey: "PTStudio.previewEnabled")
+        UserDefaults.standard.set(false, forKey: "PTStudio.editingEnabled")
+#if DEBUG
+        Task { await PTStudioDiagnosticAgent.shared.stop() }
+#endif
+        if enabled {
+            reconcile(force: true)
+        } else if currentPeer?.id == peerID || requestedPeer?.id == peerID {
+            generation &+= 1
+            transition?.cancel()
+            let hadManagedBridge = ownsBridge
+            ownsBridge = false
+            currentPeer = nil
+            requestedPeer = nil
+            if hadManagedBridge {
+                Task {
+                    await PTStudioBridge.shared.stop()
+                    self.onBridgeStopped?()
+                }
+            }
+        }
     }
 
     public func stop() {
         enabled = false
+        isSuspendedForBackground = false
         peerLossTask?.cancel()
         peerLossTask = nil
         discovery.stop()
@@ -237,7 +280,7 @@ public final class PTStudioAutoConnectionManager {
     }
 
     private func reconcile(force: Bool = false) {
-        guard enabled else { return }
+        guard enabled, !isSuspendedForBackground else { return }
         let desired = discovery.peers.first {
             PTStudioPairingKeychain.load(account: $0.id) != nil
         }
@@ -296,6 +339,37 @@ public final class PTStudioAutoConnectionManager {
                     self.onError?("Studio reconnect to \(peer.name) failed: \(error.localizedDescription)")
                 }
             }
+        }
+    }
+
+    private func suspendForBackground() {
+        guard enabled, !isSuspendedForBackground else { return }
+        isSuspendedForBackground = true
+        generation &+= 1
+        transition?.cancel()
+        transition = nil
+        peerLossTask?.cancel()
+        peerLossTask = nil
+        discovery.stop()
+        let hadManagedBridge = ownsBridge
+        ownsBridge = false
+        currentPeer = nil
+        if hadManagedBridge {
+            Task {
+                await PTStudioBridge.shared.stop()
+                self.onBridgeStopped?()
+            }
+        }
+    }
+
+    private func resumeAfterForeground() {
+        guard enabled, isSuspendedForBackground else { return }
+        isSuspendedForBackground = false
+        do {
+            try discovery.start()
+            reconcile(force: true)
+        } catch {
+            onError?("Studio discovery could not resume: \(error.localizedDescription)")
         }
     }
 }

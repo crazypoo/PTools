@@ -11,107 +11,105 @@ import UIKit
 import ptools
 #endif
 
+/// Captures stdout without doing disk I/O or UTF-8 conversion on MainActor.
+/// The pipe callback is generation-bound so a notification from an old pipe
+/// cannot write into a newly opened log session.
 @MainActor
 final class StdoutCapture {
-
     private static let shared = StdoutCapture()
-
-    // MARK: - Properties
 
     private var inputPipe: Pipe?
     private var outputPipe: Pipe?
     private var originalDescriptor: Int32?
     private var notificationToken: NSObjectProtocol?
     private var isCapturing = false
-    private let queue = DispatchQueue(label: "com.pootools.log.interceptor.queue", qos: .default, attributes: .concurrent)
+    private let readQueue = DispatchQueue(label: "com.pootools.debug.stdout-reader", qos: .utility)
+    private lazy var readOperationQueue: OperationQueue = {
+        let queue = OperationQueue()
+        queue.maxConcurrentOperationCount = 1
+        queue.underlyingQueue = readQueue
+        return queue
+    }()
+    private let outputMirror = PTDebugOutputMirror()
+    private var outputMirrorGeneration: UInt64?
+    private var writerGeneration: UInt64?
 
     let logUrl: URL? = {
-        if let path = NSSearchPathForDirectoriesInDomains(.cachesDirectory, .userDomainMask, true).first {
-            let documentsDirectory = URL(fileURLWithPath: path)
-            return documentsDirectory.appendingPathComponent("\(Bundle.main.bundleIdentifier ?? "app")-output.log")
+        guard let path = NSSearchPathForDirectoriesInDomains(.cachesDirectory, .userDomainMask, true).first else {
+            return nil
         }
-        return nil
+        let directory = URL(fileURLWithPath: path)
+        return directory.appendingPathComponent("\(Bundle.main.bundleIdentifier ?? "app")-output.log")
     }()
-
-    // MARK: - Lifecycle Methods
 
     static func startCapturing() {
         guard !shared.isCapturing else { return }
-        if let logUrl = shared.logUrl {
-            shared.rotateLogIfNeeded(at: logUrl)
+        let writerGeneration = shared.logUrl.map { PTDebugLogFileWriter.shared.begin(fileURL: $0) }
+        guard shared.openConsolePipe(writerGeneration: writerGeneration) else {
+            if let writerGeneration {
+                PTDebugLogFileWriter.shared.end(generation: writerGeneration)
+            }
+            return
         }
-        if let logUrl = shared.logUrl, !FileManager.default.fileExists(atPath: logUrl.path) {
-            do {
-                let header =
-                    """
-                    Start logger
-                    DeviceID: \(UIDevice.current.identifierForVendor?.uuidString ?? "none")
-                    """
-                try header.write(to: logUrl, atomically: true, encoding: .utf8)
-            } catch {}
-        }
-
-        shared.openConsolePipe()
-    }
-
-    private func rotateLogIfNeeded(at url: URL) {
-        let maximumSize: UInt64 = 5 * 1024 * 1024
-        guard let attributes = try? FileManager.default.attributesOfItem(atPath: url.path),
-              let fileSize = attributes[.size] as? NSNumber,
-              fileSize.uint64Value >= maximumSize else { return }
-
-        let rotatedURL = url.deletingPathExtension().appendingPathExtension("log.1")
-        try? FileManager.default.removeItem(at: rotatedURL)
-        try? FileManager.default.moveItem(at: url, to: rotatedURL)
     }
 
     static func stopCapturing() {
         shared.closeConsolePipe()
     }
 
-    private func openConsolePipe() {
-        guard !isCapturing else { return }
+    @discardableResult
+    private func openConsolePipe(writerGeneration: UInt64?) -> Bool {
+        guard !isCapturing else { return false }
         setvbuf(stdout, nil, _IONBF, 0)
 
         let descriptor = dup(STDOUT_FILENO)
-        guard descriptor >= 0 else { return }
+        guard descriptor >= 0 else { return false }
         originalDescriptor = descriptor
 
-        // open a new Pipe to consume the messages on STDOUT and STDERR
-        inputPipe = Pipe()
-        outputPipe = Pipe()
+        let inputPipe = Pipe()
+        let outputPipe = Pipe()
+        self.inputPipe = inputPipe
+        self.outputPipe = outputPipe
 
-        guard let inputPipe, let outputPipe else {
+        let outputDescriptor = outputPipe.fileHandleForWriting.fileDescriptor
+        guard dup2(descriptor, outputDescriptor) >= 0,
+              dup2(inputPipe.fileHandleForWriting.fileDescriptor, STDOUT_FILENO) >= 0 else {
+            dup2(descriptor, STDOUT_FILENO)
+            inputPipe.fileHandleForReading.closeFile()
+            inputPipe.fileHandleForWriting.closeFile()
+            outputPipe.fileHandleForReading.closeFile()
+            outputPipe.fileHandleForWriting.closeFile()
             close(descriptor)
-            return
+            self.inputPipe = nil
+            self.outputPipe = nil
+            self.originalDescriptor = nil
+            return false
         }
 
         let pipeReadHandle = inputPipe.fileHandleForReading
+        let mirrorGeneration = outputMirror.begin(descriptor: outputDescriptor)
+        outputMirrorGeneration = mirrorGeneration
+        self.writerGeneration = writerGeneration
 
-        /// from documentation
-        /// dup2() makes newfd (new file descriptor) be the copy of oldfd
-        /// (old file descriptor), closing newfd first if necessary.
-
-        /// here we are copying the STDOUT file descriptor into our output
-        /// pipe's file descriptor this is so we can write the strings back
-        /// to STDOUT, so it can show up on the xcode console
-        dup2(descriptor, outputPipe.fileHandleForWriting.fileDescriptor)
-
-        /// In this case, the newFileDescriptor is the pipe's file descriptor
-        /// and the old file descriptor is STDOUT_FILENO and STDERR_FILENO
-        dup2(inputPipe.fileHandleForWriting.fileDescriptor, STDOUT_FILENO)
-
-        // listen in to the readHandle notification
-        notificationToken = NotificationCenter.default.addObserver(forName: FileHandle.readCompletionNotification, object: pipeReadHandle, queue: .main) { [weak self] notification in
-            let data = notification.userInfo?[NSFileHandleNotificationDataItem] as? Data
-            PTMainActorBridge.perform { [weak self, data] in
-                self?.handlePipeData(data)
+        let outputMirror = self.outputMirror
+        let writer = PTDebugLogFileWriter.shared
+        notificationToken = NotificationCenter.default.addObserver(
+            forName: FileHandle.readCompletionNotification,
+            object: pipeReadHandle,
+            queue: readOperationQueue
+        ) { [pipeReadHandle, outputMirror, writer, mirrorGeneration, writerGeneration] notification in
+            guard let data = notification.userInfo?[NSFileHandleNotificationDataItem] as? Data,
+                  !data.isEmpty else {
+                return
             }
+            outputMirror.write(data, generation: mirrorGeneration)
+            writer.append(data, generation: writerGeneration)
+            pipeReadHandle.readInBackgroundAndNotify()
         }
 
-        // state that you want to be notified of any data coming across the pipe
         pipeReadHandle.readInBackgroundAndNotify()
         isCapturing = true
+        return true
     }
 
     private func closeConsolePipe() {
@@ -121,6 +119,11 @@ final class StdoutCapture {
             NotificationCenter.default.removeObserver(notificationToken)
             self.notificationToken = nil
         }
+        outputMirror.end(generation: outputMirrorGeneration)
+        outputMirrorGeneration = nil
+        PTDebugLogFileWriter.shared.end(generation: writerGeneration)
+        writerGeneration = nil
+
         if let originalDescriptor {
             dup2(originalDescriptor, STDOUT_FILENO)
             close(originalDescriptor)
@@ -139,49 +142,11 @@ final class StdoutCapture {
         handlePipeData(notification.userInfo?[NSFileHandleNotificationDataItem] as? Data)
     }
 
+    // Kept as a compatibility callback for existing integrations.  New pipe
+    // notifications use the background observer above.
     private func handlePipeData(_ data: Data?) {
-        guard isCapturing else { return }
-        inputPipe?.fileHandleForReading.readInBackgroundAndNotify()
-
-        if let data,
-           let str = String(data: data, encoding: String.Encoding.utf8),
-           let logUrl {
-            /// write the data back into the output pipe. the output pipe's write
-            /// file descriptor points to STDOUT. this allows the logs to show up
-            /// on the xcode console
-            outputPipe?.fileHandleForWriting.write(data)
-
-            queue.async(flags: .barrier) {
-                do {
-                    try str.appendLineToURL(logUrl)
-                } catch {}
-            }
-        }
-    }
-}
-
-extension String {
-    fileprivate func appendLineToURL(_ fileURL: URL) throws {
-        try (self + "\n").appendToURL(fileURL)
-    }
-
-    fileprivate func appendToURL(_ fileURL: URL) throws {
-        if let data = data(using: .utf8) {
-            try data.appendToURL(fileURL)
-        }
-    }
-}
-
-extension Data {
-    fileprivate func appendToURL(_ fileURL: URL) throws {
-        if let fileHandle = try? FileHandle(forWritingTo: fileURL) {
-            defer {
-                fileHandle.closeFile()
-            }
-            fileHandle.seekToEndOfFile()
-            fileHandle.write(self)
-        } else {
-            try write(to: fileURL, options: .atomic)
-        }
+        guard isCapturing, let data else { return }
+        outputMirrorGeneration.map { outputMirror.write(data, generation: $0) }
+        PTDebugLogFileWriter.shared.append(data, generation: writerGeneration)
     }
 }

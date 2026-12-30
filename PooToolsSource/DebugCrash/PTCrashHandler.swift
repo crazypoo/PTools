@@ -136,9 +136,17 @@ private nonisolated func ptoolsUncaughtExceptionHandler(exception: NSException) 
     
     // 2. 🌟 将非线程安全的 exception 装入盒子
     let safeBox = PTSafeExceptionBox(exception: exception)
+
+    // Persist a Foundation-only journal before scheduling any UI callback.
+    // The callback remains useful for the open Debug console, but process
+    // termination must not be able to erase the only crash evidence.
+    PTCrashManager.appendBestEffortJournal(type: .nsexception,
+                                           name: name,
+                                           reason: reason,
+                                           traces: arr)
     
     // NSException handlers are already on the exception thread. Schedule the
-    // UI-owned callback without synchronously waiting for MainActor; waiting
+    // optional UI callback without synchronously waiting for MainActor; waiting
     // here can deadlock when the main thread is the one that crashed.
     DispatchQueue.main.async { @MainActor in
         let safeException = safeBox.exception

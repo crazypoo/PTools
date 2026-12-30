@@ -16,4 +16,25 @@ final class PTDebugHookOwnerLifecycleTests: XCTestCase {
         XCTAssertFalse(store.entries().contains { $0.owner == hookID })
         XCTAssertNil(store.unregister(owner: "missing", hookID: hookID))
     }
+
+    func testTransactionalHookInstallRollsBackEarlierHooksOnFailure() {
+        enum HookError: Error { case rejected }
+        let registry = PTDebugHookRegistry.shared
+        let first = "transaction-first-\(UUID().uuidString)"
+        let second = "transaction-second-\(UUID().uuidString)"
+        XCTAssertTrue(registry.registerTransactional(identifier: first,
+                                                     owner: "test",
+                                                     install: {},
+                                                     uninstall: {}))
+        XCTAssertTrue(registry.registerTransactional(identifier: second,
+                                                     owner: "test",
+                                                     install: { throw HookError.rejected },
+                                                     uninstall: {}))
+        XCTAssertFalse(registry.installTransaction([first, second]))
+        XCTAssertFalse(registry.isInstalled(first))
+        XCTAssertFalse(registry.isInstalled(second))
+        XCTAssertNotNil(registry.lastError)
+        registry.unregister(identifier: first)
+        registry.unregister(identifier: second)
+    }
 }

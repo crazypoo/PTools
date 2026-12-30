@@ -26,6 +26,73 @@ final class PTDebugCoreTests: XCTestCase {
         XCTAssertEqual(ledger.acquire("c"), .activate)
     }
 
+    func testCapabilityLeasesAreIndependentAndSceneScoped() {
+        var ledger = PTDebugCapabilityLeaseLedger()
+        let sessionA = UUID()
+        let sessionB = UUID()
+        let consoleA = PTDebugCapabilityLeaseKey(owner: "a", sceneID: "scene-a",
+                                                 sessionID: sessionA, capability: .console)
+        let consoleB = PTDebugCapabilityLeaseKey(owner: "b", sceneID: "scene-b",
+                                                 sessionID: sessionB, capability: .console)
+        let networkA = PTDebugCapabilityLeaseKey(owner: "a", sceneID: "scene-a",
+                                                 sessionID: sessionA, capability: .network)
+        XCTAssertEqual(ledger.acquire(consoleA), .activate)
+        XCTAssertEqual(ledger.acquire(consoleB), .retained)
+        XCTAssertEqual(ledger.acquire(networkA), .activate)
+        XCTAssertEqual(ledger.ownerCount, 2)
+        XCTAssertEqual(ledger.activeCapabilities, [.console, .network])
+        XCTAssertEqual(ledger.release(consoleA), .retained)
+        XCTAssertEqual(ledger.release(consoleB), .deactivate)
+        XCTAssertTrue(ledger.hasLease(for: .network))
+        ledger.removeAll(for: "a")
+        XCTAssertTrue(ledger.activeCapabilities.isEmpty)
+    }
+
+    func testCapabilityPolicyKeepsAutomaticStartupConsoleOnly() {
+        let policy = PTDebugCapabilityPolicy.safeDefault
+        XCTAssertTrue(policy.permits(.console, automatic: true))
+        XCTAssertFalse(policy.permits(.network, automatic: true))
+        XCTAssertFalse(policy.permits(.studio, automatic: true))
+        XCTAssertTrue(policy.permits(.studio, automatic: false))
+        XCTAssertTrue(PTDebugPrivacyMatrix(policy: policy).isAllowed(.localView, capability: .console))
+    }
+
+    func testConfigurationValidationRejectsNonFiniteAndOutOfRangeValues() {
+        XCTAssertEqual(PTDebugConfigurationValidation.finite(.infinity, fallback: 7.5), 7.5)
+        XCTAssertEqual(PTDebugConfigurationValidation.bounded(200, fallback: 12, range: 1...96), 12)
+        XCTAssertNil(PTDebugConfigurationValidation.optionalBounded(.nan, range: 0...1))
+        XCTAssertEqual(PTDebugConfigurationValidation.optionalBounded(0.5, range: 0...1), 0.5)
+    }
+
+    @MainActor
+    func testEventCenterAssignsMonotonicSequenceAndReportsGapMetadata() {
+        let center = PTDebugEventCenter.shared
+        center.resetHistory()
+        center.publish(PTDebugEvent(name: "one", source: "test"))
+        center.publish(PTDebugEvent(name: "two", source: "test"))
+        let result = center.read(after: 0, limit: 10)
+        XCTAssertEqual(result.events.map(\.sequence), [1, 2])
+        XCTAssertEqual(result.nextSequence, 3)
+        XCTAssertFalse(result.hasGap)
+    }
+
+    func testFileLeaseRejectsTraversalAndReleasesOnlyOwnedFile() async throws {
+        let root = FileManager.default.temporaryDirectory
+            .appendingPathComponent("pt-debug-lease-\(UUID().uuidString)")
+        let store = PTDebugFileLeaseStore(rootURL: root)
+        let lease = try await store.create(relativePath: "reports/sample.txt", data: Data("safe".utf8))
+        XCTAssertTrue(FileManager.default.fileExists(atPath: root.appendingPathComponent("reports/sample.txt").path))
+        do {
+            _ = try await store.create(relativePath: "../outside.txt", data: Data())
+            XCTFail("path traversal must be rejected")
+        } catch {
+            XCTAssertEqual(error as? PTDebugFileLeaseError, .invalidRelativePath)
+        }
+        try await store.release(lease)
+        XCTAssertFalse(FileManager.default.fileExists(atPath: root.appendingPathComponent("reports/sample.txt").path))
+        try? FileManager.default.removeItem(at: root)
+    }
+
     func testRingBufferRolloverAndLatestValue() {
         var ring = PTDebugRingBuffer<Int>(capacity: 3)
         XCTAssertNil(ring.latestValue)
@@ -45,6 +112,16 @@ final class PTDebugCoreTests: XCTestCase {
         XCTAssertTrue(ring.append(2))
         XCTAssertEqual(ring.orderedValues, [2])
         XCTAssertEqual(ring.latestValue, 2)
+    }
+
+    func testRingBufferEnforcesEstimatedBytesAndCountsDrops() {
+        var ring = PTDebugRingBuffer<String>(capacity: 10, maxBytes: 5)
+        XCTAssertFalse(ring.append("aa", estimatedBytes: 2))
+        XCTAssertFalse(ring.append("bb", estimatedBytes: 2))
+        XCTAssertTrue(ring.append("cc", estimatedBytes: 2))
+        XCTAssertEqual(ring.orderedValues, ["bb", "cc"])
+        XCTAssertEqual(ring.droppedCount, 1)
+        XCTAssertLessThanOrEqual(ring.estimatedByteCount, 5)
     }
     @MainActor
     func testConsoleEventObserversAreTokenScoped() {
@@ -95,6 +172,61 @@ final class PTDebugCoreTests: XCTestCase {
             }
             let ordered = elapsedMS.sorted()
             print("PR42_METRICS_CORE capacity=\(capacity) medianMS=\(ordered[2]) p95MS=\(ordered[4])")
+        }
+    }
+
+    func testDashboardSnapshotBuildsDeterministicModuleAndTimelineProjection() {
+        let event = PTDebugEvent(name: "debug.lifecycle", source: "test",
+                                 payload: ["state": "running"], sequence: 4)
+        let events = PTDebugEventReadResult(events: [event],
+                                            firstAvailableSequence: 4,
+                                            nextSequence: 5,
+                                            droppedCount: 0)
+        let lifecycle = PTDebugLifecycleSnapshot(state: .running,
+                                                 generation: 9,
+                                                 activeCapabilities: [.console])
+        let snapshot = PTDebugDashboardSnapshot.make(lifecycle: lifecycle, events: events)
+        XCTAssertEqual(snapshot.health, "healthy")
+        XCTAssertEqual(snapshot.timeline.first?.sequence, 4)
+        XCTAssertEqual(snapshot.modules.first?.id, "console")
+        XCTAssertEqual(snapshot.modules.first?.state, .running)
+    }
+
+    func testEnvironmentSettingsRollbackUsesAnOptimisticFence() {
+        var store = PTDebugEnvironmentSettingsStore()
+        let change = store.apply(PTDebugEnvironmentSettings(maximumLogBytes: 64_000))
+        XCTAssertTrue(store.rollback(change))
+        XCTAssertEqual(store.current.maximumLogBytes, 1_000_000)
+
+        let newer = store.apply(PTDebugEnvironmentSettings(maximumLogBytes: 128_000))
+        _ = store.apply(PTDebugEnvironmentSettings(maximumLogBytes: 256_000))
+        XCTAssertFalse(store.rollback(newer))
+        XCTAssertEqual(store.current.maximumLogBytes, 256_000)
+    }
+
+    func testDiagnosticPackageWriterRequiresRedactedBoundedOwnedFiles() async throws {
+        let root = FileManager.default.temporaryDirectory
+            .appendingPathComponent("pt-debug-package-\(UUID().uuidString)")
+        let writer = PTDebugDiagnosticPackageWriter(rootURL: root, maximumBytes: 100_000)
+        let selection = PTDebugDiagnosticPackageSelection(includedSections: [.metadata, .logs],
+                                                          maximumBytes: 100_000)
+        let lease = try await writer.write(
+            selection: selection,
+            sections: [
+                .init(kind: .metadata, content: "safe", isRedacted: true),
+                .init(kind: .logs, content: "Authorization: [REDACTED]", isRedacted: true)
+            ])
+        XCTAssertTrue(FileManager.default.fileExists(atPath: root.appendingPathComponent(lease.relativePath).path))
+        try await writer.release(lease)
+        XCTAssertFalse(FileManager.default.fileExists(atPath: root.appendingPathComponent(lease.relativePath).path))
+        try? FileManager.default.removeItem(at: root)
+
+        do {
+            _ = try await writer.write(selection: selection,
+                                       sections: [.init(kind: .logs, content: "secret", isRedacted: false)])
+            XCTFail("unredacted diagnostic sections must be rejected")
+        } catch let error as PTDebugDiagnosticPackageError {
+            XCTAssertEqual(error, .unredactedSection(.logs))
         }
     }
 

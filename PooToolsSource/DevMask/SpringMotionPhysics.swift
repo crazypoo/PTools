@@ -62,7 +62,9 @@ final class SpringMotionPhysics {
         var allStates = [SpringMotionState]()
         
         var shouldContinue = true
-        while shouldContinue {
+        var iterations = 0
+        while shouldContinue, iterations < 10_000 {
+            iterations += 1
             let nextState = calculateNextState(from: currentState, destinationPoint: destinationPoint)
             
             guard abs(nextState.velocity.horizontal) > 0.001 || abs(nextState.velocity.vertical) > 0.001 else {

@@ -19,7 +19,7 @@ final class PTDebugPerformanceToolKit {
     static func generate() {
         // iOS 不提供公开 API 主动制造内存警告，也不应通过私有 API 或大块泄漏模拟。
         // 这里保留调试入口，改为记录当前内存状态，实际压力测试请使用 Instruments。
-        let currentMemory = shared.memory()
+        let currentMemory = shared.currentMemory
         PTNSLogConsole("当前内存约为 \(String(format: "%.1f MB", currentMemory))，请使用 Instruments 进行内存压力测试")
     }
     
@@ -73,8 +73,23 @@ final class PTDebugPerformanceToolKit {
     var controllerMarked: TimeInterval = 120
 
     var performanceDataUpdateCallBack:((PTDebugPerformanceToolKit)->Void)?
+
+    // The legacy screen reads the same PTInstrumentSession as Studio/Inspector.
+    // It does not own a second FPS/CPU/memory sampler.
+    private var sharedRecorderSession: PTInstrumentSession?
+    private var sharedRecorderOwned = false
+    private var lifecycleObserver: NSObjectProtocol?
     
-    init() {}
+    init() {
+        lifecycleObserver = NotificationCenter.default.addObserver(
+            forName: UIApplication.didEnterBackgroundNotification,
+            object: nil,
+            queue: .main) { [weak self] _ in
+                Task { @MainActor [weak self] in
+                    self?.performanceClose()
+                }
+            }
+    }
     
     deinit {
 //        performanceClose()
@@ -83,12 +98,31 @@ final class PTDebugPerformanceToolKit {
     func performanceClose() {
         measurementsTimer?.invalidate()
         measurementsTimer = nil
+        let shouldStopSharedRecorder = sharedRecorderOwned
+        sharedRecorderSession = nil
+        sharedRecorderOwned = false
+        if shouldStopSharedRecorder {
+            Task { @MainActor in
+                _ = await PTInstrumentRecorder.shared.stop()
+            }
+        }
         fpsCounter.close()
     }
     
     func performanceRestart() {
         measurementsTimer?.invalidate()
-        fpsCounter.open()
+        if let session = PTInstrumentRecorder.shared.session {
+            sharedRecorderSession = session
+            sharedRecorderOwned = false
+        } else {
+            sharedRecorderSession = PTInstrumentRecorder.shared.start(
+                instruments: [.fps, .frameTime, .cpu, .memory],
+                policy: PTInstrumentSamplingPolicy(
+                    cpuMemoryInterval: timeBetweenMeasurements,
+                    fpsSampleInterval: max(0.1, timeBetweenMeasurements / 2),
+                    maxSessionDuration: 300))
+            sharedRecorderOwned = true
+        }
         let timer = Timer(timeInterval: timeBetweenMeasurements,
                           target: self,
                           selector: #selector(updateMeasurements),
@@ -118,29 +152,33 @@ final class PTDebugPerformanceToolKit {
     }
     
     @objc private func updateMeasurements() {
-        currentCPU = cpu()
-        cpuMeasurements = array(cpuMeasurements, byAddingMeasurement: currentCPU)
-        maxCPU = max(maxCPU, currentCPU)
+        guard let session = sharedRecorderSession else { return }
+        Task { @MainActor [weak self, session] in
+            guard let self else { return }
+            guard await session.currentState() == .recording else { return }
+            let samples = await session.latestSamples(for: [.cpu, .memory, .fps])
+            self.currentCPU = CGFloat(samples[.cpu]?.value ?? self.currentCPU)
+            self.cpuMeasurements = self.array(self.cpuMeasurements, byAddingMeasurement: self.currentCPU)
+            self.maxCPU = max(self.maxCPU, self.currentCPU)
 
-        currentMemory = memory()
-        memoryMeasurements = array(memoryMeasurements, byAddingMeasurement: currentMemory)
-        maxMemory = max(maxMemory, currentMemory)
+            if samples[.memory]?.unit != "footprintMB" {
+                self.currentMemory = CGFloat(samples[.memory]?.value ?? self.currentMemory)
+            }
+            self.memoryMeasurements = self.array(self.memoryMeasurements, byAddingMeasurement: self.currentMemory)
+            self.maxMemory = max(self.maxMemory, self.currentMemory)
 
-        currentFPS = fps()
-        fpsMeasurements = array(fpsMeasurements, byAddingMeasurement: currentFPS)
-        if !currentFPS.isZero {
-            minFPS = min(minFPS, currentFPS)
+            self.currentFPS = CGFloat(samples[.fps]?.value ?? self.currentFPS)
+            self.fpsMeasurements = self.array(self.fpsMeasurements, byAddingMeasurement: self.currentFPS)
+            if !self.currentFPS.isZero { self.minFPS = min(self.minFPS, self.currentFPS) }
+            self.maxFPS = max(self.maxFPS, self.currentFPS)
+
+            self.currentLeaks = self.leak()
+            self.maxLeaks = max(self.maxLeaks, self.currentLeaks)
+            self.leaksMeasurements = self.array(self.leaksMeasurements, byAddingMeasurement: self.currentLeaks)
+            self.updateFloatingView()
+            self.performanceDataUpdateCallBack?(self)
+            self.currentMeasurementIndex = min(self.measurementsLimit, self.currentMeasurementIndex + 1)
         }
-        maxFPS = max(maxFPS, currentFPS)
-        
-        currentLeaks = leak()
-        maxLeaks = max(maxLeaks, currentLeaks)
-        leaksMeasurements = array(leaksMeasurements, byAddingMeasurement: currentLeaks)
-
-        updateFloatingView()
-        
-        performanceDataUpdateCallBack?(self)
-        currentMeasurementIndex = min(measurementsLimit, currentMeasurementIndex + 1)
     }
 
     private func array<T>(_ array: [T], byAddingMeasurement measurement: T) -> [T] {
@@ -160,62 +198,6 @@ final class PTDebugPerformanceToolKit {
         }
 
         return newMeasurements
-    }
-    
-    func cpu() -> CGFloat {
-        var totalUsageOfCPU: CGFloat = 0.0
-        
-        // Get the list of threads
-        var threadsList: thread_act_array_t?
-        var threadsCount = mach_msg_type_number_t(0)
-        let threadsResult = task_threads(mach_task_self_, &threadsList, &threadsCount)
-        
-        guard threadsResult == KERN_SUCCESS, let threads = threadsList else {
-            return totalUsageOfCPU
-        }
-        
-        defer {
-            // Deallocate memory for threadsList
-            vm_deallocate(mach_task_self_, vm_address_t(UInt(bitPattern: threads)), vm_size_t(threadsCount * UInt32(MemoryLayout<thread_t>.stride)))
-        }
-        
-        // Iterate through each thread
-        for index in 0..<Int(threadsCount) {
-            var threadInfo = thread_basic_info()
-            var threadInfoCount = mach_msg_type_number_t(THREAD_INFO_MAX)
-            
-            let infoResult = withUnsafeMutablePointer(to: &threadInfo) {
-                $0.withMemoryRebound(to: integer_t.self, capacity: 1) { thread_info(threads[index], thread_flavor_t(THREAD_BASIC_INFO), $0, &threadInfoCount) }
-            }
-            
-            guard infoResult == KERN_SUCCESS else {
-                break
-            }
-            
-            let threadBasicInfo = threadInfo
-            if threadBasicInfo.flags & TH_FLAGS_IDLE == 0 {
-                totalUsageOfCPU += CGFloat(threadBasicInfo.cpu_usage) / CGFloat(TH_USAGE_SCALE) * 100.0
-            }
-        }
-        
-        return totalUsageOfCPU
-    }
-
-    private func memory() -> CGFloat {
-        var info = mach_task_basic_info()
-        var count = mach_msg_type_number_t(MemoryLayout<mach_task_basic_info>.size) / 4
-
-        let kerr: kern_return_t = withUnsafeMutablePointer(to: &info) { $0.withMemoryRebound(to: integer_t.self, capacity: 1) {
-                task_info(mach_task_self_, task_flavor_t(MACH_TASK_BASIC_INFO), $0, &count)
-            }
-        }
-
-        return kerr == KERN_SUCCESS ? CGFloat(info.resident_size) / 1024.0 / 1024.0 : 0
-    }
-
-    @MainActor
-    private func fps() -> CGFloat {
-        CGFloat(fpsCounter.fpsValue)
     }
     
     func leak() -> CGFloat {

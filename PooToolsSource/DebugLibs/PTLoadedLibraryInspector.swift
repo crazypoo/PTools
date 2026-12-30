@@ -26,7 +26,7 @@ struct PTLoadedLibraryInspector: Sendable {
 
         let fileSize: UInt64?
         let backing: PTLoadedBinaryBacking
-        if configuration.enablesFileMetadataInspection, !snapshot.path.isEmpty {
+        if configuration.enablesFileMetadataInspection, Self.isInspectablePath(snapshot.path) {
             let attributes = try? FileManager.default.attributesOfItem(atPath: snapshot.path)
             fileSize = attributes?[.size] as? UInt64 ?? (attributes?[.size] as? NSNumber).map { $0.uint64Value }
             backing = fileSize == nil ? Self.classifyBacking(path: snapshot.path) : .standaloneFile
@@ -62,13 +62,20 @@ struct PTLoadedLibraryInspector: Sendable {
         if let cached = PTLoadedLibraryInspectionCache.classes(for: snapshot.identifier) {
             return cached
         }
-        let result = PTObjCRuntimeImageInspector.inspect(path: snapshot.path)
+        guard Self.isInspectablePath(snapshot.path) else {
+            return .unavailable(reason: "Image path is outside the Debug inspection roots")
+        }
+        let result = PTObjCRuntimeImageInspector.inspect(
+            path: snapshot.path,
+            maximumClasses: configuration.maximumObjectiveCClasses)
         PTLoadedLibraryInspectionCache.store(classes: result, for: snapshot.identifier)
         return result
     }
 
     private static func classifyBacking(path: String) -> PTLoadedBinaryBacking {
-        guard !path.isEmpty else { return .memoryOnly }
+        guard !path.isEmpty, isInspectablePath(path) else {
+            return path.isEmpty ? .memoryOnly : .unknown
+        }
         if FileManager.default.fileExists(atPath: path) {
             return .standaloneFile
         }
@@ -76,6 +83,23 @@ struct PTLoadedLibraryInspector: Sendable {
             return .sharedCacheLikely
         }
         return .unknown
+    }
+
+    /// Loaded-image paths are produced by dyld, but keeping the check here
+    /// prevents a malformed test/provider snapshot from turning this viewer
+    /// into an arbitrary file reader.
+    private static func isInspectablePath(_ path: String) -> Bool {
+        guard !path.isEmpty else { return false }
+        let roots = [
+            Bundle.main.bundlePath,
+            "/System/Library/",
+            "/System/iOSSupport/",
+            "/usr/lib/",
+            "/private/preboot/"
+        ].filter { !$0.isEmpty }
+        return roots.contains { root in
+            path == root || path.hasPrefix(root.hasSuffix("/") ? root : root + "/")
+        }
     }
 
     private static func capabilities(snapshot: PTLoadedImageSnapshot,

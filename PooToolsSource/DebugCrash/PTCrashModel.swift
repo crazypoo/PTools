@@ -24,6 +24,16 @@ struct PTCrashModel: Codable, Equatable {
         self.traces = traces
     }
 
+    /// Foundation-only journal recovery path.  It never captures a window or
+    /// asks UIKit for device metadata, so it is safe to materialize after a
+    /// best-effort exception journal was written off MainActor.
+    nonisolated init(type: PTCrashType, details: Details, context: Context, traces: [Trace]) {
+        self.type = type
+        self.details = details
+        self.context = context
+        self.traces = traces
+    }
+
     static func == (lhs: PTCrashModel, rhs: PTCrashModel) -> Bool {
         lhs.details.name == rhs.details.name
     }

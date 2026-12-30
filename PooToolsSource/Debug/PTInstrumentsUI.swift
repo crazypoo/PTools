@@ -133,7 +133,8 @@ private final class PTInstrumentTimelineCanvas: UIView {
 
         for (index, track) in visibleTracks.enumerated() {
             let y = CGFloat(index * 48) + 24
-            for sample in track.samples {
+            let samples = downsample(track.samples, maxPoints: max(32, Int(bounds.width / 2)))
+            for sample in samples {
                 let x = xPosition(for: sample.timestamp, timeline: timeline, scale: scale)
                 guard x >= 0, x <= bounds.width else { continue }
                 PTDebugMetricsTrackRenderer.drawSample(x: x, trackY: y, context: context)
@@ -177,6 +178,31 @@ private final class PTInstrumentTimelineCanvas: UIView {
             elapsed: date.timeIntervalSince(timeline.startDate),
             contentWidth: Double(scale) * max(0.001, timeline.duration) + 40,
             duration: timeline.duration))
+    }
+
+    private func downsample(_ samples: [PTInstrumentSample], maxPoints: Int) -> [PTInstrumentSample] {
+        guard samples.count > maxPoints, maxPoints > 1 else { return samples }
+        let bucketCount = max(1, maxPoints / 2)
+        let bucketSize = Double(samples.count) / Double(bucketCount)
+        var output: [PTInstrumentSample] = []
+        output.reserveCapacity(maxPoints)
+        for bucket in 0..<bucketCount {
+            let start = Int(Double(bucket) * bucketSize)
+            let end = min(samples.count, max(start + 1, Int(Double(bucket + 1) * bucketSize)))
+            guard start < end else { continue }
+            let slice = samples[start..<end]
+            if let minimum = slice.min(by: { $0.value < $1.value }),
+               let maximum = slice.max(by: { $0.value < $1.value }) {
+                if minimum.timestamp <= maximum.timestamp {
+                    output.append(minimum)
+                    if maximum.id != minimum.id { output.append(maximum) }
+                } else {
+                    output.append(maximum)
+                    if maximum.id != minimum.id { output.append(minimum) }
+                }
+            }
+        }
+        return output.sorted { $0.timestamp < $1.timestamp }
     }
 }
 

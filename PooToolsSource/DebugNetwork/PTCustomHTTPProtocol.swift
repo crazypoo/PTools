@@ -31,6 +31,7 @@ private enum PTURLProtocolCaptureState: Equatable {
 final class PTCustomHTTPProtocol: URLProtocol, @unchecked Sendable {
     private static let requestProperty = "com.custom.http.protocol"
     private let bodyPolicy = PTNetworkBodyCapturePolicy()
+    private let captureID = UUID()
 
     private var session: URLSession?
     private var dataTask: URLSessionDataTask?
@@ -58,9 +59,6 @@ final class PTCustomHTTPProtocol: URLProtocol, @unchecked Sendable {
         guard PTNetworkCaptureState.isEnabled else { return false }
         // Studio batches are diagnostic transport, not business requests.
         // Ignore them even when URLSessionConfiguration was runtime-swizzled.
-        guard request.value(forHTTPHeaderField: "X-PTStudio-Internal") != "1" else { return false }
-        // Studio's own HTTPS push must not recursively enter the capture store.
-        // This is an opt-out marker for diagnostics only, never a network policy.
         guard request.value(forHTTPHeaderField: "X-PTStudio-Internal") != "1" else { return false }
         guard property(forKey: requestProperty, in: request) == nil else { return false }
         guard let scheme = request.url?.scheme?.lowercased() else { return false }
@@ -111,9 +109,10 @@ final class PTCustomHTTPProtocol: URLProtocol, @unchecked Sendable {
     }
 
     private func finalize(error: Error?, completion: PTNetworkCaptureCompletion) {
-        guard PTNetworkCaptureState.isEnabled, captureState != .finalized else { return }
+        guard captureState != .finalized else { return }
         captureState = .finalized
         endedAt = Date()
+        guard PTNetworkCaptureState.isEnabled else { return }
 
         let requestSnapshot = PTNetworkRequestSnapshot(request: request,
                                                        startedAt: startedAt,
@@ -132,7 +131,8 @@ final class PTCustomHTTPProtocol: URLProtocol, @unchecked Sendable {
                                              body: body)
         }
         let captureError = error.map(PTNetworkCaptureError.init)
-        let record = PTNetworkCaptureRecord(request: requestSnapshot,
+        let record = PTNetworkCaptureRecord(id: captureID,
+                                            request: requestSnapshot,
                                             response: responseSnapshot,
                                             timing: PTNetworkTiming(startedAt: startedAt,
                                                                    responseAt: responseDate,

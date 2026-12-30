@@ -98,7 +98,11 @@ final class PTPerformanceChartView: UIView {
         // Set up coordinate system
         let xAxisHeight: CGFloat = 30.0
         let yAxisWidth: CGFloat = 30.0
-        let graphRect = CGRect(x: yAxisWidth, y: topPadding, width: rect.width - yAxisWidth, height: graphHeight - xAxisHeight)
+        let graphRect = CGRect(x: yAxisWidth,
+                               y: topPadding,
+                               width: max(0, rect.width - yAxisWidth),
+                               height: max(0, graphHeight - xAxisHeight))
+        guard graphRect.width > 0, graphRect.height > 0 else { return }
 
         // Draw the x-axis
         drawXAxis(in: context, graphRect: graphRect)
@@ -128,15 +132,17 @@ final class PTPerformanceChartView: UIView {
     }
 
     private func drawGraphLine(in _: CGContext, graphRect: CGRect) {
+        guard !measurements.isEmpty else { return }
+        let values = downsample(measurements, maxPoints: max(2, Int(graphRect.width / 2)))
         let path = UIBezierPath()
         path.lineWidth = 2.0
         path.lineJoinStyle = .round
         path.lineCapStyle = .round
 
-        let xStep = graphRect.width / CGFloat(measurements.count - 1)
-        let yScale = graphRect.height / maxValue
+        let xStep = values.count > 1 ? graphRect.width / CGFloat(values.count - 1) : 0
+        let yScale = graphRect.height / max(maxValue, 1)
 
-        for (index, value) in measurements.enumerated() {
+        for (index, value) in values.enumerated() {
             let x = graphRect.minX + CGFloat(index) * xStep
             let y = graphRect.maxY - value * yScale
 
@@ -147,7 +153,7 @@ final class PTPerformanceChartView: UIView {
             }
         }
 
-        if filled, measurements.count > 1 {
+        if filled, values.count > 1 {
             path.addLine(to: CGPoint(x: graphRect.maxX, y: graphRect.maxY))
             path.addLine(to: CGPoint(x: graphRect.minX, y: graphRect.maxY))
             path.close()
@@ -166,9 +172,9 @@ final class PTPerformanceChartView: UIView {
     }
 
     private func markValueOnGraph(in context: CGContext, graphRect: CGRect) {
-        if let index = measurements.firstIndex(of: markedValue) {
-            let x = graphRect.minX + CGFloat(index) * (graphRect.width / CGFloat(measurements.count - 1))
-            let y = graphRect.maxY - markedValue * (graphRect.height / maxValue)
+        guard measurements.count > 1, let index = measurements.firstIndex(of: markedValue) else { return }
+        let x = graphRect.minX + CGFloat(index) * (graphRect.width / CGFloat(measurements.count - 1))
+            let y = graphRect.maxY - markedValue * (graphRect.height / max(maxValue, 1))
 
             let markPath = UIBezierPath(
                 arcCenter: CGPoint(x: x, y: y), radius: 5.0, startAngle: 0, endAngle: CGFloat.pi * 2,
@@ -191,6 +197,26 @@ final class PTPerformanceChartView: UIView {
             let textSize = formattedText.size(withAttributes: attributes)
             let textRect = CGRect(x: x - textSize.width / 2, y: y - 20, width: textSize.width, height: textSize.height)
             formattedText.draw(in: textRect, withAttributes: attributes)
+    }
+
+    /// Min/max bucket downsampling keeps peaks visible while preventing the
+    /// chart from drawing one path segment per retained sample.
+    private func downsample(_ values: [CGFloat], maxPoints: Int) -> [CGFloat] {
+        guard values.count > maxPoints, maxPoints > 1 else { return values }
+        let bucketCount = max(1, maxPoints / 2)
+        let bucketSize = Double(values.count) / Double(bucketCount)
+        var output: [CGFloat] = []
+        output.reserveCapacity(maxPoints)
+        for bucket in 0..<bucketCount {
+            let start = Int(Double(bucket) * bucketSize)
+            let end = min(values.count, max(start + 1, Int(Double(bucket + 1) * bucketSize)))
+            guard start < end else { continue }
+            let slice = values[start..<end]
+            if let minimum = slice.min(), let maximum = slice.max() {
+                output.append(minimum)
+                if maximum != minimum { output.append(maximum) }
+            }
         }
+        return output.isEmpty ? [values.last ?? 0] : output
     }
 }

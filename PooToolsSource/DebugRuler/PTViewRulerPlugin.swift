@@ -25,10 +25,25 @@ open class PTViewRulerPlugin: NSObject {
     }()
     
     public var showed:Bool = false
+
+    public enum Unit: String, Sendable {
+        case points
+        case pixels
+    }
+
+    /// Points are the default UIKit unit; pixels are opt-in and use the
+    /// attached Scene's screen scale rather than UIScreen.main.
+    public var unit: Unit = .points {
+        didSet { rulerView.unit = unit }
+    }
     
     public override init() {
         super.init()
         NotificationCenter.default.addObserver(self, selector: #selector(closePlugin(nofiti:)), name: NSNotification.Name(kPTClosePluginNotification), object: nil)
+    }
+
+    deinit {
+        NotificationCenter.default.removeObserver(self)
     }
         
     @objc func closePlugin(nofiti:Notification) {
@@ -47,6 +62,7 @@ open class PTViewRulerPlugin: NSObject {
     public func show(in scene: UIWindowScene) {
         guard let window = PTSceneContext.activeWindow(in: scene) else { return }
         rulerView.hide()
+        rulerView.unit = unit
         window.addSubview(rulerView)
         rulerView.attach(to: window)
         rulerView.show()
@@ -133,6 +149,10 @@ fileprivate class PTRulerInfoView:UIView {
     private var hasCustomPosition = false
     private var isAttachedToHostWindow = false
     private var dragStartCenter: CGPoint?
+    var unit: PTViewRulerPlugin.Unit = .points {
+        didSet { setNeedsLayout() }
+    }
+    private var screenScale: CGFloat = 1
     
     let viewPointSize:CGFloat = 62
     
@@ -243,7 +263,7 @@ fileprivate class PTRulerInfoView:UIView {
     }()
     
     init() {
-        super.init(frame: CGRectMake(0, 0, CGFloat.kSCREEN_WIDTH, CGFloat.kSCREEN_HEIGHT))
+        super.init(frame: .zero)
         backgroundColor = .clear
         layer.zPosition = CGFloat(Float.greatestFiniteMagnitude)
         
@@ -270,6 +290,7 @@ fileprivate class PTRulerInfoView:UIView {
     func attach(to window: UIWindow) {
         hostWindow = window
         frame = window.bounds
+        screenScale = max(1, window.windowScene?.screen.scale ?? 1)
         autoresizingMask = [.flexibleWidth, .flexibleHeight]
         updateGeometry()
 
@@ -302,10 +323,10 @@ fileprivate class PTRulerInfoView:UIView {
         // English: Refresh coordinate values before measuring and positioning the labels.
         // Español: Actualiza los valores de coordenadas antes de medir y colocar las etiquetas.
         // 中文：在测量和布局标签之前，先刷新交叉点的坐标值。
-        leftLabel.text = String(format: "%.1f", centerX)
-        rightLabel.text = String(format: "%.1f", bounds.width - centerX)
-        topLabel.text = String(format: "%.1f", centerY)
-        bottomLabel.text = String(format: "%.1f", bounds.height - centerY)
+        leftLabel.text = valueString(centerX)
+        rightLabel.text = valueString(bounds.width - centerX)
+        topLabel.text = valueString(centerY)
+        bottomLabel.text = valueString(bounds.height - centerY)
 
         imageView.frame = CGRect(x: centerX - viewPointSize / 2,
                                  y: centerY - viewPointSize / 2,
@@ -354,9 +375,15 @@ fileprivate class PTRulerInfoView:UIView {
         return CGPoint(x: clampedCoordinate(center.x, length: bounds.width),
                        y: clampedCoordinate(center.y, length: bounds.height))
     }
+
+    private func valueString(_ value: CGFloat) -> String {
+        let converted = unit == .pixels ? value * screenScale : value
+        return String(format: "%.1f", converted)
+    }
     
     func configInfoLabelText() {
-        let stringInfo = String(format: "PT Ruler".localized(), topLabel.text ?? "0", leftLabel.text ?? "0", bottomLabel.text ?? "0", rightLabel.text ?? "0")
+        let unitName = unit == .pixels ? "px" : "pt"
+        let stringInfo = String(format: "PT Ruler".localized(), topLabel.text ?? "0", leftLabel.text ?? "0", bottomLabel.text ?? "0", rightLabel.text ?? "0") + " (\(unitName))"
         let textWidth = max(1, bounds.width - 60 - CGFloat.SizeFrom750(x: 44) - 20 - 5)
         let height = UIView.sizeFor(string: stringInfo, font: .appfont(size: 16), width: textWidth).height
         var base = CGFloat.SizeFrom750(x: 100)
@@ -391,5 +418,9 @@ fileprivate class PTRulerInfoView:UIView {
     func hide() {
         visualController.isHidden = true
         isHidden = true
+    }
+
+    deinit {
+        NotificationCenter.default.removeObserver(self)
     }
 }

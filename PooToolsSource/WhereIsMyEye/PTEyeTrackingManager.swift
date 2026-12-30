@@ -16,6 +16,7 @@ import ptools
 #endif
 import ARKit
 import UIKit
+import AVFoundation
 
 //MARK: 追踪眼球的活动
 @objc(PTEyeTrackingDelegate)
@@ -104,6 +105,9 @@ public class PTEyeTrackingManager: NSObject {
     
     private var sessionManager: AnyObject?
     private var dataManager: PTEyeTrackingDataManager?
+    private var lifecycleGeneration: UInt64 = 0
+    private var isSessionActive = false
+    private var originalIdleTimerDisabled: Bool?
     
     private var screenSize = CGRect.zero
     private weak var trackingHostView: UIView?
@@ -128,6 +132,8 @@ public class PTEyeTrackingManager: NSObject {
             }
             
             NotificationCenter.default.addObserver(self, selector: #selector(rotated), name: UIDevice.orientationDidChangeNotification, object: nil)
+            NotificationCenter.default.addObserver(self, selector: #selector(applicationDidEnterBackground), name: UIApplication.didEnterBackgroundNotification, object: nil)
+            NotificationCenter.default.addObserver(self, selector: #selector(applicationWillResignActive), name: UIApplication.willResignActiveNotification, object: nil)
         } else {
             PTNSLogConsole(Constants.ERR_MESSAGE, levelType: .error,loggerType: .debug)
         }
@@ -135,6 +141,10 @@ public class PTEyeTrackingManager: NSObject {
     
     deinit {
         NotificationCenter.default.removeObserver(self)
+        sessionManager.flatMap { $0 as? PTEyeTrackingSessionManager }?.pause()
+        if let originalIdleTimerDisabled {
+            UIApplication.shared.isIdleTimerDisabled = originalIdleTimerDisabled
+        }
     }
 }
 
@@ -172,11 +182,26 @@ extension PTEyeTrackingManager {
      建议使用EyeTracking功能的ViewController的viewWillAppear()调用。
      */
     @objc public func run() {
-        if PTEyeTrackingManager.isSupported {
-            dataManager?.trackingSessionDidReset()
-            if let sessionManager = sessionManager as? PTEyeTrackingSessionManager {
-                sessionManager.run()
+        guard PTEyeTrackingManager.isSupported,
+              let sessionManager = sessionManager as? PTEyeTrackingSessionManager else { return }
+        lifecycleGeneration &+= 1
+        let generation = lifecycleGeneration
+        let status = AVCaptureDevice.authorizationStatus(for: .video)
+        switch status {
+        case .authorized:
+            beginSession(sessionManager, generation: generation)
+        case .notDetermined:
+            AVCaptureDevice.requestAccess(for: .video) { [weak self] granted in
+                Task { @MainActor in
+                    guard let self, granted, generation == self.lifecycleGeneration,
+                          let manager = self.sessionManager as? PTEyeTrackingSessionManager else { return }
+                    self.beginSession(manager, generation: generation)
+                }
             }
+        case .denied, .restricted:
+            PTNSLogConsole("相机权限未授权，EyeTracking 已停止", levelType: .error, loggerType: .debug)
+        @unknown default:
+            PTNSLogConsole("相机权限状态未知，EyeTracking 已停止", levelType: .error, loggerType: .debug)
         }
     }
     
@@ -186,11 +211,14 @@ extension PTEyeTrackingManager {
      建议在ViewController의 viewWillDisappear()的方法中调用
      */
     @objc public func pause() {
-        if PTEyeTrackingManager.isSupported {
-            if let sessionManager = sessionManager as? PTEyeTrackingSessionManager {
-                sessionManager.pause()
-            }
+        lifecycleGeneration &+= 1
+        isSessionActive = false
+        if let sessionManager = sessionManager as? PTEyeTrackingSessionManager {
+            sessionManager.pause()
         }
+        dataManager?.trackingSessionDidPause()
+        trackingState = .notTracked
+        restoreIdleTimer()
     }
 }
 
@@ -245,6 +273,7 @@ extension PTEyeTrackingManager {
 extension PTEyeTrackingManager: @preconcurrency PTEyeTrackingSessionManagerDelegate {
     
     @MainActor func update(withFaceAnchor anchor: ARFaceAnchor) {
+        guard isSessionActive else { return }
         guard let dataManager else {
             return
         }
@@ -265,6 +294,31 @@ extension PTEyeTrackingManager {
         guard let trackingHostView else { return }
         updateHostBounds(trackingHostView)
         testUtility.rotated()
+    }
+
+    @MainActor @objc private func applicationDidEnterBackground() {
+        pause()
+    }
+
+    @MainActor @objc private func applicationWillResignActive() {
+        pause()
+    }
+
+    @MainActor private func beginSession(_ sessionManager: PTEyeTrackingSessionManager,
+                                         generation: UInt64) {
+        guard generation == lifecycleGeneration,
+              let trackingHostView,
+              !trackingHostView.bounds.isEmpty else { return }
+        dataManager?.trackingSessionDidReset()
+        originalIdleTimerDisabled = UIApplication.shared.isIdleTimerDisabled
+        isSessionActive = true
+        sessionManager.run()
+    }
+
+    @MainActor private func restoreIdleTimer() {
+        guard let originalIdleTimerDisabled else { return }
+        UIApplication.shared.isIdleTimerDisabled = originalIdleTimerDisabled
+        self.originalIdleTimerDisabled = nil
     }
 }
 
@@ -309,11 +363,14 @@ extension PTEyeTrackingManager {
             trackingState = .notTracked
             PTNSLogConsole(Constants.TRACHING_STOPPED, levelType: .error,loggerType: .debug)
             // 保持屏幕睡眠
-            UIApplication.shared.isIdleTimerDisabled = false
+            restoreIdleTimer()
         } else if !isTrackingStopped && trackingState == .notTracked {
             trackingState = .tracking
             PTNSLogConsole(Constants.TRACHING_STARTED, levelType: .error,loggerType: .debug)
             // 为了不让画面变暗
+            if originalIdleTimerDisabled == nil {
+                originalIdleTimerDisabled = UIApplication.shared.isIdleTimerDisabled
+            }
             UIApplication.shared.isIdleTimerDisabled = true
         } else {
             // 忽略其他情况。

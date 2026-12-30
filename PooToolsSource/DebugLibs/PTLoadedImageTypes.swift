@@ -370,17 +370,20 @@ public struct PTLoadedLibsConfiguration: Sendable, Hashable {
     public var enablesFileMetadataInspection: Bool
     public var enablesVerboseLogging: Bool
     public var runtimeClassSearchEnabled: Bool
+    public var maximumObjectiveCClasses: Int
 
     public init(enablesSwiftMetadataInspection: Bool = true,
                 enablesObjectiveCRuntimeInspection: Bool = true,
                 enablesFileMetadataInspection: Bool = true,
                 enablesVerboseLogging: Bool = false,
-                runtimeClassSearchEnabled: Bool = false) {
+                runtimeClassSearchEnabled: Bool = false,
+                maximumObjectiveCClasses: Int = 5_000) {
         self.enablesSwiftMetadataInspection = enablesSwiftMetadataInspection
         self.enablesObjectiveCRuntimeInspection = enablesObjectiveCRuntimeInspection
         self.enablesFileMetadataInspection = enablesFileMetadataInspection
         self.enablesVerboseLogging = enablesVerboseLogging
         self.runtimeClassSearchEnabled = runtimeClassSearchEnabled
+        self.maximumObjectiveCClasses = min(max(100, maximumObjectiveCClasses), 20_000)
     }
 
     public static let `default` = PTLoadedLibsConfiguration()

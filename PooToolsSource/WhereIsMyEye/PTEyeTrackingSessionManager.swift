@@ -30,8 +30,11 @@ internal class PTEyeTrackingSessionManager: NSObject {
     
     private var session: ARSession = ARSession()
     internal var delegate: PTEyeTrackingSessionManagerDelegate?
+    private(set) var generation: UInt64 = 0
+    private var acceptsCallbacks = false
     
     internal func run() {
+        generation &+= 1
         session.delegate = self
         guard ARFaceTrackingConfiguration.isSupported else {
             PTNSLogConsole(Constants.ERR_MESSAGE_NOT_SUPPORTED, levelType: .error,loggerType: .debug)
@@ -42,12 +45,17 @@ internal class PTEyeTrackingSessionManager: NSObject {
         configuration.isLightEstimationEnabled = false
         configuration.worldAlignment = .camera
         
+        acceptsCallbacks = true
         session.run(configuration, options: [.resetTracking, .removeExistingAnchors])
     }
     
     internal func pause() {
+        generation &+= 1
+        acceptsCallbacks = false
         session.pause()
     }
+
+    internal var isRunning: Bool { session.currentFrame != nil }
 }
 
 
@@ -55,6 +63,7 @@ internal class PTEyeTrackingSessionManager: NSObject {
 extension PTEyeTrackingSessionManager: ARSessionDelegate {
 
     internal func session(_ session: ARSession, didUpdate anchors: [ARAnchor]) {
+        guard acceptsCallbacks else { return }
         guard let faceAnchor = anchors.first as? ARFaceAnchor else { return }
         delegate?.update(withFaceAnchor: faceAnchor)
     }

@@ -58,6 +58,64 @@ final class PTDebugNetworkCoreTests: XCTestCase {
         XCTAssertEqual(sanitized.request.headers["Authorization"], "[REDACTED]")
         XCTAssertFalse(sanitized.request.url.absoluteString.contains("secret"))
     }
+
+    func testPrivacyRedactionFailsClosedForUnknownBodyAndFilePath() throws {
+        let policy = PTNetworkPrivacyPolicy.default
+        XCTAssertEqual(policy.redact(Data("token=secret".utf8), mimeType: nil),
+                       PTNetworkPrivacyPolicy.redactedBinaryMarker)
+
+        let externalURL = FileManager.default.temporaryDirectory
+            .appendingPathComponent("pt602-external-body-\(UUID().uuidString)")
+        try Data("secret".utf8).write(to: externalURL)
+        defer { try? FileManager.default.removeItem(at: externalURL) }
+
+        let redacted = policy.redact(.file(url: externalURL, preview: nil, totalBytes: 6), mimeType: nil)
+        if case .file = redacted {
+            XCTFail("redaction must not export a live file URL")
+        }
+    }
+
+    func testPendingRecordsParticipateInStoreBudget() async {
+        let store = PTNetworkCaptureStore(maxRecords: 2)
+        _ = await store.insert(record())
+        _ = await store.insert(record())
+        _ = await store.insert(record())
+        let summaries = await store.summaries()
+        XCTAssertLessThanOrEqual(summaries.count, 2)
+        let dropped = await store.currentDroppedRecordCount()
+        XCTAssertGreaterThan(dropped, 0)
+    }
+
+    func testStoreDoesNotDeleteUnclaimedExternalBodyFile() async throws {
+        let externalURL = FileManager.default.temporaryDirectory
+            .appendingPathComponent("pt602-external-store-body-\(UUID().uuidString)")
+        try Data("do not delete".utf8).write(to: externalURL)
+        defer { try? FileManager.default.removeItem(at: externalURL) }
+
+        let now = Date()
+        let capture = PTNetworkCaptureRecord(
+            request: PTNetworkRequestSnapshot(url: URL(string: "https://example.org")!,
+                                              body: .file(url: externalURL, preview: nil, totalBytes: 13),
+                                              startedAt: now),
+            timing: PTNetworkTiming(startedAt: now),
+            source: .urlProtocol,
+            phase: .finalized)
+        let store = PTNetworkCaptureStore(maxRecords: 1)
+        _ = await store.insert(capture)
+        await store.clear()
+        XCTAssertTrue(FileManager.default.fileExists(atPath: externalURL.path))
+    }
+
+    func testBodyPolicyClampsUnreasonableConfiguration() {
+        let policy = PTNetworkBodyCapturePolicy(memoryPreviewLimit: Int.max,
+                                                 fileThreshold: Int.max,
+                                                 absoluteCaptureLimit: Int.max,
+                                                 totalStoreMemoryBudget: Int.max)
+        XCTAssertLessThanOrEqual(policy.memoryPreviewLimit, 8 * 1024 * 1024)
+        XCTAssertLessThanOrEqual(policy.fileThreshold, 64 * 1024 * 1024)
+        XCTAssertLessThanOrEqual(policy.absoluteCaptureLimit, 128 * 1024 * 1024)
+    }
+
     func testBoundedUIStreamDropsStaleEventsButKeepsLatestSnapshot() async {
         let store = PTNetworkCaptureStore(maxRecords: 32)
         let changes = await store.changes(bufferingNewest: 4)
@@ -66,10 +124,14 @@ final class PTDebugNetworkCoreTests: XCTestCase {
         let ids = (0..<10).map { _ in UUID() }
         for id in ids { _ = await store.insert(record(id)) }
 
-        // A slow UI has four notifications, never ten queued snapshots.
+        // A slow UI has four notifications, never ten queued snapshots, and a
+        // resync marker makes the dropped delta explicit.
         var iterator = changes.makeAsyncIterator()
-        let first = await iterator.next()
-        XCTAssertEqual(first, .inserted(ids[6]))
+        var buffered: [PTNetworkCaptureChange] = []
+        for _ in 0..<4 {
+            if let change = await iterator.next() { buffered.append(change) }
+        }
+        XCTAssertTrue(buffered.contains(.resyncRequired))
         let latest = await store.summaries()
         XCTAssertEqual(latest.count, 10)
         XCTAssertEqual(latest.last?.id, ids[9])

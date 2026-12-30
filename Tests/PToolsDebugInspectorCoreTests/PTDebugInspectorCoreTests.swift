@@ -185,4 +185,37 @@ final class PTDebugInspectorCoreTests: XCTestCase {
         XCTAssertEqual(envelope.sceneIdentifier, "scene-a")
     }
 
+    func testSnapshotChunksKeepRevisionScopeAndBoundNodeCount() {
+        let sessionID = UUID()
+        let snapshot = PTDebugInspectorSnapshot(
+            sessionID: sessionID,
+            nodes: (0..<5).map { index in
+                PTDebugInspectorNode(id: "node-\(index)", kind: "UIView", name: "View")
+            },
+            wasTruncated: true)
+
+        let chunks = snapshot.chunked(maxNodesPerChunk: 2,
+                                      revision: 7,
+                                      sceneIdentifier: "scene-a")
+        XCTAssertEqual(chunks.count, 3)
+        XCTAssertEqual(chunks.map(\.index), [0, 1, 2])
+        XCTAssertEqual(chunks.map(\.nodes.count), [2, 2, 1])
+        XCTAssertTrue(chunks.allSatisfy {
+            $0.sessionID == sessionID && $0.revision == 7 &&
+            $0.sceneIdentifier == "scene-a" && $0.wasTruncated
+        })
+    }
+
+    func testConstraintDiagnosticsAreDescriptiveAndReadOnly() {
+        let inactive = PTDebugInspectorConstraintSnapshot(
+            identifier: nil, firstItem: "UIView", secondItem: nil,
+            axis: .unknown, relation: .equal, constant: 0, multiplier: 0,
+            priority: 250, isActive: false,
+            canEditConstant: false, canEditPriority: false,
+            canEditIdentifier: false)
+        XCTAssertEqual(Set(inactive?.diagnosticTags ?? []),
+                       Set(["inactive", "lowerPriority", "invalidMultiplier", "ambiguousItem"]))
+        XCTAssertFalse(inactive?.canEditConstant == true)
+    }
+
 }

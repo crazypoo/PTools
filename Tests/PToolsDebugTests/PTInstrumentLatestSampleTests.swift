@@ -30,6 +30,41 @@ final class PTInstrumentLatestSampleTests: XCTestCase {
         XCTAssertEqual(state, .recording)
     }
 
+    func testSessionAddsMonotonicIdentityAndPersistsSamplingPolicy() async {
+        let metadata = PTInstrumentSessionMetadata(
+            bundleIdentifier: "tests", appVersion: "1",
+            operatingSystem: "iOS", deviceModel: "Simulator", screenRefreshRate: 60)
+        let policy = PTInstrumentSamplingPolicy(cpuMemoryInterval: .infinity,
+                                                maxSampleCount: 4,
+                                                maxTraceSizeBytes: 10 * 1024 * 1024)
+        let session = PTInstrumentSession(selectedInstruments: [.cpu],
+                                          metadata: metadata,
+                                          policy: policy)
+        await session.recordSample(PTInstrumentSample(kind: .cpu, value: 12, unit: "%"))
+        let snapshot = await session.snapshot()
+        let sample = snapshot.timeline.samples().first
+        XCTAssertEqual(sample?.sessionID, snapshot.id)
+        XCTAssertNotNil(sample?.monotonicNanoseconds)
+        XCTAssertEqual(snapshot.samplingPolicy, policy)
+        XCTAssertEqual(snapshot.summary["samplingProfileCode"], 1)
+    }
+
+    func testTraceTokenRecordsMonotonicSpanAndOnlyOnce() async {
+        let metadata = PTInstrumentSessionMetadata(
+            bundleIdentifier: "tests", appVersion: "1",
+            operatingSystem: "iOS", deviceModel: "Simulator", screenRefreshRate: 60)
+        let session = PTInstrumentSession(selectedInstruments: [.custom], metadata: metadata)
+        let token = PTTrace.begin("unit-span", session: session)
+        token.end()
+        token.end()
+        try? await Task.sleep(nanoseconds: 10_000_000)
+        let events = await session.timeline().events(kinds: [.custom])
+        XCTAssertEqual(events.count, 1)
+        XCTAssertNotNil(events.first?.monotonicNanoseconds)
+        let snapshot = await session.snapshot()
+        XCTAssertEqual(events.first?.sessionID, snapshot.id)
+    }
+
     @MainActor
     func testStudioOwnedRecorderStopsButLocalTakeoverSurvivesDisconnect() async {
         let studioOnly = PTInstrumentRecorder()

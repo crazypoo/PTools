@@ -60,9 +60,21 @@ final class PTPixelBuffer {
     private(set) var width: Int = 0
     private(set) var height: Int = 0
     private(set) var bytesPerRow: Int = 0
+    private let maximumPixels = 16_777_216
+    private let maximumBytes = 64 * 1024 * 1024
     
-    func update(from image: UIImage) {
-        guard let cgImage = image.cgImage else { return }
+    @discardableResult
+    func update(from image: UIImage) -> Bool {
+        guard let cgImage = image.cgImage,
+              cgImage.width > 0, cgImage.height > 0,
+              cgImage.width <= Int.max / max(cgImage.height, 1),
+              cgImage.width * cgImage.height <= maximumPixels else {
+            rawData.removeAll(keepingCapacity: true)
+            width = 0
+            height = 0
+            bytesPerRow = 0
+            return false
+        }
         
         width = cgImage.width
         height = cgImage.height
@@ -70,6 +82,13 @@ final class PTPixelBuffer {
         let bytesPerPixel = 4
         bytesPerRow = width * bytesPerPixel
         let totalBytes = height * bytesPerRow
+        guard totalBytes > 0, totalBytes <= maximumBytes else {
+            rawData.removeAll(keepingCapacity: true)
+            width = 0
+            height = 0
+            bytesPerRow = 0
+            return false
+        }
         
         // 初始化一块全零的内存空间
         rawData = [UInt8](repeating: 0, count: totalBytes)
@@ -86,9 +105,10 @@ final class PTPixelBuffer {
                                       bitsPerComponent: 8,
                                       bytesPerRow: bytesPerRow,
                                       space: colorSpace,
-                                      bitmapInfo: bitmapInfo) else { return }
+                                      bitmapInfo: bitmapInfo) else { return false }
         
         context.draw(cgImage, in: CGRect(x: 0, y: 0, width: width, height: height))
+        return true
     }
     
     func color(at pixel: CGPoint) -> String {
@@ -101,6 +121,7 @@ final class PTPixelBuffer {
         guard x >= 0, y >= 0, x < width, y < height else { return "" }
         
         let offset = y * bytesPerRow + x * 4
+        guard offset >= 0, offset <= rawData.count - 4 else { return "" }
         
         // 由于上面强制使用了 RGBA 上下文，这里可以放心大胆地按顺序读取
         let r = rawData[offset]
@@ -339,7 +360,9 @@ private extension PTColorPickWindow {
         if windowScene !== scene {
             windowScene = scene
         }
-        frame = scene.coordinateSpace.bounds
+        let bounds = scene.coordinateSpace.bounds
+        guard !bounds.isEmpty, scene.screen.scale.isFinite, scene.screen.scale > 0 else { return }
+        frame = bounds
         magnifyLayer.contentsScale = scene.screen.scale
     }
     
@@ -359,7 +382,9 @@ private extension PTColorPickWindow {
         CATransaction.setDisableActions(true)
         magnifyLayer.position = point
         magnifyLayer.image = screenShotImage.cgImage
-        magnifyLayer.update(targetPoint: point, screenScale: windowScene?.screen.scale ?? 1)
+        if let scene = windowScene, scene.screen.scale.isFinite, scene.screen.scale > 0 {
+            magnifyLayer.update(targetPoint: point, screenScale: scene.screen.scale)
+        }
         CATransaction.commit()
         
         // 实时更新颜色信息
@@ -367,7 +392,8 @@ private extension PTColorPickWindow {
     }
     
     private func updateColorAt(point: CGPoint) {
-        let scale = windowScene?.screen.scale ?? 1
+        guard let scene = windowScene, scene.screen.scale.isFinite, scene.screen.scale > 0 else { return }
+        let scale = scene.screen.scale
         let pixelPoint = CGPoint(x: point.x * scale, y: point.y * scale)
         let hex = pixelBuffer.color(at: pixelPoint)
         
@@ -378,16 +404,24 @@ private extension PTColorPickWindow {
     
     private func capture() {
         guard let scene = windowScene else { return }
-        
-        let bounds = windowScene?.coordinateSpace.bounds ?? self.bounds
+        let bounds = scene.coordinateSpace.bounds
+        guard !bounds.isEmpty, scene.screen.scale.isFinite, scene.screen.scale > 0 else { return }
         let format = UIGraphicsImageRendererFormat()
-        format.scale = windowScene?.screen.scale ?? 1
+        format.scale = scene.screen.scale
         
         let renderer = UIGraphicsImageRenderer(bounds: bounds, format: format)
         
         screenShotImage = renderer.image { context in
-            for window in scene.windows where window != self && !window.isHidden && window.alpha > 0.01 {
+            for window in scene.windows where window != self &&
+                    !(window is PTColorPickWindow) &&
+                    window.windowLevel < .alert + 200 &&
+                    !window.isHidden && window.alpha > 0.01 {
+                let targetFrame = window.convert(window.bounds, to: self)
+                guard !targetFrame.isNull, !targetFrame.isEmpty else { continue }
+                context.cgContext.saveGState()
+                context.cgContext.translateBy(x: targetFrame.minX, y: targetFrame.minY)
                 window.drawHierarchy(in: window.bounds, afterScreenUpdates: false)
+                context.cgContext.restoreGState()
             }
         }
         // 更新缓冲区
@@ -411,6 +445,9 @@ extension PTColorPickWindow {
     func hide() {
         isHidden = true
         magnifyLayer.isHidden = true
+        currentColor = nil
+        screenShotImage = UIImage()
+        _ = pixelBuffer.update(from: screenShotImage)
     }
 }
 

@@ -1,0 +1,66 @@
+{
+  "schema": "PT602-V1-Debug-API-Decisions/1",
+  "plan": "PT602-V1-001..100",
+  "phase": "A",
+  "scope": "Debug-only",
+  "principles": [
+    "Keep existing public Debug entry points source-compatible while tightening lifecycle ownership.",
+    "Prefer explicit capability requests over implicit activation from UI presentation.",
+    "Do not expose mutable collector state across the Debug/Core boundary.",
+    "Do not remove an API without a replacement, migration note, and consumer evidence."
+  ],
+  "decisions": [
+    {
+      "symbol": "PTDebugManager.shared",
+      "decision": "KEEP",
+      "reason": "Existing Debug integrations use the singleton; its implementation now owns capability leases and lifecycle snapshots."
+    },
+    {
+      "symbol": "PTDebugManager.startSession(owner:capabilities:sceneID:automatic:)",
+      "decision": "KEEP_AND_HARDEN",
+      "reason": "The source-compatible entry point now defaults to console-only and requires explicit capabilities for invasive collectors."
+    },
+    {
+      "symbol": "PTDebugManager.startAll()",
+      "decision": "MIGRATE",
+      "reason": "Retained as an explicit legacy facade, but no UI path calls it; new callers should request a capability set."
+    },
+    {
+      "symbol": "PTDebugPlugin",
+      "decision": "KEEP",
+      "reason": "Menu plugins remain public Debug extension points; duplicate registration is rejected and replacement is explicit."
+    },
+    {
+      "symbol": "PTDebugCollector",
+      "decision": "KEEP",
+      "reason": "Collectors are the lifecycle boundary for console, network, crash, leak, location and Inspector capabilities."
+    },
+    {
+      "symbol": "PTDebugHookRegistry",
+      "decision": "KEEP_AND_HARDEN",
+      "reason": "The registry remains the single hook owner and now supports throwing transactional installation with reverse rollback."
+    },
+    {
+      "symbol": "PTDebugPreferences",
+      "decision": "KEEP_AND_HARDEN",
+      "reason": "Existing preference keys remain compatible; finite and bounded values are validated before entering runtime state."
+    },
+    {
+      "symbol": "PTDebugEventCenter",
+      "decision": "KEEP_AND_HARDEN",
+      "reason": "The event contract remains available while gaining bounded history, sequence numbers and gap metadata."
+    },
+    {
+      "symbol": "Old 5.x Debug aliases",
+      "decision": "REMOVE_NONE_IN_PHASE_A",
+      "reason": "No unverified public alias is removed in the architecture phase; later cleanup requires an inventory and consumer evidence."
+    }
+  ],
+  "externalEvidence": {
+    "consumerBuild": "PENDING_JAX",
+    "archive": "PENDING_JAX",
+    "runtime": "PENDING_JAX",
+    "realDevice": "PENDING_JAX"
+  },
+  "tagPolicy": "JAX_DECIDES"
+}

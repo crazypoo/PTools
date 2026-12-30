@@ -177,6 +177,11 @@ public final class PTStudioDiagnosticAgent {
               isAllowed(.diagnostics) else {
             return reply(command, sessionID: sessionID, success: false, message: "Not authorized")
         }
+        if let requestedScene = command.sceneIdentifier,
+           requestedScene != inspectorRuntime.sceneIdentifier {
+            return reply(command, sessionID: sessionID, success: false,
+                         message: "Scene scope mismatch")
+        }
         switch (command.domain, command.operation) {
         case (.inspector, "snapshot"):
             let previewEnabled = isAllowed(.preview)
@@ -270,15 +275,12 @@ public final class PTStudioDiagnosticAgent {
                              message: "Mutation rejected")
             }
         case (.inspector, "undo"):
-            guard isAllowed(.editing),
-                  let edit = edits.last,
-                  command.targetID == nil || command.targetID == edit.receipt.nodeID else {
+            guard isAllowed(.editing) else {
                 return reply(command, sessionID: sessionID, success: false, message: "Nothing to undo")
             }
             do {
-                try inspectorRuntime.restoreMutation(edit.receipt,
-                                                     expectedCurrentValue: edit.receipt.appliedValue)
-                edits.removeLast()
+                _ = try inspectorRuntime.undoLastMutation(
+                    sessionID: sessionID, expectedNodeID: command.targetID)
                 return reply(command, sessionID: sessionID, message: "Restored")
             } catch let error as PTDebugInspectorMutationError {
                 return reply(command, sessionID: sessionID, success: false,
@@ -329,7 +331,7 @@ public final class PTStudioDiagnosticAgent {
                        entries: [PTStudioDiagnosticEntry] = []) -> PTStudioDiagnosticReply {
         PTStudioDiagnosticPrivacy.sanitize(
             PTStudioDiagnosticReply(id: command.id, sessionID: sessionID,
-                                    success: success, message: message,
+                                    success: success, sceneIdentifier: inspectorRuntime.sceneIdentifier, message: message,
                                     snapshotRevision: snapshotRevision,
                                     entries: Array(entries.prefix(1200))))
     }

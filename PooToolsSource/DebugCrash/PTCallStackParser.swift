@@ -12,6 +12,11 @@ import ptools
 #endif
 
 class PTCallStackParser {
+    private static func fallback(for stackSymbol: String) -> (String, String) {
+        let compact = stackSymbol.trimmingCharacters(in: .whitespacesAndNewlines)
+        let bounded = String(compact.prefix(512))
+        return ("Unknown", bounded.isEmpty ? "Unresolved symbol" : bounded)
+    }
     
     // 获取当前 Bundle 的名称
     static var bundleName: String? {
@@ -54,18 +59,18 @@ class PTCallStackParser {
         // 优化：使用 Swift 原生的 isWhitespace 进行分割，比使用正则表达式性能更好
         let components = stackSymbol.split(whereSeparator: \.isWhitespace)
         
-        guard components.count >= 4 else { return nil }
+        guard components.count >= 4 else { return fallback(for: stackSymbol) }
         
         // 尝试解析 Swift 的混淆符号（假设 parseMangledSwiftSymbol 在其他地方已定义）
         guard var packageClassAndMethodStr = try? parseMangledSwiftSymbol(String(components[3])).description else {
-            return nil
+            return fallback(for: stackSymbol)
         }
         
         // 清理多余的空格
         packageClassAndMethodStr = packageClassAndMethodStr.replacingOccurrences(of: "\\s+", with: " ", options: .regularExpression)
         
         guard let packageComponent = packageClassAndMethodStr.split(separator: " ").first else {
-            return nil
+            return fallback(for: stackSymbol)
         }
         
         let packageClassAndMethod = packageComponent.split(separator: ".")
@@ -84,7 +89,7 @@ class PTCallStackParser {
             return (String(packageClassAndMethod[numberOfComponents - 2]), method)
         }
         
-        return nil
+        return fallback(for: stackSymbol)
     }
 
     /**
@@ -94,10 +99,10 @@ class PTCallStackParser {
         // 优化：同样使用 isWhitespace 进行高效分割
         let components = stackSymbol.split(whereSeparator: \.isWhitespace)
         
-        guard components.count >= 4 else { return nil }
+        guard components.count >= 4 else { return String(stackSymbol.prefix(512)) }
         
         guard var packageClassAndMethodStr = try? parseMangledSwiftSymbol(String(components[3])).description else {
-            return nil
+            return String(stackSymbol.prefix(512))
         }
         
         packageClassAndMethodStr = packageClassAndMethodStr.replacingOccurrences(of: "\\s+", with: " ", options: .regularExpression)

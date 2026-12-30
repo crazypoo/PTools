@@ -31,12 +31,13 @@ public final class PTDebugHookRegistry {
 
     private struct Entry {
         let owner: String
-        let install: @MainActor () -> Void
+        let install: @MainActor () throws -> Void
         let uninstall: @MainActor () -> Void
         var isInstalled: Bool
     }
 
     private var entries: [String: Entry] = [:]
+    public private(set) var lastError: String?
 
     private init() {}
 
@@ -69,6 +70,21 @@ public final class PTDebugHookRegistry {
         guard !identifier.isEmpty, !owner.isEmpty else { return false }
         guard entries[identifier] == nil else { return false }
         entries[identifier] = Entry(owner: owner,
+                                    install: { install() },
+                                    uninstall: uninstall,
+                                    isInstalled: false)
+        return true
+    }
+
+    /// Registers a hook whose installation can fail.  The non-throwing
+    /// overload above remains source-compatible with existing Debug hooks.
+    @discardableResult
+    public func registerTransactional(identifier: String,
+                                      owner: String,
+                                      install: @escaping @MainActor () throws -> Void,
+                                      uninstall: @escaping @MainActor () -> Void) -> Bool {
+        guard !identifier.isEmpty, !owner.isEmpty, entries[identifier] == nil else { return false }
+        entries[identifier] = Entry(owner: owner,
                                     install: install,
                                     uninstall: uninstall,
                                     isInstalled: false)
@@ -80,15 +96,42 @@ public final class PTDebugHookRegistry {
         entries.removeValue(forKey: identifier)
     }
 
-    public func install() {
-        entries.keys.sorted().forEach { install(identifier: $0) }
+    @discardableResult
+    public func install() -> Bool {
+        installTransaction(entries.keys.sorted())
     }
 
-    public func install(identifier: String) {
-        guard var entry = entries[identifier], !entry.isInstalled else { return }
-        entry.install()
-        entry.isInstalled = true
-        entries[identifier] = entry
+    @discardableResult
+    public func install(identifier: String) -> Bool {
+        guard var entry = entries[identifier], !entry.isInstalled else {
+            return entries[identifier]?.isInstalled == true
+        }
+        do {
+            try entry.install()
+            entry.isInstalled = true
+            entries[identifier] = entry
+            lastError = nil
+            return true
+        } catch {
+            lastError = "\(identifier): \(error)"
+            return false
+        }
+    }
+
+    /// Installs a group atomically.  If a hook fails, all hooks installed by
+    /// this transaction are immediately rolled back in reverse order.
+    @discardableResult
+    public func installTransaction(_ identifiers: [String]) -> Bool {
+        var installedByTransaction: [String] = []
+        for identifier in identifiers {
+            if isInstalled(identifier) { continue }
+            guard install(identifier: identifier) else {
+                installedByTransaction.reversed().forEach { uninstall(identifier: $0) }
+                return false
+            }
+            installedByTransaction.append(identifier)
+        }
+        return true
     }
 
     public func uninstall() {

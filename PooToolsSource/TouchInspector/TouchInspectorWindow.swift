@@ -46,6 +46,11 @@ public class TouchInspectorWindow: UIWindow {
     required init?(coder: NSCoder) {
         fatalError("init(coder:) has not been implemented")
     }
+
+    deinit {
+        touchOverlays.values.forEach { $0.removeFromSuperview() }
+        touchOverlays.removeAll()
+    }
     
     public override func sendEvent(_ event: UIEvent) {
         if event.type == .touches, showTouches || showHitTesting {
@@ -112,7 +117,10 @@ public class TouchInspectorWindow: UIWindow {
     
     private func hideOrUpdateOverlays() {
         if !showTouches && !showHitTesting {
-            touchOverlays.values.forEach { $0.removeFromSuperview() }
+            touchOverlays.values.forEach { overlay in
+                overlay.layer.removeAllAnimations()
+                overlay.removeFromSuperview()
+            }
             touchOverlays.removeAll()
         } else {
             touchOverlays.values.forEach { $0.hitTestingOverlay.isHidden = !showHitTesting }
