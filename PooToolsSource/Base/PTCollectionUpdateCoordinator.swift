@@ -58,6 +58,7 @@ final class PTCollectionUpdateCoordinator {
         var invalidatesLayout: Bool
         var modelMutations: [ModelMutation] = []
         var completions: [Completion] = []
+        var cancellationCompletions: [Completion] = []
 
         init(id: UInt64,
              name: String,
@@ -123,11 +124,14 @@ final class PTCollectionUpdateCoordinator {
                                state: "cancel",
                                pendingCount: pendingOperationCount)
             let completions = operation.completions
+            let cancellationCompletions = operation.cancellationCompletions
             operation.body = nil
             operation.contentCommand = nil
             operation.modelMutations.removeAll()
             operation.completions.removeAll()
+            operation.cancellationCompletions.removeAll()
             completions.forEach { $0() }
+            cancellationCompletions.forEach { $0() }
         }
         isDrainingCompletions = false
         processNextIfNeeded()
@@ -138,6 +142,7 @@ final class PTCollectionUpdateCoordinator {
                  sections: [Int] = [],
                  items: [IndexPath] = [],
                  reconfiguredItems: [IndexPath] = [],
+                 cancellationCompletion: Completion? = nil,
                  body: @escaping OperationBody) {
         nextOperationID &+= 1
         let operation = PendingOperation(id: nextOperationID,
@@ -146,6 +151,9 @@ final class PTCollectionUpdateCoordinator {
                                          body: body,
                                          sections: Set(sections),
                                          items: Set(items))
+        if let cancellationCompletion {
+            operation.cancellationCompletions.append(cancellationCompletion)
+        }
         pendingOperations.append(operation)
         diagnostics.record(operationID: operation.id,
                            operation: name,
@@ -289,10 +297,16 @@ final class PTCollectionUpdateCoordinator {
                                     pendingCount: self.pendingOperationCount)
             let completions = operation.completions
             operation.completions.removeAll()
+            operation.cancellationCompletions.removeAll()
+            operation.body = nil
+            operation.contentCommand = nil
+            operation.modelMutations.removeAll()
             self.isDrainingCompletions = true
+            defer {
+                self.isDrainingCompletions = false
+                self.processNextIfNeeded()
+            }
             completions.forEach { $0() }
-            self.isDrainingCompletions = false
-            self.processNextIfNeeded()
         }
         operation.modelMutations.forEach { $0() }
         switch operation.contentCommand {

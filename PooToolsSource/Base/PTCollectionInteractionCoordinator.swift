@@ -58,7 +58,8 @@ extension PTCollectionView:UICollectionViewDelegate,UIScrollViewDelegate {
         collectionWillDisplay?(collectionView, cell, itemSec, indexPath)
         
         // 🌟 修复注入：无感知触底预加载验证逻辑
-        if viewConfig.enableSmartPrefetch, let collectionWillReachBottomTask = collectionWillReachBottomTask {
+        if viewConfig.enableSmartPrefetch,
+           collectionWillReachBottomTask != nil || collectionWillReachBottomTokenTask != nil {
             let snapshot = diffableDataSource.snapshot()
             let totalItems = snapshot.numberOfItems
             let threshold = max(0, viewConfig.prefetchThreshold)
@@ -69,18 +70,21 @@ extension PTCollectionView:UICollectionViewDelegate,UIScrollViewDelegate {
                let currentIndex = snapshot.indexOfItem(currentItem) {
                 if (totalItems - 1) - currentIndex <= threshold {
                     guard !smartPrefetchNoMoreData else { return }
-                    let generation = smartPrefetchGeneration
                     // UIKit may call willDisplay for several of the last
                     // cells in one pass. Treat the logical dataset/page
                     // generation as the request identity and admit only one
                     // request until a page or query transition commits.
-                    guard smartPrefetchInFlightGeneration != generation else { return }
-                    smartPrefetchInFlightGeneration = generation
                     let modelRevision = modelStore.revision
-                    lastPrefetchRowID = currentItem
-                    lastPrefetchModelRevision = modelRevision
+                    let usesLegacyCallback = collectionWillReachBottomTokenTask == nil
+                    guard let token = admitSmartPrefetchRequest(rowID: currentItem,
+                                                                modelRevision: modelRevision,
+                                                                usesLegacyCallback: usesLegacyCallback) else { return }
                     performanceDiagnostics.increment(.prefetchRequest)
-                    collectionWillReachBottomTask()
+                    if let tokenTask = collectionWillReachBottomTokenTask {
+                        tokenTask(token)
+                    } else {
+                        collectionWillReachBottomTask?()
+                    }
                 }
             }
         }
@@ -431,8 +435,7 @@ extension PTCollectionView: UICollectionViewDragDelegate, UICollectionViewDropDe
                                  at: insertionIndex)
 
             self.layoutCache.removeAll()
-            self.heightCache.remove(forKey: self.heightCacheKey(for: sourceRowID,
-                                                                 width: collectionView.bounds.width))
+            self.heightCache.removeAll()
 
             if self.viewConfig.viewType == .WaterFall, self.waterFallLayout != nil {
                 self.clearWaterfallCache(section: sourceSectionIndex)

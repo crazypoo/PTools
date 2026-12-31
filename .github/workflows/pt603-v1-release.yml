@@ -1,4 +1,4 @@
-name: PT603 V1 Release Gate
+name: PT603 Current Release Gate
 
 on:
   workflow_dispatch:
@@ -10,14 +10,14 @@ permissions:
   contents: read
 
 jobs:
-  pt603-v1-release:
+  pt603-current-release:
     runs-on: macos-26
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
-      - name: Validate PT603 static release gate
-        run: python3 Scripts/CI/validate_pt603_release_gate.py --candidate "${{ github.sha }}" --portable-source
+      - name: Validate PT603 V3 static release gate
+        run: python3 Scripts/CI/validate_pt603_v3_release_gate.py --candidate "${{ github.sha }}" --require-complete --portable-source
       - name: Validate Python syntax
         run: python3 -m py_compile Scripts/CI/pt603_*.py Scripts/CI/validate_pt603_*.py

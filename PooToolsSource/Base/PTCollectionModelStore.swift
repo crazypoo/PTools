@@ -8,6 +8,7 @@
 //
 
 import Foundation
+import UIKit
 
 /// Immutable, payload-free row metadata captured at a collection commit.
 /// It deliberately does not retain the caller's data model.
@@ -35,6 +36,9 @@ struct PTCollectionSectionReceipt: Sendable, Equatable {
     let headerHeight: Double?
     let footerHeight: Double?
     let rowIdentifiers: [PTRowIdentifier]
+    let layoutConfigurationSignature: String?
+    let decorationSignature: String
+    let hasUnknownMutableSupplementaryPayload: Bool
 }
 
 /// Immutable metadata for one committed logical collection state.
@@ -62,6 +66,7 @@ struct PTCollectionModelReceipt: Sendable, Equatable {
             guard let previous = sectionMetadata[sectionID] else { return false }
             let next = PTCollectionModelReceipt.sectionReceipt(for: section)
             guard previous == next else { return false }
+            guard !next.hasUnknownMutableSupplementaryPayload else { return false }
 
             for row in section.rows ?? [] {
                 let rowID = PTRowIdentifier(row.diffId)
@@ -96,8 +101,52 @@ struct PTCollectionModelReceipt: Sendable, Equatable {
             footerClassSignature: section.footerClass.map { String(reflecting: $0) },
             headerHeight: section.headerHeight.map(Double.init),
             footerHeight: section.footerHeight.map(Double.init),
-            rowIdentifiers: (section.rows ?? []).map { PTRowIdentifier($0.diffId) }
+            rowIdentifiers: (section.rows ?? []).map { PTRowIdentifier($0.diffId) },
+            layoutConfigurationSignature: layoutConfigurationSignature(for: section.layoutConfiguration),
+            decorationSignature: decorationSignature(for: section),
+            hasUnknownMutableSupplementaryPayload: section.headerDataModel != nil || section.footerDataModel != nil
         )
+    }
+
+    @MainActor
+    private static func layoutConfigurationSignature(for configuration: PTSectionLayoutConfiguration?) -> String? {
+        guard let configuration else { return nil }
+        let itemHeight: String
+        switch configuration.itemHeight {
+        case .fixed(let value): itemHeight = "fixed:\(value)"
+        case .estimated(let value): itemHeight = "estimated:\(value)"
+        case nil: itemHeight = "nil"
+        }
+        return [
+            String(describing: configuration.contentInsets),
+            String(describing: configuration.interGroupSpacing),
+            String(describing: configuration.topSpacing),
+            String(describing: configuration.bottomSpacing),
+            String(describing: configuration.headerSpacing),
+            String(describing: configuration.footerSpacing),
+            itemHeight
+        ].joined(separator: "|")
+    }
+
+    @MainActor
+    private static func decorationSignature(for section: PTSection) -> String {
+        let color = section.decorationBackgroundColor.map { colorSignature($0) } ?? "nil"
+        let image = section.decorationBackgroundImage.map { String(ObjectIdentifier($0).hashValue) } ?? "nil"
+        let cornerRadius = String(describing: Double(section.decorationCornerRadius))
+        let shadowOpacity = String(describing: Double(section.decorationShadowOpacity))
+        return [color, cornerRadius, image, shadowOpacity].joined(separator: "|")
+    }
+
+    @MainActor
+    private static func colorSignature(_ color: UIColor) -> String {
+        var red: CGFloat = 0
+        var green: CGFloat = 0
+        var blue: CGFloat = 0
+        var alpha: CGFloat = 0
+        if color.getRed(&red, green: &green, blue: &blue, alpha: &alpha) {
+            return [red, green, blue, alpha].map(String.init).joined(separator: ",")
+        }
+        return String(reflecting: color)
     }
 }
 
@@ -247,6 +296,7 @@ final class PTCollectionModelStore {
             rows[rowID] = row
             rowRevisions[rowID] = revision
         }
+        sections[sectionID]?.layoutVersion += 1
         rebuildRowsAndLocations(for: sectionID)
         rebuildSectionPositions()
         return true
@@ -269,27 +319,72 @@ final class PTCollectionModelStore {
         return true
     }
 
-    func remove(rows removedRows: [PTRowIdentifier], from sectionID: PTSectionIdentifier) {
-        guard let current = rowOrder[sectionID], !removedRows.isEmpty else { return }
+    @discardableResult
+    func remove(rows removedRows: [PTRowIdentifier], from sectionID: PTSectionIdentifier) -> Bool {
+        guard let current = rowOrder[sectionID], !removedRows.isEmpty else { return false }
         let removed = Set(removedRows)
+        guard removed.count == removedRows.count else { return false }
         let actual = current.filter(removed.contains)
-        guard !actual.isEmpty else { return }
+        guard actual.count == removed.count else { return false }
         bumpRevision()
         rowOrder[sectionID] = current.filter { !removed.contains($0) }
+        sections[sectionID]?.layoutVersion += 1
         for rowID in actual {
             rows.removeValue(forKey: rowID)
             rowLocations.removeValue(forKey: rowID)
             rowRevisions.removeValue(forKey: rowID)
         }
         rebuildRowsAndLocations(for: sectionID)
+        if rowOrder[sectionID]?.isEmpty ?? true {
+            sectionOrder.removeAll { $0 == sectionID }
+            rowOrder.removeValue(forKey: sectionID)
+            sections.removeValue(forKey: sectionID)
+            sectionRevisions.removeValue(forKey: sectionID)
+        }
         rebuildSectionPositions()
+        return true
     }
 
-    func remove(sections removedSections: [PTSectionIdentifier]) {
+    @discardableResult
+    func remove(rowsBySection: [PTSectionIdentifier: [PTRowIdentifier]]) -> Bool {
+        guard !rowsBySection.isEmpty else { return false }
+        var removals: [(PTSectionIdentifier, Set<PTRowIdentifier>)] = []
+        for (sectionID, rowIDs) in rowsBySection {
+            guard let current = rowOrder[sectionID], !rowIDs.isEmpty else { return false }
+            let unique = Set(rowIDs)
+            guard unique.count == rowIDs.count, rowIDs.allSatisfy(current.contains) else { return false }
+            removals.append((sectionID, unique))
+        }
+        bumpRevision()
+        var emptySections: [PTSectionIdentifier] = []
+        for (sectionID, removed) in removals {
+            guard let current = rowOrder[sectionID] else { continue }
+            rowOrder[sectionID] = current.filter { !removed.contains($0) }
+            sections[sectionID]?.layoutVersion += 1
+            for rowID in removed {
+                rows.removeValue(forKey: rowID)
+                rowLocations.removeValue(forKey: rowID)
+                rowRevisions.removeValue(forKey: rowID)
+            }
+            rebuildRowsAndLocations(for: sectionID)
+            if rowOrder[sectionID]?.isEmpty ?? true { emptySections.append(sectionID) }
+        }
+        for sectionID in emptySections {
+            sectionOrder.removeAll { $0 == sectionID }
+            rowOrder.removeValue(forKey: sectionID)
+            sections.removeValue(forKey: sectionID)
+            sectionRevisions.removeValue(forKey: sectionID)
+        }
+        rebuildSectionPositions()
+        return true
+    }
+
+    @discardableResult
+    func remove(sections removedSections: [PTSectionIdentifier]) -> Bool {
         let removed = Set(removedSections)
-        guard !removed.isEmpty else { return }
+        guard !removed.isEmpty, removed.count == removedSections.count else { return false }
         let actual = sectionOrder.filter(removed.contains)
-        guard !actual.isEmpty else { return }
+        guard actual.count == removed.count else { return false }
         bumpRevision()
         sectionOrder.removeAll { removed.contains($0) }
         for sectionID in actual {
@@ -299,6 +394,7 @@ final class PTCollectionModelStore {
             sectionRevisions.removeValue(forKey: sectionID)
         }
         rebuildSectionPositions()
+        return true
     }
 
     func move(row rowID: PTRowIdentifier,
@@ -418,16 +514,26 @@ final class PTCollectionModelStore {
         snapshotRows.compactMap(resolvedRow)
     }
 
+    func rowReceipt(for identifier: PTRowIdentifier) -> PTCollectionRowReceipt? {
+        guard let row = rows[identifier] else { return nil }
+        return PTCollectionRowReceipt(contentRevision: rowRevisions[identifier] ?? 0,
+                                      diffHash: row.diffHash,
+                                      reuseID: row.reuseID,
+                                      cellClassSignature: PTCollectionModelReceipt.cellClassSignature(for: row),
+                                      nibName: row.nibName)
+    }
+
+    func sectionReceipt(for identifier: PTSectionIdentifier) -> PTCollectionSectionReceipt? {
+        guard let section = sections[identifier] else { return nil }
+        return PTCollectionModelReceipt.sectionReceipt(for: section)
+    }
+
     func makeReceipt() -> PTCollectionModelReceipt {
         var metadata: [PTRowIdentifier: PTCollectionRowReceipt] = [:]
         metadata.reserveCapacity(rows.count)
-        for rowID in rowOrder.flatMap(\.value) {
-            guard let row = rows[rowID] else { continue }
-            metadata[rowID] = PTCollectionRowReceipt(contentRevision: rowRevisions[rowID] ?? 0,
-                                                     diffHash: row.diffHash,
-                                                     reuseID: row.reuseID,
-                                                     cellClassSignature: PTCollectionModelReceipt.cellClassSignature(for: row),
-                                                     nibName: row.nibName)
+        for rowID in sectionOrder.flatMap({ rowOrder[$0] ?? [] }) {
+            guard let receipt = rowReceipt(for: rowID) else { continue }
+            metadata[rowID] = receipt
         }
         let layoutVersions = Dictionary<PTSectionIdentifier, Int>(uniqueKeysWithValues: sectionOrder.compactMap { sectionID in
             guard let section = sections[sectionID] else { return nil }
@@ -439,7 +545,7 @@ final class PTCollectionModelStore {
         })
         return PTCollectionModelReceipt(revision: revision,
                                         sectionIdentifiers: sectionOrder,
-                                        rowIdentifiers: rowOrder.flatMap(\.value),
+                                        rowIdentifiers: sectionOrder.flatMap({ rowOrder[$0] ?? [] }),
                                         rowMetadata: metadata,
                                         sectionLayoutVersions: layoutVersions,
                                         sectionMetadata: sectionMetadata)

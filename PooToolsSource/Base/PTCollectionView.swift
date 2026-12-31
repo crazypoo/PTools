@@ -71,18 +71,66 @@ public class PTCollectionView: UIView {
     /// new page. Successful pagination naturally reopens the gate when the
     /// collection advances its logical page generation.
     public func resetSmartPrefetchGate() {
-        smartPrefetchInFlightGeneration = nil
-        lastPrefetchRowID = nil
-        lastPrefetchModelRevision = 0
+        // A token-aware request must be completed by its owner. Keeping this
+        // legacy escape hatch for the old callback path preserves source
+        // compatibility without letting an unrelated completion close it.
+        guard activeSmartPrefetchToken == nil || smartPrefetchRequestIsLegacy else { return }
+        resetSmartPrefetchGateInternal()
     }
 
     func advanceSmartPrefetchGeneration(resetNoMoreData: Bool) {
         smartPrefetchGeneration &+= 1
         if smartPrefetchGeneration == 0 { smartPrefetchGeneration = 1 }
-        resetSmartPrefetchGate()
+        resetSmartPrefetchGateInternal()
         if resetNoMoreData {
             smartPrefetchNoMoreData = false
         }
+    }
+
+    @discardableResult
+    func admitSmartPrefetchRequest(rowID: PTRowIdentifier,
+                                   modelRevision: UInt64,
+                                   usesLegacyCallback: Bool) -> PTCollectionLoadMoreToken? {
+        guard !smartPrefetchNoMoreData,
+              activeSmartPrefetchToken == nil,
+              smartPrefetchInFlightGeneration != smartPrefetchGeneration else { return nil }
+        let token = PTCollectionLoadMoreToken(generation: smartPrefetchGeneration,
+                                              modelRevision: modelRevision)
+        activeSmartPrefetchToken = token
+        smartPrefetchRequestIsLegacy = usesLegacyCallback
+        smartPrefetchInFlightGeneration = smartPrefetchGeneration
+        lastPrefetchRowID = rowID
+        lastPrefetchModelRevision = modelRevision
+        return token
+    }
+
+    /// Completes the load-more request that owns `token`. Stale completions are
+    /// deliberately ignored, including after a structural/model generation
+    /// has already advanced.
+    @discardableResult
+    public func finishSmartPrefetch(_ token: PTCollectionLoadMoreToken,
+                                    committed: Bool = false,
+                                    noMoreData: Bool = false) -> Bool {
+        guard activeSmartPrefetchToken == token,
+              token.generation == smartPrefetchGeneration,
+              token.modelRevision == modelStore.revision else { return false }
+        if noMoreData {
+            smartPrefetchNoMoreData = true
+        }
+        if committed {
+            advanceSmartPrefetchGeneration(resetNoMoreData: false)
+        } else {
+            resetSmartPrefetchGateInternal()
+        }
+        return true
+    }
+
+    private func resetSmartPrefetchGateInternal() {
+        smartPrefetchInFlightGeneration = nil
+        activeSmartPrefetchToken = nil
+        smartPrefetchRequestIsLegacy = false
+        lastPrefetchRowID = nil
+        lastPrefetchModelRevision = 0
     }
     // English: Orthogonal layout callbacks capture this revision so an old layout
     // cannot publish a section index after a Diffable replacement.
@@ -191,6 +239,10 @@ public class PTCollectionView: UIView {
     var smartPrefetchGeneration: UInt64 = 0
     var smartPrefetchInFlightGeneration: UInt64?
     var smartPrefetchNoMoreData = false
+    private var activeSmartPrefetchToken: PTCollectionLoadMoreToken?
+    private var smartPrefetchRequestIsLegacy = false
+    private var refreshTransactionGeneration: UInt64 = 0
+    @nonobjc public private(set) var currentRefreshTransaction: PTCollectionRefreshToken?
     var indexPanGesture: UIPanGestureRecognizer?
     private var lastLayoutBoundsSize: CGSize = .zero
     var indexLayoutSignature: String?
@@ -299,11 +351,13 @@ public class PTCollectionView: UIView {
                                      config: self.viewConfig,
                                      onHeader: { [weak self] in
             PTGCDManager.shared.runOnMain {
+                self?.adoptRefreshTransactionFromControls()
                 self?.headerRefreshTask?()
             }
                                      },
                                      onFooter: { [weak self] in
             PTGCDManager.shared.runOnMain {
+                self?.adoptRefreshTransactionFromControls()
                 self?.footRefreshTask?()
             }
                                      })
@@ -389,6 +443,9 @@ public class PTCollectionView: UIView {
     /// 无感知触底预加载事件触发回调
     /// ⚠️ 注意：外部收到此回调后，务必自行进行 isLoading 状态拦截，防止重复触发请求
     open var collectionWillReachBottomTask: PTActionTask?
+    /// Token-aware load-more callback. The owner must call
+    /// `finishSmartPrefetch(_:)` with the received token.
+    @nonobjc open var collectionWillReachBottomTokenTask: (@MainActor (PTCollectionLoadMoreToken) -> Void)?
     
     ///头部刷新事件
     open var headerRefreshTask: PTActionTask?
@@ -396,7 +453,15 @@ public class PTCollectionView: UIView {
     open var footRefreshTask: PTActionTask?
     
     //MARK: Cell layout (仅仅限于在瀑布流或者自定义的情况下使用)
-    open var waterFallLayout: ((Int, AnyObject) -> CGFloat)?
+    // A height calculator is an executable geometry contract. Replacing it
+    // invalidates both the measured row heights and the waterfall prefix
+    // checkpoints; callers do not have to remember a second invalidation API.
+    open var waterFallLayout: ((Int, AnyObject) -> CGFloat)? {
+        didSet {
+            runtimeLayoutRevision &+= 1
+            clearLayoutCaches()
+        }
+    }
     open var customerLayout: ((Int,PTSection) -> NSCollectionLayoutGroup)?
     // English: Prefer this callback when a custom group depends on the current container size.
     // Español: Prefiere este callback cuando un grupo personalizado depende del tamaño actual del contenedor.
@@ -536,10 +601,9 @@ public class PTCollectionView: UIView {
         autoScrollCoordinator.setVisible(false)
         photoPrefetchCoordinator.removeAll()
         cellBindingReceipts.removeAll(keepingCapacity: true)
-        lastPrefetchRowID = nil
-        lastPrefetchModelRevision = 0
-        smartPrefetchInFlightGeneration = nil
+        resetSmartPrefetchGateInternal()
         smartPrefetchNoMoreData = false
+        currentRefreshTransaction = nil
         unregisterMemoryWarningHandler()
     }
 
@@ -667,6 +731,7 @@ extension PTCollectionView {
     // 中文：只允许 MainActor 更新协调器提交快照。
     func applySnapshot(_ snapshot: PTCollectionIDSnapshot,
                        animatingDifferences: Bool,
+                       invalidatesOrthogonalGeometry: Bool = true,
                        completion: (() -> Void)? = nil) {
         var snapshotToApply = presentationAdapter.isActive
             ? presentationSnapshotFromModelStore()
@@ -676,13 +741,36 @@ extension PTCollectionView {
             // logical model behind a slot can change. Reconfigure all slots on
             // every committed projection apply so the provider rebinding is
             // atomic with the snapshot commit.
-            snapshotToApply.reconfigureItemIdentifiers(snapshotToApply.itemIdentifiers)
+            let physicalIDs = snapshotToApply.itemIdentifiers
+            var reloadIDs = Set<PTRowIdentifier>()
+            if let previousReceipt = lastCommittedModelReceipt {
+                for physicalID in physicalIDs {
+                    let logicalID = logicalRowIdentifier(for: physicalID)
+                    guard let previous = previousReceipt.rowMetadata[logicalID],
+                          let current = modelStore.resolvedRow(logicalID) else { continue }
+                    let currentSignature = PTCollectionModelReceipt.cellClassSignature(for: current)
+                    if previous.reuseID != current.reuseID
+                        || previous.cellClassSignature != currentSignature
+                        || previous.nibName != current.nibName {
+                        reloadIDs.insert(physicalID)
+                    }
+                }
+            }
+            if !reloadIDs.isEmpty {
+                snapshotToApply.reloadItemIdentifiers(Array(reloadIDs))
+            }
+            let reconfigureIDs = physicalIDs.filter { !reloadIDs.contains($0) }
+            if !reconfigureIDs.isEmpty {
+                snapshotToApply.reconfigureItemIdentifiers(reconfigureIDs)
+            }
         }
         snapshotApplyCount += 1
         let pendingReceipt = modelStore.makeReceipt()
         let applyToken = performanceDiagnostics.begin(.snapshotApply)
         let skeletonRequestToken = skeletonRequestTokenForSnapshotApply()
-        orthogonalSnapshotRevision &+= 1
+        if invalidatesOrthogonalGeometry {
+            orthogonalSnapshotRevision &+= 1
+        }
         let validSectionIDs = Set(snapshotToApply.sectionIdentifiers)
         orthogonalPageStates = orthogonalPageStates.filter { validSectionIDs.contains($0.key) }
         diffableDataSource.apply(
@@ -870,8 +958,49 @@ extension PTCollectionView {
     }
 
     func releaseCellBinding(_ cell: UICollectionViewCell, at indexPath: IndexPath) {
+        // A reused cell can receive an old didEndDisplaying callback after it
+        // has already become the current occupant again. Never erase that
+        // newer receipt while UIKit still reports the same cell at the path.
+        if collectionView.cellForItem(at: indexPath) === cell {
+            return
+        }
         guard hasCurrentCellBinding(cell, at: indexPath) else { return }
         releaseCellBinding(cell)
+    }
+
+    private func commitContentReceipt(rowIDs: Set<PTRowIdentifier>,
+                                      sectionIDs: Set<PTSectionIdentifier>) {
+        guard let previous = lastCommittedModelReceipt,
+              previous.sectionIdentifiers == modelStore.sectionIdentifiers() else {
+            lastCommittedModelReceipt = modelStore.makeReceipt()
+            return
+        }
+        var logicalRowIDs = rowIDs
+        for sectionID in sectionIDs {
+            logicalRowIDs.formUnion(modelStore.rowIdentifiers(in: sectionID))
+        }
+        var rowMetadata = previous.rowMetadata
+        for rowID in logicalRowIDs {
+            if let receipt = modelStore.rowReceipt(for: rowID) {
+                rowMetadata[rowID] = receipt
+            }
+        }
+        var sectionMetadata = previous.sectionMetadata
+        var sectionLayoutVersions = previous.sectionLayoutVersions
+        for sectionID in sectionIDs {
+            if let receipt = modelStore.sectionReceipt(for: sectionID) {
+                sectionMetadata[sectionID] = receipt
+                sectionLayoutVersions[sectionID] = receipt.layoutVersion
+            }
+        }
+        lastCommittedModelReceipt = PTCollectionModelReceipt(
+            revision: modelStore.revision,
+            sectionIdentifiers: previous.sectionIdentifiers,
+            rowIdentifiers: previous.rowIdentifiers,
+            rowMetadata: rowMetadata,
+            sectionLayoutVersions: sectionLayoutVersions,
+            sectionMetadata: sectionMetadata
+        )
     }
 
     private func snapshotSection(at index: Int) -> PTSectionIdentifier? {
@@ -894,12 +1023,17 @@ extension PTCollectionView {
         // Diffable can otherwise reload an unrelated occupant after a delete or
         // an infinite-projection rotation.
         var affectedPhysicalIDs = Set<PTRowIdentifier>()
-        for physicalID in snapshot.itemIdentifiers
-            where rowIDs.contains(logicalRowIdentifier(for: physicalID)) {
-            affectedPhysicalIDs.insert(physicalID)
+        var logicalIDs = rowIDs
+        for sectionID in sectionIDs {
+            logicalIDs.formUnion(modelStore.rowIdentifiers(in: sectionID))
         }
-        for sectionID in sectionIDs where snapshot.sectionIdentifiers.contains(sectionID) {
-            affectedPhysicalIDs.formUnion(snapshot.itemIdentifiers(inSection: sectionID))
+        for logicalID in logicalIDs {
+            let physicalIDs = presentationAdapter.isActive
+                ? presentationAdapter.physicalIDs(for: logicalID)
+                : [logicalID]
+            for physicalID in physicalIDs where diffableDataSource.indexPath(for: physicalID) != nil {
+                affectedPhysicalIDs.insert(physicalID)
+            }
         }
         if cellConfigurationDiagnostics.isEnabled {
             let visibleRowIDs = affectedPhysicalIDs.filter { physicalID in
@@ -927,7 +1061,7 @@ extension PTCollectionView {
             // The logical model mutation may still be valid while the row is
             // outside the current projection. Keep the receipt in sync even
             // when UIKit has no physical item to touch.
-            lastCommittedModelReceipt = modelStore.makeReceipt()
+            commitContentReceipt(rowIDs: logicalIDs, sectionIDs: sectionIDs)
             cellConfigurationDiagnostics.finish(operationID: updateCoordinator.activeOperationID, kind: .content)
             finish()
             return
@@ -950,7 +1084,7 @@ extension PTCollectionView {
             if invalidateLayout {
                 collectionView.collectionViewLayout.invalidateLayout()
             }
-            lastCommittedModelReceipt = modelStore.makeReceipt()
+            commitContentReceipt(rowIDs: logicalIDs, sectionIDs: sectionIDs)
             cellConfigurationDiagnostics.finish(operationID: updateCoordinator.activeOperationID, kind: .content)
             finish()
             return
@@ -961,7 +1095,9 @@ extension PTCollectionView {
         let reconfigureIDs = remainingIDs.filter { !rowsRequiringCellReload.contains($0) }
         if !reloadIDs.isEmpty { contentSnapshot.reloadItemIdentifiers(Array(reloadIDs)) }
         if !reconfigureIDs.isEmpty { contentSnapshot.reconfigureItemIdentifiers(Array(reconfigureIDs)) }
-        applySnapshot(contentSnapshot, animatingDifferences: contentAnimationEnabled) { [weak self] in
+        applySnapshot(contentSnapshot,
+                      animatingDifferences: contentAnimationEnabled,
+                      invalidatesOrthogonalGeometry: false) { [weak self] in
             guard let self else {
                 finish()
                 return
@@ -969,7 +1105,7 @@ extension PTCollectionView {
             if invalidateLayout {
                 self.collectionView.collectionViewLayout.invalidateLayout()
             }
-            self.lastCommittedModelReceipt = self.modelStore.makeReceipt()
+            self.commitContentReceipt(rowIDs: logicalIDs, sectionIDs: sectionIDs)
             finish()
         }
     }
@@ -1073,12 +1209,34 @@ extension PTCollectionView {
 
 //MARK: Waterfall相关
 extension PTCollectionView {
-    func heightCacheKey(for row: PTRowIdentifier, width: CGFloat) -> HeightCacheKey {
-        HeightCacheKey(id: row.diffId,
-                       width: width,
-                       layoutRevision: runtimeLayoutRevision,
-                       contentRevision: lastCommittedModelReceipt?.rowMetadata[row]?.contentRevision ?? 0,
-                       measurementSignature: UInt64(truncatingIfNeeded: modelStore.resolvedRow(row)?.diffHash ?? 0))
+    func heightCacheKey(for row: PTRowIdentifier,
+                        width: CGFloat,
+                        sectionLayoutRevision: Int? = nil,
+                        geometrySignature: UInt64 = 0) -> HeightCacheKey {
+        let location = modelStore.rowLocation(for: row)
+        let rowModel = modelStore.resolvedRow(row)
+        let effectiveSectionRevision = UInt64(truncatingIfNeeded: sectionLayoutRevision ?? 0)
+        let trait = collectionView.traitCollection
+        let traitSignature = [
+            trait.preferredContentSizeCategory.rawValue,
+            String(trait.userInterfaceStyle.rawValue),
+            String(trait.accessibilityContrast.rawValue),
+            String(trait.horizontalSizeClass.rawValue),
+            String(trait.verticalSizeClass.rawValue),
+            String(effectiveUserInterfaceLayoutDirection.rawValue)
+        ].joined(separator: "|")
+        let displayScale = max(1, collectionView.window?.screen.scale ?? trait.displayScale)
+        return HeightCacheKey(
+            id: row.diffId,
+            sectionIdentifier: location?.section.rawValue ?? "",
+            rowIndex: location?.position ?? 0,
+            width: PTCollectionLayoutGeometry.finite(width),
+            displayScale: displayScale,
+            traitSignature: traitSignature,
+            layoutRevision: runtimeLayoutRevision ^ effectiveSectionRevision,
+            contentRevision: modelStore.contentRevision(for: row),
+            geometrySignature: geometrySignature,
+            measurementSignature: UInt64(truncatingIfNeeded: rowModel?.diffHash ?? 0))
     }
 }
 
@@ -1096,7 +1254,7 @@ extension PTCollectionView {
                                                 animation: PTDiffAnimation = .default,
                                                 finishTask:PTCollectionCallback? = nil) {
         showCollectionDetail(collectionData: collectionData, animated: animated, animation: animation,
-                             reconfigureUnchanged: true, finishTask: finishTask)
+                             reconfigureUnchanged: false, finishTask: finishTask)
     }
 
     /// Opt-in revision-based reconfiguration for clients with immutable row revisions.
@@ -1113,7 +1271,11 @@ extension PTCollectionView {
         let admittedRefreshAnchor = viewConfig.scrollConfiguration.paging.preservesVisibleRowOnUpdates
             ? currentPageContext?.rowID
             : nil
-        updateCoordinator.enqueue(name: "replaceData") { [weak self, admittedRefreshAnchor] finish in
+        updateCoordinator.enqueue(name: "replaceData",
+                                  cancellationCompletion: { [weak self] in
+                                      guard let self else { return }
+                                      finishTask?(self.collectionView)
+                                  }) { [weak self, admittedRefreshAnchor] finish in
             guard let self else {
                 finish()
                 return
@@ -1121,7 +1283,8 @@ extension PTCollectionView {
 
             let buildToken = self.performanceDiagnostics.begin(.snapshotBuild)
             let previousSnapshot = self.diffableDataSource.snapshot()
-            if self.lastCommittedModelReceipt?.matches(collectionData) == true {
+            if reconfigureUnchanged,
+               self.lastCommittedModelReceipt?.matches(collectionData) == true {
                 // The logical model and all geometry/reuse metadata are
                 // unchanged. A second Diffable apply would only add work and
                 // can disturb an active scroll position.
@@ -1163,7 +1326,13 @@ extension PTCollectionView {
                 PTNSLogConsole("[PTCollection] identity churn warning: all section and row identities changed")
             }
             #endif
-            self.modelStore.replace(collectionData)
+            guard self.modelStore.replace(collectionData) else {
+                self.reportUpdateError(.duplicateSectionIdentifier("replaceData"))
+                self.performanceDiagnostics.end(buildToken)
+                finishTask?(self.collectionView)
+                finish()
+                return
+            }
             self.lastPrefetchRowID = nil
             self.lastPrefetchModelRevision = 0
             self.photoPrefetchCoordinator.removeAll()
@@ -1211,7 +1380,11 @@ extension PTCollectionView {
     }
     
     public func clearAllData(finishTask:PTCollectionCallback? = nil) {
-        updateCoordinator.enqueue(name: "clearData") { [weak self] finish in
+        updateCoordinator.enqueue(name: "clearData",
+                                  cancellationCompletion: { [weak self] in
+                                      guard let self else { return }
+                                      finishTask?(self.collectionView)
+                                  }) { [weak self] finish in
             guard let self else {
                 finish()
                 return
@@ -1242,6 +1415,53 @@ extension PTCollectionView {
         }
     }
 
+    private func copySection(_ source: PTSection, rows: [PTRows]?) -> PTSection {
+        let copy = PTSection(identifier: source.identifier,
+                             headerTitle: source.headerTitle,
+                             headerID: source.headerID,
+                             footerID: source.footerID,
+                             footerHeight: source.footerHeight,
+                             headerHeight: source.headerHeight,
+                             rows: rows,
+                             headerDataModel: source.headerDataModel,
+                             footerDataModel: source.footerDataModel)
+        copy.layoutVersion = source.layoutVersion
+        copy.footerClass = source.footerClass
+        copy.headerClass = source.headerClass
+        copy.decorationBackgroundColor = source.decorationBackgroundColor
+        copy.decorationCornerRadius = source.decorationCornerRadius
+        copy.decorationBackgroundImage = source.decorationBackgroundImage
+        copy.decorationShadowOpacity = source.decorationShadowOpacity
+        copy.layoutConfiguration = source.layoutConfiguration
+        return copy
+    }
+
+    private func commitModelStoreStructure(animated: Bool,
+                                           preservingRowID: PTRowIdentifier?,
+                                           fallbackPage: Int?,
+                                           resetNoMoreData: Bool,
+                                           completion: PTActionTask?,
+                                           finish: @escaping @MainActor () -> Void) {
+        advanceSmartPrefetchGeneration(resetNoMoreData: resetNoMoreData)
+        lastPrefetchRowID = nil
+        lastPrefetchModelRevision = 0
+        photoPrefetchCoordinator.removeAll()
+        layoutCache.removeAll()
+        heightCache.removeAll()
+        waterfallCache.removeAll()
+        fallbackLayouts.removeAll()
+
+        let sections = modelStore.resolvedSections(modelStore.sectionIdentifiers())
+        autoRegisterIfNeeded(sections: sections)
+        let snapshot = configurePresentation(for: sections,
+                                             preservingRowID: preservingRowID,
+                                             fallbackPage: fallbackPage)
+        applySnapshot(snapshot, animatingDifferences: animated) {
+            completion?()
+            finish()
+        }
+    }
+
     // English: Replace one section's rows while preserving the section identity and its surrounding collection state.
     // Español: Sustituye las filas de una sección conservando su identidad y el estado del resto de la colección.
     // 中文：替换单个 Section 的 Row，同时保留 Section 身份和其他列表状态。
@@ -1255,47 +1475,36 @@ extension PTCollectionView {
                 finish()
                 return
             }
-            var snapshot = self.diffableDataSource.snapshot()
-            guard section >= 0, section < snapshot.sectionIdentifiers.count else {
+            let sectionIDs = self.modelStore.sectionIdentifiers()
+            guard section >= 0, section < sectionIDs.count else {
+                self.reportUpdateError(.invalidSectionIndex(section))
                 completion?()
                 finish()
                 return
             }
 
-            let sectionIdentifier = snapshot.sectionIdentifiers[section]
-            let oldIdentifiers = snapshot.itemIdentifiers(inSection: sectionIdentifier)
-            let newIDs = rows.map(\.diffId)
-            let oldIDSet = Set(oldIdentifiers.map(\.diffId))
-            let otherIDSet = Set(snapshot.itemIdentifiers.map(\.diffId)).subtracting(oldIDSet)
-            guard Set(newIDs).count == newIDs.count,
-                  newIDs.allSatisfy({ !$0.isEmpty && !otherIDSet.contains($0) }) else {
+            let sectionIdentifier = sectionIDs[section]
+            guard let currentSection = self.modelStore.resolvedSection(sectionIdentifier) else {
+                completion?()
+                finish()
+                return
+            }
+            let candidate = self.copySection(currentSection, rows: rows)
+            candidate.layoutVersion += 1
+            guard self.modelStore.update(section: candidate) else {
                 self.reportUpdateError(.duplicateRowIdentifier("replaceRows"))
                 completion?()
                 finish()
                 return
             }
-
-            self.advanceSmartPrefetchGeneration(resetNoMoreData: true)
-            let sectionModel = self.resolvedSection(sectionIdentifier)
-            sectionModel.rows = rows
-            sectionModel.layoutVersion += 1
-            if self.viewConfig.viewType == .WaterFall, self.waterFallLayout != nil {
-                self.clearWaterfallCache(section: section)
-            }
-
-            if !oldIdentifiers.isEmpty {
-                snapshot.deleteItems(oldIdentifiers)
-            }
-            if !rows.isEmpty {
-                snapshot.appendItems(rows, toSection: sectionIdentifier)
-            }
-            self.modelStore.update(section: sectionModel)
-            self.synchronizeModelStore(with: snapshot)
-            self.applySnapshot(snapshot,
-                               animatingDifferences: animated && self.structureAnimationEnabled) {
-                completion?()
-                finish()
-            }
+            let preservedRowID = self.currentPageContext?.rowID
+            let fallbackPage = self.currentPage
+            self.commitModelStoreStructure(animated: animated && self.structureAnimationEnabled,
+                                           preservingRowID: preservedRowID,
+                                           fallbackPage: fallbackPage,
+                                           resetNoMoreData: true,
+                                           completion: completion,
+                                           finish: finish)
         }
     }
 
@@ -1305,100 +1514,85 @@ extension PTCollectionView {
     ///   - indexPath: 目标位置 (会自动容错处理越界问题)
     ///   - completion: 动画完成后的回调
     public func insertRows(_ rows: [PTRows], at indexPath: IndexPath, completion: PTActionTask? = nil) {
-        updateCoordinator.enqueue(name: "insertRows") { [weak self] finish in
+        updateCoordinator.enqueue(name: "insertRows",
+                                  cancellationCompletion: { @MainActor in completion?() }) { [weak self] finish in
             guard let self else {
                 finish()
                 return
             }
 
-            var snapshot = self.diffableDataSource.snapshot()
-            guard !rows.isEmpty, self.validateRows(rows, against: snapshot) else {
+            let sectionIDs = self.modelStore.sectionIdentifiers()
+            guard !rows.isEmpty,
+                  indexPath.section >= 0,
+                  indexPath.section < sectionIDs.count else {
+                if indexPath.section < 0 || indexPath.section >= sectionIDs.count {
+                    self.reportUpdateError(.invalidSectionIndex(indexPath.section))
+                }
                 completion?()
                 finish()
                 return
             }
-            guard indexPath.section >= 0, indexPath.section < snapshot.sectionIdentifiers.count else {
+            let sectionID = sectionIDs[indexPath.section]
+            let currentRowsCount = self.modelStore.rowIdentifiers(in: sectionID).count
+            guard indexPath.item >= 0, indexPath.item <= currentRowsCount else {
+                self.reportUpdateError(.invalidRowIndex(section: indexPath.section, index: indexPath.item))
                 completion?()
                 finish()
                 return
             }
 
-            self.advanceSmartPrefetchGeneration(resetNoMoreData: false)
-            let sectionSnapshot = snapshot.sectionIdentifiers[indexPath.section]
-            let sectionModel = self.resolvedSection(sectionSnapshot)
-            if sectionModel.rows == nil { sectionModel.rows = [] }
-
-            let currentRowsCount = snapshot.itemIdentifiers(inSection: sectionSnapshot).count
-            let isAppend = indexPath.item >= currentRowsCount
-            let currentRows = snapshot.itemIdentifiers(inSection: sectionSnapshot)
-            let anchorItem = isAppend ? nil : currentRows[indexPath.item]
-            let insertIndex = min(max(0, indexPath.item), sectionModel.rows?.count ?? 0)
-            sectionModel.rows?.insert(contentsOf: rows, at: insertIndex)
-            sectionModel.layoutVersion += 1
-
-            if self.viewConfig.viewType == .WaterFall, self.waterFallLayout != nil {
-                self.clearWaterfallCache(section: indexPath.section, preservePrefix: isAppend)
-            }
-
-            if let anchor = anchorItem {
-                snapshot.insertItems(rows, beforeItem: anchor)
-            } else {
-                snapshot.appendItems(rows, toSection: sectionSnapshot)
-            }
-            self.modelStore.insert(rows: rows,
-                                   in: PTSectionIdentifier(sectionSnapshot.rawValue),
-                                   at: insertIndex)
-            self.synchronizeModelStore(with: snapshot)
-
-            let animated = self.structureAnimationEnabled
-            self.applySnapshot(snapshot, animatingDifferences: animated) {
+            guard self.modelStore.insert(rows: rows, in: sectionID, at: indexPath.item) else {
+                self.reportUpdateError(.duplicateRowIdentifier("insertRows"))
                 completion?()
                 finish()
+                return
             }
+            self.commitModelStoreStructure(animated: self.structureAnimationEnabled,
+                                           preservingRowID: self.currentPageContext?.rowID,
+                                           fallbackPage: self.currentPage,
+                                           resetNoMoreData: false,
+                                           completion: completion,
+                                           finish: finish)
         }
     }
 
     public func insertRows(_ rows:[PTRows],section:Int,completion:PTActionTask? = nil) {
-        updateCoordinator.enqueue(name: "appendRows") { [weak self] finish in
+        updateCoordinator.enqueue(name: "appendRows",
+                                  cancellationCompletion: { @MainActor in completion?() }) { [weak self] finish in
             guard let self else {
                 finish()
                 return
             }
 
-            var snapshot = self.diffableDataSource.snapshot()
-            guard !rows.isEmpty, self.validateRows(rows, against: snapshot),
-                  section >= 0, section < snapshot.sectionIdentifiers.count else {
+            let sectionIDs = self.modelStore.sectionIdentifiers()
+            guard !rows.isEmpty, section >= 0, section < sectionIDs.count else {
+                if section < 0 || section >= sectionIDs.count {
+                    self.reportUpdateError(.invalidSectionIndex(section))
+                }
                 completion?()
                 finish()
                 return
             }
 
-            self.advanceSmartPrefetchGeneration(resetNoMoreData: false)
-            let sectionSnapshot = snapshot.sectionIdentifiers[section]
-            let sectionModel = self.resolvedSection(sectionSnapshot)
-            if sectionModel.rows == nil { sectionModel.rows = [] }
-            sectionModel.rows?.append(contentsOf: rows)
-            sectionModel.layoutVersion += 1
-
-            if self.viewConfig.viewType == .WaterFall, self.waterFallLayout != nil {
-                self.clearWaterfallCache(section: section, preservePrefix: true)
-            }
-            snapshot.appendItems(rows, toSection: sectionSnapshot)
-            self.modelStore.insert(rows: rows,
-                                   in: PTSectionIdentifier(sectionSnapshot.rawValue),
-                                   at: nil)
-            self.synchronizeModelStore(with: snapshot)
-
-            let animated = self.structureAnimationEnabled
-            self.applySnapshot(snapshot, animatingDifferences: animated) {
+            let sectionID = sectionIDs[section]
+            guard self.modelStore.insert(rows: rows, in: sectionID, at: nil) else {
+                self.reportUpdateError(.duplicateRowIdentifier("appendRows"))
                 completion?()
                 finish()
+                return
             }
+            self.commitModelStoreStructure(animated: self.structureAnimationEnabled,
+                                           preservingRowID: self.currentPageContext?.rowID,
+                                           fallbackPage: self.currentPage,
+                                           resetNoMoreData: false,
+                                           completion: completion,
+                                           finish: finish)
         }
     }
 
     public func insertSection(_ sections:[PTSection], afterIndex:Int? = nil,completion:PTActionTask? = nil) {
-        updateCoordinator.enqueue(name: "insertSections") { [weak self] finish in
+        updateCoordinator.enqueue(name: "insertSections",
+                                  cancellationCompletion: { @MainActor in completion?() }) { [weak self] finish in
             guard let self else {
                 finish()
                 return
@@ -1409,183 +1603,120 @@ extension PTCollectionView {
                 return
             }
 
-            var snapshot = self.diffableDataSource.snapshot()
-            guard self.validateSections(sections, against: snapshot) else {
+            let currentSectionIDs = self.modelStore.sectionIdentifiers()
+            guard self.validateSections(sections) else {
                 completion?()
                 finish()
                 return
             }
-            if let index = afterIndex, index < 0 {
+            if let index = afterIndex,
+               index < 0 || index >= currentSectionIDs.count {
                 self.reportUpdateError(.invalidSectionIndex(index))
                 completion?()
                 finish()
                 return
             }
-
-            self.advanceSmartPrefetchGeneration(resetNoMoreData: false)
-            self.layoutCache.removeAll()
-            self.heightCache.removeAll()
-            var insertIndex = snapshot.sectionIdentifiers.count
-            if let index = afterIndex, index < snapshot.sectionIdentifiers.count {
-                insertIndex = index + 1
-                snapshot.insertSections(sections, afterSection: snapshot.sectionIdentifiers[index])
-            } else {
-                snapshot.appendSections(sections)
-            }
-
-            for i in 0..<sections.count {
-                let targetIndex = insertIndex + i
-                if self.viewConfig.viewType == .WaterFall, self.waterFallLayout != nil {
-                    self.clearWaterfallCache(section: targetIndex)
-                }
-                sections[i].layoutVersion += 1
-                if let rows = sections[i].rows, !rows.isEmpty {
-                    snapshot.appendItems(rows, toSection: sections[i])
-                }
-            }
-            self.modelStore.insert(sections: sections, at: insertIndex)
-            self.synchronizeModelStore(with: snapshot)
-
-            let animated = self.structureAnimationEnabled
-            self.applySnapshot(snapshot, animatingDifferences: animated) {
+            let insertIndex = afterIndex.map { $0 + 1 } ?? currentSectionIDs.count
+            guard self.modelStore.insert(sections: sections, at: insertIndex) else {
+                self.reportUpdateError(.duplicateSectionIdentifier("insertSections"))
                 completion?()
                 finish()
+                return
             }
+            self.commitModelStoreStructure(animated: self.structureAnimationEnabled,
+                                           preservingRowID: self.currentPageContext?.rowID,
+                                           fallbackPage: self.currentPage,
+                                           resetNoMoreData: false,
+                                           completion: completion,
+                                           finish: finish)
         }
     }
     
     public func deleteRows(_ rows: [PTRows], from section: Int, completion: PTActionTask? = nil) {
-        updateCoordinator.enqueue(name: "deleteRows") { [weak self] finish in
+        updateCoordinator.enqueue(name: "deleteRows",
+                                  cancellationCompletion: { @MainActor in completion?() }) { [weak self] finish in
             guard let self else {
                 finish()
                 return
             }
-            var snapshot = self.diffableDataSource.snapshot()
-            guard section >= 0, section < snapshot.sectionIdentifiers.count else {
+            let sectionIDs = self.modelStore.sectionIdentifiers()
+            guard section >= 0, section < sectionIDs.count else {
+                self.reportUpdateError(.invalidSectionIndex(section))
                 completion?()
                 finish()
                 return
             }
 
-            self.layoutCache.removeAll()
-            if self.viewConfig.viewType == .WaterFall, self.waterFallLayout != nil {
-                self.clearWaterfallCache(section: section)
-            }
-
-            let sectionSnapshot = snapshot.sectionIdentifiers[section]
-            let sectionModel = self.resolvedSection(sectionSnapshot)
-            let sectionRowIDs = Set(snapshot.itemIdentifiers(inSection: sectionSnapshot).map(\.diffId))
-            let existingRows = rows.filter { sectionRowIDs.contains($0.diffId) }
-            guard !existingRows.isEmpty else {
+            let sectionID = sectionIDs[section]
+            let rowIDs = rows.map { PTRowIdentifier($0.diffId) }
+            guard self.modelStore.remove(rows: rowIDs, from: sectionID) else {
+                self.reportUpdateError(.duplicateRowIdentifier("deleteRows"))
                 completion?()
                 finish()
                 return
             }
-
-            self.advanceSmartPrefetchGeneration(resetNoMoreData: false)
-            sectionModel.layoutVersion += 1
-            sectionModel.rows?.removeAll(where: { existingRows.contains($0) })
-            snapshot.deleteItems(existingRows)
-            if sectionModel.rows?.isEmpty ?? true {
-                snapshot.deleteSections([sectionSnapshot])
-            }
-            self.synchronizeModelStore(with: snapshot)
-
-            let animated = self.structureAnimationEnabled
-            self.applySnapshot(snapshot, animatingDifferences: animated) {
-                completion?()
-                finish()
-            }
+            self.commitModelStoreStructure(animated: self.structureAnimationEnabled,
+                                           preservingRowID: self.currentPageContext?.rowID,
+                                           fallbackPage: self.currentPage,
+                                           resetNoMoreData: false,
+                                           completion: completion,
+                                           finish: finish)
         }
     }
 
     public func deleteSectionsRows(_ rowsMap: [Int: [PTRows]], completion: PTActionTask? = nil) {
-        updateCoordinator.enqueue(name: "deleteSectionRows") { [weak self] finish in
+        updateCoordinator.enqueue(name: "deleteSectionRows",
+                                  cancellationCompletion: { @MainActor in completion?() }) { [weak self] finish in
             guard let self else {
                 finish()
                 return
             }
-            self.layoutCache.removeAll()
-            self.heightCache.removeAll()
-            var allRowsToDelete: [PTRows] = []
-            var sectionsToDelete: [PTSection] = []
-            var snapshot = self.diffableDataSource.snapshot()
-
+            let sectionIDs = self.modelStore.sectionIdentifiers()
+            var removals: [PTSectionIdentifier: [PTRowIdentifier]] = [:]
             for (sectionIndex, rows) in rowsMap {
-                guard sectionIndex >= 0, sectionIndex < snapshot.sectionIdentifiers.count else { continue }
-                let sectionSnapshot = snapshot.sectionIdentifiers[sectionIndex]
-                let sectionModel = self.resolvedSection(sectionSnapshot)
-                if self.viewConfig.viewType == .WaterFall, self.waterFallLayout != nil {
-                    self.clearWaterfallCache(section: sectionIndex)
+                guard sectionIndex >= 0, sectionIndex < sectionIDs.count else {
+                    self.reportUpdateError(.invalidSectionIndex(sectionIndex))
+                    completion?()
+                    finish()
+                    return
                 }
-                sectionModel.layoutVersion += 1
-                let sectionRowIDs = Set(snapshot.itemIdentifiers(inSection: sectionSnapshot).map(\.diffId))
-                let existingRows = rows.filter { sectionRowIDs.contains($0.diffId) }
-                sectionModel.rows?.removeAll(where: { existingRows.contains($0) })
-                allRowsToDelete.append(contentsOf: existingRows)
-                if sectionModel.rows?.isEmpty ?? true {
-                    sectionsToDelete.append(sectionModel)
-                }
+                removals[sectionIDs[sectionIndex]] = rows.map { PTRowIdentifier($0.diffId) }
             }
-
-            guard !allRowsToDelete.isEmpty else {
+            guard !removals.isEmpty, self.modelStore.remove(rowsBySection: removals) else {
+                self.reportUpdateError(.duplicateRowIdentifier("deleteSectionRows"))
                 completion?()
                 finish()
                 return
             }
-
-            self.advanceSmartPrefetchGeneration(resetNoMoreData: false)
-            let uniqueRows = Dictionary(grouping: allRowsToDelete, by: \.diffId).compactMap { $0.value.first }
-            snapshot.deleteItems(uniqueRows)
-            if !sectionsToDelete.isEmpty {
-                snapshot.deleteSections(sectionsToDelete)
-            }
-            self.synchronizeModelStore(with: snapshot)
-
-            let animated = self.structureAnimationEnabled
-            self.applySnapshot(snapshot, animatingDifferences: animated) {
-                if self.viewConfig.viewType == .WaterFall, self.waterFallLayout != nil {
-                    self.collectionView.collectionViewLayout.invalidateLayout()
-                }
-                completion?()
-                finish()
-            }
+            self.commitModelStoreStructure(animated: self.structureAnimationEnabled,
+                                           preservingRowID: self.currentPageContext?.rowID,
+                                           fallbackPage: self.currentPage,
+                                           resetNoMoreData: false,
+                                           completion: completion,
+                                           finish: finish)
         }
     }
     
     public func deleteSections(_ sections: [PTSection], completion: PTActionTask? = nil) {
-        updateCoordinator.enqueue(name: "deleteSections") { [weak self] finish in
+        updateCoordinator.enqueue(name: "deleteSections",
+                                  cancellationCompletion: { @MainActor in completion?() }) { [weak self] finish in
             guard let self else {
                 finish()
                 return
             }
-            var snapshot = self.diffableDataSource.snapshot()
-            let existingSections = sections.filter { snapshot.indexOfSection($0) != nil }
-            guard !existingSections.isEmpty else {
+            let sectionIDs = sections.map { PTSectionIdentifier($0.identifier) }
+            guard !sectionIDs.isEmpty, self.modelStore.remove(sections: sectionIDs) else {
+                self.reportUpdateError(.duplicateSectionIdentifier("deleteSections"))
                 completion?()
                 finish()
                 return
             }
-
-            self.advanceSmartPrefetchGeneration(resetNoMoreData: false)
-            for section in existingSections {
-                if let index = snapshot.indexOfSection(section) {
-                    if self.viewConfig.viewType == .WaterFall, self.waterFallLayout != nil {
-                        self.clearWaterfallCache(section: index)
-                    }
-                    self.resolvedSection(section).layoutVersion += 1
-                }
-            }
-            self.layoutCache.removeAll()
-            self.heightCache.removeAll()
-            snapshot.deleteSections(existingSections)
-            self.synchronizeModelStore(with: snapshot)
-
-            let animated = self.structureAnimationEnabled
-            self.applySnapshot(snapshot, animatingDifferences: animated) {
-                completion?()
-                finish()
-            }
+            self.commitModelStoreStructure(animated: self.structureAnimationEnabled,
+                                           preservingRowID: self.currentPageContext?.rowID,
+                                           fallbackPage: self.currentPage,
+                                           resetNoMoreData: false,
+                                           completion: completion,
+                                           finish: finish)
         }
     }
 }
@@ -1621,21 +1752,19 @@ extension PTCollectionView {
     // template (columns/rows) instead of creating one custom geometry item per row.
     // 中文：Normal/Grid/Horizontal 使用原生 repeated group，Item 树只与模板规模相关。
     private func nativeNormalGroup(itemHeight: CGFloat,
-                                   itemOriginalX: CGFloat,
-                                   topContentSpace: CGFloat,
-                                   bottomContentSpace: CGFloat) -> NSCollectionLayoutGroup {
+                                   itemOriginalX: CGFloat) -> NSCollectionLayoutGroup {
         let height = PTCollectionLayoutGeometry.dimension(itemHeight)
         let horizontalInset = max(0, PTCollectionLayoutGeometry.finite(itemOriginalX))
-        let top = max(0, PTCollectionLayoutGeometry.finite(topContentSpace))
-        let bottom = max(0, PTCollectionLayoutGeometry.finite(bottomContentSpace))
         let item = NSCollectionLayoutItem(layoutSize: NSCollectionLayoutSize(widthDimension: .fractionalWidth(1),
                                                                               heightDimension: .absolute(height)))
+        // Normal rows are repeated by the section. Their top/bottom spacing
+        // therefore belongs to the section, not to every repeated group.
         let group = NSCollectionLayoutGroup.vertical(layoutSize: NSCollectionLayoutSize(widthDimension: .fractionalWidth(1),
-                                                                                          heightDimension: .absolute(height + top + bottom)),
+                                                                                          heightDimension: .absolute(height)),
                                                      subitems: [item])
-        group.contentInsets = NSDirectionalEdgeInsets(top: top,
+        group.contentInsets = NSDirectionalEdgeInsets(top: 0,
                                                        leading: horizontalInset,
-                                                       bottom: bottom,
+                                                       bottom: 0,
                                                        trailing: horizontalInset)
         return group
     }
@@ -1650,7 +1779,10 @@ extension PTCollectionView {
                                  itemLeadingSpace: CGFloat,
                                  itemTrailingSpace: CGFloat) -> NSCollectionLayoutGroup {
         let count = max(0, rowCount)
-        let columns = min(max(1, columnCount), max(1, count))
+        // Keep the configured column geometry even for a partial last row.
+        // Clamping to the current item count makes a one-item section expand
+        // into a full-width cell and changes the layout contract.
+        let columns = max(1, columnCount)
         let safeWidth = PTCollectionLayoutGeometry.dimension(width)
         let inset = max(0, PTCollectionLayoutGeometry.finite(itemOriginalX))
         let leading = max(0, PTCollectionLayoutGeometry.finite(itemLeadingSpace))
@@ -1812,17 +1944,27 @@ extension PTCollectionView {
                                                        heightDimension: .estimated(itemHeight))
                 let estimatedGroup = NSCollectionLayoutGroup.vertical(layoutSize: groupSize,
                                                                        subitems: [item])
-                estimatedGroup.interItemSpacing = .fixed(itemTrailingSpace)
+                estimatedGroup.contentInsets = NSDirectionalEdgeInsets(
+                    top: 0,
+                    leading: max(0, PTCollectionLayoutGeometry.finite(viewConfig.itemOriginalX)),
+                    bottom: 0,
+                    trailing: max(0, PTCollectionLayoutGeometry.finite(viewConfig.itemOriginalX)))
                 group = estimatedGroup
             } else {
                 group = nativeNormalGroup(itemHeight: itemHeight,
-                                          itemOriginalX: viewConfig.itemOriginalX,
-                                          topContentSpace: topContentSpace,
-                                          bottomContentSpace: bottomContentSpace)
+                                          itemOriginalX: viewConfig.itemOriginalX)
             }
         case .WaterFall:
             if let waterFall = waterFallLayout {
                 let waterfallRowIDs = (sectionModel.rows ?? []).map { PTRowIdentifier($0.diffId) }
+                let waterfallGeometrySignature = waterfallConfigurationSignature(
+                    width: availableWidth,
+                    rowCount: max(1, viewConfig.rowCount),
+                    itemOriginalX: viewConfig.itemOriginalX,
+                    topContentSpace: topContentSpace,
+                    bottomContentSpace: bottomContentSpace,
+                    itemSpace: itemLeadingSpace,
+                    itemTrailingSpace: itemTrailingSpace)
                 let result = buildWaterfallItems(
                     section: sectionIndex,
                     sectionIdentifier: PTSectionIdentifier(sectionModel.identifier),
@@ -1834,12 +1976,21 @@ extension PTCollectionView {
                     width: availableWidth,
                     config: viewConfig,
                     version: sectionModel.layoutVersion,
+                    rowCount: viewConfig.rowCount,
+                    itemOriginalX: viewConfig.itemOriginalX,
+                    topContentSpace: topContentSpace,
+                    bottomContentSpace: bottomContentSpace,
+                    itemSpace: itemLeadingSpace,
+                    itemTrailingSpace: itemTrailingSpace,
                     itemHeight: { [weak self] index, model in
                         guard let self, waterfallRowIDs.indices.contains(index) else {
                             return PTCollectionLayoutGeometry.dimension(waterFall(index, model))
                         }
                         let rowID = waterfallRowIDs[index]
-                        let key = self.heightCacheKey(for: rowID, width: screenWidth)
+                        let key = self.heightCacheKey(for: rowID,
+                                                      width: availableWidth,
+                                                      sectionLayoutRevision: sectionModel.layoutVersion,
+                                                      geometrySignature: waterfallGeometrySignature)
                         if let cached = self.heightCache.get(forKey: key) {
                             self.performanceDiagnostics.increment(.layoutCacheHit)
                             return PTCollectionLayoutGeometry.dimension(CGFloat(cached.doubleValue))
@@ -1852,7 +2003,7 @@ extension PTCollectionView {
                 )
 
                 let groupSize = NSCollectionLayoutSize(
-                    widthDimension: .absolute(PTCollectionLayoutGeometry.dimension(screenWidth)),
+                    widthDimension: .absolute(PTCollectionLayoutGeometry.dimension(availableWidth)),
                     heightDimension: .absolute(max(PTCollectionLayoutGeometry.minimumDimension, result.height))
                 )
 
@@ -1921,7 +2072,10 @@ extension PTCollectionView {
         let groupOwnsContentSpacing: Bool = {
             switch viewConfig.viewType {
             case .Normal:
-                return !usesEstimatedItemHeight
+                // Normal's group is repeated once per row. Keep section
+                // padding and row spacing on the section so top/bottom are
+                // not multiplied by the number of cells.
+                return false
             case .Gird, .WaterFall, .Horizontal, .HorizontalLayoutSystem, .Tag:
                 return true
             case .Custom:
@@ -1966,6 +2120,9 @@ extension PTCollectionView {
 
         let laySection = NSCollectionLayoutSection(group: group)
         laySection.orthogonalScrollingBehavior = behavior
+        if viewConfig.viewType == .Normal {
+            laySection.interGroupSpacing = max(0, PTCollectionLayoutGeometry.finite(itemTrailingSpace))
+        }
         laySection.contentInsets = sectionInsets
         laySection.boundarySupplementaryItems = supplementaryItems
         
@@ -1975,11 +2132,9 @@ extension PTCollectionView {
         if behavior != .none {
             laySection.visibleItemsInvalidationHandler = { [weak self] visibleItems, offset, env in
                 guard let self = self else { return }
-                let currentSnapshot = self.diffableDataSource.snapshot()
                 guard self.orthogonalSnapshotRevision == callbackSnapshotRevision,
                       self.runtimeLayoutRevision == callbackLayoutRevision,
-                      let currentSectionIndex = currentSnapshot.indexOfSection(callbackSectionIdentifier),
-                      currentSectionIndex == sectionIndex else {
+                      self.modelStore.sectionIndex(for: callbackSectionIdentifier) == sectionIndex else {
                     return
                 }
                 // English: Derive the page from the visible cell instead of the whole group width.
@@ -2003,11 +2158,9 @@ extension PTCollectionView {
                 self.orthogonalDidScroll?(sectionIndex, offset)
                 // The scroll callback may synchronously reload/reorder the data source.
                 // Re-check the captured identity before publishing the page callback.
-                let afterScrollSnapshot = self.diffableDataSource.snapshot()
                 guard self.orthogonalSnapshotRevision == callbackSnapshotRevision,
                       self.runtimeLayoutRevision == callbackLayoutRevision,
-                      let afterScrollIndex = afterScrollSnapshot.indexOfSection(callbackSectionIdentifier),
-                      afterScrollIndex == sectionIndex else {
+                      self.modelStore.sectionIndex(for: callbackSectionIdentifier) == sectionIndex else {
                     return
                 }
                 let previous = self.orthogonalPageStates[callbackSectionIdentifier]
@@ -2157,17 +2310,44 @@ extension PTCollectionView {
                              width: CGFloat,
                              config: PTCollectionViewConfig,
                              version: Int,
+                             rowCount: Int? = nil,
+                             itemOriginalX: CGFloat? = nil,
+                             topContentSpace: CGFloat? = nil,
+                             bottomContentSpace: CGFloat? = nil,
+                             itemSpace: CGFloat? = nil,
+                             itemTrailingSpace: CGFloat? = nil,
                              itemHeight: (Int, AnyObject) -> CGFloat) -> (items: [NSCollectionLayoutGroupCustomItem], height: CGFloat) {
-        
+        let effectiveRowCount = max(1, rowCount ?? config.rowCount)
+        let effectiveItemOriginalX = itemOriginalX ?? config.itemOriginalX
+        let effectiveTopContentSpace = topContentSpace ?? config.contentTopSpace
+        let effectiveBottomContentSpace = bottomContentSpace ?? config.contentBottomSpace
+        let effectiveItemSpace = itemSpace ?? config.cellLeadingSpace
+        let effectiveItemTrailingSpace = itemTrailingSpace ?? config.cellTrailingSpace
+        let currentRowContentRevisions = rowIdentifiers.map { modelStore.contentRevision(for: $0) }
+        let currentRowMeasurementSignatures = rowIdentifiers.map { rowID in
+            UInt64(truncatingIfNeeded: modelStore.resolvedRow(rowID)?.diffHash ?? 0)
+        }
         let key = PTCollectionWaterfallCacheKey(section: section,
                                                 sectionIdentifier: sectionIdentifier ?? PTSectionIdentifier("section-\(section)"),
                                                 width: width,
                                                 version: version,
                                                 layoutRevision: runtimeLayoutRevision,
-                                                signature: waterfallConfigurationSignature(width: width, config: config))
+                                                signature: waterfallConfigurationSignature(
+                                                    width: width,
+                                                    rowCount: effectiveRowCount,
+                                                    itemOriginalX: effectiveItemOriginalX,
+                                                    topContentSpace: effectiveTopContentSpace,
+                                                    bottomContentSpace: effectiveBottomContentSpace,
+                                                    itemSpace: effectiveItemSpace,
+                                                    itemTrailingSpace: effectiveItemTrailingSpace))
         
         if let cache = waterfallCache.value(for: key) {
-            return (cache.items, cache.contentHeight)
+            let cacheMatches = cache.rowIdentifiers == rowIdentifiers
+                && cache.rowContentRevisions == currentRowContentRevisions
+                && cache.rowMeasurementSignatures == currentRowMeasurementSignatures
+            if cacheMatches {
+                return (cache.items, cache.contentHeight)
+            }
         }
         
         let previous = waterfallCache.entries()
@@ -2176,7 +2356,7 @@ extension PTCollectionView {
                     && entry.key.width == key.width
                     && entry.key.layoutRevision == key.layoutRevision
                     && entry.key.signature == key.signature
-                    && entry.key.version < key.version
+                    && entry.key.version <= key.version
                     && entry.value.rowIdentifiers.count < rowIdentifiers.count
                     && rowIdentifiers.starts(with: entry.value.rowIdentifiers)
             }
@@ -2185,10 +2365,9 @@ extension PTCollectionView {
         let incremental: (frames: [CGRect], columnHeights: [CGFloat], contentHeight: CGFloat)? = previous.flatMap { entry in
             let cachedValue = entry.value
             guard waterfallPrefixMatches(cachedValue: cachedValue,
-                                         data: data,
-                                         width: width,
-                                         config: config,
-                                         itemHeight: itemHeight) else {
+                                         rowIdentifiers: rowIdentifiers,
+                                         rowContentRevisions: currentRowContentRevisions,
+                                         rowMeasurementSignatures: currentRowMeasurementSignatures) else {
                 return nil
             }
             return PTCollectionLayoutGeometry.waterfallIncremental(
@@ -2197,12 +2376,12 @@ extension PTCollectionView {
                 previousFrames: cachedValue.items.map(\.frame),
                 previousColumnHeights: cachedValue.columnHeights,
                 width: width,
-                rowCount: max(1, config.rowCount),
-                itemOriginalX: config.itemOriginalX,
-                topContentSpace: config.contentTopSpace,
-                bottomContentSpace: config.contentBottomSpace,
-                itemSpace: config.cellLeadingSpace,
-                itemTrailingSpace: config.cellTrailingSpace,
+                rowCount: effectiveRowCount,
+                itemOriginalX: effectiveItemOriginalX,
+                topContentSpace: effectiveTopContentSpace,
+                bottomContentSpace: effectiveBottomContentSpace,
+                itemSpace: effectiveItemSpace,
+                itemTrailingSpace: effectiveItemTrailingSpace,
                 itemHeight: itemHeight)
         }
         let result: (frames: [CGRect], columnHeights: [CGFloat], contentHeight: CGFloat)
@@ -2211,22 +2390,22 @@ extension PTCollectionView {
         } else {
             let full = PTCollectionLayoutGeometry.waterfall(data: data,
                                                             width: width,
-                                                            rowCount: max(1, config.rowCount),
-                                                            itemOriginalX: config.itemOriginalX,
-                                                            topContentSpace: config.contentTopSpace,
-                                                            bottomContentSpace: config.contentBottomSpace,
-                                                            itemSpace: config.cellLeadingSpace,
-                                                            itemTrailingSpace: config.cellTrailingSpace,
+                                                            rowCount: effectiveRowCount,
+                                                            itemOriginalX: effectiveItemOriginalX,
+                                                            topContentSpace: effectiveTopContentSpace,
+                                                            bottomContentSpace: effectiveBottomContentSpace,
+                                                            itemSpace: effectiveItemSpace,
+                                                            itemTrailingSpace: effectiveItemTrailingSpace,
                                                             itemHeight: itemHeight)
             result = (frames: full.frames,
                       columnHeights: PTCollectionLayoutGeometry.waterfallColumnHeights(
                           frames: full.frames,
                           width: width,
-                          rowCount: max(1, config.rowCount),
-                          itemOriginalX: config.itemOriginalX,
-                          topContentSpace: config.contentTopSpace,
-                          itemSpace: config.cellLeadingSpace,
-                          itemTrailingSpace: config.cellTrailingSpace),
+                          rowCount: effectiveRowCount,
+                          itemOriginalX: effectiveItemOriginalX,
+                          topContentSpace: effectiveTopContentSpace,
+                          itemSpace: effectiveItemSpace,
+                          itemTrailingSpace: effectiveItemTrailingSpace),
                       contentHeight: full.contentHeight)
         }
         let items = result.frames.map { NSCollectionLayoutGroupCustomItem(frame: $0) }
@@ -2234,7 +2413,9 @@ extension PTCollectionView {
         waterfallCache.set(PTCollectionWaterfallCache(items: items,
                                                       contentHeight: result.contentHeight,
                                                       rowIdentifiers: rowIdentifiers,
-                                                      columnHeights: result.columnHeights),
+                                                      columnHeights: result.columnHeights,
+                                                      rowContentRevisions: currentRowContentRevisions,
+                                                      rowMeasurementSignatures: currentRowMeasurementSignatures),
                            for: key)
         return (items, result.contentHeight)
     }
@@ -2246,53 +2427,39 @@ extension PTCollectionView {
     }
 
     private func waterfallConfigurationSignature(width: CGFloat,
-                                                config: PTCollectionViewConfig) -> UInt64 {
+                                                rowCount: Int,
+                                                itemOriginalX: CGFloat,
+                                                topContentSpace: CGFloat,
+                                                bottomContentSpace: CGFloat,
+                                                itemSpace: CGFloat,
+                                                itemTrailingSpace: CGFloat) -> UInt64 {
         var hasher = Hasher()
         hasher.combine(PTCollectionLayoutGeometry.finite(width))
-        hasher.combine(config.rowCount)
-        hasher.combine(PTCollectionLayoutGeometry.finite(config.itemOriginalX))
-        hasher.combine(PTCollectionLayoutGeometry.finite(config.contentTopSpace))
-        hasher.combine(PTCollectionLayoutGeometry.finite(config.contentBottomSpace))
-        hasher.combine(PTCollectionLayoutGeometry.finite(config.cellLeadingSpace))
-        hasher.combine(PTCollectionLayoutGeometry.finite(config.cellTrailingSpace))
+        hasher.combine(rowCount)
+        hasher.combine(PTCollectionLayoutGeometry.finite(itemOriginalX))
+        hasher.combine(PTCollectionLayoutGeometry.finite(topContentSpace))
+        hasher.combine(PTCollectionLayoutGeometry.finite(bottomContentSpace))
+        hasher.combine(PTCollectionLayoutGeometry.finite(itemSpace))
+        hasher.combine(PTCollectionLayoutGeometry.finite(itemTrailingSpace))
         return UInt64(truncatingIfNeeded: hasher.finalize())
     }
 
     private func waterfallPrefixMatches(cachedValue: PTCollectionWaterfallCache,
-                                        data: [AnyObject],
-                                        width: CGFloat,
-                                        config: PTCollectionViewConfig,
-                                        itemHeight: (Int, AnyObject) -> CGFloat) -> Bool {
+                                        rowIdentifiers: [PTRowIdentifier],
+                                        rowContentRevisions: [UInt64],
+                                        rowMeasurementSignatures: [UInt64]) -> Bool {
         let prefixCount = cachedValue.rowIdentifiers.count
         guard prefixCount > 0,
-              prefixCount <= data.count,
+              prefixCount <= rowIdentifiers.count,
               cachedValue.items.count == prefixCount,
+              cachedValue.rowContentRevisions.count == prefixCount,
+              cachedValue.rowMeasurementSignatures.count == prefixCount,
               cachedValue.columnHeights.allSatisfy(\.isFinite) else {
             return false
         }
-
-        let prefixData = Array(data.prefix(prefixCount))
-        let prefix = PTCollectionLayoutGeometry.waterfall(
-            data: prefixData,
-            width: width,
-            rowCount: max(1, config.rowCount),
-            itemOriginalX: config.itemOriginalX,
-            topContentSpace: config.contentTopSpace,
-            bottomContentSpace: config.contentBottomSpace,
-            itemSpace: config.cellLeadingSpace,
-            itemTrailingSpace: config.cellTrailingSpace,
-            itemHeight: itemHeight)
-        let cachedFrames = cachedValue.items.map(\.frame)
-        guard prefix.frames == cachedFrames else { return false }
-        let prefixColumns = PTCollectionLayoutGeometry.waterfallColumnHeights(
-            frames: prefix.frames,
-            width: width,
-            rowCount: max(1, config.rowCount),
-            itemOriginalX: config.itemOriginalX,
-            topContentSpace: config.contentTopSpace,
-            itemSpace: config.cellLeadingSpace,
-            itemTrailingSpace: config.cellTrailingSpace)
-        return prefixColumns == cachedValue.columnHeights
+        return Array(rowIdentifiers.prefix(prefixCount)) == cachedValue.rowIdentifiers
+            && Array(rowContentRevisions.prefix(prefixCount)) == cachedValue.rowContentRevisions
+            && Array(rowMeasurementSignatures.prefix(prefixCount)) == cachedValue.rowMeasurementSignatures
     }
 }
 
@@ -2427,7 +2594,77 @@ extension PTCollectionView {
 
 //MARK: Refresh
 extension PTCollectionView {
+    /// Creates a collection-owned refresh identity from the currently
+    /// installed UIKit refresh controls. A stale token cannot complete a
+    /// later pull/load-more cycle.
+    @discardableResult
+    @nonobjc public func beginRefreshTransaction() -> PTCollectionRefreshToken {
+        _ = collectionView.pt.header?.beginRefreshTransaction()
+        _ = collectionView.pt.footer?.beginRefreshTransaction()
+        _ = collectionView.pt.trailer?.beginRefreshTransaction()
+        _ = collectionView.pt.leftHeader?.beginRefreshTransaction()
+        _ = collectionView.pt.autoFooter?.beginRefreshTransaction()
+        adoptRefreshTransactionFromControls()
+        if let currentRefreshTransaction { return currentRefreshTransaction }
+        return makeRefreshTransactionToken()
+    }
+
+    /// Called immediately before a legacy header/footer callback is delivered,
+    /// after the refresh component has already created its own PTRefreshToken.
+    func adoptRefreshTransactionFromControls() {
+        let headerToken = collectionView.pt.header?.currentRefreshToken
+        let footerToken = collectionView.pt.footer?.currentRefreshToken
+        let trailerToken = collectionView.pt.trailer?.currentRefreshToken
+        let leftHeaderToken = collectionView.pt.leftHeader?.currentRefreshToken
+        let autoFooterToken = collectionView.pt.autoFooter?.currentRefreshToken
+        guard headerToken != nil || footerToken != nil || trailerToken != nil ||
+                leftHeaderToken != nil || autoFooterToken != nil else { return }
+
+        if let currentRefreshTransaction,
+           currentRefreshTransaction.headerToken == headerToken,
+           currentRefreshTransaction.footerToken == footerToken,
+           currentRefreshTransaction.trailerToken == trailerToken,
+           currentRefreshTransaction.leftHeaderToken == leftHeaderToken,
+           currentRefreshTransaction.autoFooterToken == autoFooterToken {
+            return
+        }
+        makeRefreshTransactionToken(headerToken: headerToken,
+                                    footerToken: footerToken,
+                                    trailerToken: trailerToken,
+                                    leftHeaderToken: leftHeaderToken,
+                                    autoFooterToken: autoFooterToken)
+    }
+
+    @discardableResult
+    @nonobjc public func endRefresh(using token: PTCollectionRefreshToken) -> Bool {
+        guard currentRefreshTransaction == token else { return false }
+        if let headerToken = token.headerToken {
+            collectionView.pt.header?.endRefreshing(using: headerToken)
+        }
+        if let footerToken = token.footerToken {
+            collectionView.pt.footer?.endRefreshing(using: footerToken)
+        }
+        if let trailerToken = token.trailerToken {
+            collectionView.pt.trailer?.endRefreshing(using: trailerToken)
+        }
+        if let leftHeaderToken = token.leftHeaderToken {
+            collectionView.pt.leftHeader?.endRefreshing(using: leftHeaderToken)
+        }
+        if let autoFooterToken = token.autoFooterToken {
+            collectionView.pt.autoFooter?.endRefreshing(using: autoFooterToken)
+        }
+        currentRefreshTransaction = nil
+        return true
+    }
+
     public func endRefresh() {
+        // A token-aware load-more owner must release its own request. A
+        // legacy endRefresh call is intentionally not allowed to close it.
+        if activeSmartPrefetchToken != nil && !smartPrefetchRequestIsLegacy { return }
+        if let currentRefreshTransaction {
+            _ = endRefresh(using: currentRefreshTransaction)
+            return
+        }
         // The host's refresh completion is the explicit release for a failed
         // or retryable load-more request when no new page was committed.
         resetSmartPrefetchGate()
@@ -2435,17 +2672,45 @@ extension PTCollectionView {
     }
     
     public func footerRefreshNoMore () {
+        guard activeSmartPrefetchToken == nil || smartPrefetchRequestIsLegacy else { return }
         smartPrefetchNoMoreData = true
         resetSmartPrefetchGate()
+        collectionView.pt.footer?.endRefreshingWithNoMoreData()
+        collectionView.pt.autoFooter?.endRefreshingWithNoMoreData()
+    }
+
+    /// Token-aware no-more-data completion. It is a no-op for a stale page
+    /// response and therefore cannot mark a newer footer cycle as exhausted.
+    @nonobjc public func footerRefreshNoMore(using token: PTCollectionLoadMoreToken) {
+        guard finishSmartPrefetch(token, noMoreData: true) else { return }
         collectionView.pt.footer?.endRefreshingWithNoMoreData()
         collectionView.pt.autoFooter?.endRefreshingWithNoMoreData()
     }
     
     public func footerRefreshReset() {
         smartPrefetchNoMoreData = false
-        resetSmartPrefetchGate()
+        advanceSmartPrefetchGeneration(resetNoMoreData: true)
+        currentRefreshTransaction = nil
         collectionView.pt.footer?.resetNoMoreData()
         collectionView.pt.autoFooter?.resetNoMoreData()
+    }
+
+    private func makeRefreshTransactionToken(headerToken: PTRefreshToken? = nil,
+                                              footerToken: PTRefreshToken? = nil,
+                                              trailerToken: PTRefreshToken? = nil,
+                                              leftHeaderToken: PTRefreshToken? = nil,
+                                              autoFooterToken: PTRefreshToken? = nil) -> PTCollectionRefreshToken {
+        refreshTransactionGeneration &+= 1
+        if refreshTransactionGeneration == 0 { refreshTransactionGeneration = 1 }
+        let token = PTCollectionRefreshToken(generation: refreshTransactionGeneration,
+                                             modelRevision: modelStore.revision,
+                                             headerToken: headerToken,
+                                             footerToken: footerToken,
+                                             trailerToken: trailerToken,
+                                             leftHeaderToken: leftHeaderToken,
+                                             autoFooterToken: autoFooterToken)
+        currentRefreshTransaction = token
+        return token
     }
 }
 
@@ -2472,25 +2737,26 @@ extension PTCollectionView {
     public func reloadSections(at indexes: [Int],
                                animated: Bool = true,
                                completion: PTActionTask? = nil) {
-        updateCoordinator.enqueue(name: "reloadSections", sections: indexes) { [weak self] finish in
+        updateCoordinator.enqueue(name: "reloadSections",
+                                  sections: indexes,
+                                  cancellationCompletion: { @MainActor in completion?() }) { [weak self] finish in
             guard let self else {
                 completion?()
                 finish()
                 return
             }
 
-            var snapshot = self.diffableDataSource.snapshot()
-
             var seenIndexes = Set<Int>()
+            let sectionIdentifiers = self.modelStore.sectionIdentifiers()
 
             let validIndexes = indexes.filter { index in
                 index >= 0 &&
-                index < snapshot.sectionIdentifiers.count &&
+                index < sectionIdentifiers.count &&
                 seenIndexes.insert(index).inserted
             }
 
             let validSections = validIndexes.map {
-                snapshot.sectionIdentifiers[$0]
+                sectionIdentifiers[$0]
             }
 
             guard !validSections.isEmpty else {
@@ -2508,6 +2774,7 @@ extension PTCollectionView {
                 self.markSectionDirty(index)
             }
 
+            var snapshot = self.diffableDataSource.snapshot()
             snapshot.reloadSections(validSections)
 
             self.applySnapshot(
@@ -2523,82 +2790,40 @@ extension PTCollectionView {
     public func reloadRows(_ rows: [PTRows],
                            in section: Int,
                            completion: PTActionTask? = nil) {
-        updateCoordinator.enqueue(name: "reloadRows", kind: .content) { [weak self] finish in
+        updateCoordinator.enqueue(name: "reloadRows",
+                                  kind: .content,
+                                  cancellationCompletion: { @MainActor in completion?() }) { [weak self] finish in
             guard let self else {
                 completion?()
                 finish()
                 return
             }
 
-            var snapshot = self.diffableDataSource.snapshot()
-
-            guard section >= 0,
-                  section < snapshot.sectionIdentifiers.count else {
+            let sectionIDs = self.modelStore.sectionIdentifiers()
+            guard section >= 0, section < sectionIDs.count else {
+                self.reportUpdateError(.invalidSectionIndex(section))
                 completion?()
                 finish()
                 return
             }
-
-            let sectionSnapshot = snapshot.sectionIdentifiers[section]
-            let sectionModel = self.resolvedSection(sectionSnapshot)
-
-            let sectionRowIDs = Set(
-                snapshot
-                    .itemIdentifiers(inSection: sectionSnapshot)
-                    .map(\.diffId)
-            )
-
-            var seenRows = Set<String>()
-
-            let existingRows = rows.filter {
-                sectionRowIDs.contains($0.diffId) &&
-                seenRows.insert($0.diffId).inserted
-            }
-
-            guard !existingRows.isEmpty else {
+            let sectionID = sectionIDs[section]
+            let rowIDs = rows.map { PTRowIdentifier($0.diffId) }
+            guard !rowIDs.isEmpty,
+                  Set(rowIDs).count == rowIDs.count,
+                  rowIDs.allSatisfy({ self.modelStore.rowLocation(for: $0)?.section == sectionID }),
+                  self.modelStore.update(rows: rows) else {
+                self.reportUpdateError(.duplicateRowIdentifier("reloadRows"))
                 completion?()
                 finish()
                 return
             }
-
-            self.modelStore.update(rows: existingRows)
-
-            let width = self.collectionView.bounds.width
-
-            for row in existingRows {
-                self.heightCache.remove(
-                    forKey: self.heightCacheKey(for: PTRowIdentifier(row.diffId), width: width)
-                )
-            }
-
-            self.layoutCache.remove(
-                forKey: LayoutCacheKey(
-                    section: section,
-                    width: width,
-                    version: sectionModel.layoutVersion,
-                    layoutRevision: self.runtimeLayoutRevision
-                )
-            )
-
-            if self.viewConfig.viewType == .WaterFall,
-               self.waterFallLayout != nil {
-                self.clearWaterfallCache(section: section)
-            }
-
-            self.markSectionDirty(section)
-
-            self.cellConfigurationDiagnostics.request(existingRows.map { PTRowIdentifier($0.diffId) })
-            snapshot.reconfigureItems(existingRows)
-
-            let animated = self.contentAnimationEnabled
-
-            self.applySnapshot(
-                snapshot,
-                animatingDifferences: animated
-            ) {
+            self.performContentRefresh(sectionIDs: [sectionID],
+                                       rowIDs: Set(rowIDs),
+                                       invalidateLayout: true,
+                                       finish: {
                 completion?()
                 finish()
-            }
+            })
         }
     }
     
@@ -2606,107 +2831,52 @@ extension PTCollectionView {
                                    completion: PTActionTask? = nil) {
         updateCoordinator.enqueue(name: "reloadSectionRows",
                                   kind: .content,
-                                  sections: Array(rowsMap.keys)) { [weak self] finish in
+                                  sections: Array(rowsMap.keys),
+                                  cancellationCompletion: completion) { [weak self] finish in
             guard let self else {
                 completion?()
                 finish()
                 return
             }
 
-            var snapshot = self.diffableDataSource.snapshot()
-            let containerWidth = self.collectionView.bounds.width
-
-            var allRowsToReload: [PTRows] = []
-            var seenRows = Set<String>()
-
+            let sectionIDs = self.modelStore.sectionIdentifiers()
+            var admittedSectionIDs = Set<PTSectionIdentifier>()
+            var allRows: [PTRows] = []
+            var seenRows = Set<PTRowIdentifier>()
             for (sectionIndex, rows) in rowsMap {
-
-                guard sectionIndex >= 0,
-                      sectionIndex < snapshot.sectionIdentifiers.count else {
-                    continue
-                }
-
-                let sectionModel =
-                    self.resolvedSection(snapshot.sectionIdentifiers[sectionIndex])
-                let sectionSnapshot = snapshot.sectionIdentifiers[sectionIndex]
-
-                let sectionRowIDs = Set(
-                    snapshot
-                        .itemIdentifiers(inSection: sectionSnapshot)
-                        .map(\.diffId)
-                )
-
-                let existingRows = rows.filter {
-                    sectionRowIDs.contains($0.diffId) &&
-                    seenRows.insert($0.diffId).inserted
-                }
-
-                guard !existingRows.isEmpty else {
-                    continue
-                }
-
-                for row in existingRows {
-                    self.heightCache.remove(
-                        forKey: self.heightCacheKey(for: PTRowIdentifier(row.diffId), width: containerWidth)
-                    )
-                }
-
-                self.layoutCache.remove(
-                    forKey: LayoutCacheKey(
-                        section: sectionIndex,
-                        width: containerWidth,
-                        version: sectionModel.layoutVersion,
-                        layoutRevision: self.runtimeLayoutRevision
-                    )
-                )
-
-                if self.viewConfig.viewType == .WaterFall,
-                   self.waterFallLayout != nil {
-                    self.clearWaterfallCache(
-                        section: sectionIndex
-                    )
-                }
-
-                sectionModel.layoutVersion += 1
-
-                allRowsToReload.append(
-                    contentsOf: existingRows
-                )
-            }
-
-            guard !allRowsToReload.isEmpty else {
-                completion?()
-                finish()
-                return
-            }
-
-            self.modelStore.update(rows: allRowsToReload)
-            self.cellConfigurationDiagnostics.request(allRowsToReload.map { PTRowIdentifier($0.diffId) })
-            snapshot.reconfigureItems(allRowsToReload)
-
-            let animated = self.contentAnimationEnabled
-
-            self.applySnapshot(
-                snapshot,
-                animatingDifferences: animated
-            ) { [weak self] in
-
-                guard let self else {
+                guard sectionIndex >= 0, sectionIndex < sectionIDs.count else {
+                    self.reportUpdateError(.invalidSectionIndex(sectionIndex))
                     completion?()
                     finish()
                     return
                 }
-
-                if self.viewConfig.viewType == .WaterFall,
-                   self.waterFallLayout != nil {
-                    self.collectionView
-                        .collectionViewLayout
-                        .invalidateLayout()
+                let sectionID = sectionIDs[sectionIndex]
+                admittedSectionIDs.insert(sectionID)
+                for row in rows {
+                    let rowID = PTRowIdentifier(row.diffId)
+                    guard seenRows.insert(rowID).inserted,
+                          self.modelStore.rowLocation(for: rowID)?.section == sectionID else {
+                        self.reportUpdateError(.duplicateRowIdentifier("reloadSectionRows"))
+                        completion?()
+                        finish()
+                        return
+                    }
+                    allRows.append(row)
                 }
-
+            }
+            guard !allRows.isEmpty, self.modelStore.update(rows: allRows) else {
+                self.reportUpdateError(.duplicateRowIdentifier("reloadSectionRows"))
                 completion?()
                 finish()
+                return
             }
+            self.performContentRefresh(sectionIDs: admittedSectionIDs,
+                                       rowIDs: seenRows,
+                                       invalidateLayout: true,
+                                       finish: {
+                completion?()
+                finish()
+            })
         }
     }
     
@@ -2802,7 +2972,8 @@ extension PTCollectionView {
 
             self.applySnapshot(
                 snapshot,
-                animatingDifferences: animated && self.contentAnimationEnabled
+                animatingDifferences: animated && self.contentAnimationEnabled,
+                invalidatesOrthogonalGeometry: false
             ) {
                 completion?()
                 finish()
@@ -2858,12 +3029,13 @@ extension PTCollectionView {
                 return
             }
             let snapshot = self.diffableDataSource.snapshot()
-            let rowIDs = self.rowIdentifiers(for: Set(indexPaths), in: snapshot)
-            guard !rowIDs.isEmpty else {
+            let logicalIDs = Set(self.logicalRowIdentifiers(for: Set(indexPaths), in: snapshot))
+            guard !logicalIDs.isEmpty else {
                 completion?()
                 finish()
                 return
             }
+            let rowIDs = logicalIDs.flatMap { self.presentationAdapter.physicalIDs(for: $0) }
             var replacementSnapshot = snapshot
             replacementSnapshot.reloadItemIdentifiers(rowIDs)
             self.applySnapshot(replacementSnapshot,
@@ -2886,13 +3058,18 @@ extension PTCollectionView {
                 finish()
                 return
             }
-            let snapshot = self.diffableDataSource.snapshot()
-            let rowIDs = self.rowIdentifiers(for: Set(indexes), in: snapshot)
+            let sectionIdentifiers = self.modelStore.sectionIdentifiers()
+            let logicalIDs: Set<PTRowIdentifier> = Set(indexes.flatMap { index -> [PTRowIdentifier] in
+                guard sectionIdentifiers.indices.contains(index) else { return [] }
+                return self.modelStore.rowIdentifiers(in: sectionIdentifiers[index])
+            })
+            let rowIDs = logicalIDs.flatMap { self.presentationAdapter.physicalIDs(for: $0) }
             guard !rowIDs.isEmpty else {
                 completion?()
                 finish()
                 return
             }
+            let snapshot = self.diffableDataSource.snapshot()
             var replacementSnapshot = snapshot
             replacementSnapshot.reloadItemIdentifiers(rowIDs)
             self.applySnapshot(replacementSnapshot,
@@ -3063,10 +3240,9 @@ extension PTCollectionView {
                 return
             }
             var sections = Set<Int>()
-            let width = self.collectionView.bounds.width
             for indexPath in indexPaths {
-                guard let row = self.diffableDataSource.itemIdentifier(for: indexPath) else { continue }
-                self.heightCache.remove(forKey: self.heightCacheKey(for: row, width: width))
+                guard self.diffableDataSource.itemIdentifier(for: indexPath) != nil else { continue }
+                self.heightCache.removeAll()
                 sections.insert(indexPath.section)
             }
             for section in sections {

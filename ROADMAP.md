@@ -19,6 +19,12 @@
 - ✅ 阶段 E（020～022）：A/B harness、acceptance matrix、candidate-aware release gate、ledger 和 handoff 文档已完成静态收口。
 - ⬜ Xcode consumer、Archive、宿主 runtime、真机、视觉、Instruments 性能证据和正式 `6.0.3` tag 仍由 Jax 验收；本轮未将 `PENDING_JAX` 计为通过。
 
+## PTools 6.0.3 PT603-V3-001～013 PTCollectionView 最终运行时/布局/发布收口
+
+- ✅ 阶段 A～D 已完成累计 scope、legacy refresh/no-op、ModelStore 结构 owner、projection、Normal/Grid/Waterfall geometry、Waterfall checkpoint、Item Snap、PhotoKit lease 和 Smart Prefetch/refresh token 收口。
+- ✅ 阶段 E 已完成公共 API A/B fixture、真实样本 validator、V3 handoff、candidate-aware final gate 和 13 项 ledger 收口；不生成伪造性能数据。
+- ⬜ Xcode consumer、Archive、宿主 runtime、真机、视觉、Instruments 性能证据和正式 `6.0.3` tag 仍由 Jax 验收；`PENDING_JAX` 不计为发布通过。
+
 当前 6.x 的唯一后续路线入口是 [PT6 V6 Roadmap](docs/PT6/PT6_V6_ROADMAP.md)。本文件后面的 5.x
 章节保留为历史时间线，不代表新的 6.0.0 API 计划。
 

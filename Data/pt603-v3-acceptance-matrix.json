@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "schema": "PT603-V3-Collection-Acceptance-Matrix/1",
+  "version": "6.0.3",
+  "status": "STATIC_MATRIX",
+  "externalValidation": "PENDING_JAX",
+  "baseline": {
+    "commit": "fd851d48b5be252cc1c2a5b67bf33c4ac257a1d6",
+    "tree": "03b6b83b36e49626f9cbdfde87e79b09ed37cfba",
+    "tag": "6.0.2"
+  },
+  "fixture": "Tests/Fixtures/PT603CollectionAB/PT603CollectionABHost.swift",
+  "workloads": [
+    {"id":"fixed-normal-10k-first-screen","api":"PTCollectionView.showCollectionDetail","rows":10000,"samples":10,"coldStarts":5},
+    {"id":"public-single-row-update","api":"PTCollectionView.updateRow","rows":10000,"samples":10,"coldStarts":0},
+    {"id":"item-snap-drag-deceleration","api":"PTCollectionView.updateScrollConfiguration","rows":10000,"samples":10,"coldStarts":0}
+  ],
+  "requiredSampleFields": [
+    "baselineCommit", "candidateCommit", "fixtureHash", "deviceModel", "osBuild", "xcodeVersion", "sdk", "configuration", "workload", "mode", "elapsedNanoseconds", "hitchTimeRatio", "cpuPercent", "memoryPeakBytes", "status"
+  ],
+  "rules": {
+    "sameDeviceAndOS": true,
+    "sameHostAndSeed": true,
+    "noSyntheticMeasurements": true,
+    "missingEvidence": "PENDING_JAX",
+    "mixedCandidateSamples": "FAIL"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "schema": "PT603-V3-Collection-Task-Ledger/1",
+  "plan": "PTools_6.0.3_V3_Final_Collection_Runtime_Layout_Release_Closure_Plan.md",
+  "version": "6.0.3",
+  "baseline": {
+    "commit": "fd851d48b5be252cc1c2a5b67bf33c4ac257a1d6",
+    "tree": "03b6b83b36e49626f9cbdfde87e79b09ed37cfba",
+    "tag": "6.0.2"
+  },
+  "candidateBinding": {
+    "mode": "EXPLICIT_SHA_AND_TREE",
+    "commit": "SUPPLIED_BY_GATE",
+    "tree": "SUPPLIED_BY_GATE",
+    "workingTreeMode": true
+  },
+  "statusPolicy": [
+    "PLANNED",
+    "IN_PROGRESS",
+    "DONE",
+    "NO_CHANGE_VERIFIED",
+    "BLOCKED"
+  ],
+  "externalValidation": "PENDING_JAX",
+  "phases": [
+    {"id":"A","tasks":"PT603-V3-001..002","status":"DONE","source":"PASS","static":"PASS","unit":"NOT_RUN","external":"PENDING_JAX"},
+    {"id":"B","tasks":"PT603-V3-003..006","status":"DONE","source":"PASS","static":"PASS","unit":"NOT_RUN","external":"PENDING_JAX"},
+    {"id":"C","tasks":"PT603-V3-007..009","status":"DONE","source":"PASS","static":"PASS","unit":"NOT_RUN","external":"PENDING_JAX"},
+    {"id":"D","tasks":"PT603-V3-010..011","status":"DONE","source":"PASS","static":"PASS","unit":"NOT_RUN","external":"PENDING_JAX"},
+    {"id":"E","tasks":"PT603-V3-012..013","status":"DONE","source":"PASS","static":"PASS","unit":"NOT_RUN","external":"PENDING_JAX"}
+  ],
+  "tasks": [
+    {"id":"PT603-V3-001","phase":"A","priority":"P0","title":"V1/V2/V3 累计 scope 与统一 current gate","status":"DONE","codeStatus":"DONE","staticStatus":"PASS","unitStatus":"NOT_RUN","sourceFiles":["Scripts/CI/validate_pt603_v3_release_gate.py","Data/pt603-v3-scope.json",".github/workflows/release-validation.yml",".github/workflows/ptools-governance.yml"],"notes":"历史 V1/V2 通过 immutable anchor 精确解析，V3 新文件使用 exact allowlist，Debug 路径始终拒绝。"},
+    {"id":"PT603-V3-002","phase":"A","priority":"P0","title":"候选 SHA/tree、VERSION、parser 与 negative fixture","status":"DONE","codeStatus":"DONE","staticStatus":"PASS","unitStatus":"NOT_RUN","sourceFiles":["Scripts/CI/validate_pt603_v3_release_gate.py","Tests/CI/test_validate_pt603_v3_release_gate.py","Data/pt603-v3-release-contract.json"],"notes":"release mode 必须绑定显式候选；working-tree 仅供开发反馈；缺 parser、错误 SHA、空证据和越域路径均有失败边界。"},
+    {"id":"PT603-V3-003","phase":"B","priority":"P0","title":"恢复 legacy 刷新契约与正确 no-op","status":"DONE","codeStatus":"DONE","staticStatus":"PASS","unitStatus":"NOT_RUN","sourceFiles":["PooToolsSource/Base/PTCollectionView.swift","PooToolsSource/Base/PTCollectionModelStore.swift","Tests/PToolsListTests/PTCollectionTransactionTests.swift"],"notes":"legacy 默认路径不再使用 changed-only no-op；显式 opt-in 才能按完整 receipt 跳过等价提交，并纳入几何/装饰签名。"},
+    {"id":"PT603-V3-004","phase":"B","priority":"P0","title":"结构 mutation 单 owner、负索引与重复身份","status":"DONE","codeStatus":"DONE","staticStatus":"PASS","unitStatus":"NOT_RUN","sourceFiles":["PooToolsSource/Base/PTCollectionView.swift","PooToolsSource/Base/PTCollectionModelStore.swift","Tests/PToolsListTests/PTCollectionTransactionTests.swift"],"notes":"结构 API 先在 ModelStore 原子验证，再统一从逻辑模型生成 snapshot；负索引、重复身份和越界不会产生部分写。"},
+    {"id":"PT603-V3-005","phase":"B","priority":"P0","title":"Infinite projection reload/reconfigure 正确性","status":"DONE","codeStatus":"DONE","staticStatus":"PASS","unitStatus":"NOT_RUN","sourceFiles":["PooToolsSource/Base/PTCollectionView.swift","PooToolsSource/Base/PTCollectionPresentationAdapter.swift","PooToolsSource/Base/PTCollectionScrollIntegration.swift","Tests/PToolsListTests/PTCollectionTransactionTests.swift"],"notes":"投影提交统一走 applySnapshot；物理 slot 命名空间避免逻辑 ID 冲突，reuse signature 改变时走 reload 而非仅 reconfigure。"},
+    {"id":"PT603-V3-006","phase":"B","priority":"P1","title":"Content refresh 增量与 binding/queue 收尾","status":"DONE","codeStatus":"DONE","staticStatus":"PASS","unitStatus":"NOT_RUN","sourceFiles":["PooToolsSource/Base/PTCollectionView.swift","PooToolsSource/Base/PTCollectionUpdateCoordinator.swift","Tests/PToolsListTests/PTCollectionTransactionTests.swift"],"notes":"content refresh 通过 ModelStore/Projection 索引直接定位受影响 ID；receipt 局部更新，旧 didEnd 回调不得清除仍在当前位置的新 binding，取消队列会释放结构 completion。"},
+    {"id":"PT603-V3-007","phase":"C","priority":"P0","title":"Normal/Grid/Horizontal 像素与 spacing 兼容","status":"DONE","codeStatus":"DONE","staticStatus":"PASS","unitStatus":"NOT_RUN","sourceFiles":["PooToolsSource/Base/PTCollectionView.swift","PooToolsSource/Base/PTCollectionViewLayoutSupport.swift","Tests/PToolsListTests/PTCollectionTransactionTests.swift"],"notes":"Normal 的 top/bottom 与 row gap 由 section 单次拥有；Grid 固定配置列宽，Waterfall 使用有效内容宽度；新增 partial-row geometry 断言。"},
+    {"id":"PT603-V3-008","phase":"C","priority":"P0","title":"Waterfall height cache 与 prefix 真增量","status":"DONE","codeStatus":"DONE","staticStatus":"PASS","unitStatus":"NOT_RUN","sourceFiles":["PooToolsSource/Base/PTCollectionView.swift","PooToolsSource/Base/PTCollectionViewLayoutSupport.swift","Tests/PToolsListTests/PTCollectionTransactionTests.swift"],"notes":"高度 key 绑定当前 ModelStore revision、section/position、scale/traits 和 geometry signature；cache 保存 row proof 与 column checkpoint，append 不重算完整 prefix。"},
+    {"id":"PT603-V3-009","phase":"C","priority":"P0","title":"Item Snap 目标搜索与 Orthogonal handler 隔离","status":"DONE","codeStatus":"DONE","staticStatus":"PASS","unitStatus":"NOT_RUN","sourceFiles":["PooToolsSource/Base/PTCollectionScrollIntegration.swift","PooToolsSource/Base/PTCollectionView.swift","Tests/PToolsListTests/PTCollectionTransactionTests.swift"],"notes":"Item Snap 以真实 target rect 查询布局属性，fallback 仍有界；Orthogonal handler 使用稳定 Section ID/代际，不因 content-only apply 失效。"},
+    {"id":"PT603-V3-010","phase":"D","priority":"P0","title":"PhotoKit lease 代际与有界回收","status":"DONE","codeStatus":"DONE","staticStatus":"PASS","unitStatus":"NOT_RUN","sourceFiles":["PooToolsSource/Base/PTCollectionPrefetchCoordinator.swift","Tests/PToolsListTests/PTCollectionV3ClosureTests.swift"],"notes":"租约保存原始 targetSize；空租约不入表；active lease、indexPath 映射和 ambiguous shield 均有上限，旧/重复取消只会保守屏蔽，不会释放新代资源。"},
+    {"id":"PT603-V3-011","phase":"D","priority":"P0","title":"Smart Prefetch/refresh 旧终态与 detach","status":"DONE","codeStatus":"DONE","staticStatus":"PASS","unitStatus":"NOT_RUN","sourceFiles":["PooToolsSource/Base/PTCollectionInteractionCoordinator.swift","PooToolsSource/Base/PTCollectionView.swift","PooToolsSource/Base/PTCollectionSkeletonCoordinator.swift"],"notes":"Smart Prefetch 增加 token-aware single-flight；刷新控制器绑定 PTCollectionRefreshToken 与真实 PTRefreshToken；旧完成回调和 detach 不再关闭新代请求。"},
+    {"id":"PT603-V3-012","phase":"E","priority":"P1","title":"真实可运行 A/B harness","status":"DONE","codeStatus":"DONE","staticStatus":"PASS","unitStatus":"NOT_RUN","sourceFiles":["Tests/Fixtures/PT603CollectionAB/PT603CollectionABHost.swift","Scripts/CI/pt603_v3_ab_harness.py","Tests/CI/test_pt603_v3_ab_harness.py","Data/pt603-v3-ab-manifest.json"],"notes":"绑定真实 baseline/candidate 与 fixture hash；只验证 XCTest/Instruments 原始样本，不生成耗时、hitch、CPU 或内存数据。"},
+    {"id":"PT603-V3-013","phase":"E","priority":"P0","title":"V3 release evidence 与 tag handoff","status":"DONE","codeStatus":"DONE","staticStatus":"PASS","unitStatus":"NOT_RUN","sourceFiles":["Data/pt603-v3-task-ledger.json","Data/pt603-v3-handoff.md","Data/pt603-v3-release-contract.json","README.md","ROADMAP.md","CHANGELOG.md","RELEASE.md"],"notes":"源码和静态证据已收口；Xcode/真机/Archive/Instruments 外部验证与正式 tag 仍交给 Jax 决定。"}
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "schema": "PT603-V3-Collection-Release-Contract/1",
+  "version": "6.0.3",
+  "status": "STATIC_PASS",
+  "sourceStatus": "DONE",
+  "staticStatus": "PASS",
+  "unitStatus": "NOT_RUN",
+  "externalValidation": "PENDING_JAX",
+  "baseline": {
+    "commit": "fd851d48b5be252cc1c2a5b67bf33c4ac257a1d6",
+    "tree": "03b6b83b36e49626f9cbdfde87e79b09ed37cfba",
+    "tag": "6.0.2"
+  },
+  "approvedAnchors": {
+    "v1": {"commit":"4c9b48bbf15798dc3e239c4b79b463127adf524d","tree":"8527b4ce6365055e2b750e6fdfe1627824d8d00d"},
+    "v2": {"commit":"adfedeae02049268e46482829815f43b5a3754f7","tree":"348ddf89925a216f77f55d3b9ec050a4ebcd546e"}
+  },
+  "currentGate": "Scripts/CI/validate_pt603_v3_release_gate.py",
+  "candidatePolicy": {
+    "releaseRequires": ["explicitCommit", "explicitTree", "candidateVERSION", "baselineAncestry", "exactCumulativeScope"],
+    "workingTreeMeaning": "development feedback only",
+    "noParseBypass": true
+  },
+  "parser": {
+    "requiredWhenAvailable": true,
+    "command": "swiftc -frontend -parse",
+    "claim": "syntax/static parse only; not a typecheck or Xcode build"
+  },
+  "moduleContract": {
+    "packageManager": "SwiftPM-only",
+    "minimumOS": "iOS 17.0",
+    "swift": "Swift 6",
+    "newProducts": [],
+    "newResources": [],
+    "newCollectionDataCollection": false,
+    "diagnosticsPayloadFree": true
+  },
+  "tagPolicy": "do not create 6.0.3 tag automatically; Jax decides after external validation"
+}

@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "schema": "PT603-V3-Collection-AB-Manifest/1",
+  "version": "6.0.3",
+  "status": "READY_STATIC",
+  "externalValidation": "PENDING_JAX",
+  "baseline": {
+    "tag": "6.0.2",
+    "commit": "fd851d48b5be252cc1c2a5b67bf33c4ac257a1d6",
+    "tree": "03b6b83b36e49626f9cbdfde87e79b09ed37cfba"
+  },
+  "candidate": {
+    "commit": "WORKING_TREE",
+    "tree": "WORKING_TREE"
+  },
+  "fixture": {
+    "source": "Tests/Fixtures/PT603CollectionAB/PT603CollectionABHost.swift",
+    "hash": "c6cb3bd3ca9b1c6e668647ee31317443ef9927aee9c90d3bc3fd65db1f6c22fd",
+    "publicAPIOnly": true,
+    "privateDependencies": false
+  },
+  "schemes": [
+    {
+      "id": "PT603-AB-6.0.2",
+      "revision": "6.0.2",
+      "configuration": "Release"
+    },
+    {
+      "id": "PT603-AB-6.0.3-candidate",
+      "revision": "WORKING_TREE",
+      "configuration": "Release"
+    }
+  ],
+  "workloads": [
+    {
+      "id": "fixed-normal-10k-first-screen",
+      "entryPoint": "loadFixedNormal10K",
+      "rows": 10000,
+      "coldStarts": 5,
+      "warmSamples": 10
+    },
+    {
+      "id": "public-single-row-update",
+      "entryPoint": "updatePublicSingleRow",
+      "rows": 10000,
+      "coldStarts": 0,
+      "warmSamples": 10
+    },
+    {
+      "id": "item-snap-drag-deceleration",
+      "entryPoint": "enableItemSnap",
+      "rows": 10000,
+      "coldStarts": 0,
+      "warmSamples": 10
+    }
+  ],
+  "sampleRules": {
+    "sameDevice": true,
+    "sameOSBuild": true,
+    "sameHost": true,
+    "noSyntheticMeasurements": true,
+    "missingEvidence": "PENDING_JAX"
+  }
+}

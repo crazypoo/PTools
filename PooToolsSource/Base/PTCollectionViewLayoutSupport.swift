@@ -20,6 +20,11 @@ struct PTCollectionWaterfallCache {
     var contentHeight: CGFloat = 0
     var rowIdentifiers: [PTRowIdentifier] = []
     var columnHeights: [CGFloat] = []
+    // English: Store the proof inputs for the cached prefix so append can
+    // continue from the checkpoint without re-running the whole prefix.
+    // 中文：保存缓存前缀的证明输入，让 append 可以从 checkpoint 继续，而不是重新计算整个前缀。
+    var rowContentRevisions: [UInt64] = []
+    var rowMeasurementSignatures: [UInt64] = []
 }
 
 struct PTCollectionWaterfallCacheKey: Hashable {

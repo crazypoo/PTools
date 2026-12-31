@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Candidate-aware final source gate for PTools 6.0.3 PT603-V1."""
+"""Compatibility wrapper for the current PTools 6.0.3 PT603-V3 gate."""
 
 from __future__ import annotations
 
@@ -18,7 +18,7 @@ def main() -> int:
     root = Path(__file__).resolve().parents[2]
     command = [
         sys.executable,
-        str(root / "Scripts/CI/validate_pt603_v1_phase.py"),
+        str(root / "Scripts/CI/validate_pt603_v3_release_gate.py"),
         "--require-complete",
     ]
     if args.candidate:

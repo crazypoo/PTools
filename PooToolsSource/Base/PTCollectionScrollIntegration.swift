@@ -546,60 +546,76 @@ extension PTCollectionView {
                                                      physicalIndex: Int,
                                                      indexPath: IndexPath)? {
         guard totalPages > 0 else { return nil }
-        let target: CGFloat
-        if viewConfig.scrollConfiguration.paging.itemAlignment == .center {
-            target = rawOffset + (effectiveScrollStyle.isHorizontal ? collectionView.bounds.width : collectionView.bounds.height) / 2
+        let horizontal = effectiveScrollStyle.isHorizontal
+        let viewportExtent = horizontal ? collectionView.bounds.width : collectionView.bounds.height
+        let safeViewportExtent = viewportExtent.isFinite && viewportExtent > 0 ? viewportExtent : 1
+        let target = viewConfig.scrollConfiguration.paging.itemAlignment == .center
+            ? rawOffset + safeViewportExtent / 2
+            : rawOffset
+
+        // Query the layout around the real target coordinate. The previous
+        // implementation only inspected a fixed logical-page window, which
+        // could miss the nearest 50pt item after a long fling. UIKit's layout
+        // query is spatial and remains independent of the total row count.
+        let queryExtent = max(safeViewportExtent * 2, 512)
+        let queryRect: CGRect
+        if horizontal {
+            queryRect = CGRect(x: target - queryExtent / 2,
+                               y: collectionView.bounds.minY,
+                               width: queryExtent,
+                               height: max(collectionView.bounds.height, 1))
         } else {
-            target = rawOffset
+            queryRect = CGRect(x: collectionView.bounds.minX,
+                               y: target - queryExtent / 2,
+                               width: max(collectionView.bounds.width, 1),
+                               height: queryExtent)
         }
 
-        // English: Item snap is finite, so use visible rows and a small offset
-        // window as the candidate set. Large lists no longer query every row.
-        // 中文：Item Snap 是有限分页，只从可见行和小范围偏移窗口取候选，长列表不再全表查询。
-        let candidateRadius = 8
-        var candidatePages = Set<Int>()
-        let visiblePages = collectionView.indexPathsForVisibleItems.compactMap { indexPath -> Int? in
-            guard let rowID = modelStore.rowIdentifier(at: indexPath) else { return nil }
-            return modelStore.globalIndex(for: rowID)
-        }
-        candidatePages.formUnion(visiblePages)
-        candidatePages.insert(max(0, min(currentPage, totalPages - 1)))
-        if let extent = pageExtent,
-           let estimated = PTCollectionPagingMath.roundedIndex(offset: rawOffset, extent: extent) {
-            candidatePages.insert(max(0, min(estimated, totalPages - 1)))
-        }
-        if totalPages <= 64 {
-            candidatePages.formUnion(0..<totalPages)
-        } else {
-            let seeds = Array(candidatePages)
-            for seed in seeds {
-                let lower = max(0, seed - candidateRadius)
-                let upper = min(totalPages - 1, seed + candidateRadius)
-                candidatePages.formUnion(lower...upper)
-            }
-            candidatePages.insert(0)
-            candidatePages.insert(totalPages - 1)
-        }
-
-        var nearest: (distance: CGFloat, logicalPage: Int, indexPath: IndexPath)?
-        for page in candidatePages.sorted() {
-            guard let entry = pageEntry(for: page) else { continue }
+        let spatialAttributes = collectionView.collectionViewLayout.layoutAttributesForElements(in: queryRect) ?? []
+        var candidates: [(distance: CGFloat, page: Int, indexPath: IndexPath)] = []
+        candidates.reserveCapacity(spatialAttributes.count)
+        for attributes in spatialAttributes where attributes.representedElementCategory == .cell {
+            guard let rowID = modelStore.rowIdentifier(at: attributes.indexPath),
+                  let page = modelStore.globalIndex(for: rowID) else { continue }
             performanceDiagnostics.increment(.geometryAttributeQuery)
-            guard let attributes = collectionView.layoutAttributesForItem(at: entry.indexPath) else { continue }
             let coordinate = viewConfig.scrollConfiguration.paging.itemAlignment == .center
-                ? (effectiveScrollStyle.isHorizontal ? attributes.center.x : attributes.center.y)
-                : (effectiveScrollStyle.isHorizontal ? attributes.frame.minX : attributes.frame.minY)
-            let distance = abs(coordinate - target)
-            if let current = nearest {
-                if distance < current.distance {
-                    nearest = (distance, page, entry.indexPath)
-                }
-            } else {
-                nearest = (distance, page, entry.indexPath)
+                ? (horizontal ? attributes.center.x : attributes.center.y)
+                : (horizontal ? attributes.frame.minX : attributes.frame.minY)
+            candidates.append((abs(coordinate - target), page, attributes.indexPath))
+        }
+
+        // A layout may not have materialized a far target yet. In that case,
+        // use a bounded fallback around the current/estimated page; it never
+        // falls back to scanning the whole logical model.
+        if candidates.isEmpty {
+            let estimatedPage = pageExtent.flatMap {
+                PTCollectionPagingMath.roundedIndex(offset: rawOffset, extent: $0)
+            }
+            var fallbackPages = Set<Int>([
+                max(0, min(currentPage, totalPages - 1)),
+                max(0, min(estimatedPage ?? currentPage, totalPages - 1))
+            ])
+            for seed in Array(fallbackPages) {
+                let lower = max(0, seed - 8)
+                let upper = min(totalPages - 1, seed + 8)
+                fallbackPages.formUnion(lower...upper)
+            }
+            for page in fallbackPages {
+                guard let entry = pageEntry(for: page),
+                      let attributes = collectionView.layoutAttributesForItem(at: entry.indexPath) else { continue }
+                performanceDiagnostics.increment(.geometryAttributeQuery)
+                let coordinate = viewConfig.scrollConfiguration.paging.itemAlignment == .center
+                    ? (horizontal ? attributes.center.x : attributes.center.y)
+                    : (horizontal ? attributes.frame.minX : attributes.frame.minY)
+                candidates.append((abs(coordinate - target), page, entry.indexPath))
             }
         }
-        guard let nearest else { return nil }
-        return (nearest.logicalPage, nearest.logicalPage, nearest.indexPath)
+
+        guard let nearest = candidates.min(by: { lhs, rhs in
+            if lhs.distance == rhs.distance { return lhs.page < rhs.page }
+            return lhs.distance < rhs.distance
+        }) else { return nil }
+        return (nearest.page, nearest.page, nearest.indexPath)
     }
 
     var pageExtent: CGFloat? {

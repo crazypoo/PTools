@@ -17,6 +17,12 @@
 - [x] `Data/pt603-v2-task-ledger.json`、`Data/pt603-v2-scope.json`、`Data/pt603-v2-acceptance-matrix.json`、`Data/pt603-v2-release-contract.json` 和 `Data/pt603-v2-handoff.md` 已形成可追溯交接证据；A/B 脚本在没有真实同设备样本时保持 `PENDING_JAX`，不伪造通过。
 - [ ] Xcode consumer、Archive、宿主 runtime、真机、视觉、Instruments 性能证据和正式 `6.0.3` tag 仍由 Jax 验收；本轮不自动创建 tag、不推送远端。
 
+## 6.0.3 PTCollectionView V3
+
+- [x] PT603-V3-001～013 已完成源码、静态 gate、ledger、公共 API A/B fixture、真实样本 validator、release contract 和 handoff 收口。
+- [x] PhotoKit lease、Smart Prefetch/refresh token、布局几何/Waterfall checkpoint、Item Snap 和 projection/refresh 代际边界已完成代码级收口。
+- [ ] Xcode consumer、Archive、宿主 runtime、真机、视觉、Instruments 性能证据和正式 `6.0.3` tag 仍由 Jax 验收；本轮不自动创建 tag、不推送远端。
+
 ## 6.0.1
 
 - [x] `VERSION`、README、ROADMAP、CHANGELOG 和 PT601-V1 状态/追踪文档已同步到 `6.0.1`。

@@ -120,6 +120,10 @@ final class PTCollectionPresentationAdapter {
         logicalByPhysical[physicalID] ?? physicalID
     }
 
+    func physicalIDs(for logicalID: PTRowIdentifier) -> [PTRowIdentifier] {
+        physicalByLogical[logicalID] ?? (isActive ? [] : [logicalID])
+    }
+
     func logicalIndex(for physicalID: PTRowIdentifier) -> Int? {
         logicalIndexByPhysical[physicalID]
     }
@@ -242,7 +246,11 @@ final class PTCollectionPresentationAdapter {
             // generation. Rebinding now updates the logical mapping without
             // replacing every visible Diffable item.
             // 中文：物理身份只代表有界 Slot，不携带重绑定代数；重绑定只更新映射，不替换全部 Diffable Item。
-            let physicalID = PTRowIdentifier("__ptools.infinite.slot.\(offset)")
+            var physicalRawValue = "__ptools.infinite.slot.\(offset)"
+            while logicalRows.contains(PTRowIdentifier(physicalRawValue)) {
+                physicalRawValue.append(".")
+            }
+            let physicalID = PTRowIdentifier(physicalRawValue)
             physicalRows.append(physicalID)
             logicalByPhysical[physicalID] = logicalID
             physicalByLogical[logicalID, default: []].append(physicalID)

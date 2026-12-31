@@ -155,6 +155,33 @@ final class PTCollectionTransactionTests: XCTestCase {
         XCTAssertFalse(receipt.matches([section]))
     }
 
+    func testModelReceiptPreservesSectionOrderAndConservativeDecorationChanges() {
+        let first = PTSection(identifier: "receipt-order-a", rows: [PTRows(diffId: "receipt-order-a-row")])
+        let second = PTSection(identifier: "receipt-order-b", rows: [PTRows(diffId: "receipt-order-b-row")])
+        second.decorationCornerRadius = 18
+        let store = PTCollectionModelStore()
+        XCTAssertTrue(store.replace([first, second]))
+        let receipt = store.makeReceipt()
+
+        XCTAssertEqual(receipt.sectionIdentifiers, ["receipt-order-a", "receipt-order-b"])
+        XCTAssertEqual(receipt.rowIdentifiers,
+                       ["receipt-order-a-row", "receipt-order-b-row"])
+
+        second.decorationCornerRadius = 24
+        XCTAssertFalse(receipt.matches([first, second]))
+    }
+
+    func testModelStoreRejectsInvalidStructuralRemovalAtomically() {
+        let first = PTRows(diffId: "remove-existing")
+        let store = PTCollectionModelStore()
+        XCTAssertTrue(store.replace([PTSection(identifier: "remove-section", rows: [first])]))
+        let revision = store.revision
+
+        XCTAssertFalse(store.remove(rows: ["missing-row"], from: "remove-section"))
+        XCTAssertEqual(store.revision, revision)
+        XCTAssertEqual(store.rowIdentifiers(in: "remove-section"), ["remove-existing"])
+    }
+
     func testStableAndPositionalContentCommandsDoNotMerge() async {
         let diagnostics = PTCollectionUpdateDiagnostics { (sections: 0, items: 0) }
         let coordinator = PTCollectionUpdateCoordinator(diagnostics: diagnostics)
@@ -231,6 +258,43 @@ final class PTCollectionTransactionTests: XCTestCase {
         releaseStructure?()
         await fulfillment(of: [structureExpectation, contentExpectation], timeout: 2)
         XCTAssertEqual(coordinator.pendingOperationCount, 0)
+    }
+
+    func testCancelPendingDrainsStructuralCancellationCompletion() {
+        let diagnostics = PTCollectionUpdateDiagnostics { (sections: 0, items: 0) }
+        let coordinator = PTCollectionUpdateCoordinator(diagnostics: diagnostics)
+        var releaseStructure: (() -> Void)?
+        var cancelled = false
+
+        coordinator.enqueue(name: "hold") { finish in
+            releaseStructure = finish
+        }
+        coordinator.enqueue(name: "queued",
+                            cancellationCompletion: { cancelled = true }) { finish in
+            finish()
+        }
+
+        coordinator.cancelPending()
+        XCTAssertTrue(cancelled)
+        releaseStructure?()
+        XCTAssertEqual(coordinator.pendingOperationCount, 0)
+    }
+
+    func testInfiniteProjectionPhysicalNamespaceCannotCollideWithLogicalID() throws {
+        let collision = PTRows(diffId: "__ptools.infinite.slot.0")
+        let other = PTRows(diffId: "projection-namespace-other")
+        let section = PTSection(identifier: "projection-namespace", rows: [collision, other])
+        let adapter = PTCollectionPresentationAdapter()
+        let configuration = PTCollectionScrollConfiguration(
+            style: .horizontalInfinite,
+            infinite: PTCollectionInfiniteConfiguration(maxProjectedItems: 8)
+        )
+        _ = try adapter.configure(sections: [section], configuration: configuration).get()
+
+        XCTAssertTrue(Set(adapter.physicalRows).isDisjoint(with: [
+            PTRowIdentifier(collision.diffId),
+            PTRowIdentifier(other.diffId)
+        ]))
     }
 
     func testWaterfallIncrementalGeometryPreservesExistingPrefix() {
@@ -311,6 +375,57 @@ final class PTCollectionTransactionTests: XCTestCase {
             $0.minX >= 0 && $0.minY >= 0 && $0.width > 0 && $0.height > 0
         })
         XCTAssertGreaterThanOrEqual(result.contentHeight, 0)
+    }
+
+    func testGridKeepsConfiguredColumnsForPartialLastRow() {
+        let result = PTCollectionLayoutGeometry.grid(itemCount: 1,
+                                                     width: 300,
+                                                     itemHeight: 44,
+                                                     columnCount: 3,
+                                                     itemOriginalX: 0,
+                                                     topContentSpace: 0,
+                                                     bottomContentSpace: 0,
+                                                     itemLeadingSpace: 0,
+                                                     itemTrailingSpace: 0)
+
+        XCTAssertEqual(result.frames.count, 1)
+        XCTAssertEqual(result.frames[0].width, 100, accuracy: 0.5)
+    }
+
+    func testHeightCacheKeyTracksCurrentContentAndGeometryProof() {
+        let original = HeightCacheKey(id: "row",
+                                      sectionIdentifier: "section",
+                                      rowIndex: 0,
+                                      width: 320,
+                                      displayScale: 3,
+                                      traitSignature: "body|light",
+                                      layoutRevision: 1,
+                                      contentRevision: 1,
+                                      geometrySignature: 10,
+                                      measurementSignature: 20)
+        let changedContent = HeightCacheKey(id: "row",
+                                            sectionIdentifier: "section",
+                                            rowIndex: 0,
+                                            width: 320,
+                                            displayScale: 3,
+                                            traitSignature: "body|light",
+                                            layoutRevision: 1,
+                                            contentRevision: 2,
+                                            geometrySignature: 10,
+                                            measurementSignature: 20)
+        let changedGeometry = HeightCacheKey(id: "row",
+                                             sectionIdentifier: "section",
+                                             rowIndex: 0,
+                                             width: 320,
+                                             displayScale: 3,
+                                             traitSignature: "body|light",
+                                             layoutRevision: 1,
+                                             contentRevision: 1,
+                                             geometrySignature: 11,
+                                             measurementSignature: 20)
+
+        XCTAssertNotEqual(original, changedContent)
+        XCTAssertNotEqual(original, changedGeometry)
     }
 
     func testWaterfallCacheEvictsLeastRecentlyUsedEntry() {

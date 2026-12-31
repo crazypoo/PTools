@@ -55,6 +55,53 @@ public class PTLRUCache<Key: Hashable & Sendable, Value: AnyObject> {
 
 public typealias PTCollectionCallback = @MainActor (UICollectionView) -> Void
 
+/// English: Identifies one admitted load-more request. A completion may only
+/// release the request that created this token.
+/// 中文：标识一次已准入的加载更多请求，完成回调只能释放创建该 token 的请求。
+public struct PTCollectionLoadMoreToken: Sendable, Hashable {
+    public let id: UUID
+    public let generation: UInt64
+    public let modelRevision: UInt64
+
+    public init(id: UUID = UUID(), generation: UInt64, modelRevision: UInt64) {
+        self.id = id
+        self.generation = generation
+        self.modelRevision = modelRevision
+    }
+}
+
+/// English: Binds refresh completion to the collection generation and the
+/// concrete UIKit refresh cycles that were active when it was admitted.
+/// 中文：将刷新完成绑定到列表代次，以及准入时实际存在的 UIKit 刷新周期。
+public struct PTCollectionRefreshToken: Sendable, Hashable {
+    public let id: UUID
+    public let generation: UInt64
+    public let modelRevision: UInt64
+    public let headerToken: PTRefreshToken?
+    public let footerToken: PTRefreshToken?
+    public let trailerToken: PTRefreshToken?
+    public let leftHeaderToken: PTRefreshToken?
+    public let autoFooterToken: PTRefreshToken?
+
+    public init(id: UUID = UUID(),
+                generation: UInt64,
+                modelRevision: UInt64,
+                headerToken: PTRefreshToken? = nil,
+                footerToken: PTRefreshToken? = nil,
+                trailerToken: PTRefreshToken? = nil,
+                leftHeaderToken: PTRefreshToken? = nil,
+                autoFooterToken: PTRefreshToken? = nil) {
+        self.id = id
+        self.generation = generation
+        self.modelRevision = modelRevision
+        self.headerToken = headerToken
+        self.footerToken = footerToken
+        self.trailerToken = trailerToken
+        self.leftHeaderToken = leftHeaderToken
+        self.autoFooterToken = autoFooterToken
+    }
+}
+
 /// 列表数据更新失败时返回的结构化错误，避免 Diffable 在异常输入下直接触发断言。
 public enum PTCollectionViewUpdateError: Error, Equatable, LocalizedError, Sendable {
     case emptySectionIdentifier
@@ -62,6 +109,7 @@ public enum PTCollectionViewUpdateError: Error, Equatable, LocalizedError, Senda
     case duplicateSectionIdentifier(String)
     case duplicateRowIdentifier(String)
     case invalidSectionIndex(Int)
+    case invalidRowIndex(section: Int, index: Int)
     case snapshotApplyInProgress
 
     public var errorDescription: String? {
@@ -76,6 +124,8 @@ public enum PTCollectionViewUpdateError: Error, Equatable, LocalizedError, Senda
             return "Row 标识重复：\(identifier)"
         case .invalidSectionIndex(let index):
             return "Section 下标无效：\(index)"
+        case .invalidRowIndex(let section, let index):
+            return "Row 下标无效：section=\(section), index=\(index)"
         case .snapshotApplyInProgress:
             return "列表正在更新，请等待当前更新完成"
         }
@@ -424,20 +474,35 @@ struct LayoutCacheKey: Hashable {
 
 struct HeightCacheKey: Hashable {
     let id: String
+    let sectionIdentifier: String
+    let rowIndex: Int
     let width: CGFloat
+    let displayScale: CGFloat
+    let traitSignature: String
     let layoutRevision: UInt64
     let contentRevision: UInt64
+    let geometrySignature: UInt64
     let measurementSignature: UInt64
 
     init(id: String,
+         sectionIdentifier: String = "",
+         rowIndex: Int = 0,
          width: CGFloat,
+         displayScale: CGFloat = 1,
+         traitSignature: String = "",
          layoutRevision: UInt64 = 0,
          contentRevision: UInt64 = 0,
+         geometrySignature: UInt64 = 0,
          measurementSignature: UInt64 = 0) {
         self.id = id
+        self.sectionIdentifier = sectionIdentifier
+        self.rowIndex = rowIndex
         self.width = width
+        self.displayScale = displayScale
+        self.traitSignature = traitSignature
         self.layoutRevision = layoutRevision
         self.contentRevision = contentRevision
+        self.geometrySignature = geometrySignature
         self.measurementSignature = measurementSignature
     }
 }
