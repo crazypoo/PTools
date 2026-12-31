@@ -107,23 +107,49 @@ public typealias PTGifLevelOfIntegrity = Float
 @MainActor
 private final class PTGifDisplayLinkProxy: NSObject {
     weak var manager: PTGifManager?
+    private let generation: UInt64
 
-    init(manager: PTGifManager) {
+    init(manager: PTGifManager, generation: UInt64) {
         self.manager = manager
+        self.generation = generation
         super.init()
     }
 
     @objc func tick(_ displayLink: CADisplayLink) {
-        manager?.updateImageView(timestamp: displayLink.timestamp)
+        guard let manager, manager.isTimerGenerationCurrent(generation) else { return }
+        manager.updateImageView(timestamp: displayLink.timestamp)
     }
 }
 #else
-@MainActor
-private final class PTGifDisplayLinkContext {
+private final class PTGifDisplayLinkContext: @unchecked Sendable {
     weak var manager: PTGifManager?
+    let generation: UInt64
+    private let lock = NSLock()
+    private var updatePending = false
 
-    init(manager: PTGifManager) {
+    init(manager: PTGifManager, generation: UInt64) {
         self.manager = manager
+        self.generation = generation
+    }
+
+    func enqueueUpdate(timestamp: TimeInterval) {
+        lock.lock()
+        guard !updatePending else {
+            lock.unlock()
+            return
+        }
+        updatePending = true
+        lock.unlock()
+
+        Task { @MainActor [weak self] in
+            guard let self else { return }
+            self.lock.lock()
+            self.updatePending = false
+            self.lock.unlock()
+            guard let manager = self.manager,
+                  manager.isTimerGenerationCurrent(self.generation) else { return }
+            manager.updateImageView(timestamp: timestamp)
+        }
     }
 }
 #endif
@@ -187,6 +213,10 @@ open class PTGifManager {
     fileprivate var memoryLimit: Int
     open var haveCache: Bool
     private let remoteDataCache: PTGifRemoteDataCache
+    private var timerGeneration: UInt64 = 0
+    #if os(macOS)
+    private var hiddenProbeTask: Task<Void, Never>?
+    #endif
 
     /// Compatibility snapshot of the remote GIF cache. Writes are bounded by
     /// the manager's byte and entry budgets before they become visible here.
@@ -210,6 +240,9 @@ open class PTGifManager {
     
     deinit {
         #if os(macOS)
+        hiddenProbeTask?.cancel()
+        #endif
+        #if os(macOS)
         if let timer {
             CVDisplayLinkStop(timer)
         }
@@ -222,6 +255,12 @@ open class PTGifManager {
         guard timer == nil else {
             return
         }
+        #if os(macOS)
+        hiddenProbeTask?.cancel()
+        hiddenProbeTask = nil
+        #endif
+        timerGeneration &+= 1
+        let generation = timerGeneration
         
         #if os(macOS)
         
@@ -233,9 +272,7 @@ open class PTGifManager {
                                        _ displayLinkContext: UnsafeMutableRawPointer?) -> CVReturn {
             guard let displayLinkContext else { return kCVReturnError }
             let context = Unmanaged<PTGifDisplayLinkContext>.fromOpaque(displayLinkContext).takeUnretainedValue()
-            Task { @MainActor in
-                context.manager?.updateImageView(timestamp: ProcessInfo.processInfo.systemUptime)
-            }
+            context.enqueueUpdate(timestamp: ProcessInfo.processInfo.systemUptime)
             return kCVReturnSuccess
         }
 
@@ -245,7 +282,8 @@ open class PTGifManager {
             timer = nil
             return
         }
-        let context = PTGifDisplayLinkContext(manager: self)
+        let context = PTGifDisplayLinkContext(manager: self,
+                                              generation: generation)
         displayLinkContext = context
         timer = createdTimer
         CVDisplayLinkSetOutputCallback(createdTimer,
@@ -260,7 +298,7 @@ open class PTGifManager {
         
         #else
         
-        let proxy = PTGifDisplayLinkProxy(manager: self)
+        let proxy = PTGifDisplayLinkProxy(manager: self, generation: generation)
         timer = CADisplayLink(target: proxy, selector: #selector(PTGifDisplayLinkProxy.tick(_:)))
         
         timer?.add(to: .main, forMode: mode)
@@ -269,6 +307,15 @@ open class PTGifManager {
     }
     
     public func stopTimer() {
+        #if os(macOS)
+        hiddenProbeTask?.cancel()
+        hiddenProbeTask = nil
+        #endif
+        invalidateDisplayTimer()
+    }
+
+    private func invalidateDisplayTimer() {
+        timerGeneration &+= 1
         #if os(macOS)
         if let timer {
             CVDisplayLinkStop(timer)
@@ -281,6 +328,10 @@ open class PTGifManager {
         #if os(macOS)
         displayLinkContext = nil
         #endif
+    }
+
+    fileprivate func isTimerGenerationCurrent(_ generation: UInt64) -> Bool {
+        timerGeneration == generation
     }
     
     /// Add a new imageView to this manager if it doesn't exist
@@ -388,13 +439,45 @@ open class PTGifManager {
         // off-screen. This avoids a permanent freeze after reattachment
         // without burning a full display-link rate in a hidden hierarchy.
         timer?.preferredFramesPerSecond = visibleViews.isEmpty ? 1 : 0
+        #else
+        if visibleViews.isEmpty {
+            if timer != nil {
+                invalidateDisplayTimer()
+            }
+            scheduleHiddenProbe()
+        } else {
+            hiddenProbeTask?.cancel()
+            hiddenProbeTask = nil
+            if timer == nil {
+                startTimerIfNeeded()
+            }
+        }
         #endif
-        for imageView in visibleViews {
-            imageView.image = imageView.currentImage
-            imageView.updateCurrentImage(timestamp: timestamp)
-            imageView.image = imageView.currentImage
+        // Let each active view observe visibility itself. Off-screen views need
+        // one cheap pass to enter the paused state and release their warm frame
+        // cache; skipping them entirely leaves `displaying` true forever and
+        // creates a large catch-up jump when the cell reappears.
+        for imageView in activeViews {
+            if imageView.updateCurrentImage(timestamp: timestamp) {
+                imageView.image = imageView.currentImage
+            }
         }
     }
+
+    #if os(macOS)
+    private func scheduleHiddenProbe() {
+        guard hiddenProbeTask == nil else { return }
+        let generation = timerGeneration
+        hiddenProbeTask = Task { @MainActor [weak self] in
+            try? await Task.sleep(nanoseconds: 250_000_000)
+            guard !Task.isCancelled,
+                  let self,
+                  self.timerGeneration == generation else { return }
+            self.hiddenProbeTask = nil
+            self.updateImageView(timestamp: ProcessInfo.processInfo.systemUptime)
+        }
+    }
+    #endif
 
     @discardableResult
     private func compactDisplayViews() -> [PlatformImageView] {

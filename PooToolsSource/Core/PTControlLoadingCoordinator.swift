@@ -29,7 +29,9 @@ internal final class PTControlLoadingCoordinator {
     private var nextSessionID: UInt64 = 0
     private var activeSessionID: UInt64?
     private var activeSessionPhase: SessionPhase?
-    private var previousInteractionEnabled = true
+    // The control owns this value. The coordinator only applies a temporary
+    // loading mask and must never mistake that mask for the host's preference.
+    private var hostInteractionEnabled = true
     private var coordinatorChangedInteraction = false
 
     private(set) var isLoading = false
@@ -57,10 +59,10 @@ internal final class PTControlLoadingCoordinator {
         activeSessionID = nextSessionID
         activeSessionPhase = .running
         taskSessionID = nil
-        previousInteractionEnabled = isInteractionEnabled()
+        hostInteractionEnabled = isInteractionEnabled()
         coordinatorChangedInteraction = false
         isLoading = true
-        if shouldDisableInteraction(), previousInteractionEnabled {
+        if shouldDisableInteraction(), hostInteractionEnabled {
             setInteractionEnabled(false)
             coordinatorChangedInteraction = true
         }
@@ -124,9 +126,16 @@ internal final class PTControlLoadingCoordinator {
                 coordinatorChangedInteraction = true
             }
         } else if coordinatorChangedInteraction {
-            setInteractionEnabled(previousInteractionEnabled)
+            setInteractionEnabled(hostInteractionEnabled)
             coordinatorChangedInteraction = false
         }
+    }
+
+    /// Records a host-side interaction change without allowing the temporary
+    /// loading mask to become the new host preference.
+    func hostInteractionDidChange(_ isEnabled: Bool) {
+        hostInteractionEnabled = isEnabled
+        updateInteractionPolicy()
     }
 
     // A completion from an earlier task is allowed to arrive after a new
@@ -140,7 +149,7 @@ internal final class PTControlLoadingCoordinator {
             task?.cancel()
         }
         let shouldRestoreInteraction = coordinatorChangedInteraction
-        let interactionToRestore = previousInteractionEnabled
+        let interactionToRestore = hostInteractionEnabled
         activeSessionPhase = .finished
         task = nil
         taskSessionID = nil

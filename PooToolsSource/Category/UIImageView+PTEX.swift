@@ -16,6 +16,20 @@ import Photos
 import ObjectiveC
 import AVFoundation // 补充导入以支持 AVAsset
 
+@MainActor
+private final class PTGIFLoaderOwner {
+    weak var view: UIView?
+
+    init(view: UIView?) {
+        self.view = view
+    }
+
+    func remove() {
+        view?.removeFromSuperview()
+        view = nil
+    }
+}
+
 public extension UIImageView {
     //MARK: 獲取圖片的某像素點的顏色
     @objc func getImagePointColor(point:CGPoint) -> UIColor {
@@ -78,6 +92,7 @@ public extension UIImageView {
                    /// 中文：当图片视图自身尺寸尚未完成布局时，用于图片解码的可选目标尺寸。
                    targetSize: CGSize? = nil,
                    progressHandle: (@MainActor @Sendable (_ receivedSize: Int64, _ totalSize: Int64) -> Void)? = nil,
+                   preserveCurrentImage: Bool = false,
                    loadFinish: (@MainActor @Sendable (PTLoadImageResult) -> Void)? = nil) {
         // English: Reuse the current view bounds as a safe downsampling hint when layout is ready.
         // Español: Usa los límites actuales de la vista como sugerencia segura cuando el diseño está listo.
@@ -107,6 +122,7 @@ public extension UIImageView {
             setImageBlock: { [weak self] image in
                 self?.image = image // UIImageView 特有的渲染方式
             },
+            preserveCurrentImage: preserveCurrentImage,
             loadFinish: loadFinish
         )
     }
@@ -215,7 +231,7 @@ public extension UIImageView {
         frameDurations = makeFrameDurations(for: gifImage)
         lastFrameTimestamp = 0
         let frameCache = NSCache<AnyObject, AnyObject>()
-        frameCache.countLimit = 256
+        frameCache.countLimit = 4
         frameCache.totalCostLimit = 32 * 1024 * 1024
         cache = frameCache
         haveCache = false
@@ -280,21 +296,34 @@ public extension UIImageView {
         stopAnimatingGif()
         
         let loader: UIView? = showLoader ? createLoader(from: customLoader) : nil
-        
-        let task = session.dataTask(with: url) { [weak self] data, _, error in
-            Task { @MainActor in
-                guard self?.gifDownloadToken == loadToken else { return }
-                loader?.removeFromSuperview()
-                self?.parseDownloadedGif(url: url,
-                                        data: data,
-                                        error: error,
-                                        manager: manager_new,
-                                        loopCount: loopCount,
-                                        levelOfIntegrity: levelOfIntegrity,
-                                        loadToken: loadToken)
-                self?.gifDownloadTask = nil
+        gifDownloadLoader = loader
+        let loaderOwner = PTGIFLoaderOwner(view: loader)
+
+        let delegate = PTBoundedGIFDownloadDelegate(
+            maximumBytes: PTLoadImageFunction.maximumImageDataBytes) { [weak self] data, failure in
+                Task { @MainActor [weak self] in
+                    guard let self else { return }
+                    loaderOwner.remove()
+                    guard self.gifDownloadToken == loadToken else { return }
+                    self.gifDownloadLoader = nil
+                    self.parseDownloadedGif(url: url,
+                                            data: data,
+                                            error: failure,
+                                            manager: manager_new,
+                                            loopCount: loopCount,
+                                            levelOfIntegrity: levelOfIntegrity,
+                                            loadToken: loadToken)
+                    self.gifDownloadTask = nil
+                    self.gifDownloadSession = nil
+                    self.gifDownloadDelegate = nil
+                }
             }
-        }
+        gifDownloadDelegate = delegate
+        let boundedSession = URLSession(configuration: session.configuration,
+                                        delegate: delegate,
+                                        delegateQueue: nil)
+        gifDownloadSession = boundedSession
+        let task = boundedSession.dataTask(with: url)
         gifDownloadTask = task
         task.resume()
         return task
@@ -343,9 +372,6 @@ public extension UIImageView {
             startAnimatingGif()
             gifURLDidFinish?(self)
         } catch {
-            // A bounded parser failure falls back to the platform decoder when
-            // possible instead of retaining a partially decoded animation.
-            image = UIImage(data: data)
             report(url: url, error: error)
         }
         gifDownloadToken = nil
@@ -359,7 +385,10 @@ public extension UIImageView {
         // The URLSession task itself is returned to the caller, but the view
         // also owns the latest task so reuse can cancel stale work internally.
         gifDownloadTask?.cancel()
+        gifDownloadSession?.invalidateAndCancel()
         gifDownloadTask = nil
+        gifDownloadSession = nil
+        gifDownloadDelegate = nil
         gifDownloadToken = nil
     }
 }
@@ -442,18 +471,19 @@ public extension UIImageView {
     /// Update current image displayed. This method is called by the manager.
     /// The timestamp-based clock keeps frame pacing independent from the
     /// device refresh rate and allows a paused off-screen view to recover.
-    func updateCurrentImage(timestamp: TimeInterval = ProcessInfo.processInfo.systemUptime) {
+    @discardableResult
+    func updateCurrentImage(timestamp: TimeInterval = ProcessInfo.processInfo.systemUptime) -> Bool {
         guard isPlaying, loopCount != 0 else {
             stopDisplay()
-            return
+            return false
         }
         guard !isDiscarded(self) else {
             animationManager?.deleteImageView(self)
-            return
+            return false
         }
         guard isDisplayedInScreen(self) else {
             stopDisplay()
-            return
+            return false
         }
         if !displaying {
             startDisplay()
@@ -464,11 +494,11 @@ public extension UIImageView {
             : ProcessInfo.processInfo.systemUptime
         guard let frameCount = gifImage?.framesCount(), frameCount > 0 else {
             stopDisplay()
-            return
+            return false
         }
         guard lastFrameTimestamp > 0 else {
             lastFrameTimestamp = currentTimestamp
-            return
+            return false
         }
 
         var elapsed = max(0, currentTimestamp - lastFrameTimestamp)
@@ -481,8 +511,12 @@ public extension UIImageView {
             elapsed -= duration
             advanceCount += 1
             guard advanceFrame() else {
+                // Commit the terminal frame before the finite loop tears down
+                // its display state; otherwise the scheduler can stop one
+                // frame short when a large timestamp jump is consumed.
+                updateFrame()
                 lastFrameTimestamp = currentTimestamp
-                return
+                return true
             }
             advanced = true
         }
@@ -490,6 +524,7 @@ public extension UIImageView {
         if advanced {
             updateFrame()
         }
+        return advanced
     }
     
     /// Force update frame
@@ -497,7 +532,16 @@ public extension UIImageView {
         if haveCache, let image = cache?.object(forKey: displayOrderIndex as AnyObject) as? UIImage {
             currentImage = image
         } else {
-            currentImage = frameAtIndex(index: currentFrameIndex())
+            let image = frameAtIndex(index: currentFrameIndex())
+            currentImage = image
+            if haveCache, let cache {
+                let cost = max(1, Int(image.size.width * image.scale) * Int(image.size.height * image.scale) * 4)
+                cache.setObject(image, forKey: displayOrderIndex as AnyObject, cost: cost)
+                if let frameCount = gifImage?.framesCount(), frameCount > 4 {
+                    let staleIndex = (displayOrderIndex + frameCount - 4) % frameCount
+                    cache.removeObject(forKey: staleIndex as AnyObject)
+                }
+            }
         }
     }
     
@@ -627,7 +671,8 @@ public extension UIImageView {
         }
     }
     
-    /// Prepare the cache by adding every images of the gif to an NSCache object.
+    /// Warm only a small rolling window. Decoding every GIF frame here creates
+    /// a second full animation-sized memory spike on the first display tick.
     private func prepareCache() {
         guard let cache = self.cache else { return }
         cache.removeAllObjects()
@@ -636,11 +681,17 @@ public extension UIImageView {
             let displayOrder = gif.displayOrder,
             let imageSource = gif.imageSource else { return }
         
-        for (i, order) in displayOrder.enumerated() {
-            guard let cgImage = CGImageSourceCreateImageAtIndex(imageSource, order, nil) else { continue }
+        let frameCount = displayOrder.count
+        guard frameCount > 0 else { return }
+        let warmCount = min(4, frameCount)
+        let startIndex = displayOrderIndex % frameCount
+        for offset in 0..<warmCount {
+            let index = (startIndex + offset) % frameCount
+            let order = displayOrder[index]
+            guard let cgImage = boundedGIFFrame(source: imageSource, at: order) else { continue }
             let image = UIImage(cgImage: cgImage)
             let cost = max(1, cgImage.width * cgImage.height * 4)
-            cache.setObject(image, forKey: i as AnyObject, cost: cost)
+            cache.setObject(image, forKey: index as AnyObject, cost: cost)
         }
     }
 }
@@ -668,6 +719,9 @@ public extension UIImageView {
         static var animationManager: UInt8 = 0
         static var gifDownloadToken: UInt8 = 0
         static var gifDownloadTask: UInt8 = 0
+        static var gifDownloadLoader: UInt8 = 0
+        static var gifDownloadSession: UInt8 = 0
+        static var gifDownloadDelegate: UInt8 = 0
         static var frameDurations: UInt8 = 0
         static var lastFrameTimestamp: UInt8 = 0
     }
@@ -770,6 +824,21 @@ public extension UIImageView {
     private var gifDownloadTask: URLSessionDataTask? {
         get { objc_getAssociatedObject(self, &AssociatedKeys.gifDownloadTask) as? URLSessionDataTask }
         set { objc_setAssociatedObject(self, &AssociatedKeys.gifDownloadTask, newValue, .OBJC_ASSOCIATION_RETAIN_NONATOMIC) }
+    }
+
+    private var gifDownloadLoader: UIView? {
+        get { objc_getAssociatedObject(self, &AssociatedKeys.gifDownloadLoader) as? UIView }
+        set { objc_setAssociatedObject(self, &AssociatedKeys.gifDownloadLoader, newValue, .OBJC_ASSOCIATION_RETAIN_NONATOMIC) }
+    }
+
+    private var gifDownloadSession: URLSession? {
+        get { objc_getAssociatedObject(self, &AssociatedKeys.gifDownloadSession) as? URLSession }
+        set { objc_setAssociatedObject(self, &AssociatedKeys.gifDownloadSession, newValue, .OBJC_ASSOCIATION_RETAIN_NONATOMIC) }
+    }
+
+    private var gifDownloadDelegate: PTBoundedGIFDownloadDelegate? {
+        get { objc_getAssociatedObject(self, &AssociatedKeys.gifDownloadDelegate) as? PTBoundedGIFDownloadDelegate }
+        set { objc_setAssociatedObject(self, &AssociatedKeys.gifDownloadDelegate, newValue, .OBJC_ASSOCIATION_RETAIN_NONATOMIC) }
     }
 }
 

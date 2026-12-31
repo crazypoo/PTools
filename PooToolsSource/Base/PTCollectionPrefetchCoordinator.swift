@@ -18,6 +18,7 @@ final class PTCollectionPhotoPrefetchCoordinator {
     private struct CachedAsset {
         let asset: PHAsset
         var leaseCount: Int
+        var lastUseTick: UInt64
     }
 
     private struct Generation: Equatable {
@@ -67,6 +68,7 @@ final class PTCollectionPhotoPrefetchCoordinator {
     // cancel callback until a new generation or teardown. This prevents an
     // unrepresentable late callback from consuming a newer lease.
     private var cancellationQuarantineActive = false
+    private var accessTick: UInt64 = 0
 
     // Each UIKit prefetch callback owns one lease per index path. Resolving the
     // asset again during cancellation is unsafe because a Diffable snapshot may
@@ -95,7 +97,20 @@ final class PTCollectionPhotoPrefetchCoordinator {
 
         var assetsToStart: [PHAsset] = []
         var assetsStarted = Set<String>()
+        let hotAssetIdentifiers = Set(uniqueEntries.map { $0.asset.localIdentifier })
         for entry in uniqueEntries {
+            let identifier = entry.asset.localIdentifier
+            accessTick &+= 1
+            if accessTick == 0 { accessTick = 1 }
+            if hasActiveLease(for: entry.indexPath,
+                              assetIdentifier: identifier,
+                              generation: generation,
+                              targetSize: normalizedSize) {
+                touchCachedAsset(identifier, tick: accessTick)
+                removeQuarantine(for: entry.indexPath)
+                continue
+            }
+            ensureAssetCapacity(protecting: hotAssetIdentifiers)
             // An ambiguous path is still allowed to acquire a new lease. Its
             // cancel callback is shielded, but prefetch must not be disabled
             // for the remainder of the view lifetime.
@@ -103,14 +118,16 @@ final class PTCollectionPhotoPrefetchCoordinator {
                 quarantine(entry, generation: generation, targetSize: normalizedSize)
                 continue
             }
-            let identifier = entry.asset.localIdentifier
             var acquiredIdentifiers: [String] = []
             if var cachedAsset = cachedAssets[identifier] {
                 cachedAsset.leaseCount += 1
+                cachedAsset.lastUseTick = accessTick
                 cachedAssets[identifier] = cachedAsset
                 acquiredIdentifiers.append(identifier)
             } else if cachedAssets.count < maximumCachedAssets {
-                cachedAssets[identifier] = CachedAsset(asset: entry.asset, leaseCount: 1)
+                cachedAssets[identifier] = CachedAsset(asset: entry.asset,
+                                                       leaseCount: 1,
+                                                       lastUseTick: accessTick)
                 acquiredIdentifiers.append(identifier)
                 if assetsStarted.insert(identifier).inserted {
                     assetsToStart.append(entry.asset)
@@ -120,6 +137,9 @@ final class PTCollectionPhotoPrefetchCoordinator {
             // A full asset pool is a valid no-op. Do not retain an empty lease
             // or an index-path mapping that a later cancel could misinterpret.
             guard !acquiredIdentifiers.isEmpty else {
+                // The physical pool may have been full of active but cold
+                // assets. Keep the intent bounded rather than retaining an
+                // empty lease that a later ambiguous cancel could consume.
                 quarantine(entry, generation: generation, targetSize: normalizedSize)
                 continue
             }
@@ -247,6 +267,7 @@ final class PTCollectionPhotoPrefetchCoordinator {
         quarantinedEntries.removeAll(keepingCapacity: false)
         quarantineOrder.removeAll(keepingCapacity: false)
         cancellationQuarantineActive = false
+        accessTick = 0
         activeGeneration = nil
     }
 
@@ -315,6 +336,61 @@ final class PTCollectionPhotoPrefetchCoordinator {
                                        options: nil)
     }
 
+    private func touchCachedAsset(_ identifier: String, tick: UInt64) {
+        guard var cachedAsset = cachedAssets[identifier] else { return }
+        cachedAsset.lastUseTick = tick
+        cachedAssets[identifier] = cachedAsset
+    }
+
+    /// Reclaims a cold physical asset before a new near-viewport intent is
+    /// rejected. This is an authoritative hot-window eviction: a lease that
+    /// loses its asset is retired and its path becomes conservatively shielded,
+    /// so an old UIKit cancel cannot consume a later occupant.
+    private func ensureAssetCapacity(protecting hotIdentifiers: Set<String>) {
+        guard cachedAssets.count >= maximumCachedAssets else { return }
+        let candidate = cachedAssets.values
+            .filter { !hotIdentifiers.contains($0.asset.localIdentifier) }
+            .min { $0.lastUseTick < $1.lastUseTick }
+        guard let candidate else { return }
+        evictCachedAsset(identifier: candidate.asset.localIdentifier)
+    }
+
+    private func evictCachedAsset(identifier: String) {
+        guard let cachedAsset = cachedAssets.removeValue(forKey: identifier) else { return }
+        imageManager.stopCachingImages(for: [cachedAsset.asset],
+                                       targetSize: cachedTargetSize,
+                                       contentMode: .aspectFill,
+                                       options: nil)
+
+        for (leaseID, var lease) in Array(leases) {
+            guard !lease.isReleased,
+                  lease.assetIdentifiers.contains(identifier) else { continue }
+            release(assetIdentifiers: lease.assetIdentifiers,
+                    targetSize: lease.targetSize)
+            lease.isReleased = true
+            leases[leaseID] = lease
+            if let indexPath = indexPathByLeaseID[leaseID] {
+                shieldAmbiguousPath(indexPath,
+                                    leaseIDs: leaseIDsByIndexPath[indexPath] ?? [])
+            }
+        }
+        pruneRetiredLeasesIfNeeded()
+        pruneRetiredPathMappings()
+    }
+
+    private func hasActiveLease(for indexPath: IndexPath,
+                                assetIdentifier: String,
+                                generation: Generation,
+                                targetSize: CGSize) -> Bool {
+        (leaseIDsByIndexPath[indexPath] ?? []).contains { leaseID in
+            guard let lease = leases[leaseID],
+                  !lease.isReleased,
+                  lease.generation == generation,
+                  lease.targetSize == targetSize else { return false }
+            return lease.assetIdentifiers.contains(assetIdentifier)
+        }
+    }
+
     private func quarantine(_ entry: (indexPath: IndexPath, asset: PHAsset),
                             generation: Generation,
                             targetSize: CGSize) {
@@ -366,13 +442,18 @@ final class PTCollectionPhotoPrefetchCoordinator {
             }
 
             let identifier = entry.asset.localIdentifier
+            accessTick &+= 1
+            if accessTick == 0 { accessTick = 1 }
             var acquiredIdentifiers: [String] = []
             if var cachedAsset = cachedAssets[identifier] {
                 cachedAsset.leaseCount += 1
+                cachedAsset.lastUseTick = accessTick
                 cachedAssets[identifier] = cachedAsset
                 acquiredIdentifiers.append(identifier)
             } else if cachedAssets.count < maximumCachedAssets {
-                cachedAssets[identifier] = CachedAsset(asset: entry.asset, leaseCount: 1)
+                cachedAssets[identifier] = CachedAsset(asset: entry.asset,
+                                                       leaseCount: 1,
+                                                       lastUseTick: accessTick)
                 acquiredIdentifiers.append(identifier)
                 if assetsStarted.insert(identifier).inserted {
                     assetsToStart.append(entry.asset)

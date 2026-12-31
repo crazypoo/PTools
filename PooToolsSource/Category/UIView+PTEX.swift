@@ -1708,6 +1708,7 @@ public extension UIView {
                           configuration: PTImageLoadConfiguration,
                           progressHandle: (@MainActor @Sendable (_ receivedSize: Int64, _ totalSize: Int64) -> Void)? = nil,
                           setImageBlock: @escaping @MainActor @Sendable (UIImage?) -> Void,
+                          preserveCurrentImage: Bool = false,
                           loadFinish: (@MainActor @Sendable (PTLoadImageResult) -> Void)? = nil) {
         switch source {
         case .image(let image):
@@ -1715,36 +1716,42 @@ public extension UIView {
                              configuration: configuration,
                              progressHandle: progressHandle,
                              setImageBlock: setImageBlock,
+                             preserveCurrentImage: preserveCurrentImage,
                              loadFinish: loadFinish)
         case .data(let data):
             pt_loadCoreImage(contentData: data,
                              configuration: configuration,
                              progressHandle: progressHandle,
                              setImageBlock: setImageBlock,
+                             preserveCurrentImage: preserveCurrentImage,
                              loadFinish: loadFinish)
         case .asset(let asset):
             pt_loadCoreImage(contentData: asset,
                              configuration: configuration,
                              progressHandle: progressHandle,
                              setImageBlock: setImageBlock,
+                             preserveCurrentImage: preserveCurrentImage,
                              loadFinish: loadFinish)
         case .color(let color):
             pt_loadCoreImage(contentData: color,
                              configuration: configuration,
                              progressHandle: progressHandle,
                              setImageBlock: setImageBlock,
+                             preserveCurrentImage: preserveCurrentImage,
                              loadFinish: loadFinish)
         case .url(let url):
             pt_loadCoreImage(contentData: url,
                              configuration: configuration,
                              progressHandle: progressHandle,
                              setImageBlock: setImageBlock,
+                             preserveCurrentImage: preserveCurrentImage,
                              loadFinish: loadFinish)
         case .named(let name):
             pt_loadCoreImage(contentData: name,
                              configuration: configuration,
                              progressHandle: progressHandle,
                              setImageBlock: setImageBlock,
+                             preserveCurrentImage: preserveCurrentImage,
                              loadFinish: loadFinish)
         case .videoURL(let url, let frameNumber, let maximumSize):
             pt_loadCoreImage(contentData: PTImageSource.videoURL(url,
@@ -1753,6 +1760,7 @@ public extension UIView {
                              configuration: configuration,
                              progressHandle: progressHandle,
                              setImageBlock: setImageBlock,
+                             preserveCurrentImage: preserveCurrentImage,
                              loadFinish: loadFinish)
         case .avAsset(let asset, let frameNumber, let maximumSize):
             pt_loadCoreImage(contentData: PTImageSource.avAsset(asset,
@@ -1761,6 +1769,7 @@ public extension UIView {
                              configuration: configuration,
                              progressHandle: progressHandle,
                              setImageBlock: setImageBlock,
+                             preserveCurrentImage: preserveCurrentImage,
                              loadFinish: loadFinish)
         }
     }
@@ -1770,6 +1779,7 @@ public extension UIView {
                           configuration: PTImageLoadConfiguration,
                           progressHandle: (@MainActor @Sendable (_ receivedSize: Int64, _ totalSize: Int64) -> Void)? = nil,
                           setImageBlock: @escaping @MainActor @Sendable (UIImage?) -> Void,
+                          preserveCurrentImage: Bool = false,
                           loadFinish: (@MainActor @Sendable (PTLoadImageResult) -> Void)? = nil) {
         pt_loadCoreImage(contentData: contentData,
                          iCloudDocumentName: configuration.iCloudDocumentName,
@@ -1791,6 +1801,7 @@ public extension UIView {
                          displayScale: configuration.displayScale,
                          progressHandle: progressHandle,
                          setImageBlock: setImageBlock,
+                         preserveCurrentImage: preserveCurrentImage,
                          loadFinish: loadFinish)
     }
     
@@ -1831,6 +1842,7 @@ public extension UIView {
                           displayScale: CGFloat? = nil,
                           progressHandle: (@MainActor @Sendable (_ receivedSize: Int64, _ totalSize: Int64) -> Void)? = nil,
                           setImageBlock: @escaping @MainActor @Sendable (UIImage?) -> Void,
+                          preserveCurrentImage: Bool = false,
                           loadFinish: (@MainActor @Sendable (PTLoadImageResult) -> Void)? = nil) {
         
         let borderW = borderWidth ?? PTAppBaseConfig.share.loadImageProgressBorderWidth
@@ -1862,8 +1874,11 @@ public extension UIView {
 
         let setEmpty: @MainActor @Sendable () -> Void = {
             guard isValid() else { return }
-            // 此时调用 setImageBlock 绝对安全
-            setImageBlock(placeholder)
+            // Keep a previously valid image during an explicit retry. New
+            // bindings still receive the normal placeholder first.
+            if !preserveCurrentImage || (self as? UIImageView)?.image == nil {
+                setImageBlock(placeholder)
+            }
         }
 
         // English: Show the placeholder before any asynchronous source starts so stale content is never exposed.
@@ -1902,6 +1917,7 @@ public extension UIView {
                                               displayScale: resolvedDisplayScale,
                                               progressHandle: progressHandle,
                                               setImageBlock: setImageBlock,
+                                              preserveCurrentImage: preserveCurrentImage,
                                               loadFinish: loadFinish)
                         return
                     }

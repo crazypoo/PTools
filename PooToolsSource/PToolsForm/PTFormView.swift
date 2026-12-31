@@ -48,6 +48,10 @@ public final class PTFormView: UIView {
     private var fieldMutationReceipts: [PTFormFieldID: UUID] = [:]
     private var renderedFieldIncarnations: [PTFormFieldID: UInt64] = [:]
     private var dismissedEditSessions = Set<UUID>()
+    private var dismissedEditSessionOrder: [UUID] = []
+    private let maximumDismissedEditSessions = 64
+    private var expectedEditSessionTokens: [PTFormFieldID: UUID] = [:]
+    private var deferredCompositionRefreshTask: Task<Void, Never>?
     private var submitReceipt: UUID?
     // The UI renders one immutable form snapshot at a time.  Validation issues
     // from a different engine revision are kept out of that snapshot even if a
@@ -87,6 +91,7 @@ public final class PTFormView: UIView {
 
     deinit {
         refreshTask?.cancel()
+        deferredCompositionRefreshTask?.cancel()
         fieldMutationTasks.values.forEach { $0.cancel() }
     }
 
@@ -160,6 +165,7 @@ public final class PTFormView: UIView {
                            keyboardCoordinator: self.keyboardCoordinator,
                            hasPrevious: self.focusableLocation(for: field.id, step: -1) != nil,
                            hasNext: self.focusableLocation(for: field.id, step: 1) != nil,
+                           editSessionToken: self.expectedEditSessionTokens[field.id],
                            onChange: { [weak self] value in
                 self?.setValue(value, for: box.field.id)
            },
@@ -181,6 +187,10 @@ public final class PTFormView: UIView {
         refreshTicket &+= 1
         let ticket = refreshTicket
         let focusIntent = currentFocusIntent()
+        if focusIntent?.hadMarkedText == true {
+            deferRefreshUntilCompositionEnds()
+            return
+        }
         let snapshot = await form.makeSnapshot()
         guard ticket == refreshTicket else { return }
         let snapshotIssues = validationPresentationRevision == snapshot.revision
@@ -197,6 +207,21 @@ public final class PTFormView: UIView {
             if result[field.id] == nil {
                 result[field.id] = field
             }
+        }
+        // A host may mutate the actor directly instead of going through this
+        // view. Retire action receipts for fields that disappeared or stopped
+        // being actions before the snapshot becomes visible.
+        for id in Array(actionReceipts.keys) {
+            guard let field = cachedFields[id],
+                  field.actionID != nil,
+                  snapshot.fieldIncarnations[id] != nil else {
+                invalidateAction(for: id)
+                continue
+            }
+        }
+        if let focusIntent,
+           focusIntent.fieldIncarnation == snapshot.fieldIncarnations[focusIntent.fieldID] {
+            expectedEditSessionTokens[focusIntent.fieldID] = focusIntent.editSessionToken
         }
         let sections = collectionAdapter.makeSections(from: snapshot,
                                                        configuration: configuration,
@@ -237,7 +262,12 @@ public final class PTFormView: UIView {
         onEvent?(.action(actionID))
         Task { @MainActor [weak self] in
             do {
-                try await self?.executeAction(for: field.id, receipt: receipt) { try await operation(actionID) }
+                try await self?.executeAction(for: field.id,
+                                              receipt: receipt,
+                                              actionID: actionID,
+                                              fieldIncarnation: self?.renderedFieldIncarnations[field.id]) {
+                    try await operation(actionID)
+                }
             } catch {
                 PTFeedbackCenter.shared.emit(.error)
             }
@@ -248,14 +278,23 @@ public final class PTFormView: UIView {
     public func performAction(for id: PTFormFieldID,
                               operation: @escaping @MainActor () async throws -> Void) async throws {
         guard !pendingFieldIDs.contains(id) else { return }
+        guard let descriptor = await form.actionDescriptor(for: id) else {
+            throw PTFormError.mutationInvalidated
+        }
         let receipt = UUID()
         actionReceipts[id] = receipt
         pendingFieldIDs.insert(id)
-        try await executeAction(for: id, receipt: receipt, operation: operation)
+        try await executeAction(for: id,
+                                receipt: receipt,
+                                actionID: descriptor.actionID,
+                                fieldIncarnation: descriptor.fieldIncarnation,
+                                operation: operation)
     }
 
     private func executeAction(for id: PTFormFieldID,
                                receipt: UUID,
+                               actionID: PTFormActionID,
+                               fieldIncarnation: UInt64?,
                                operation: @escaping @MainActor () async throws -> Void) async throws {
         guard actionReceipts[id] == receipt else { throw PTFormError.mutationInvalidated }
         var lease: PTFormMutationLease?
@@ -268,19 +307,28 @@ public final class PTFormView: UIView {
             self.invalidateAction(for: id, receipt: receipt)
         }
         do {
-            lease = try await form.beginFieldMutation(for: id)
+            lease = try await form.beginActionMutation(for: id,
+                                                       actionID: actionID,
+                                                       fieldIncarnation: fieldIncarnation)
             guard actionReceipts[id] == receipt, let lease else {
                 await cleanup()
                 throw PTFormError.mutationInvalidated
             }
             try await form.setFieldLoading(true, for: id, using: lease)
             await refresh()
-            guard actionReceipts[id] == receipt else {
+            guard actionReceipts[id] == receipt,
+                  await isCurrentAction(id: id,
+                                       actionID: actionID,
+                                       fieldIncarnation: fieldIncarnation) else {
                 await cleanup()
                 throw PTFormError.mutationInvalidated
             }
             try await operation()
-            guard actionReceipts[id] == receipt, !Task.isCancelled else {
+            guard actionReceipts[id] == receipt,
+                  !Task.isCancelled,
+                  await isCurrentAction(id: id,
+                                       actionID: actionID,
+                                       fieldIncarnation: fieldIncarnation) else {
                 await cleanup()
                 throw PTFormError.cancelled
             }
@@ -295,6 +343,17 @@ public final class PTFormView: UIView {
         }
     }
 
+    private func isCurrentAction(id: PTFormFieldID,
+                                 actionID: PTFormActionID,
+                                 fieldIncarnation: UInt64?) async -> Bool {
+        guard let descriptor = await form.actionDescriptor(for: id),
+              descriptor.actionID == actionID else { return false }
+        if let fieldIncarnation {
+            return descriptor.fieldIncarnation == fieldIncarnation
+        }
+        return true
+    }
+
     /// Host changes can be batched through the engine and rendered as one snapshot.
     public func performUpdates(_ mutations: [PTFormMutation]) async throws {
         for mutation in mutations {
@@ -303,7 +362,13 @@ public final class PTFormView: UIView {
                  .setFieldReadOnly(_, let id), .setFieldLoading(_, let id),
                  .removeField(let id), .moveField(let id, _, _):
                 invalidateAction(for: id)
-            case .updateSection, .setSectionVisible, .insertField, .insertSection, .removeSection:
+            case .updateSection, .setSectionVisible, .insertSection, .removeSection:
+                // Section updates can hide, remove, or recreate an action row;
+                // none of the existing action receipts may survive that await.
+                for id in Array(actionReceipts.keys) {
+                    invalidateAction(for: id)
+                }
+            case .insertField:
                 break
             }
         }
@@ -544,18 +609,40 @@ public final class PTFormView: UIView {
         if currentlyFocusedFieldID() != nil { return false }
         if dismissedEditSessions.contains(intent.editSessionToken) { return false }
         guard intent.fieldIncarnation == renderedFieldIncarnations[intent.fieldID] else { return false }
-        // The marked-text bit is captured as part of the IME intent. It does
-        // not force a new responder by itself, but documents that we only
-        // restore the same field rather than a relocated index path.
-        _ = intent.hadMarkedText
+        guard !intent.hadMarkedText else { return false }
+        guard let location = latestLocations.first(where: { $0.fieldID == intent.fieldID }),
+              let cell = listView.contentCollectionView.cellForItem(at: IndexPath(item: location.itemIndex,
+                                                                                     section: location.sectionIndex)) as? PTFormFieldCell,
+              cell.editSessionToken == intent.editSessionToken else { return false }
         return true
     }
 
     private func dismissUserEditing() {
         if let intent = currentFocusIntent() {
-            dismissedEditSessions.insert(intent.editSessionToken)
+            if dismissedEditSessions.insert(intent.editSessionToken).inserted {
+                dismissedEditSessionOrder.append(intent.editSessionToken)
+                while dismissedEditSessionOrder.count > maximumDismissedEditSessions {
+                    dismissedEditSessions.remove(dismissedEditSessionOrder.removeFirst())
+                }
+            }
         }
         endEditing(true)
+    }
+
+    private func deferRefreshUntilCompositionEnds() {
+        guard deferredCompositionRefreshTask == nil else { return }
+        deferredCompositionRefreshTask = Task { @MainActor [weak self] in
+            while !Task.isCancelled {
+                try? await Task.sleep(nanoseconds: 50_000_000)
+                guard let self else { return }
+                if self.currentFocusIntent()?.hadMarkedText != true {
+                    self.deferredCompositionRefreshTask = nil
+                    await self.refresh()
+                    return
+                }
+            }
+            self?.deferredCompositionRefreshTask = nil
+        }
     }
 
     private func isMutationInvalidated(_ error: Error) -> Bool {

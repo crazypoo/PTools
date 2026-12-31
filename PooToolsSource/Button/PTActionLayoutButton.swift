@@ -88,10 +88,12 @@ public class PTActionLayoutButton: UIControl {
     public var midSpacing: CGFloat {
         get { configuredMidSpacing }
         set {
+            let oldResolvedValue = resolvedMidSpacing
             hasExplicitMidSpacing = true
-            guard configuredMidSpacing != newValue else { return }
             configuredMidSpacing = newValue
-            setNeedsConstraintUpdate()
+            if oldResolvedValue != resolvedMidSpacing {
+                setNeedsConstraintUpdate()
+            }
         }
     }
         
@@ -142,10 +144,12 @@ public class PTActionLayoutButton: UIControl {
     public var contentEdges: NSDirectionalEdgeInsets {
         get { configuredContentEdges }
         set {
+            let oldResolvedValue = resolvedContentEdges
             hasExplicitContentEdges = true
-            guard configuredContentEdges != newValue else { return }
             configuredContentEdges = newValue
-            setNeedsConstraintUpdate()
+            if oldResolvedValue != resolvedContentEdges {
+                setNeedsConstraintUpdate()
+            }
         }
     }
 
@@ -238,10 +242,14 @@ public class PTActionLayoutButton: UIControl {
     }
     private var imageLoadState: ImageLoadState = .idle
     private var imageLoadGeneration: UInt64 = 0
+    private var forceImageReconcile = false
     private var renderContentRevision: UInt64 = 0
     private var renderStyleRevision: UInt64 = 0
     private var renderLayoutRevision: UInt64 = 0
     private var renderResourceRevision: UInt64 = 0
+    private var managedNotEnabledTrait = false
+    private var hasCompletedCommonInit = false
+    private var applyingCoordinatorInteraction = false
     // English: Every button gets an opaque instance identity; receipts must never
     // be interchangeable merely because the controls share the same class.
     // Español: Cada botón recibe una identidad opaca de instancia; los recibos no
@@ -262,16 +270,31 @@ public class PTActionLayoutButton: UIControl {
     }()
     private var loadingIndicatorColor: UIColor = .white
     private var managedAccessibilityValue: String?
-    private var loadingInsertedNotEnabledTrait = false
     private lazy var loadingCoordinator = PTControlLoadingCoordinator(
         isInteractionEnabled: { [weak self] in self?.isUserInteractionEnabled ?? false },
-        setInteractionEnabled: { [weak self] isEnabled in self?.isUserInteractionEnabled = isEnabled },
+        setInteractionEnabled: { [weak self] isEnabled in self?.setCoordinatorInteractionEnabled(isEnabled) },
         beginPresentation: { [weak self] in self?.applyLoadingPresentation() },
         endPresentation: { [weak self] in self?.restoreLoadingPresentation() },
         shouldDisableInteraction: { [weak self] in !(self?.loadingCanTap ?? false) }
     )
 
     public var isLoading: Bool { loadingCoordinator.isLoading }
+
+    public override var isUserInteractionEnabled: Bool {
+        get { super.isUserInteractionEnabled }
+        set {
+            super.isUserInteractionEnabled = newValue
+            guard hasCompletedCommonInit, !applyingCoordinatorInteraction else { return }
+            loadingCoordinator.hostInteractionDidChange(newValue)
+            updateAccessibilityState()
+        }
+    }
+
+    private func setCoordinatorInteractionEnabled(_ isEnabled: Bool) {
+        applyingCoordinatorInteraction = true
+        super.isUserInteractionEnabled = isEnabled
+        applyingCoordinatorInteraction = false
+    }
 
     private struct LayoutMetrics {
         let imageSize: CGSize
@@ -393,15 +416,16 @@ public class PTActionLayoutButton: UIControl {
     }
 
     private var resolvedTitleAlignment: NSTextAlignment {
+        let isRightToLeft = effectiveUserInterfaceLayoutDirection == .rightToLeft
         switch titleAlignmentStyle {
         case .automatic:
             return textAlignment
         case .leading:
-            return .natural
+            return isRightToLeft ? .right : .left
         case .center:
             return .center
         case .trailing:
-            return .right
+            return isRightToLeft ? .left : .right
         }
     }
 
@@ -538,6 +562,8 @@ public class PTActionLayoutButton: UIControl {
         accessibilityTraits = .button
         applyCornerAppearance()
         updateAppearance()
+        hasCompletedCommonInit = true
+        loadingCoordinator.hostInteractionDidChange(super.isUserInteractionEnabled)
     }
 
     public override func traitCollectionDidChange(_ previousTraitCollection: UITraitCollection?) {
@@ -596,10 +622,6 @@ public class PTActionLayoutButton: UIControl {
         loadingIndicator.color = loadingIndicatorColor
         loadingIndicator.startAnimating()
         updateAccessibilityState()
-        if !loadingCanTap, !accessibilityTraits.contains(.notEnabled) {
-            accessibilityTraits.insert(.notEnabled)
-            loadingInsertedNotEnabledTrait = true
-        }
         updateAppearance()
     }
 
@@ -638,9 +660,12 @@ public class PTActionLayoutButton: UIControl {
     public func retryImageLoad() {
         guard currentImage != nil else { return }
         imageLoadGeneration &+= 1
-        imageLoadState = .idle
         imageView.cancelImageLoad()
-        imageView.image = nil
+        if case .failed = imageLoadState {
+            imageView.image = nil
+        }
+        imageLoadState = .idle
+        forceImageReconcile = true
         updateAppearance()
     }
 
@@ -660,25 +685,26 @@ public class PTActionLayoutButton: UIControl {
                 accessibilityValue = loadingText
                 managedAccessibilityValue = loadingText
             }
-            return
-        }
-
-        if accessibilityValue == managedAccessibilityValue {
-            if resolvedState == .disabled {
-                accessibilityValue = disabledText
-                managedAccessibilityValue = disabledText
-            } else {
-                accessibilityValue = nil
-                managedAccessibilityValue = nil
+        } else {
+            if accessibilityValue == managedAccessibilityValue {
+                if resolvedState == .disabled {
+                    accessibilityValue = disabledText
+                    managedAccessibilityValue = disabledText
+                } else {
+                    accessibilityValue = nil
+                    managedAccessibilityValue = nil
+                }
             }
         }
 
-        if loadingInsertedNotEnabledTrait {
-            accessibilityTraits.remove(.notEnabled)
-            loadingInsertedNotEnabledTrait = false
-        }
-        if resolvedState == .disabled {
+        let shouldInsertNotEnabledTrait = !isEnabled || (isLoading && !loadingCanTap)
+        if shouldInsertNotEnabledTrait,
+           !accessibilityTraits.contains(.notEnabled) {
             accessibilityTraits.insert(.notEnabled)
+            managedNotEnabledTrait = true
+        } else if !shouldInsertNotEnabledTrait, managedNotEnabledTrait {
+            accessibilityTraits.remove(.notEnabled)
+            managedNotEnabledTrait = false
         }
     }
 
@@ -1045,57 +1071,64 @@ public class PTActionLayoutButton: UIControl {
                                           targetSize: resolvedImageTargetSize())
         let renderSignature = makeRenderSignature(for: controlState, imageToken: imageToken)
         let previousSignature = lastRenderSignature
-        guard previousSignature != renderSignature else { return }
-        lastRenderSignature = renderSignature
+        let signatureChanged = previousSignature != renderSignature
+        guard signatureChanged || forceImageReconcile else { return }
 
         let contentChanged = previousSignature?.content != renderSignature.content
         let styleChanged = previousSignature?.style != renderSignature.style
         let layoutChanged = previousSignature?.layout != renderSignature.layout
         let resourceChanged = previousSignature?.resource != renderSignature.resource
+        if signatureChanged {
+            lastRenderSignature = renderSignature
+            if contentChanged {
+                renderContentRevision &+= 1
+                invalidateIntrinsicContentSize()
+                needsConstraintUpdate = true
+            }
+            if styleChanged {
+                renderStyleRevision &+= 1
+            }
+            if layoutChanged {
+                renderLayoutRevision &+= 1
+                needsConstraintUpdate = true
+                invalidateIntrinsicContentSize()
+            }
+            if resourceChanged {
+                renderResourceRevision &+= 1
+            }
+            updateRenderReceipt()
+        }
+
         if contentChanged {
-            renderContentRevision &+= 1
-            invalidateIntrinsicContentSize()
+            titleLabel.numberOfLines = numbersOfLine
+            titleLabel.textAlignment = resolvedTitleAlignment
+            titleLabel.lineBreakMode = textLineBreakMode
+
+            if let att = currentAtt {
+                // A custom attributed string owns its paragraph styling.
+                titleLabel.attributedText = att.value
+            } else {
+                let nameAtt: PTRichText = """
+                            \(wrap: .embedding("""
+                            \(self.currentString,.foreground(self.currentTitleColor),.font(self.currentFont),.paragraph(.alignment(self.resolvedTitleAlignment),.lineSpacing(self.labelLineSpace),.lineBreakMode(self.textLineBreakMode)))
+                            """))
+                            """
+                self.titleLabel.attributedText = nameAtt.value
+            }
+            if !(titleLabel.gestureRecognizers?.contains(labelTapGesture) ?? false) {
+                titleLabel.addGestureRecognizer(labelTapGesture)
+            }
         }
+
         if styleChanged {
-            renderStyleRevision &+= 1
+            backgroundColor = clearGlass ? .clear : currentBGColor
+            applyGlassBackground(isVisible: clearGlass)
+            applyCornerAppearance()
         }
-        if layoutChanged {
-            renderLayoutRevision &+= 1
-            needsConstraintUpdate = true
-            invalidateIntrinsicContentSize()
+        if layoutChanged || resourceChanged {
+            imageView.contentMode = self.imageContentMode
         }
-        if resourceChanged {
-            renderResourceRevision &+= 1
-        }
-        updateRenderReceipt()
-        
-        titleLabel.numberOfLines = numbersOfLine
-        titleLabel.textAlignment = resolvedTitleAlignment
-        titleLabel.lineBreakMode = textLineBreakMode
-        
-        if let att = currentAtt {
-            titleLabel.attributedText = att.value
-            
-            if !(titleLabel.gestureRecognizers?.contains(labelTapGesture) ?? false) {
-                titleLabel.addGestureRecognizer(labelTapGesture)
-            }
-        } else {
-            let nameAtt: PTRichText = """
-                        \(wrap: .embedding("""
-                        \(self.currentString,.foreground(self.currentTitleColor),.font(self.currentFont),.paragraph(.alignment(self.textAlignment),.lineSpacing(self.labelLineSpace),.lineBreakMode(self.textLineBreakMode)))
-                        """))
-                        """
-            self.titleLabel.attributedText = nameAtt.value
-            if !(titleLabel.gestureRecognizers?.contains(labelTapGesture) ?? false) {
-                titleLabel.addGestureRecognizer(labelTapGesture)
-            }
-        }
-        
-        backgroundColor = clearGlass ? .clear : currentBGColor
-        applyGlassBackground(isVisible: clearGlass)
-        applyCornerAppearance()
-        imageView.contentMode = self.imageContentMode
-        
+
         if renderedImageToken != imageToken {
             renderedImageToken = imageToken
             imageView.cancelImageLoad()
@@ -1104,12 +1137,25 @@ public class PTActionLayoutButton: UIControl {
         }
 
         if let currentImage {
-            let shouldStartImageLoad: Bool
+            let shouldPreserveCurrentImage: Bool
             switch imageLoadState {
-            case .loading(let token, _), .loaded(let token, _), .failed(let token, _):
-                shouldStartImageLoad = token != imageToken
-            case .idle:
+            case .loaded:
+                shouldPreserveCurrentImage = forceImageReconcile
+                    && renderedImageToken == imageToken
+                    && imageView.image != nil
+            default:
+                shouldPreserveCurrentImage = false
+            }
+            let shouldStartImageLoad: Bool
+            if forceImageReconcile {
                 shouldStartImageLoad = true
+            } else {
+                switch imageLoadState {
+                case .loading(let token, _), .loaded(let token, _), .failed(let token, _):
+                    shouldStartImageLoad = token != imageToken
+                case .idle:
+                    shouldStartImageLoad = true
+                }
             }
 
             if shouldStartImageLoad {
@@ -1117,7 +1163,9 @@ public class PTActionLayoutButton: UIControl {
                 let generation = imageLoadGeneration
                 imageLoadState = .loading(token: imageToken, generation: generation)
                 imageView.cancelImageLoad()
-                imageView.image = nil
+                if !shouldPreserveCurrentImage {
+                    imageView.image = nil
+                }
                 imageView.loadImage(contentData: currentImage,
                                     radius: self.progressLayerRadius,
                                     topLeft: self.progressLayerTopLeft,
@@ -1133,6 +1181,7 @@ public class PTActionLayoutButton: UIControl {
                                     valueLabelColor: self.progressLayerValueLabelColor,
                                     uniCount: self.progressLayerUniCount,
                                     targetSize: resolvedImageTargetSize(),
+                                    preserveCurrentImage: shouldPreserveCurrentImage,
                                     loadFinish: { [weak self] result in
                     guard let self,
                           self.renderedImageToken == imageToken,
@@ -1148,7 +1197,8 @@ public class PTActionLayoutButton: UIControl {
             imageLoadGeneration &+= 1
             imageLoadState = .idle
         }
-        
+        forceImageReconcile = false
+
         accessibilityLabel = currentString
         updateAccessibilityState(currentState: currentState)
         renderState = PTActionLayoutButtonRenderState(controlStateRawValue: controlState.rawValue,
@@ -1269,23 +1319,10 @@ public class PTActionLayoutButton: UIControl {
             sizeToken = "automatic"
         }
 
-        let processingComponents: [String] = [
-            renderValueToken(progressLayerRadius),
-            renderValueToken(progressLayerTopLeft),
-            renderValueToken(progressLayerTopRight),
-            renderValueToken(progressLayerBottomLeft),
-            renderValueToken(progressLayerBottomRight),
-            renderValueToken(progressLayerBorderWidth),
-            colorSignature(progressLayerBorderColor).token,
-            renderValueToken(progressLayerShowValueLabel),
-            fontSignature(progressLayerValueLabelFont).name,
-            renderValueToken(progressLayerValueLabelFont.pointSize),
-            colorSignature(progressLayerValueLabelColor).token,
-            renderValueToken(progressLayerUniCount),
-            renderValueToken(progressLayerCapsule)
-        ]
-        let processingToken = encodedRenderToken(processingComponents)
-        let prefix = encodedRenderToken(["size", sizeToken, "processing", processingToken])
+        // Progress-layer typography/colors are presentation-only. They must
+        // not become part of the image resource identity and should never
+        // cancel/restart a network request.
+        let prefix = encodedRenderToken(["size", sizeToken])
         if let image = source as? UIImage {
             let imageIdentifier = String(describing: ObjectIdentifier(image))
             let imageWidth = renderValueToken(image.size.width)

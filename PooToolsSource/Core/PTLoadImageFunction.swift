@@ -150,30 +150,8 @@ public struct PTURLSessionImageLoader: PTImageLoading {
             if url.isFileURL {
                 return try checkedFileData(at: url)
             }
-            let request = URLRequest(url: url,
-                                     cachePolicy: .useProtocolCachePolicy,
-                                     timeoutInterval: 60)
-            let (bytes, response) = try await URLSession.shared.bytes(for: request)
-            guard let httpResponse = response as? HTTPURLResponse,
-                  (200..<400).contains(httpResponse.statusCode) else {
-                throw PTImageLoadingError.invalidResponse
-            }
-            if httpResponse.expectedContentLength > Int64(PTLoadImageFunction.maximumImageDataBytes) {
-                throw PTImageLoadingError.resourceTooLarge
-            }
-
-            var data = Data()
-            if httpResponse.expectedContentLength > 0 {
-                data.reserveCapacity(min(Int(httpResponse.expectedContentLength),
-                                         PTLoadImageFunction.maximumImageDataBytes))
-            }
-            for try await byte in bytes {
-                guard data.count < PTLoadImageFunction.maximumImageDataBytes else {
-                    throw PTImageLoadingError.resourceTooLarge
-                }
-                data.append(byte)
-            }
-            return try checkedData(data)
+            return try await PTLoadImageFunction.downloadData(from: url,
+                                                              progressHandle: nil)
         case .named, .photoAsset:
             throw PTImageLoadingError.unsupportedSource
         }
@@ -330,19 +308,22 @@ private final class PTImageInFlightLease {
         self.key = key
     }
 
+    @discardableResult
     func addSubscriber(id: UUID,
                        progressHandle: PTLoadImageProgressBlock?,
-                       continuation: CheckedContinuation<PTLoadImageResult, Never>) {
+                       continuation: CheckedContinuation<PTLoadImageResult, Never>) -> Bool {
         if let finishedResult {
             continuation.resume(returning: finishedResult)
-            return
+            return false
         }
 
+        let shouldStartPhysicalRequest = subscribers.isEmpty && task == nil
         subscribers[id] = Subscriber(continuation: continuation,
                                      progressHandle: progressHandle)
         if let lastProgress {
             progressHandle?(lastProgress.receivedSize, lastProgress.totalSize)
         }
+        return shouldStartPhysicalRequest
     }
 
     func publishProgress(receivedSize: Int64, totalSize: Int64) {
@@ -439,28 +420,6 @@ public class PTLoadImageFunction: NSObject {
                                    iCloudDocumentName: iCloudDocumentName,
                                    targetSize: targetSize,
                                    displayScale: displayScale)
-        let lease: PTImageInFlightLease
-        if let existing = imageInFlightLeases[key] {
-            lease = existing
-        } else {
-            let created = PTImageInFlightLease(key: key)
-            imageInFlightLeases[key] = created
-            created.task = Task { @MainActor [weak created] in
-                let result = await handleURL(url,
-                                             iCloudDocumentName,
-                                             { [weak created] receivedSize, totalSize in
-                                                 created?.publishProgress(receivedSize: receivedSize,
-                                                                          totalSize: totalSize)
-                                             },
-                                             targetSize,
-                                             displayScale)
-                created?.finish(with: result)
-                removeInFlightLease(key: key, lease: created)
-                return result
-            }
-            lease = created
-        }
-
         let subscriberID = UUID()
         return await withTaskCancellationHandler(operation: {
             await withCheckedContinuation { continuation in
@@ -468,13 +427,39 @@ public class PTLoadImageFunction: NSObject {
                     continuation.resume(returning: emptyResult())
                     return
                 }
-                lease.addSubscriber(id: subscriberID,
-                                    progressHandle: progressHandle,
-                                    continuation: continuation)
+                let lease: PTImageInFlightLease
+                if let existing = imageInFlightLeases[key] {
+                    lease = existing
+                } else {
+                    let created = PTImageInFlightLease(key: key)
+                    imageInFlightLeases[key] = created
+                    lease = created
+                }
+
+                let shouldStartPhysicalRequest = lease.addSubscriber(
+                    id: subscriberID,
+                    progressHandle: progressHandle,
+                    continuation: continuation)
+                guard shouldStartPhysicalRequest else { return }
+
+                lease.task = Task { @MainActor [weak lease] in
+                    let result = await handleURL(url,
+                                                 iCloudDocumentName,
+                                                 { [weak lease] receivedSize, totalSize in
+                                                     lease?.publishProgress(receivedSize: receivedSize,
+                                                                            totalSize: totalSize)
+                                                 },
+                                                 targetSize,
+                                                 displayScale)
+                    lease?.finish(with: result)
+                    removeInFlightLease(key: key, lease: lease)
+                    return result
+                }
             }
         }, onCancel: {
             Task { @MainActor in
-                guard lease.cancelSubscriber(id: subscriberID) else { return }
+                guard let lease = imageInFlightLeases[key],
+                      lease.cancelSubscriber(id: subscriberID) else { return }
                 lease.task?.cancel()
                 removeInFlightLease(key: key, lease: lease)
             }
@@ -772,7 +757,11 @@ public class PTLoadImageFunction: NSObject {
               !scheme.isEmpty else {
             return emptyResult()
         }
-        return await handleURL(url, iCloudDocumentName, progressHandle, targetSize, displayScale)
+        return await loadURLWithInFlightLease(url,
+                                              iCloudDocumentName: iCloudDocumentName,
+                                              progressHandle: progressHandle,
+                                              targetSize: targetSize,
+                                              displayScale: displayScale)
     }
 
     private static func handleURL(_ url: URL,
@@ -788,10 +777,10 @@ public class PTLoadImageFunction: NSObject {
                                    frameNumber: 10,
                                    maximumSize: pixelTargetSize(targetSize, scale: displayScale) ?? PTVideoThumbnailService.defaultMaximumSize)
         }
-        return await downloadImage(from: url,
-                                   progressHandle,
-                                   targetSize: targetSize,
-                                   displayScale: displayScale)
+        return await downloadURLImage(from: url,
+                                      progressHandle,
+                                      targetSize: targetSize,
+                                      displayScale: displayScale)
     }
 
     private static func loadLocal(url: URL,
@@ -869,7 +858,20 @@ public class PTLoadImageFunction: NSObject {
             if case .preloadAllAnimationData = $0 { return false }
             return true
         }
-        let keys = targetSize == nil ? [cacheKey, url.cacheKey] : [cacheKey]
+        let alternateKey = PTImageRequestKey(url: url,
+                                             targetSize: targetSize,
+                                             displayScale: displayScale,
+                                             animated: !animated).cacheKey
+        var keys = [cacheKey, alternateKey]
+        if targetSize == nil {
+            keys.append(url.cacheKey)
+        }
+        var uniqueKeys: [String] = []
+        uniqueKeys.reserveCapacity(keys.count)
+        for key in keys where !uniqueKeys.contains(key) {
+            uniqueKeys.append(key)
+        }
+        keys = uniqueKeys
         for key in keys {
             do {
                 let result = try await ImageCache.default.retrieveImage(forKey: key, options: cacheOptions)
@@ -880,7 +882,16 @@ public class PTLoadImageFunction: NSObject {
                                                              displayScale: displayScale) {
                     return animatedResult
                 }
+                // A known GIF must never fall back to a cached first frame.
+                // That would silently turn an animation into a still image,
+                // especially when an older cache entry used the legacy key.
+                if animated {
+                    continue
+                }
                 guard let image = result.image else { continue }
+                if image.images?.count ?? 0 > 1 {
+                    continue
+                }
                 return imageResult(image)
             } catch {
                 continue
@@ -893,6 +904,17 @@ public class PTLoadImageFunction: NSObject {
                                      _ progressHandle: PTLoadImageProgressBlock? = nil,
                                      targetSize: CGSize? = nil,
                                      displayScale: CGFloat = 1) async -> PTLoadImageResult {
+        await loadURLWithInFlightLease(url,
+                                       iCloudDocumentName: "",
+                                       progressHandle: progressHandle,
+                                       targetSize: targetSize,
+                                       displayScale: displayScale)
+    }
+
+    private static func downloadURLImage(from url: URL,
+                                         _ progressHandle: PTLoadImageProgressBlock? = nil,
+                                         targetSize: CGSize? = nil,
+                                         displayScale: CGFloat = 1) async -> PTLoadImageResult {
         guard !Task.isCancelled else { return emptyResult() }
 
         do {
@@ -914,15 +936,25 @@ public class PTLoadImageFunction: NSObject {
                                                  targetSize: targetSize,
                                                  displayScale: displayScale,
                                                  animated: animated).cacheKey
-                let nonAnimatedKey = PTImageRequestKey(url: url,
-                                                       targetSize: targetSize,
-                                                       displayScale: displayScale,
-                                                       animated: false).cacheKey
-                try await ImageCache.default.store(image, original: data, forKey: cacheKey)
-                if animated, nonAnimatedKey != cacheKey {
-                    // Content type is authoritative; keep the extensionless
-                    // lookup from bypassing a safely cached GIF.
-                    try await ImageCache.default.store(image, original: data, forKey: nonAnimatedKey)
+                let cacheImage: UIImage
+                if animated,
+                   let frames = result.allImages,
+                   frames.count > 1,
+                   let animatedImage = UIImage.animatedImage(with: frames,
+                                                             duration: result.loadTime) {
+                    // Store the animation payload, not only its first frame.
+                    cacheImage = animatedImage
+                } else {
+                    cacheImage = image
+                }
+                do {
+                    try await ImageCache.default.store(cacheImage,
+                                                       original: data,
+                                                       forKey: cacheKey)
+                } catch {
+                    // A cache write failure must not discard a valid decoded
+                    // result or turn a successful network request into an
+                    // empty image.
                 }
             }
             return result
@@ -941,6 +973,10 @@ public class PTLoadImageFunction: NSObject {
         guard let image = value.image else { return nil }
 
         if let frames = image.images, !frames.isEmpty {
+            guard frames.count <= maximumGIFFrameCount,
+                  animatedFramesFitPixelBudget(frames) else {
+                return nil
+            }
             return PTLoadImageResult(allImages: frames,
                                      firstImage: frames.first,
                                      loadTime: image.duration,
@@ -984,8 +1020,8 @@ public class PTLoadImageFunction: NSObject {
         url.pathExtension.caseInsensitiveCompare("gif") == .orderedSame
     }
 
-    private nonisolated static func downloadData(from url: URL,
-                                                 progressHandle: PTLoadImageProgressBlock?) async throws -> Data {
+    fileprivate nonisolated static func downloadData(from url: URL,
+                                                     progressHandle: PTLoadImageProgressBlock?) async throws -> Data {
         let request = URLRequest(url: url,
                                  cachePolicy: .useProtocolCachePolicy,
                                  timeoutInterval: 60)
@@ -1006,12 +1042,19 @@ public class PTLoadImageFunction: NSObject {
         let totalSize = max(0, httpResponse.expectedContentLength)
         let progressStride: Int64 = 64 * 1024
         var lastReportedSize: Int64 = 0
+        let transportChunkSize = 64 * 1024
+        var transportChunk = Data()
+        transportChunk.reserveCapacity(transportChunkSize)
         for try await byte in bytes {
             guard receivedSize < Int64(maximumImageDataBytes) else {
                 throw PTImageLoadingError.resourceTooLarge
             }
-            data.append(byte)
+            transportChunk.append(byte)
             receivedSize += 1
+            if transportChunk.count >= transportChunkSize {
+                data.append(transportChunk)
+                transportChunk.removeAll(keepingCapacity: true)
+            }
             let shouldReport = receivedSize - lastReportedSize >= progressStride
                 || (totalSize > 0 && receivedSize >= totalSize)
             if shouldReport, let progressHandle {
@@ -1021,6 +1064,9 @@ public class PTLoadImageFunction: NSObject {
                     progressHandle(reportedSize, totalSize)
                 }
             }
+        }
+        if !transportChunk.isEmpty {
+            data.append(transportChunk)
         }
         if let progressHandle, lastReportedSize != receivedSize {
             await MainActor.run {
@@ -1218,6 +1264,24 @@ public class PTLoadImageFunction: NSObject {
         guard let cgImage = image.cgImage else { return false }
         let pixels = cgImage.width.multipliedReportingOverflow(by: cgImage.height)
         return !pixels.overflow && Int64(pixels.partialValue) <= maximumDecodedPixelCount
+    }
+
+    private nonisolated static func animatedFramesFitPixelBudget(_ frames: [UIImage]) -> Bool {
+        guard !frames.isEmpty,
+              frames.count <= maximumGIFFrameCount else { return false }
+        var totalPixels: Int64 = 0
+        for frame in frames {
+            guard let cgImage = frame.cgImage else { return false }
+            let pixels = cgImage.width.multipliedReportingOverflow(by: cgImage.height)
+            guard !pixels.overflow else { return false }
+            let nextTotal = totalPixels.addingReportingOverflow(Int64(pixels.partialValue))
+            guard !nextTotal.overflow,
+                  nextTotal.partialValue <= maximumDecodedPixelCount else {
+                return false
+            }
+            totalPixels = nextTotal.partialValue
+        }
+        return true
     }
 
     private nonisolated static func validatedTargetSize(_ size: CGSize) -> CGSize? {
