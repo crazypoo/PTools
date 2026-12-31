@@ -25,6 +25,10 @@ PT603-V2-001～022 已完成源码和静态收口，继续围绕事务投影、�
 
 PT603-V3-001～013 已完成源码与静态收口：legacy refresh/no-op、ModelStore 单一结构 owner、无限 projection、Normal/Grid/Waterfall 几何、Waterfall prefix/checkpoint、Item Snap 目标查询、PhotoKit 有界 lease、Smart Prefetch/refresh token、真实公共 API A/B fixture 与 candidate-aware final gate 均已纳入 `Data/pt603-v3-task-ledger.json`。A/B 运行入口为 `Scripts/CI/pt603_v3_ab_harness.py`，交接步骤见 `Data/pt603-v3-handoff.md`；Xcode、宿主、Archive、真机、视觉、Instruments 和正式 `6.0.3` tag 仍由 Jax 验收，保持 `PENDING_JAX`。
 
+### 6.0.3 PTCollectionView V4 minimal compatibility/performance closure
+
+PT603-V4-001～009 已完成源码与静态收口：legacy refresh intent/可信 receipt、Normal/Infinite physical Slot 刷新、Smart Prefetch dataset epoch、PhotoKit reset/teardown 证据、Waterfall append checkpoint/结构化 geometry key、Grid repeated group contract、公共 API A/B fixture、严格配对 harness 以及当前版本 release gate 均已纳入 `Data/pt603-v4-task-ledger.json`。当前门禁为 `Scripts/CI/validate_pt603_v4_release_gate.py`，A/B 入口为 `Scripts/CI/pt603_v4_ab_harness.py`；缺少真实同设备样本时保持 `PENDING_JAX`，Xcode、宿主、Archive、真机、视觉、Instruments 与正式 `6.0.3` tag 仍由 Jax 验收。
+
 ### 6.0.2 Debug 专项 release boundary
 
 6.0.2 本轮范围锁定在 Debug 产品（PT602-V1-001～100、PT602-V2-001～027、PT602-V3-001～014、PT602-V4-001～008、PT602-V5-001～007），包括 Debug Dashboard、Inspector/Studio 诊断边界、性能/日志/Crash/Network 诊断和诊断包安全。业务模块、TabBar、Media、Auth、Database、YD1688 与 NeonOcean 不在本轮范围内。PT602-V5-001～007 的源码和静态门禁已完成；当前发行入口为 `Scripts/CI/validate_pt602_release_gate.py`，正式 `6.0.2` tag 需等待宿主工程、Archive、真机和性能验收后由 Jax 决定。

@@ -42,7 +42,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
-      - name: Validate PT603 V3 current static release gate
-        run: python3 Scripts/CI/validate_pt603_v3_release_gate.py --candidate "${{ github.sha }}" --phase A --portable-source
+      - name: Validate PT603 V4 current static release gate
+        run: python3 Scripts/CI/validate_pt603_v4_release_gate.py --candidate "${{ github.sha }}" --phase A --portable-source
       - name: Validate Python syntax
         run: python3 -m py_compile Scripts/CI/pt603_*.py Scripts/CI/validate_pt603_*.py

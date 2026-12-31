@@ -32,14 +32,14 @@ jobs:
       - name: Validate tagged source candidate
         run: |
           if [ "$(tr -d '\\n' < VERSION)" = "6.0.3" ]; then
-            python3 Scripts/CI/validate_pt603_v3_release_gate.py --candidate "$GITHUB_SHA" --require-complete --portable-source
+            python3 Scripts/CI/validate_pt603_v4_release_gate.py --candidate "$GITHUB_SHA" --require-complete --portable-source
           else
             python3 Scripts/CI/validate_pt602_release_gate.py --candidate "$GITHUB_SHA" --portable-source
           fi
       - name: Validate current collection ledger and historical contracts
         run: |
           if [ "$(tr -d '\\n' < VERSION)" = "6.0.3" ]; then
-            python3 Scripts/CI/validate_pt603_v3_release_gate.py --candidate "$GITHUB_SHA" --require-complete --portable-source
+            python3 Scripts/CI/validate_pt603_v4_release_gate.py --candidate "$GITHUB_SHA" --require-complete --portable-source
           else
             python3 Scripts/CI/validate_pt602_v3_phase.py
             python3 Scripts/CI/validate_pt602_v4_phase.py --require-complete

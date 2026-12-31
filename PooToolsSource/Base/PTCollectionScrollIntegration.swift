@@ -486,16 +486,19 @@ extension PTCollectionView {
                     return
                 }
                 let sections = self.modelStore.resolvedSections(self.modelStore.sectionIdentifiers())
-                var snapshot = self.presentationAdapter.snapshot(for: sections)
+                let snapshot = self.presentationAdapter.snapshot(for: sections)
                 // Physical slot identities stay bounded across a rebind; the
                 // slot-to-logical mapping changed, so every slot must be
                 // reconfigured even though Diffable sees the same IDs.
-                let physicalIDs = snapshot.itemIdentifiers
-                if !physicalIDs.isEmpty {
-                    snapshot.reconfigureItemIdentifiers(physicalIDs)
-                }
+                let physicalIDs = Set(snapshot.itemIdentifiers)
                 self.didSetInitialPage = false
-                self.applySnapshot(snapshot, animatingDifferences: false) { [weak self] in
+                self.applySnapshot(
+                    snapshot,
+                    animatingDifferences: false,
+                    intent: PTCollectionSnapshotApplyIntent(
+                        reconfigurePhysicalRowIDs: physicalIDs
+                    )
+                ) { [weak self] in
                     guard let self else {
                         finish()
                         return

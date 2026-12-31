@@ -50,11 +50,21 @@ struct PTCollectionModelReceipt: Sendable, Equatable {
     let sectionLayoutVersions: [PTSectionIdentifier: Int]
     let sectionMetadata: [PTSectionIdentifier: PTCollectionSectionReceipt]
 
+    /// A receipt is trusted for changed-only no-op decisions only when every
+    /// logical section and row has a corresponding immutable metadata entry.
+    /// A partial receipt must fall back to a conservative refresh.
+    var isComplete: Bool {
+        rowMetadata.count == rowIdentifiers.count
+            && sectionMetadata.count == sectionIdentifiers.count
+            && sectionMetadata.values.allSatisfy { !$0.hasUnknownMutableSupplementaryPayload }
+    }
+
     /// Compare a prospective model against the committed logical state. The
     /// revision is deliberately ignored: a caller may rebuild equivalent model
     /// instances without forcing a Diffable transaction.
     @MainActor
     func matches(_ models: [PTSection]) -> Bool {
+        guard isComplete else { return false }
         let nextSectionIDs = models.map { PTSectionIdentifier($0.identifier) }
         guard nextSectionIDs == sectionIdentifiers else { return false }
 

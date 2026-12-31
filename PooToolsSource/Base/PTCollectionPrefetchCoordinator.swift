@@ -43,6 +43,7 @@ final class PTCollectionPhotoPrefetchCoordinator {
     private var nextLeaseID: UInt64 = 0
     private var leases: [UInt64: Lease] = [:]
     private var leaseIDsByIndexPath: [IndexPath: [UInt64]] = [:]
+    private var indexPathByLeaseID: [UInt64: IndexPath] = [:]
     // A released lease at the head of a path queue means UIKit is cancelling
     // an older callback. There is no generation in UICollectionView's cancel
     // callback, so the path is conservatively shielded instead of allowing a
@@ -77,8 +78,10 @@ final class PTCollectionPhotoPrefetchCoordinator {
         var assetsToStart: [PHAsset] = []
         var assetsStarted = Set<String>()
         for entry in uniqueEntries {
-            guard !ambiguousIndexPaths.contains(entry.indexPath),
-                  canRetainLease(for: entry.indexPath) else { continue }
+            // An ambiguous path is still allowed to acquire a new lease. Its
+            // cancel callback is shielded, but prefetch must not be disabled
+            // for the remainder of the view lifetime.
+            guard canRetainLease(for: entry.indexPath) else { continue }
             let identifier = entry.asset.localIdentifier
             var acquiredIdentifiers: [String] = []
             if var cachedAsset = cachedAssets[identifier] {
@@ -102,6 +105,7 @@ final class PTCollectionPhotoPrefetchCoordinator {
                                     targetSize: normalizedSize,
                                     isReleased: false)
             leaseIDsByIndexPath[entry.indexPath, default: []].append(leaseID)
+            indexPathByLeaseID[leaseID] = entry.indexPath
         }
         pruneRetiredLeasesIfNeeded()
         guard !assetsToStart.isEmpty else { return }
@@ -147,16 +151,31 @@ final class PTCollectionPhotoPrefetchCoordinator {
                 leaseIDsByIndexPath[indexPath] = leaseIDs
             }
             leases.removeValue(forKey: leaseID)
+            indexPathByLeaseID.removeValue(forKey: leaseID)
             release(assetIdentifiers: lease.assetIdentifiers, targetSize: lease.targetSize)
         }
         pruneRetiredLeasesIfNeeded()
     }
 
     func removeAll() {
+        // Cache cleanup is intentionally not a callback-evidence teardown.
+        // UIKit may still deliver a cancellation for an older index-path
+        // occupant after a reset or memory warning; keep released tombstones
+        // and path queues so that callback cannot consume a newer lease.
+        releaseCachedAssets()
+        pruneRetiredLeasesIfNeeded()
+    }
+
+    /// Clear callback evidence only when the collection leaves its lifecycle
+    /// session for good. `removeAll()` is deliberately weaker because it is
+    /// also used for memory pressure and structural refreshes.
+    func teardown() {
         releaseCachedAssets()
         leases.removeAll(keepingCapacity: false)
         leaseIDsByIndexPath.removeAll(keepingCapacity: false)
+        indexPathByLeaseID.removeAll(keepingCapacity: false)
         ambiguousIndexPaths.removeAll(keepingCapacity: false)
+        activeGeneration = nil
     }
 
     private func activateGeneration(_ generation: Generation) {
@@ -227,21 +246,22 @@ final class PTCollectionPhotoPrefetchCoordinator {
         guard !retired.isEmpty else { return }
         for leaseID in retired.prefix(overflow) {
             leases.removeValue(forKey: leaseID)
-            for indexPath in Array(leaseIDsByIndexPath.keys) {
-                guard var IDs = leaseIDsByIndexPath[indexPath] else { continue }
-                IDs.removeAll { $0 == leaseID }
-                if IDs.isEmpty {
-                    leaseIDsByIndexPath.removeValue(forKey: indexPath)
-                } else {
-                    leaseIDsByIndexPath[indexPath] = IDs
-                }
+            guard let indexPath = indexPathByLeaseID.removeValue(forKey: leaseID),
+                  var IDs = leaseIDsByIndexPath[indexPath] else { continue }
+            IDs.removeAll { $0 == leaseID }
+            if IDs.isEmpty {
+                leaseIDsByIndexPath.removeValue(forKey: indexPath)
+            } else {
+                leaseIDsByIndexPath[indexPath] = IDs
             }
         }
         compactLeaseMappings()
     }
 
     private func canRetainLease(for indexPath: IndexPath) -> Bool {
-        compactLeaseMappings()
+        if leases.count >= maximumRetainedLeases {
+            pruneRetiredLeasesIfNeeded()
+        }
         if leases.count >= maximumRetainedLeases { return false }
         if leaseIDsByIndexPath[indexPath] == nil,
            leaseIDsByIndexPath.count >= maximumRetainedIndexPaths {
@@ -267,15 +287,11 @@ final class PTCollectionPhotoPrefetchCoordinator {
             return
         }
         ambiguousIndexPaths.insert(indexPath)
-        // Retain active leases so their assets remain owned until the next
-        // generation or explicit teardown, but remove released tombstones.
-        for leaseID in leaseIDs {
-            guard let lease = leases[leaseID] else { continue }
-            if lease.isReleased {
-                leases.removeValue(forKey: leaseID)
-            }
-        }
-        leaseIDsByIndexPath.removeValue(forKey: indexPath)
+        // Retain the queue and active leases. A later cancellation for this
+        // path is ignored conservatively, so removing the queue here would
+        // make a subsequent callback free the newer lease by accident.
+        // Retired entries are still bounded by `pruneRetiredLeasesIfNeeded`.
+        _ = leaseIDs
     }
 
     private func normalizedTargetSize(_ targetSize: CGSize, displayScale: CGFloat) -> CGSize {

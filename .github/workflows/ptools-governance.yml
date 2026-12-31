@@ -24,10 +24,10 @@ jobs:
         run: |
           source Scripts/CI/pt6_swiftpm_env.sh
           pt6_swift_package dump-package > /dev/null
-      - name: Validate current PT603 V3 ledger and candidate gate
+      - name: Validate current PT603 V4 ledger and candidate gate
         run: |
           if [ "$(tr -d '\\n' < VERSION)" = "6.0.3" ]; then
-            python3 Scripts/CI/validate_pt603_v3_release_gate.py --working-tree --phase A --portable-source
+            python3 Scripts/CI/validate_pt603_v4_release_gate.py --working-tree --phase A --portable-source
           else
             python3 Scripts/CI/validate_pt602_v3_phase.py
             python3 Scripts/CI/validate_pt602_v4_phase.py --require-complete
@@ -37,7 +37,7 @@ jobs:
       - name: Validate current PT6 consumer, privacy and documentation contracts
         run: |
           if [ "$(tr -d '\\n' < VERSION)" = "6.0.3" ]; then
-            python3 Scripts/CI/validate_pt603_v3_release_gate.py --working-tree --phase A --portable-source
+            python3 Scripts/CI/validate_pt603_v4_release_gate.py --working-tree --phase A --portable-source
           else
             # The historical V6 contract defaults to the PT601 tree. The
             # 6.0.2 route remains unchanged for historical replay.

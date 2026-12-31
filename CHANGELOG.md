@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `6.0.3 PT603-V4`：PT603-V4-001～009 完成 PTCollectionView 最小兼容性/性能发布收口，包含 legacy refresh intent/可信 receipt、Normal/Infinite physical Slot 刷新、Smart Prefetch dataset epoch、PhotoKit reset/teardown、Waterfall append checkpoint/结构化 geometry key、Grid repeated group、公共 API A/B fixture、严格配对 harness、V4 ledger、release contract 和当前 candidate-aware gate。脚本不伪造性能样本；Xcode、宿主、Archive、真机、视觉、Instruments 证据和正式 tag 继续由 Jax 验收。
 - `6.0.3 PT603-V3`：PT603-V3-001～013 完成 PTCollectionView 最终运行时/布局/发布收口，包含 legacy refresh/no-op、ModelStore 结构 owner、projection、Normal/Grid/Waterfall geometry、Waterfall checkpoint、Item Snap、PhotoKit 有界 lease、Smart Prefetch/refresh token、公共 API A/B fixture、真实样本 validator、handoff 和统一 candidate-aware gate。脚本不生成性能样本；Xcode、宿主、Archive、真机、视觉、Instruments 证据和正式 tag 继续由 Jax 验收。
 - `6.0.3 PT603-V2`：PT603-V2-001～022 已完成 PTCollectionView 事务/投影、几何缓存、滚动与拖拽代际、PhotoKit/Skeleton 生命周期、A/B harness、acceptance matrix、release contract、ledger 和 candidate-aware gate 的源码与静态收口。脚本不伪造性能样本；Xcode、宿主、Archive、真机、视觉、Instruments 性能证据和正式 tag 继续由 Jax 验收。
 - `6.0.3 PT603-V1`：PTCollectionView 性能与架构专项 PT603-V1-001～060 已完成源码和静态收口，覆盖稳定 ID/事务更新、增量 geometry、无限 Banner projection、PhotoKit prefetch、Cell receipt、Skeleton commit、runtime generation、Performance Lab、27 个直接生产消费者/7 个 Demo 矩阵、真机 A/B 模板、release contract 和 candidate-aware quality gate。基准脚本不伪造耗时；Xcode、宿主、Archive、真机、视觉、Instruments 性能证据和正式 tag 继续由 Jax 验收。

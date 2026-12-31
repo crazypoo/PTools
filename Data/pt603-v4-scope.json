@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "schema": "PT603-V4-Collection-Scope/1",
+  "version": "6.0.3",
+  "baseline": {
+    "commit": "fd851d48b5be252cc1c2a5b67bf33c4ac257a1d6",
+    "tree": "03b6b83b36e49626f9cbdfde87e79b09ed37cfba",
+    "tag": "6.0.2"
+  },
+  "v3Anchor": {
+    "commit": "5b09d16dfad0c6cf9f839b35271eedff6eb11763",
+    "tree": "965ea25a0043199166c712024a942c6701bc5aa4"
+  },
+  "approvedHistory": [
+    {"stage":"PT603-V1","commit":"4c9b48bbf15798dc3e239c4b79b463127adf524d","tree":"8527b4ce6365055e2b750e6fdfe1627824d8d00d"},
+    {"stage":"PT603-V2","commit":"adfedeae02049268e46482829815f43b5a3754f7","tree":"348ddf89925a216f77f55d3b9ec050a4ebcd546e"},
+    {"stage":"PT603-V3","commit":"5b09d16dfad0c6cf9f839b35271eedff6eb11763","tree":"965ea25a0043199166c712024a942c6701bc5aa4"}
+  ],
+  "v4AllowedPaths": [
+    "PooToolsSource/Base/PTCollectionView.swift",
+    "PooToolsSource/Base/PTCollectionViewTypes.swift",
+    "PooToolsSource/Base/PTCollectionModelStore.swift",
+    "PooToolsSource/Base/PTCollectionPresentationAdapter.swift",
+    "PooToolsSource/Base/PTCollectionScrollIntegration.swift",
+    "PooToolsSource/Base/PTCollectionPrefetchCoordinator.swift",
+    "PooToolsSource/Base/PTCollectionViewLayoutSupport.swift",
+    "Tests/PToolsListTests/PTCollectionV4ClosureTests.swift",
+    "Tests/Fixtures/PT603CollectionAB/PT603CollectionABHost.swift",
+    "Tests/Fixtures/PT603CollectionAB/README.md",
+    "Scripts/CI/pt603_v4_ab_harness.py",
+    "Scripts/CI/validate_pt603_v4_release_gate.py",
+    "Tests/CI/test_pt603_v4_ab_harness.py",
+    "Tests/CI/test_validate_pt603_v4_release_gate.py",
+    "Data/pt603-v4-task-ledger.json",
+    "Data/pt603-v4-scope.json",
+    "Data/pt603-v4-release-contract.json",
+    "Data/pt603-v4-acceptance-matrix.json",
+    "Data/pt603-v4-ab-manifest.json",
+    "Data/pt603-v4-handoff.md",
+    ".github/workflows/pt603-v1-safety.yml",
+    ".github/workflows/pt603-v1-release.yml",
+    ".github/workflows/ptools-governance.yml",
+    ".github/workflows/pt602-v5-safety.yml",
+    ".github/workflows/release-validation.yml",
+    "README.md",
+    "ROADMAP.md",
+    "CHANGELOG.md",
+    "RELEASE.md"
+  ],
+  "protectedPrefixes": [
+    "PooToolsSource/Debug/",
+    "PooToolsSource/DebugCrash/",
+    "PooToolsSource/DebugFile/",
+    "PooToolsSource/DebugLibs/",
+    "PooToolsSource/DebugNetwork/",
+    "PooToolsSource/DebugPerformance/",
+    "PooToolsSource/DebugUserDefault/"
+  ],
+  "directProductionConsumers": {"source":"Data/pt603-v1-scope.json","count":27},
+  "demoConsumers": {"source":"Data/pt603-v1-scope.json","count":7},
+  "externalValidation": "PENDING_JAX",
+  "scopePolicy": {
+    "candidateAncestry": "must descend from immutable PT603 V3 anchor",
+    "historyResolution": "cumulative immutable 6.0.2 -> V1 -> V2 -> V3 history plus exact V4 allowlist",
+    "newPathPolicy": "exact v4AllowedPaths only",
+    "protectedDebugPolicy": "always reject",
+    "workingTreeMode": "development feedback only; never release evidence"
+  }
+}

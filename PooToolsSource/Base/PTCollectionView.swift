@@ -31,6 +31,23 @@ private struct PTCollectionCellBindingReceipt {
     let generation: UInt64
 }
 
+// English: Carry refresh intent as an update command instead of relying on
+// mutable reload markers inside a snapshot that may be replaced by projection.
+// 中文：把刷新意图作为更新命令传递，避免投影替换快照时丢失可变 reload 标记。
+struct PTCollectionSnapshotApplyIntent {
+    var reloadLogicalRowIDs: Set<PTRowIdentifier> = []
+    var reconfigureLogicalRowIDs: Set<PTRowIdentifier> = []
+    var reloadPhysicalRowIDs: Set<PTRowIdentifier> = []
+    var reconfigurePhysicalRowIDs: Set<PTRowIdentifier> = []
+    var reloadSectionIDs: Set<PTSectionIdentifier> = []
+}
+
+private struct PTCollectionPhysicalBindingReceipt: Equatable {
+    let sectionID: PTSectionIdentifier
+    let logicalRowID: PTRowIdentifier
+    let rowReceipt: PTCollectionRowReceipt?
+}
+
 
 //MARK: 界面展示
 @objcMembers
@@ -81,6 +98,8 @@ public class PTCollectionView: UIView {
     func advanceSmartPrefetchGeneration(resetNoMoreData: Bool) {
         smartPrefetchGeneration &+= 1
         if smartPrefetchGeneration == 0 { smartPrefetchGeneration = 1 }
+        smartPrefetchDatasetEpoch &+= 1
+        if smartPrefetchDatasetEpoch == 0 { smartPrefetchDatasetEpoch = 1 }
         resetSmartPrefetchGateInternal()
         if resetNoMoreData {
             smartPrefetchNoMoreData = false
@@ -95,10 +114,12 @@ public class PTCollectionView: UIView {
               activeSmartPrefetchToken == nil,
               smartPrefetchInFlightGeneration != smartPrefetchGeneration else { return nil }
         let token = PTCollectionLoadMoreToken(generation: smartPrefetchGeneration,
-                                              modelRevision: modelRevision)
+                                              modelRevision: modelRevision,
+                                              datasetEpoch: smartPrefetchDatasetEpoch)
         activeSmartPrefetchToken = token
         smartPrefetchRequestIsLegacy = usesLegacyCallback
         smartPrefetchInFlightGeneration = smartPrefetchGeneration
+        smartPrefetchInFlightDatasetEpoch = smartPrefetchDatasetEpoch
         lastPrefetchRowID = rowID
         lastPrefetchModelRevision = modelRevision
         return token
@@ -113,7 +134,8 @@ public class PTCollectionView: UIView {
                                     noMoreData: Bool = false) -> Bool {
         guard activeSmartPrefetchToken == token,
               token.generation == smartPrefetchGeneration,
-              token.modelRevision == modelStore.revision else { return false }
+              token.datasetEpoch == smartPrefetchDatasetEpoch,
+              smartPrefetchInFlightDatasetEpoch == token.datasetEpoch else { return false }
         if noMoreData {
             smartPrefetchNoMoreData = true
         }
@@ -127,6 +149,7 @@ public class PTCollectionView: UIView {
 
     private func resetSmartPrefetchGateInternal() {
         smartPrefetchInFlightGeneration = nil
+        smartPrefetchInFlightDatasetEpoch = nil
         activeSmartPrefetchToken = nil
         smartPrefetchRequestIsLegacy = false
         lastPrefetchRowID = nil
@@ -237,7 +260,9 @@ public class PTCollectionView: UIView {
     // Ordinary content mutations (for example a badge update) do not reopen
     // the gate; a committed page or a new query does.
     var smartPrefetchGeneration: UInt64 = 0
+    var smartPrefetchDatasetEpoch: UInt64 = 0
     var smartPrefetchInFlightGeneration: UInt64?
+    var smartPrefetchInFlightDatasetEpoch: UInt64?
     var smartPrefetchNoMoreData = false
     private var activeSmartPrefetchToken: PTCollectionLoadMoreToken?
     private var smartPrefetchRequestIsLegacy = false
@@ -269,6 +294,12 @@ public class PTCollectionView: UIView {
     // mutable business models. It is the comparison source for changed-only updates.
     // 中文：Receipt 只保存上一次逻辑提交的轻量元数据，不持有业务模型，用于 changed-only 比较。
     private(set) var lastCommittedModelReceipt: PTCollectionModelReceipt?
+    // English: Keep the previous physical-slot occupants so an infinite
+    // projection can compare old and new bindings by slot, not by the new
+    // logical occupant alone.
+    // 中文：记录上次提交的物理 Slot 占用，按 Slot 比较旧/新绑定，而不是只看新逻辑 Row。
+    private var lastCommittedPhysicalBindings: [PTRowIdentifier: PTCollectionPhysicalBindingReceipt] = [:]
+    private var lastCommittedSectionIDs: Set<PTSectionIdentifier> = []
     // English: The presentation adapter owns only physical Diffable identities; models stay logical in ModelStore.
     // Español: El adaptador de presentación solo posee identidades físicas Diffable; los modelos siguen siendo lógicos.
     // 中文：展示适配器只管理物理 Diffable 身份，模型始终保留在逻辑 ModelStore 中。
@@ -599,7 +630,7 @@ public class PTCollectionView: UIView {
         }
         updateCoordinator.cancelPending()
         autoScrollCoordinator.setVisible(false)
-        photoPrefetchCoordinator.removeAll()
+        photoPrefetchCoordinator.teardown()
         cellBindingReceipts.removeAll(keepingCapacity: true)
         resetSmartPrefetchGateInternal()
         smartPrefetchNoMoreData = false
@@ -732,40 +763,68 @@ extension PTCollectionView {
     func applySnapshot(_ snapshot: PTCollectionIDSnapshot,
                        animatingDifferences: Bool,
                        invalidatesOrthogonalGeometry: Bool = true,
+                       intent: PTCollectionSnapshotApplyIntent = .init(),
                        completion: (() -> Void)? = nil) {
-        var snapshotToApply = presentationAdapter.isActive
+        // Always rebuild an identity-only snapshot. The caller's temporary
+        // reload markers are not a durable command and are especially easy to
+        // lose when an infinite presentation replaces the logical snapshot
+        // with its bounded physical projection.
+        let sourceSnapshot = presentationAdapter.isActive
             ? presentationSnapshotFromModelStore()
             : snapshot
-        if presentationAdapter.isActive, !snapshotToApply.itemIdentifiers.isEmpty {
-            // Infinite projection keeps bounded physical IDs stable while the
-            // logical model behind a slot can change. Reconfigure all slots on
-            // every committed projection apply so the provider rebinding is
-            // atomic with the snapshot commit.
-            let physicalIDs = snapshotToApply.itemIdentifiers
-            var reloadIDs = Set<PTRowIdentifier>()
-            if let previousReceipt = lastCommittedModelReceipt {
-                for physicalID in physicalIDs {
-                    let logicalID = logicalRowIdentifier(for: physicalID)
-                    guard let previous = previousReceipt.rowMetadata[logicalID],
-                          let current = modelStore.resolvedRow(logicalID) else { continue }
-                    let currentSignature = PTCollectionModelReceipt.cellClassSignature(for: current)
-                    if previous.reuseID != current.reuseID
-                        || previous.cellClassSignature != currentSignature
-                        || previous.nibName != current.nibName {
-                        reloadIDs.insert(physicalID)
-                    }
-                }
+        var snapshotToApply = identitySnapshot(from: sourceSnapshot)
+        let currentBindings = physicalBindings(for: snapshotToApply)
+        let currentPhysicalIDs = Set(snapshotToApply.itemIdentifiers)
+
+        var reloadIDs = Set(intent.reloadPhysicalRowIDs)
+        reloadIDs.formUnion(physicalIDs(for: intent.reloadLogicalRowIDs,
+                                        in: currentPhysicalIDs))
+        var reconfigureIDs = Set(intent.reconfigurePhysicalRowIDs)
+        reconfigureIDs.formUnion(physicalIDs(for: intent.reconfigureLogicalRowIDs,
+                                             in: currentPhysicalIDs))
+
+        // Only compare a physical slot when it existed in the previously
+        // committed projection. New physical items are intentionally left
+        // unmarked so UIKit performs its normal initial configuration.
+        for physicalID in currentPhysicalIDs {
+            guard let previous = lastCommittedPhysicalBindings[physicalID],
+                  let current = currentBindings[physicalID] else { continue }
+            if previous.logicalRowID != current.logicalRowID {
+                reloadIDs.insert(physicalID)
+                reconfigureIDs.remove(physicalID)
+                continue
             }
-            if !reloadIDs.isEmpty {
-                snapshotToApply.reloadItemIdentifiers(Array(reloadIDs))
-            }
-            let reconfigureIDs = physicalIDs.filter { !reloadIDs.contains($0) }
-            if !reconfigureIDs.isEmpty {
-                snapshotToApply.reconfigureItemIdentifiers(reconfigureIDs)
+            guard let previousRow = previous.rowReceipt,
+                  let currentRow = current.rowReceipt else { continue }
+            let currentClassSignature = currentRow.cellClassSignature
+            if previousRow.reuseID != currentRow.reuseID
+                || previousRow.cellClassSignature != currentClassSignature
+                || previousRow.nibName != currentRow.nibName {
+                reloadIDs.insert(physicalID)
+                reconfigureIDs.remove(physicalID)
             }
         }
+        reconfigureIDs.subtract(reloadIDs)
+
+        let commonSections = lastCommittedSectionIDs.intersection(Set(snapshotToApply.sectionIdentifiers))
+        let reloadSections = intent.reloadSectionIDs.intersection(commonSections)
+        if !reloadSections.isEmpty {
+            snapshotToApply.reloadSections(Array(reloadSections))
+        }
+        let validReloadIDs = reloadIDs.intersection(currentPhysicalIDs)
+        let validReconfigureIDs = reconfigureIDs.intersection(currentPhysicalIDs)
+        if !validReloadIDs.isEmpty {
+            snapshotToApply.reloadItemIdentifiers(Array(validReloadIDs))
+        }
+        if !validReconfigureIDs.isEmpty {
+            snapshotToApply.reconfigureItemIdentifiers(Array(validReconfigureIDs))
+        }
+
         snapshotApplyCount += 1
         let pendingReceipt = modelStore.makeReceipt()
+        let pendingPhysicalBindings = physicalBindings(for: snapshotToApply,
+                                                       receipt: pendingReceipt)
+        let pendingSectionIDs = Set(snapshotToApply.sectionIdentifiers)
         let applyToken = performanceDiagnostics.begin(.snapshotApply)
         let skeletonRequestToken = skeletonRequestTokenForSnapshotApply()
         if invalidatesOrthogonalGeometry {
@@ -783,6 +842,8 @@ extension PTCollectionView {
                 // The receipt represents a committed Diffable state, not the
                 // model state merely prepared before UIKit accepted the apply.
                 self.lastCommittedModelReceipt = pendingReceipt
+                self.lastCommittedPhysicalBindings = pendingPhysicalBindings
+                self.lastCommittedSectionIDs = pendingSectionIDs
                 // A real non-empty Diffable commit is the authoritative
                 // skeleton completion event. The token is captured when this
                 // apply is admitted so a newer skeleton cannot be dismissed
@@ -797,6 +858,49 @@ extension PTCollectionView {
             }
             completion?()
         }
+    }
+
+    private func identitySnapshot(from snapshot: PTCollectionIDSnapshot) -> PTCollectionIDSnapshot {
+        var result = PTCollectionIDSnapshot()
+        result.appendSections(snapshot.sectionIdentifiers)
+        for sectionID in snapshot.sectionIdentifiers {
+            let itemIDs = snapshot.itemIdentifiers(inSection: sectionID)
+            if !itemIDs.isEmpty {
+                result.appendItems(itemIDs, toSection: sectionID)
+            }
+        }
+        return result
+    }
+
+    private func physicalBindings(for snapshot: PTCollectionIDSnapshot,
+                                 receipt: PTCollectionModelReceipt? = nil)
+        -> [PTRowIdentifier: PTCollectionPhysicalBindingReceipt] {
+        var result: [PTRowIdentifier: PTCollectionPhysicalBindingReceipt] = [:]
+        result.reserveCapacity(snapshot.numberOfItems)
+        for sectionID in snapshot.sectionIdentifiers {
+            for physicalID in snapshot.itemIdentifiers(inSection: sectionID) {
+                let logicalID = logicalRowIdentifier(for: physicalID)
+                result[physicalID] = PTCollectionPhysicalBindingReceipt(
+                    sectionID: sectionID,
+                    logicalRowID: logicalID,
+                    rowReceipt: (receipt ?? lastCommittedModelReceipt)?.rowMetadata[logicalID]
+                        ?? modelStore.rowReceipt(for: logicalID)
+                )
+            }
+        }
+        return result
+    }
+
+    private func physicalIDs(for logicalIDs: Set<PTRowIdentifier>,
+                             in currentPhysicalIDs: Set<PTRowIdentifier>) -> Set<PTRowIdentifier> {
+        var result = Set<PTRowIdentifier>()
+        for logicalID in logicalIDs {
+            let candidates = presentationAdapter.isActive
+                ? presentationAdapter.physicalIDs(for: logicalID)
+                : [logicalID]
+            result.formUnion(candidates.filter(currentPhysicalIDs.contains))
+        }
+        return result
     }
 
     // English: Keep structural and content animations independently configurable.
@@ -1090,14 +1194,15 @@ extension PTCollectionView {
             return
         }
 
-        var contentSnapshot = snapshot
         let reloadIDs = remainingIDs.filter { rowsRequiringCellReload.contains($0) }
         let reconfigureIDs = remainingIDs.filter { !rowsRequiringCellReload.contains($0) }
-        if !reloadIDs.isEmpty { contentSnapshot.reloadItemIdentifiers(Array(reloadIDs)) }
-        if !reconfigureIDs.isEmpty { contentSnapshot.reconfigureItemIdentifiers(Array(reconfigureIDs)) }
-        applySnapshot(contentSnapshot,
+        applySnapshot(snapshot,
                       animatingDifferences: contentAnimationEnabled,
-                      invalidatesOrthogonalGeometry: false) { [weak self] in
+                      invalidatesOrthogonalGeometry: false,
+                      intent: PTCollectionSnapshotApplyIntent(
+                        reloadPhysicalRowIDs: reloadIDs,
+                        reconfigurePhysicalRowIDs: reconfigureIDs
+                      )) { [weak self] in
             guard let self else {
                 finish()
                 return
@@ -1233,10 +1338,24 @@ extension PTCollectionView {
             width: PTCollectionLayoutGeometry.finite(width),
             displayScale: displayScale,
             traitSignature: traitSignature,
-            layoutRevision: runtimeLayoutRevision ^ effectiveSectionRevision,
+            layoutRevision: runtimeLayoutRevision,
+            sectionLayoutRevision: effectiveSectionRevision,
             contentRevision: modelStore.contentRevision(for: row),
             geometrySignature: geometrySignature,
-            measurementSignature: UInt64(truncatingIfNeeded: rowModel?.diffHash ?? 0))
+            measurementSignature: measurementSignature(for: rowModel))
+    }
+
+    private func measurementSignature(for row: PTRows?) -> UInt64 {
+        guard let row else { return 1 }
+        var hasher = Hasher()
+        hasher.combine(row.reuseID)
+        hasher.combine(row.nibName)
+        hasher.combine(PTCollectionModelReceipt.cellClassSignature(for: row))
+        // Content revision is a separate cache-key field. This signature is
+        // intentionally structural and remains non-zero even for legacy rows
+        // whose diffHash defaults to zero.
+        let signature = UInt64(truncatingIfNeeded: hasher.finalize())
+        return signature == 0 ? 1 : signature
     }
 }
 
@@ -1254,7 +1373,7 @@ extension PTCollectionView {
                                                 animation: PTDiffAnimation = .default,
                                                 finishTask:PTCollectionCallback? = nil) {
         showCollectionDetail(collectionData: collectionData, animated: animated, animation: animation,
-                             reconfigureUnchanged: false, finishTask: finishTask)
+                             reconfigureUnchanged: true, finishTask: finishTask)
     }
 
     /// Opt-in revision-based reconfiguration for clients with immutable row revisions.
@@ -1283,8 +1402,10 @@ extension PTCollectionView {
 
             let buildToken = self.performanceDiagnostics.begin(.snapshotBuild)
             let previousSnapshot = self.diffableDataSource.snapshot()
-            if reconfigureUnchanged,
-               self.lastCommittedModelReceipt?.matches(collectionData) == true {
+            let previousReceipt = self.lastCommittedModelReceipt
+            if !reconfigureUnchanged,
+               previousReceipt?.isComplete == true,
+               previousReceipt?.matches(collectionData) == true {
                 // The logical model and all geometry/reuse metadata are
                 // unchanged. A second Diffable apply would only add work and
                 // can disturb an active scroll position.
@@ -1301,22 +1422,15 @@ extension PTCollectionView {
                 ? (admittedRefreshAnchor ?? self.currentPageContext?.rowID)
                 : nil
             let fallbackPage = preservesVisibleRow ? self.currentPage : nil
-            let previousSectionIdentifiers = Set(previousSnapshot.sectionIdentifiers.map(\.identifier))
-            let previousRowIdentifiers = Set(previousSnapshot.itemIdentifiers.map(\.diffId))
-            var previousVersions: [String: (Int, String)] = [:]
-            if !reconfigureUnchanged {
-                for identifier in previousSnapshot.itemIdentifiers {
-                    if let metadata = self.lastCommittedModelReceipt?.rowMetadata[identifier] {
-                        previousVersions[identifier.diffId] = (metadata.diffHash, metadata.reuseID)
-                    } else {
-                        let row = self.resolvedRow(identifier)
-                        previousVersions[identifier.diffId] = (row.diffHash, row.reuseID)
-                    }
-                }
-            }
+            let previousSectionIdentifiers = Set(previousReceipt?.sectionIdentifiers
+                ?? previousSnapshot.sectionIdentifiers)
+            let previousRowIdentifiers = Set(previousReceipt?.rowIdentifiers
+                ?? previousSnapshot.itemIdentifiers.map { self.logicalRowIdentifier(for: $0) })
             #if DEBUG
-            let nextSectionIdentifiers = Set(collectionData.map(\.identifier))
-            let nextRowIdentifiers = Set(collectionData.flatMap { $0.rows ?? [] }.map(\.diffId))
+            let nextSectionIdentifiers = Set(collectionData.map { PTSectionIdentifier($0.identifier) })
+            let nextRowIdentifiers = Set(collectionData
+                .flatMap { $0.rows ?? [] }
+                .map { PTRowIdentifier($0.diffId) })
             if !previousSectionIdentifiers.isEmpty,
                previousSectionIdentifiers.isDisjoint(with: nextSectionIdentifiers),
                previousRowIdentifiers.isDisjoint(with: nextRowIdentifiers) {
@@ -1341,37 +1455,40 @@ extension PTCollectionView {
             self.waterfallCache.removeAll()
             self.fallbackLayouts.removeAll()
 
-            var snapshot = PTCollectionIDSnapshot()
-            snapshot.appendSections(collectionData)
-
-            var rowsToReconfigure: [PTRows] = []
+            var intent = PTCollectionSnapshotApplyIntent()
+            let hasTrustedPreviousReceipt = previousReceipt?.isComplete == true
             for section in collectionData {
-                if let rows = section.rows, !rows.isEmpty {
-                    snapshot.appendItems(rows, toSection: section)
-                    rowsToReconfigure.append(contentsOf: rows.filter { row in
-                        guard previousRowIdentifiers.contains(row.diffId) else { return false }
-                        guard !reconfigureUnchanged, let previous = previousVersions[row.diffId] else { return true }
-                        return previous.0 != row.diffHash || previous.1 != row.reuseID
-                    })
+                let sectionID = PTSectionIdentifier(section.identifier)
+                guard previousSectionIdentifiers.contains(sectionID) else { continue }
+                if !hasTrustedPreviousReceipt {
+                    intent.reloadSectionIDs.insert(sectionID)
+                } else if let previous = previousReceipt?.sectionMetadata[sectionID],
+                          previous != PTCollectionModelReceipt.sectionReceipt(for: section) {
+                    intent.reloadSectionIDs.insert(sectionID)
+                }
+                for row in section.rows ?? [] {
+                    let rowID = PTRowIdentifier(row.diffId)
+                    guard previousRowIdentifiers.contains(rowID) else { continue }
+                    guard let previous = previousReceipt?.rowMetadata[rowID] else {
+                        // A partial receipt cannot prove that the row is
+                        // unchanged, so preserve the legacy conservative path.
+                        intent.reconfigureLogicalRowIDs.insert(rowID)
+                        continue
+                    }
+                    if reconfigureUnchanged || !hasTrustedPreviousReceipt {
+                        intent.reconfigureLogicalRowIDs.insert(rowID)
+                    } else if previous.diffHash != row.diffHash {
+                        intent.reconfigureLogicalRowIDs.insert(rowID)
+                    }
                 }
             }
-
-            snapshot = self.configurePresentation(for: collectionData,
-                                                  preservingRowID: preservedRowID,
-                                                  fallbackPage: fallbackPage)
-
-            if !rowsToReconfigure.isEmpty {
-                let snapshotItemIDs = Set(snapshot.itemIdentifiers)
-                let reconfigurableRows = rowsToReconfigure.filter { row in
-                    snapshotItemIDs.contains(PTRowIdentifier(row.diffId))
-                }
-                if !reconfigurableRows.isEmpty {
-                    snapshot.reconfigureItems(reconfigurableRows)
-                }
-            }
+            let snapshot = self.configurePresentation(for: collectionData,
+                                                      preservingRowID: preservedRowID,
+                                                      fallbackPage: fallbackPage)
 
             self.applySnapshot(snapshot,
-                               animatingDifferences: animated && self.structureAnimationEnabled) {
+                               animatingDifferences: animated && self.structureAnimationEnabled,
+                               intent: intent) {
                 self.performanceDiagnostics.end(buildToken)
                 finishTask?(self.collectionView)
                 finish()
@@ -1440,23 +1557,39 @@ extension PTCollectionView {
                                            preservingRowID: PTRowIdentifier?,
                                            fallbackPage: Int?,
                                            resetNoMoreData: Bool,
+                                           preservesSmartPrefetchToken: Bool = false,
                                            completion: PTActionTask?,
                                            finish: @escaping @MainActor () -> Void) {
-        advanceSmartPrefetchGeneration(resetNoMoreData: resetNoMoreData)
+        if !preservesSmartPrefetchToken {
+            advanceSmartPrefetchGeneration(resetNoMoreData: resetNoMoreData)
+        }
         lastPrefetchRowID = nil
         lastPrefetchModelRevision = 0
         photoPrefetchCoordinator.removeAll()
-        layoutCache.removeAll()
-        heightCache.removeAll()
-        waterfallCache.removeAll()
-        fallbackLayouts.removeAll()
+        if !preservesSmartPrefetchToken {
+            // Appending rows keeps the unaffected prefix checkpoint warm. A
+            // replacement/delete still invalidates the whole waterfall proof.
+            layoutCache.removeAll()
+            heightCache.removeAll()
+            waterfallCache.removeAll()
+            fallbackLayouts.removeAll()
+        }
 
         let sections = modelStore.resolvedSections(modelStore.sectionIdentifiers())
         autoRegisterIfNeeded(sections: sections)
         let snapshot = configurePresentation(for: sections,
                                              preservingRowID: preservingRowID,
                                              fallbackPage: fallbackPage)
-        applySnapshot(snapshot, animatingDifferences: animated) {
+        var intent = PTCollectionSnapshotApplyIntent()
+        if let previousReceipt = lastCommittedModelReceipt {
+            let currentReceipt = modelStore.makeReceipt()
+            for (rowID, currentRow) in currentReceipt.rowMetadata {
+                if previousReceipt.rowMetadata[rowID] != currentRow {
+                    intent.reconfigureLogicalRowIDs.insert(rowID)
+                }
+            }
+        }
+        applySnapshot(snapshot, animatingDifferences: animated, intent: intent) {
             completion?()
             finish()
         }
@@ -1551,6 +1684,7 @@ extension PTCollectionView {
                                            preservingRowID: self.currentPageContext?.rowID,
                                            fallbackPage: self.currentPage,
                                            resetNoMoreData: false,
+                                           preservesSmartPrefetchToken: true,
                                            completion: completion,
                                            finish: finish)
         }
@@ -1585,6 +1719,7 @@ extension PTCollectionView {
                                            preservingRowID: self.currentPageContext?.rowID,
                                            fallbackPage: self.currentPage,
                                            resetNoMoreData: false,
+                                           preservesSmartPrefetchToken: true,
                                            completion: completion,
                                            finish: finish)
         }
@@ -2774,12 +2909,10 @@ extension PTCollectionView {
                 self.markSectionDirty(index)
             }
 
-            var snapshot = self.diffableDataSource.snapshot()
-            snapshot.reloadSections(validSections)
-
             self.applySnapshot(
-                snapshot,
-                animatingDifferences: animated && self.structureAnimationEnabled
+                self.diffableDataSource.snapshot(),
+                animatingDifferences: animated && self.structureAnimationEnabled,
+                intent: PTCollectionSnapshotApplyIntent(reloadSectionIDs: Set(validSections))
             ) {
                 completion?()
                 finish()
@@ -2894,8 +3027,7 @@ extension PTCollectionView {
             self.waterfallCache.removeAll()
             self.fallbackLayouts.removeAll()
 
-            var snapshot =
-                self.diffableDataSource.snapshot()
+            let snapshot = self.diffableDataSource.snapshot()
 
             let allSections =
                 snapshot.sectionIdentifiers
@@ -2910,20 +3042,16 @@ extension PTCollectionView {
                 self.resolvedSection(section).layoutVersion += 1
             }
 
-            snapshot.reloadSections(allSections)
-
             let allExistingItems =
                 snapshot.itemIdentifiers
 
-            if !allExistingItems.isEmpty {
-                snapshot.reloadItemIdentifiers(
-                    allExistingItems
-                )
-            }
-
             self.applySnapshot(
                 snapshot,
-                animatingDifferences: animated && self.structureAnimationEnabled
+                animatingDifferences: animated && self.structureAnimationEnabled,
+                intent: PTCollectionSnapshotApplyIntent(
+                    reloadPhysicalRowIDs: Set(allExistingItems),
+                    reloadSectionIDs: Set(allSections)
+                )
             ) { [weak self] in
 
                 guard let self else {
@@ -2954,8 +3082,7 @@ extension PTCollectionView {
                 return
             }
 
-            var snapshot =
-                self.diffableDataSource.snapshot()
+            let snapshot = self.diffableDataSource.snapshot()
 
             let allItems =
                 snapshot.itemIdentifiers
@@ -2968,12 +3095,13 @@ extension PTCollectionView {
                 return
             }
 
-            snapshot.reconfigureItemIdentifiers(allItems)
-
             self.applySnapshot(
                 snapshot,
                 animatingDifferences: animated && self.contentAnimationEnabled,
-                invalidatesOrthogonalGeometry: false
+                invalidatesOrthogonalGeometry: false,
+                intent: PTCollectionSnapshotApplyIntent(
+                    reconfigurePhysicalRowIDs: Set(allItems)
+                )
             ) {
                 completion?()
                 finish()
@@ -3035,11 +3163,12 @@ extension PTCollectionView {
                 finish()
                 return
             }
-            let rowIDs = logicalIDs.flatMap { self.presentationAdapter.physicalIDs(for: $0) }
-            var replacementSnapshot = snapshot
-            replacementSnapshot.reloadItemIdentifiers(rowIDs)
-            self.applySnapshot(replacementSnapshot,
-                               animatingDifferences: self.structureAnimationEnabled) {
+            let rowIDs = Set(logicalIDs.flatMap { self.presentationAdapter.physicalIDs(for: $0) })
+            self.applySnapshot(snapshot,
+                               animatingDifferences: self.structureAnimationEnabled,
+                               intent: PTCollectionSnapshotApplyIntent(
+                                reloadPhysicalRowIDs: rowIDs
+                               )) {
                 completion?()
                 finish()
             }
@@ -3063,17 +3192,18 @@ extension PTCollectionView {
                 guard sectionIdentifiers.indices.contains(index) else { return [] }
                 return self.modelStore.rowIdentifiers(in: sectionIdentifiers[index])
             })
-            let rowIDs = logicalIDs.flatMap { self.presentationAdapter.physicalIDs(for: $0) }
+            let rowIDs = Set(logicalIDs.flatMap { self.presentationAdapter.physicalIDs(for: $0) })
             guard !rowIDs.isEmpty else {
                 completion?()
                 finish()
                 return
             }
             let snapshot = self.diffableDataSource.snapshot()
-            var replacementSnapshot = snapshot
-            replacementSnapshot.reloadItemIdentifiers(rowIDs)
-            self.applySnapshot(replacementSnapshot,
-                               animatingDifferences: self.structureAnimationEnabled) {
+            self.applySnapshot(snapshot,
+                               animatingDifferences: self.structureAnimationEnabled,
+                               intent: PTCollectionSnapshotApplyIntent(
+                                reloadPhysicalRowIDs: rowIDs
+                               )) {
                 completion?()
                 finish()
             }

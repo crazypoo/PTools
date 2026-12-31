@@ -2,7 +2,7 @@
 
 ## 6.0.3 PTCollectionView V1
 
-- [x] `VERSION`、README、ROADMAP、CHANGELOG 和 PT603-V1 task/scope ledger 已切换到 `6.0.3` 候选边界。
+- [x] `VERSION`、README、ROADMAP、CHANGELOG 和 PT603-V1～V4 task/scope ledger 已切换到 `6.0.3` 候选边界。
 - [x] PT603-V1-001～008（阶段 A）已完成 Collection scope、身份/公开 API 基线、opt-in 性能计数器、确定性 benchmark fixture、消费者矩阵、actor 所有权清单和 version-aware source gate。
 - [x] PT603-V1-009～020（阶段 B）已完成稳定 ID ModelStore、事务 owner、changed-only 内容提交和可见 Cell 快速路径。
 - [x] PT603-V1-021～032（阶段 C）已完成原生 repeated group、瀑布流增量 geometry、revisioned layout/height cache 和回归 fixture。
@@ -21,6 +21,12 @@
 
 - [x] PT603-V3-001～013 已完成源码、静态 gate、ledger、公共 API A/B fixture、真实样本 validator、release contract 和 handoff 收口。
 - [x] PhotoKit lease、Smart Prefetch/refresh token、布局几何/Waterfall checkpoint、Item Snap 和 projection/refresh 代际边界已完成代码级收口。
+- [ ] Xcode consumer、Archive、宿主 runtime、真机、视觉、Instruments 性能证据和正式 `6.0.3` tag 仍由 Jax 验收；本轮不自动创建 tag、不推送远端。
+
+## 6.0.3 PTCollectionView V4
+
+- [x] PT603-V4-001～009 已完成源码与静态收口：refresh intent/receipt、physical Slot 刷新、Smart Prefetch dataset epoch、PhotoKit reset/teardown、Waterfall append checkpoint、结构化 geometry key、Grid repeated group、公共 API A/B fixture、strict A/B harness 和当前 release gate。
+- [x] `Data/pt603-v4-task-ledger.json`、`Data/pt603-v4-scope.json`、`Data/pt603-v4-acceptance-matrix.json`、`Data/pt603-v4-release-contract.json`、`Data/pt603-v4-ab-manifest.json` 与 `Data/pt603-v4-handoff.md` 已形成可追溯交接证据；缺少真实同设备样本时保持 `PENDING_JAX`。
 - [ ] Xcode consumer、Archive、宿主 runtime、真机、视觉、Instruments 性能证据和正式 `6.0.3` tag 仍由 Jax 验收；本轮不自动创建 tag、不推送远端。
 
 ## 6.0.1

@@ -62,11 +62,19 @@ public struct PTCollectionLoadMoreToken: Sendable, Hashable {
     public let id: UUID
     public let generation: UInt64
     public let modelRevision: UInt64
+    /// Dataset epoch is advanced by structural dataset transitions, but not by
+    /// ordinary row-content updates. It keeps pagination ownership independent
+    /// from the high-frequency model revision.
+    public let datasetEpoch: UInt64
 
-    public init(id: UUID = UUID(), generation: UInt64, modelRevision: UInt64) {
+    public init(id: UUID = UUID(),
+                generation: UInt64,
+                modelRevision: UInt64,
+                datasetEpoch: UInt64? = nil) {
         self.id = id
         self.generation = generation
         self.modelRevision = modelRevision
+        self.datasetEpoch = datasetEpoch ?? generation
     }
 }
 
@@ -480,6 +488,7 @@ struct HeightCacheKey: Hashable {
     let displayScale: CGFloat
     let traitSignature: String
     let layoutRevision: UInt64
+    let sectionLayoutRevision: UInt64
     let contentRevision: UInt64
     let geometrySignature: UInt64
     let measurementSignature: UInt64
@@ -491,6 +500,7 @@ struct HeightCacheKey: Hashable {
          displayScale: CGFloat = 1,
          traitSignature: String = "",
          layoutRevision: UInt64 = 0,
+         sectionLayoutRevision: UInt64 = 0,
          contentRevision: UInt64 = 0,
          geometrySignature: UInt64 = 0,
          measurementSignature: UInt64 = 0) {
@@ -501,6 +511,7 @@ struct HeightCacheKey: Hashable {
         self.displayScale = displayScale
         self.traitSignature = traitSignature
         self.layoutRevision = layoutRevision
+        self.sectionLayoutRevision = sectionLayoutRevision
         self.contentRevision = contentRevision
         self.geometrySignature = geometrySignature
         self.measurementSignature = measurementSignature

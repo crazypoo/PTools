@@ -2,7 +2,7 @@
 
 > 当前代码基线：`6.0.3`（来自 `VERSION`，SwiftPM-only PTCollectionView 性能与架构专项）
 >
-> 当前最新正式 Git tag：`5.67.3`；`6.0.0`/`6.0.1`/`6.0.2` 为受保护历史基线，`6.0.3` 为当前 PT603-V1 候选，真机/宿主回归与发布证据仍需由 Jax 完成。
+> 当前最新正式 Git tag：`5.67.3`；`6.0.0`/`6.0.1`/`6.0.2` 为受保护历史基线，`6.0.3` 为当前 PT603-V4 候选，真机/宿主回归与发布证据仍需由 Jax 完成。
 
 ## PTools 6.0.3 PT603-V1-001～060 PTCollectionView 性能专项
 
@@ -23,6 +23,15 @@
 
 - ✅ 阶段 A～D 已完成累计 scope、legacy refresh/no-op、ModelStore 结构 owner、projection、Normal/Grid/Waterfall geometry、Waterfall checkpoint、Item Snap、PhotoKit lease 和 Smart Prefetch/refresh token 收口。
 - ✅ 阶段 E 已完成公共 API A/B fixture、真实样本 validator、V3 handoff、candidate-aware final gate 和 13 项 ledger 收口；不生成伪造性能数据。
+- ⬜ Xcode consumer、Archive、宿主 runtime、真机、视觉、Instruments 性能证据和正式 `6.0.3` tag 仍由 Jax 验收；`PENDING_JAX` 不计为发布通过。
+
+## PTools 6.0.3 PT603-V4-001～009 PTCollectionView 最小兼容性/性能发布收口
+
+- ✅ 阶段 A（001～002）：legacy refresh intent、可信 receipt、Normal/Infinite physical Slot 的 reload/reconfigure 交集规则已完成。
+- ✅ 阶段 B（003～004）：Smart Prefetch dataset epoch 与 ordinary content revision 解耦，PhotoKit `removeAll`/`teardown` 生命周期和 stale cancellation 证据已完成。
+- ✅ 阶段 C（005～006）：Waterfall append prefix checkpoint、结构化 geometry key 以及 Grid/Horizontal repeated group contract 已完成。
+- ✅ 阶段 D（007～008）：公共 API A/B fixture、visible/invisible update、Item Snap 和 strict exact-pair harness 已完成。
+- ✅ 阶段 E（009）：V4 scope/ledger/release contract/handoff、当前 release gate 与 workflow route 已完成；不生成伪造性能数据。
 - ⬜ Xcode consumer、Archive、宿主 runtime、真机、视觉、Instruments 性能证据和正式 `6.0.3` tag 仍由 Jax 验收；`PENDING_JAX` 不计为发布通过。
 
 当前 6.x 的唯一后续路线入口是 [PT6 V6 Roadmap](docs/PT6/PT6_V6_ROADMAP.md)。本文件后面的 5.x

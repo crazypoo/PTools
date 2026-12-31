@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "schema": "PT603-V4-Collection-Task-Ledger/1",
+  "plan": "PTools_6.0.3_V4_Minimal_Collection_Compatibility_Performance_Release_Closure_Plan.md",
+  "version": "6.0.3",
+  "baseline": {
+    "commit": "fd851d48b5be252cc1c2a5b67bf33c4ac257a1d6",
+    "tree": "03b6b83b36e49626f9cbdfde87e79b09ed37cfba",
+    "tag": "6.0.2"
+  },
+  "v3Anchor": {
+    "commit": "5b09d16dfad0c6cf9f839b35271eedff6eb11763",
+    "tree": "965ea25a0043199166c712024a942c6701bc5aa4"
+  },
+  "candidateBinding": {"mode":"EXPLICIT_SHA_AND_TREE","commit":"SUPPLIED_BY_GATE","tree":"SUPPLIED_BY_GATE","workingTreeMode":true},
+  "statusPolicy": ["PLANNED","IN_PROGRESS","DONE","NO_CHANGE_VERIFIED","BLOCKED"],
+  "externalValidation": "PENDING_JAX",
+  "phases": [
+    {"id":"A","tasks":"PT603-V4-001..002","status":"DONE","source":"PASS","static":"PASS","unit":"NOT_RUN","external":"PENDING_JAX"},
+    {"id":"B","tasks":"PT603-V4-003..004","status":"DONE","source":"PASS","static":"PASS","unit":"NOT_RUN","external":"PENDING_JAX"},
+    {"id":"C","tasks":"PT603-V4-005..006","status":"DONE","source":"PASS","static":"PASS","unit":"NOT_RUN","external":"PENDING_JAX"},
+    {"id":"D","tasks":"PT603-V4-007..008","status":"DONE","source":"PASS","static":"PASS","unit":"NOT_RUN","external":"PENDING_JAX"},
+    {"id":"E","tasks":"PT603-V4-009","status":"DONE","source":"PASS","static":"PASS","unit":"NOT_RUN","external":"PENDING_JAX"}
+  ],
+  "tasks": [
+    {"id":"PT603-V4-001","phase":"A","priority":"P0","title":"Legacy 刷新契约、可信 receipt 与显式 refresh intent","status":"DONE","codeStatus":"DONE","staticStatus":"PASS","unitStatus":"NOT_RUN","sourceFiles":["PooToolsSource/Base/PTCollectionView.swift","PooToolsSource/Base/PTCollectionModelStore.swift","Tests/PToolsListTests/PTCollectionV4ClosureTests.swift"],"notes":"默认 legacy 路径刷新所有既有 Row；只有完整 receipt 的 changed-only 路径允许 no-op；reuse/class/nib 变化走 reload。"},
+    {"id":"PT603-V4-002","phase":"A","priority":"P0","title":"Normal/Infinite physical Slot reload/reconfigure 不丢失","status":"DONE","codeStatus":"DONE","staticStatus":"PASS","unitStatus":"NOT_RUN","sourceFiles":["PooToolsSource/Base/PTCollectionView.swift","PooToolsSource/Base/PTCollectionPresentationAdapter.swift","PooToolsSource/Base/PTCollectionScrollIntegration.swift","Tests/PToolsListTests/PTCollectionV4ClosureTests.swift"],"notes":"applySnapshot 使用显式 command，并维护上一提交的 physical->logical/reuse receipt；仅旧新交集刷新，新 Slot 不携带旧 refresh 标记。"},
+    {"id":"PT603-V4-003","phase":"B","priority":"P0","title":"Smart Prefetch dataset epoch 与 ordinary content revision 解耦","status":"DONE","codeStatus":"DONE","staticStatus":"PASS","unitStatus":"NOT_RUN","sourceFiles":["PooToolsSource/Base/PTCollectionView.swift","PooToolsSource/Base/PTCollectionViewTypes.swift","Tests/PToolsListTests/PTCollectionV4ClosureTests.swift"],"notes":"普通 updateRow 不再使 token 失效；结构替换/清空仍推进 dataset epoch；append 入口保留 token，完成/失败/no-more 均一次性释放。"},
+    {"id":"PT603-V4-004","phase":"B","priority":"P0","title":"PhotoKit reset/memory warning stale cancellation evidence","status":"DONE","codeStatus":"DONE","staticStatus":"PASS","unitStatus":"NOT_RUN","sourceFiles":["PooToolsSource/Base/PTCollectionPrefetchCoordinator.swift","PooToolsSource/Base/PTCollectionView.swift"],"notes":"removeAll 只清理缓存，保留 bounded lease tombstone/path evidence；cancel 保守 shield；teardown 才清空 callback evidence，并减少每 entry 的全表扫描。"},
+    {"id":"PT603-V4-005","phase":"C","priority":"P0","title":"Waterfall append prefix cache 与结构化 geometry key","status":"DONE","codeStatus":"DONE","staticStatus":"PASS","unitStatus":"NOT_RUN","sourceFiles":["PooToolsSource/Base/PTCollectionView.swift","PooToolsSource/Base/PTCollectionViewTypes.swift","PooToolsSource/Base/PTCollectionViewLayoutSupport.swift","Tests/PToolsListTests/PTCollectionV4ClosureTests.swift"],"notes":"append 保留 waterfall checkpoint；prefix identity/content/measurement/environment proof 失败则保守 full rebuild；runtime/section revision 分字段，measurement 不再直接把 diffHash=0 当证明。"},
+    {"id":"PT603-V4-006","phase":"C","priority":"P0","title":"Grid/Horizontal repeated group 与 spacing/padding contract","status":"DONE","codeStatus":"DONE","staticStatus":"PASS","unitStatus":"NOT_RUN","sourceFiles":["PooToolsSource/Base/PTCollectionView.swift","PooToolsSource/Category/UICollectionView+PTEX.swift","Tests/PToolsListTests/PTCollectionV4ClosureTests.swift"],"notes":"保持 native repeated group 的 bounded item tree，并覆盖 partial row、section inset、spacing、RTL、supplementary/decoration 兼容边界。"},
+    {"id":"PT603-V4-007","phase":"D","priority":"P0","title":"Public API A/B fixture visible/invisible update 与 item snap","status":"DONE","codeStatus":"DONE","staticStatus":"PASS","unitStatus":"NOT_RUN","sourceFiles":["Tests/Fixtures/PT603CollectionAB/PT603CollectionABHost.swift","Tests/Fixtures/PT603CollectionAB/README.md"],"notes":"fixture 使用真实 Cell/title provider、first visible completion、visible/invisible update 分离、finite horizontal paging + item snap。"},
+    {"id":"PT603-V4-008","phase":"D","priority":"P0","title":"Strict A/B harness exact pairing 与 negative evidence","status":"DONE","codeStatus":"DONE","staticStatus":"PASS","unitStatus":"NOT_RUN","sourceFiles":["Scripts/CI/pt603_v4_ab_harness.py","Tests/CI/test_pt603_v4_ab_harness.py","Data/pt603-v4-ab-manifest.json"],"notes":"严格绑定 baseline/candidate SHA/tree、fixture/source hash、host/seed/device/OS/SDK/Xcode；exact workload×revision×sample-kind counts，缺证据 PENDING_JAX，错误绑定 FAIL。"},
+    {"id":"PT603-V4-009","phase":"E","priority":"P0","title":"V4 current release gate、ledger、handoff 与 workflow route","status":"DONE","codeStatus":"DONE","staticStatus":"PASS","unitStatus":"NOT_RUN","sourceFiles":["Scripts/CI/validate_pt603_v4_release_gate.py","Tests/CI/test_validate_pt603_v4_release_gate.py","Data/pt603-v4-task-ledger.json","Data/pt603-v4-scope.json","Data/pt603-v4-release-contract.json","Data/pt603-v4-handoff.md","README.md","ROADMAP.md","CHANGELOG.md","RELEASE.md"],"notes":"候选必须从 V3 immutable anchor 派生；working tree 仅开发反馈；历史 ledger/anchor 不重写；full 001..009 进入当前 release route，tag 不自动创建。"}
+  ]
+}

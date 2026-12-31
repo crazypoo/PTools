@@ -6,7 +6,28 @@ import ptools
 /// the generated data independent from Demo-only cells or private counters.
 @MainActor
 public final class PT603CollectionABHost {
+    public final class PT603ABCell: UICollectionViewCell {
+        public static let reuseID = "PT603ABCell"
+        public let titleLabel = UILabel()
+
+        public override init(frame: CGRect) {
+            super.init(frame: frame)
+            titleLabel.translatesAutoresizingMaskIntoConstraints = false
+            contentView.addSubview(titleLabel)
+            NSLayoutConstraint.activate([
+                titleLabel.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: 8),
+                titleLabel.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -8),
+                titleLabel.centerYAnchor.constraint(equalTo: contentView.centerYAnchor)
+            ])
+        }
+
+        required init?(coder: NSCoder) {
+            fatalError("PT603ABCell does not support NSCoder construction")
+        }
+    }
+
     public let collectionView: PTCollectionView
+    public private(set) var firstVisibleRowID: String?
 
     public init(frame: CGRect = .zero) {
         let configuration = PTCollectionViewConfig()
@@ -16,25 +37,75 @@ public final class PT603CollectionABHost {
         configuration.contentUpdateAnimationEnabled = false
         collectionView = PTCollectionView(viewConfig: configuration)
         collectionView.frame = frame
+        collectionView.registerClassCells(classs: [PT603ABCell.reuseID: PT603ABCell.self])
+        collectionView.cellInCollectionV2 = { collectionView, context in
+            let cell = collectionView.dequeueReusableCell(withReuseIdentifier: PT603ABCell.reuseID,
+                                                           for: context.indexPath) as! PT603ABCell
+            cell.titleLabel.text = context.row.title
+            return cell
+        }
+        collectionView.configureCell = { _, cell, context in
+            (cell as? PT603ABCell)?.titleLabel.text = context.row.title
+        }
     }
 
-    public func loadFixedNormal10K() {
-        collectionView.showCollectionDetail(collectionData: Self.makeSections(rowCount: 10_000))
+    public func loadFixedNormal10K(completion: (@MainActor () -> Void)? = nil) {
+        collectionView.showCollectionDetail(collectionData: Self.makeSections(rowCount: 10_000),
+                                             animated: false) { [weak self] _ in
+            self?.waitForFirstVisibleCell(completion: completion)
+        }
     }
 
-    public func updatePublicSingleRow() {
+    public func updatePublicSingleRow(completion: PTActionTask? = nil) {
+        let rowID = firstVisibleRowID ?? "pt603-ab-s0-r0"
         collectionView.updateRow(PTRows(title: "PT603 updated row",
-                                        ID: "CELL",
+                                        ID: PT603ABCell.reuseID,
+                                        diffId: rowID,
+                                        diffHash: 0x603_5001),
+                               completion: completion)
+    }
+
+    public func updatePublicInvisibleRow(completion: PTActionTask? = nil) {
+        collectionView.updateRow(PTRows(title: "PT603 updated invisible row",
+                                        ID: PT603ABCell.reuseID,
                                         diffId: "pt603-ab-s0-r5000",
-                                        diffHash: 0x603_5000))
+                                        diffHash: 0x603_5000),
+                               completion: completion)
+    }
+
+    public func firstVisibleCellTitle() -> String? {
+        guard let indexPath = collectionView.contentCollectionView.indexPathsForVisibleItems.sorted().first,
+              let cell = collectionView.contentCollectionView.cellForItem(at: indexPath) as? PT603ABCell else {
+            return nil
+        }
+        return cell.titleLabel.text
     }
 
     @discardableResult
     public func enableItemSnap() -> Result<Void, PTCollectionScrollError> {
         var configuration = PTCollectionScrollConfiguration()
+        configuration.style = .horizontalPaging
         configuration.paging.snapMode = .item
         configuration.paging.itemAlignment = .center
         return collectionView.updateScrollConfiguration(configuration, animated: false)
+    }
+
+    private func waitForFirstVisibleCell(completion: (@MainActor () -> Void)?, attempt: Int = 0) {
+        collectionView.layoutIfNeeded()
+        collectionView.contentCollectionView.layoutIfNeeded()
+        if let indexPath = collectionView.contentCollectionView.indexPathsForVisibleItems.sorted().first,
+           let rowID = collectionView.getRow(at: indexPath)?.diffId {
+            firstVisibleRowID = rowID
+            completion?()
+            return
+        }
+        guard attempt < 60 else {
+            completion?()
+            return
+        }
+        DispatchQueue.main.async { [weak self] in
+            self?.waitForFirstVisibleCell(completion: completion, attempt: attempt + 1)
+        }
     }
 
     public static func makeSections(rowCount: Int,

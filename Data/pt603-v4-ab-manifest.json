@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "schema": "PT603-V4-Collection-AB-Manifest/1",
+  "version": "6.0.3",
+  "status": "READY_STATIC",
+  "externalValidation": "PENDING_JAX",
+  "baseline": {"tag":"6.0.2","commit":"fd851d48b5be252cc1c2a5b67bf33c4ac257a1d6","tree":"03b6b83b36e49626f9cbdfde87e79b09ed37cfba"},
+  "v3Anchor": {"commit":"5b09d16dfad0c6cf9f839b35271eedff6eb11763","tree":"965ea25a0043199166c712024a942c6701bc5aa4"},
+  "candidate": {"commit":"SUPPLIED_BY_GATE","tree":"SUPPLIED_BY_GATE"},
+  "fixture": {"source":"Tests/Fixtures/PT603CollectionAB/PT603CollectionABHost.swift","hash":"0f43da8f0218a69e4c98b5d6bddae765246c667b0a5ddd522e81d24f518776a3","sourceHash":"0f43da8f0218a69e4c98b5d6bddae765246c667b0a5ddd522e81d24f518776a3","publicAPIOnly":true,"privateDependencies":false},
+  "host": {"id":"PT603CollectionABHost","seed":"0x603_0001","workloadVersion":"PT603-V4-001..009/1"},
+  "schemes":[{"id":"PT603-AB-6.0.2","revision":"6.0.2","configuration":"Release"},{"id":"PT603-AB-6.0.3-candidate","revision":"SUPPLIED_BY_GATE","configuration":"Release"}],
+  "workloads":[{"id":"fixed-normal-10k-first-screen","sampleKinds":{"cold":5,"warm":10}},{"id":"public-single-row-update","sampleKinds":{"warm":10}},{"id":"item-snap-drag-deceleration","sampleKinds":{"warm":10}}],
+  "sampleRules":{"sameDevice":true,"sameOSBuild":true,"sameHost":true,"sameSeed":true,"sameWorkloadVersion":true,"noSyntheticMeasurements":true,"exactSamplePlan":true,"missingEvidence":"PENDING_JAX"}
+}

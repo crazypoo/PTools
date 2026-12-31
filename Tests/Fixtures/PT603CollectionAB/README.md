@@ -7,18 +7,21 @@ against the immutable `6.0.2` tag and the 6.0.3 candidate.
 
 ## Three required workloads
 
-1. `fixed-normal-10k-first-screen`: call `loadFixedNormal10K()` and measure
-   from the start of `showCollectionDetail` until the first visible cell.
+1. `fixed-normal-10k-first-screen`: call `loadFixedNormal10K(completion:)` and
+   measure from the start of `showCollectionDetail` until the completion after
+   the first visible cell is available.
 2. `public-single-row-update`: after the first workload is stable, call
-   `updatePublicSingleRow()` and measure the public update completion.
+   `updatePublicSingleRow(completion:)` and assert that
+   `firstVisibleCellTitle()` becomes `PT603 updated row`. Also run
+   `updatePublicInvisibleRow(completion:)` as a separate non-visible update.
 3. `item-snap-drag-deceleration`: call `enableItemSnap()`, then perform the
-   same scripted drag/deceleration gesture and record hitch ratio and main
-   thread work.
+   same scripted drag/deceleration gesture on the returned finite horizontal
+   paging configuration and record hitch ratio and main thread work.
 
 The host, seed, row count, layout, gesture script, build configuration and
 device must remain identical. Do not add candidate-only diagnostics to the
 6.0.2 checkout. The fixture manifest and sample schema are in
-`Data/pt603-v2-ab-manifest.json` and `Data/pt603-v2-acceptance-matrix.json`.
+`Data/pt603-v4-ab-manifest.json` and `Data/pt603-v4-acceptance-matrix.json`.
 
 ## Two explicit schemes
 
@@ -34,11 +37,11 @@ the two source overlays and emits a machine-readable run manifest; it does
 not create samples or claim a performance result:
 
 ```bash
-python3 Scripts/CI/pt603_v2_ab_harness.py \
+python3 Scripts/CI/pt603_v4_ab_harness.py \
   --baseline 6.0.2 \
   --candidate <candidate-sha> \
   --fixture Tests/Fixtures/PT603CollectionAB/PT603CollectionABHost.swift \
-  --write-manifest /tmp/pt603-v2-ab-run.json
+  --write-manifest /tmp/pt603-v4-ab-run.json
 ```
 
 The resulting JSON is only an execution plan. Raw device samples must be
