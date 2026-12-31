@@ -20,9 +20,9 @@ struct PTGIFMetadata {
 /// Reads GIF metadata without unsafe CF pointer casts and without multiplying
 /// untrusted dimensions before checking for overflow.
 func ptReadGIFMetadata(_ data: Data,
-                       maximumInputBytes: Int = 32 * 1024 * 1024,
-                       maximumFrameCount: Int = 1_000,
-                       maximumDimension: Int = 8_192,
+                       maximumInputBytes: Int = 64 * 1024 * 1024,
+                       maximumFrameCount: Int = 200,
+                       maximumDimension: Int = 4_096,
                        maximumDecodedBytes: Int64 = 64 * 1024 * 1024) -> PTGIFMetadata? {
     guard data.count <= maximumInputBytes,
           let imageSource = CGImageSourceCreateWithData(data as CFData, nil) else {

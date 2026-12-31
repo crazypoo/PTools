@@ -113,8 +113,17 @@ private final class PTGifDisplayLinkProxy: NSObject {
         super.init()
     }
 
-    @objc func tick() {
-        manager?.updateImageView()
+    @objc func tick(_ displayLink: CADisplayLink) {
+        manager?.updateImageView(timestamp: displayLink.timestamp)
+    }
+}
+#else
+@MainActor
+private final class PTGifDisplayLinkContext {
+    weak var manager: PTGifManager?
+
+    init(manager: PTGifManager) {
+        self.manager = manager
     }
 }
 #endif
@@ -168,6 +177,7 @@ open class PTGifManager {
     
     #if os(macOS)
     fileprivate var timer: CVDisplayLink?
+    private var displayLinkContext: PTGifDisplayLinkContext?
     #else
     fileprivate var timer: CADisplayLink?
     #endif
@@ -198,7 +208,15 @@ open class PTGifManager {
                                                maximumEntries: 32)
     }
     
-    deinit { }
+    deinit {
+        #if os(macOS)
+        if let timer {
+            CVDisplayLinkStop(timer)
+        }
+        #else
+        timer?.invalidate()
+        #endif
+    }
     
     public func startTimerIfNeeded() {
         guard timer == nil else {
@@ -214,9 +232,9 @@ open class PTGifManager {
                                        _ flagsOut: UnsafeMutablePointer<CVOptionFlags>,
                                        _ displayLinkContext: UnsafeMutableRawPointer?) -> CVReturn {
             guard let displayLinkContext else { return kCVReturnError }
-            let manager = Unmanaged<PTGifManager>.fromOpaque(displayLinkContext).takeUnretainedValue()
+            let context = Unmanaged<PTGifDisplayLinkContext>.fromOpaque(displayLinkContext).takeUnretainedValue()
             Task { @MainActor in
-                manager.updateImageView()
+                context.manager?.updateImageView(timestamp: ProcessInfo.processInfo.systemUptime)
             }
             return kCVReturnSuccess
         }
@@ -227,20 +245,23 @@ open class PTGifManager {
             timer = nil
             return
         }
+        let context = PTGifDisplayLinkContext(manager: self)
+        displayLinkContext = context
         timer = createdTimer
         CVDisplayLinkSetOutputCallback(createdTimer,
                                        displayLinkOutputCallback,
-                                       UnsafeMutableRawPointer(Unmanaged.passUnretained(self).toOpaque()))
+                                       UnsafeMutableRawPointer(Unmanaged.passUnretained(context).toOpaque()))
         guard CVDisplayLinkStart(createdTimer) == kCVReturnSuccess else {
             CVDisplayLinkStop(createdTimer)
             timer = nil
+            displayLinkContext = nil
             return
         }
         
         #else
         
         let proxy = PTGifDisplayLinkProxy(manager: self)
-        timer = CADisplayLink(target: proxy, selector: #selector(PTGifDisplayLinkProxy.tick))
+        timer = CADisplayLink(target: proxy, selector: #selector(PTGifDisplayLinkProxy.tick(_:)))
         
         timer?.add(to: .main, forMode: mode)
         
@@ -257,6 +278,9 @@ open class PTGifManager {
         #endif
         
         timer = nil
+        #if os(macOS)
+        displayLinkContext = nil
+        #endif
     }
     
     /// Add a new imageView to this manager if it doesn't exist
@@ -336,6 +360,10 @@ open class PTGifManager {
     /// Update imageView current image. This method is called by the main loop.
     /// This is what create the animation.
     @objc func updateImageView() {
+        updateImageView(timestamp: ProcessInfo.processInfo.systemUptime)
+    }
+
+    func updateImageView(timestamp: TimeInterval) {
         let liveViews = compactDisplayViews()
         liveViews.filter { $0.isDiscarded($0) }.forEach(deleteImageView)
         let managedViews = compactDisplayViews()
@@ -344,23 +372,27 @@ open class PTGifManager {
             return
         }
 
-        let runnableViews = managedViews.filter {
+        let activeViews = managedViews.filter {
             !$0.isDiscarded($0) &&
-            $0.isDisplayedInScreen($0) &&
             $0.isAnimatingGif() &&
             $0.gifImage != nil
         }
-        guard !runnableViews.isEmpty else {
+        guard !activeViews.isEmpty else {
             stopTimer()
             return
         }
-        
-        for imageView in runnableViews {
+
+        let visibleViews = activeViews.filter { $0.isDisplayedInScreen($0) }
+        #if !os(macOS)
+        // Keep a low-frequency visibility probe while every active GIF is
+        // off-screen. This avoids a permanent freeze after reattachment
+        // without burning a full display-link rate in a hidden hierarchy.
+        timer?.preferredFramesPerSecond = visibleViews.isEmpty ? 1 : 0
+        #endif
+        for imageView in visibleViews {
             imageView.image = imageView.currentImage
-            
-            if imageView.isAnimatingGif() {
-                imageView.updateCurrentImage()
-            }
+            imageView.updateCurrentImage(timestamp: timestamp)
+            imageView.image = imageView.currentImage
         }
     }
 

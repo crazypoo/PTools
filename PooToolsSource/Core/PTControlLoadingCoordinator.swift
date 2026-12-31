@@ -9,6 +9,16 @@ import UIKit
 
 @MainActor
 internal final class PTControlLoadingCoordinator {
+    private enum SessionPhase {
+        case running
+        case finished
+    }
+
+    private enum FinishReason {
+        case completed
+        case cancelled
+    }
+
     private let isInteractionEnabled: @MainActor () -> Bool
     private let setInteractionEnabled: @MainActor (Bool) -> Void
     private let beginPresentation: @MainActor () -> Void
@@ -18,7 +28,9 @@ internal final class PTControlLoadingCoordinator {
     private var taskSessionID: UInt64?
     private var nextSessionID: UInt64 = 0
     private var activeSessionID: UInt64?
+    private var activeSessionPhase: SessionPhase?
     private var previousInteractionEnabled = true
+    private var coordinatorChangedInteraction = false
 
     private(set) var isLoading = false
 
@@ -34,16 +46,23 @@ internal final class PTControlLoadingCoordinator {
         self.shouldDisableInteraction = shouldDisableInteraction
     }
 
+    deinit {
+        task?.cancel()
+    }
+
     @discardableResult
     func start() -> Bool {
         guard !isLoading else { return false }
         nextSessionID &+= 1
         activeSessionID = nextSessionID
+        activeSessionPhase = .running
         taskSessionID = nil
         previousInteractionEnabled = isInteractionEnabled()
+        coordinatorChangedInteraction = false
         isLoading = true
-        if shouldDisableInteraction() {
+        if shouldDisableInteraction(), previousInteractionEnabled {
             setInteractionEnabled(false)
+            coordinatorChangedInteraction = true
         }
         beginPresentation()
         return true
@@ -51,7 +70,7 @@ internal final class PTControlLoadingCoordinator {
 
     func stop() {
         guard let sessionID = activeSessionID else { return }
-        finish(sessionID: sessionID)
+        _ = finish(sessionID: sessionID, reason: .cancelled)
     }
 
     @discardableResult
@@ -72,7 +91,6 @@ internal final class PTControlLoadingCoordinator {
         }
 
         let task = Task { @MainActor [weak self] in
-            guard let self else { return }
             var succeeded = false
             do {
                 try await operation()
@@ -80,8 +98,8 @@ internal final class PTControlLoadingCoordinator {
             } catch {
                 succeeded = false
             }
-            self.finish(sessionID: sessionID)
-            completion(succeeded)
+            let didFinish = self?.finish(sessionID: sessionID, reason: .completed) ?? false
+            completion(succeeded && didFinish)
         }
         self.task = task
         self.taskSessionID = sessionID
@@ -90,23 +108,50 @@ internal final class PTControlLoadingCoordinator {
 
     func cancel() {
         guard let sessionID = activeSessionID else { return }
-        finish(sessionID: sessionID)
+        _ = finish(sessionID: sessionID, reason: .cancelled)
+    }
+
+    /// Re-evaluates the effective interaction policy while the same session is
+    /// still active. This is used when a host changes `loadingCanTap` without
+    /// creating a new loading request.
+    func updateInteractionPolicy() {
+        guard isLoading,
+              activeSessionPhase == .running else { return }
+
+        if shouldDisableInteraction() {
+            if isInteractionEnabled() {
+                setInteractionEnabled(false)
+                coordinatorChangedInteraction = true
+            }
+        } else if coordinatorChangedInteraction {
+            setInteractionEnabled(previousInteractionEnabled)
+            coordinatorChangedInteraction = false
+        }
     }
 
     // A completion from an earlier task is allowed to arrive after a new
     // request has started. It must never cancel the new request or restore
     // the old interaction state, so every teardown is session-scoped.
-    private func finish(sessionID: UInt64) {
-        guard activeSessionID == sessionID else { return }
-        if taskSessionID == sessionID {
+    @discardableResult
+    private func finish(sessionID: UInt64, reason: FinishReason) -> Bool {
+        guard activeSessionID == sessionID,
+              activeSessionPhase == .running else { return false }
+        if reason == .cancelled, taskSessionID == sessionID {
             task?.cancel()
         }
+        let shouldRestoreInteraction = coordinatorChangedInteraction
+        let interactionToRestore = previousInteractionEnabled
+        activeSessionPhase = .finished
         task = nil
         taskSessionID = nil
         activeSessionID = nil
         isLoading = false
+        coordinatorChangedInteraction = false
+        if shouldRestoreInteraction {
+            setInteractionEnabled(interactionToRestore)
+        }
         endPresentation()
-        setInteractionEnabled(previousInteractionEnabled)
+        return true
     }
 
 }

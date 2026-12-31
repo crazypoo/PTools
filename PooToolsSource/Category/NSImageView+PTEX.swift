@@ -26,7 +26,10 @@ public extension NSImageView {
         if let _ = image.imageData {
             setGifImage(image, manager: manager, loopCount: loopCount)
         } else {
-            manager.deleteImageView(self)
+            animationManager?.deleteImageView(self)
+            stopAnimatingGif()
+            gifImage?.clear()
+            gifImage = nil
             self.image = image
         }
     }
@@ -61,20 +64,28 @@ public extension NSImageView {
     /// - Parameter manager: The manager to handle the gif display
     /// - Parameter loopCount: The number of loops we want for this gif. -1 means infinite.
     func setGifImage(_ gifImage: NSImage, manager: PTGifManager = .defaultManager, loopCount: Int = -1) {
+        animationManager?.deleteImageView(self)
+        stopAnimatingGif()
         if let imageData = gifImage.imageData, (gifImage.imageCount ?? 0) < 1 {
+            self.gifImage?.clear()
+            self.gifImage = nil
+            animationManager = nil
+            frameDurations = []
             image = NSImage(data: imageData)
             return
         }
         
-        self.loopCount = loopCount
+        self.loopCount = loopCount < 0 ? -1 : loopCount
         self.gifImage = gifImage
         animationManager = manager
         syncFactor = 0
         displayOrderIndex = 0
+        frameDurations = makeFrameDurations(for: gifImage)
+        lastFrameTimestamp = 0
         cache = NSCache()
         haveCache = false
         
-        if let source = gifImage.imageSource, let cgImage = CGImageSourceCreateImageAtIndex(source, 0, nil) {
+        if let source = gifImage.imageSource, let cgImage = boundedGIFFrame(source: source, at: 0) {
             currentImage = NSImage(cgImage: cgImage, size: .zero)
             
             if manager.addImageView(self) {
@@ -82,6 +93,17 @@ public extension NSImageView {
                 startAnimatingGif()
             }
         }
+    }
+
+    private func boundedGIFFrame(source: CGImageSource, at index: Int) -> CGImage? {
+        let options: CFDictionary = [
+            kCGImageSourceCreateThumbnailFromImageAlways as String: true,
+            kCGImageSourceCreateThumbnailWithTransform as String: true,
+            kCGImageSourceThumbnailMaxPixelSize as String: 4_096,
+            kCGImageSourceShouldCache as String: false,
+            kCGImageSourceShouldCacheImmediately as String: false
+        ] as CFDictionary
+        return CGImageSourceCreateThumbnailAtIndex(source, index, options)
     }
 }
 
@@ -192,24 +214,32 @@ public extension NSImageView {
     /// Start displaying the gif for this NSImageView.
     private func startDisplay() {
         displaying = true
+        lastFrameTimestamp = 0
         updateCache()
     }
     
     /// Stop displaying the gif for this NSImageView.
     private func stopDisplay() {
         displaying = false
+        lastFrameTimestamp = 0
         updateCache()
     }
     
     /// Start displaying the gif for this NSImageView.
     func startAnimatingGif() {
-        isPlaying = true
+        if !isPlaying {
+            isPlaying = true
+        }
+        if loopCount != 0 && isDisplayedInScreen(self) {
+            startDisplay()
+        }
         animationManager?.startTimerIfNeeded()
     }
     
     /// Stop displaying the gif for this NSImageView.
     func stopAnimatingGif() {
         isPlaying = false
+        stopDisplay()
     }
     
     /// Check if this imageView is currently playing a gif
@@ -259,22 +289,53 @@ public extension NSImageView {
     }
     
     /// Update current image displayed. This method is called by the manager.
-    func updateCurrentImage() {
-        if displaying {
+    func updateCurrentImage(timestamp: TimeInterval = ProcessInfo.processInfo.systemUptime) {
+        guard isPlaying, loopCount != 0 else {
+            stopDisplay()
+            return
+        }
+        guard !isDiscarded(self) else {
+            animationManager?.deleteImageView(self)
+            return
+        }
+        guard isDisplayedInScreen(self) else {
+            stopDisplay()
+            return
+        }
+        if !displaying {
+            startDisplay()
+        }
+
+        let currentTimestamp = timestamp.isFinite && timestamp > 0
+            ? timestamp
+            : ProcessInfo.processInfo.systemUptime
+        guard let frameCount = gifImage?.framesCount(), frameCount > 0 else {
+            stopDisplay()
+            return
+        }
+        guard lastFrameTimestamp > 0 else {
+            lastFrameTimestamp = currentTimestamp
+            return
+        }
+
+        var elapsed = max(0, currentTimestamp - lastFrameTimestamp)
+        var advanced = false
+        var advanceCount = 0
+        let maximumAdvances = max(frameCount * 2, 8)
+        while advanceCount < maximumAdvances {
+            let duration = currentFrameDuration()
+            guard elapsed >= duration else { break }
+            elapsed -= duration
+            advanceCount += 1
+            guard advanceFrame() else {
+                lastFrameTimestamp = currentTimestamp
+                return
+            }
+            advanced = true
+        }
+        lastFrameTimestamp = currentTimestamp - elapsed
+        if advanced {
             updateFrame()
-            updateIndex()
-            
-            if loopCount == 0 || !isDisplayedInScreen(self)  || !isPlaying {
-                stopDisplay()
-            }
-        } else {
-            if isDisplayedInScreen(self) && loopCount != 0 && isPlaying {
-                startDisplay()
-            }
-            
-            if isDiscarded(self) {
-                animationManager?.deleteImageView(self)
-            }
         }
     }
     
@@ -296,8 +357,11 @@ public extension NSImageView {
     func frameAtIndex(index: Int) -> NSImage {
         guard let gifImage = gifImage,
             let imageSource = gifImage.imageSource,
-            let displayOrder = gifImage.displayOrder, index < displayOrder.count,
-            let cgImage = CGImageSourceCreateImageAtIndex(imageSource, displayOrder[index], nil) else {
+            let displayOrder = gifImage.displayOrder,
+            index >= 0,
+            index < displayOrder.count,
+            let cgImage = boundedGIFFrame(source: imageSource,
+                                          at: displayOrder[index]) else {
                 return NSImage()
         }
         
@@ -334,6 +398,8 @@ public extension NSImageView {
     }
     
     func clear() {
+        animationManager?.deleteImageView(self)
+        stopAnimatingGif()
         if let gifImage = gifImage {
             gifImage.clear()
         }
@@ -341,34 +407,65 @@ public extension NSImageView {
         gifImage = nil
         currentImage = nil
         cache?.removeAllObjects()
+        frameDurations = []
+        lastFrameTimestamp = 0
         animationManager = nil
         image = nil
     }
     
-    /// Update loop count and sync factor.
-    private func updateIndex() {
-        guard let gif = self.gifImage,
-            let displayRefreshFactor = gif.displayRefreshFactor,
-            displayRefreshFactor > 0 else {
-                return
+    private func currentFrameDuration() -> TimeInterval {
+        guard frameDurations.indices.contains(displayOrderIndex) else {
+            return 1.0 / 60.0
         }
-        
-        syncFactor = (syncFactor + 1) % displayRefreshFactor
-        
-        if syncFactor == 0, let imageCount = gif.imageCount, imageCount > 0 {
-            displayOrderIndex = (displayOrderIndex+1) % imageCount
-            
-            if displayOrderIndex == 0 {
-                if loopCount == -1 {
-                    gifDidLoop?(self)
-                } else if loopCount > 1 {
-                    gifDidLoop?(self)
-                    loopCount -= 1
-                } else {
-                    gifDidStop?(self)
-                    loopCount -= 1
-                }
+        return max(0.01, frameDurations[displayOrderIndex])
+    }
+
+    @discardableResult
+    private func advanceFrame() -> Bool {
+        guard let frameCount = gifImage?.framesCount(), frameCount > 0 else {
+            loopCount = 0
+            isPlaying = false
+            stopDisplay()
+            return false
+        }
+        let nextIndex = displayOrderIndex + 1
+        guard nextIndex >= frameCount else {
+            displayOrderIndex = nextIndex
+            return true
+        }
+
+        if loopCount == -1 {
+            displayOrderIndex = 0
+            gifDidLoop?(self)
+            return true
+        }
+        if loopCount > 1 {
+            loopCount -= 1
+            displayOrderIndex = 0
+            gifDidLoop?(self)
+            return true
+        }
+
+        loopCount = 0
+        isPlaying = false
+        stopDisplay()
+        gifDidStop?(self)
+        return false
+    }
+
+    private func makeFrameDurations(for gifImage: NSImage) -> [TimeInterval] {
+        guard let imageSource = gifImage.imageSource,
+              let displayOrder = gifImage.displayOrder else { return [] }
+        return displayOrder.map { index in
+            guard let properties = CGImageSourceCopyPropertiesAtIndex(imageSource, index, nil) as NSDictionary?,
+                  let gifInfo = properties[kCGImagePropertyGIFDictionary] as? NSDictionary else {
+                return 0.1
             }
+            let unclamped = (gifInfo[kCGImagePropertyGIFUnclampedDelayTime] as? NSNumber)?.doubleValue
+            let clamped = (gifInfo[kCGImagePropertyGIFDelayTime] as? NSNumber)?.doubleValue
+            let duration = unclamped ?? clamped ?? 0.1
+            guard duration.isFinite, duration > 0 else { return 0.1 }
+            return duration < 0.011 ? 0.1 : duration
         }
     }
     
@@ -409,6 +506,8 @@ public extension NSImageView {
         static var NSImageViewGIFDisplayingKey = malloc(4)
         static var NSImageViewGIFIsPlayingKey = malloc(4)
         static var NSImageViewGIFAnimationManagerKey = malloc(4)
+        static var NSImageViewGIFFrameDurationsKey = malloc(4)
+        static var NSImageViewGIFLastFrameTimestampKey = malloc(4)
     }
 
     var gifImage: NSImage? {
@@ -429,6 +528,16 @@ public extension NSImageView {
     private var syncFactor: Int {
         get { return value(AssociatedKeys.NSImageViewGIFSyncFactorKey, 0) }
         set { objc_setAssociatedObject(self, AssociatedKeys.NSImageViewGIFSyncFactorKey!, newValue, .OBJC_ASSOCIATION_RETAIN_NONATOMIC) }
+    }
+
+    private var frameDurations: [TimeInterval] {
+        get { return (objc_getAssociatedObject(self, AssociatedKeys.NSImageViewGIFFrameDurationsKey!) as? [TimeInterval]) ?? [] }
+        set { objc_setAssociatedObject(self, AssociatedKeys.NSImageViewGIFFrameDurationsKey!, newValue, .OBJC_ASSOCIATION_RETAIN_NONATOMIC) }
+    }
+
+    private var lastFrameTimestamp: TimeInterval {
+        get { return (objc_getAssociatedObject(self, AssociatedKeys.NSImageViewGIFLastFrameTimestampKey!) as? NSNumber)?.doubleValue ?? 0 }
+        set { objc_setAssociatedObject(self, AssociatedKeys.NSImageViewGIFLastFrameTimestampKey!, NSNumber(value: newValue), .OBJC_ASSOCIATION_RETAIN_NONATOMIC) }
     }
     
     var loopCount: Int {

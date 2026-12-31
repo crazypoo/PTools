@@ -125,6 +125,16 @@ public protocol PTImageLoading: Sendable {
 public struct PTURLSessionImageLoader: PTImageLoading {
     public init() {}
 
+    private func checkedFileData(at url: URL) throws -> Data {
+        guard let attributes = try? FileManager.default.attributesOfItem(atPath: url.path),
+              let fileSize = attributes[.size] as? NSNumber,
+              fileSize.int64Value >= 0,
+              fileSize.int64Value <= Int64(PTLoadImageFunction.maximumImageDataBytes) else {
+            throw PTImageLoadingError.resourceTooLarge
+        }
+        return try Data(contentsOf: url, options: .mappedIfSafe)
+    }
+
     private func checkedData(_ data: Data) throws -> Data {
         guard data.count <= PTLoadImageFunction.maximumImageDataBytes else {
             throw PTImageLoadingError.resourceTooLarge
@@ -138,12 +148,30 @@ public struct PTURLSessionImageLoader: PTImageLoading {
             return try checkedData(data)
         case .url(let url):
             if url.isFileURL {
-                return try checkedData(Data(contentsOf: url, options: .mappedIfSafe))
+                return try checkedFileData(at: url)
             }
-            let (data, response) = try await URLSession.shared.data(from: url)
+            let request = URLRequest(url: url,
+                                     cachePolicy: .useProtocolCachePolicy,
+                                     timeoutInterval: 60)
+            let (bytes, response) = try await URLSession.shared.bytes(for: request)
             guard let httpResponse = response as? HTTPURLResponse,
                   (200..<400).contains(httpResponse.statusCode) else {
                 throw PTImageLoadingError.invalidResponse
+            }
+            if httpResponse.expectedContentLength > Int64(PTLoadImageFunction.maximumImageDataBytes) {
+                throw PTImageLoadingError.resourceTooLarge
+            }
+
+            var data = Data()
+            if httpResponse.expectedContentLength > 0 {
+                data.reserveCapacity(min(Int(httpResponse.expectedContentLength),
+                                         PTLoadImageFunction.maximumImageDataBytes))
+            }
+            for try await byte in bytes {
+                guard data.count < PTLoadImageFunction.maximumImageDataBytes else {
+                    throw PTImageLoadingError.resourceTooLarge
+                }
+                data.append(byte)
             }
             return try checkedData(data)
         case .named, .photoAsset:
@@ -287,11 +315,65 @@ private struct PTLoadImageRequestState: Sendable {
 // 中文：共享的 MainActor lease 防止同一 URL 重复解码，同时保留每个视图自己的取消/token 边界。
 @MainActor
 private final class PTImageInFlightLease {
-    let task: Task<PTLoadImageResult, Never>
-    var consumerCount = 0
+    private struct Subscriber {
+        let continuation: CheckedContinuation<PTLoadImageResult, Never>
+        let progressHandle: PTLoadImageProgressBlock?
+    }
 
-    init(task: Task<PTLoadImageResult, Never>) {
-        self.task = task
+    let key: String
+    var task: Task<PTLoadImageResult, Never>?
+    private var subscribers: [UUID: Subscriber] = [:]
+    private var lastProgress: (receivedSize: Int64, totalSize: Int64)?
+    private var finishedResult: PTLoadImageResult?
+
+    init(key: String) {
+        self.key = key
+    }
+
+    func addSubscriber(id: UUID,
+                       progressHandle: PTLoadImageProgressBlock?,
+                       continuation: CheckedContinuation<PTLoadImageResult, Never>) {
+        if let finishedResult {
+            continuation.resume(returning: finishedResult)
+            return
+        }
+
+        subscribers[id] = Subscriber(continuation: continuation,
+                                     progressHandle: progressHandle)
+        if let lastProgress {
+            progressHandle?(lastProgress.receivedSize, lastProgress.totalSize)
+        }
+    }
+
+    func publishProgress(receivedSize: Int64, totalSize: Int64) {
+        lastProgress = (receivedSize, totalSize)
+        let progressHandles = subscribers.values.compactMap(\.progressHandle)
+        for progressHandle in progressHandles {
+            progressHandle(receivedSize, totalSize)
+        }
+    }
+
+    func finish(with result: PTLoadImageResult) {
+        guard finishedResult == nil else { return }
+        finishedResult = result
+        let currentSubscribers = Array(subscribers.values)
+        subscribers.removeAll(keepingCapacity: false)
+        for subscriber in currentSubscribers {
+            subscriber.continuation.resume(returning: result)
+        }
+    }
+
+    /// Removes only this caller. The return value tells the owner whether the
+    /// shared physical request has become orphaned and may be cancelled.
+    @discardableResult
+    func cancelSubscriber(id: UUID) -> Bool {
+        guard let subscriber = subscribers.removeValue(forKey: id) else {
+            return false
+        }
+        subscriber.continuation.resume(returning: PTLoadImageResult(allImages: nil,
+                                                                     firstImage: nil,
+                                                                     loadTime: 0))
+        return subscribers.isEmpty && finishedResult == nil
     }
 }
 
@@ -302,6 +384,8 @@ public class PTLoadImageFunction: NSObject {
     /// Hard upper bound before any image decoder is allowed to materialize
     /// bytes. The bound is intentionally independent from the view size.
     public nonisolated static let maximumImageDataBytes = 64 * 1024 * 1024
+    private nonisolated static let maximumGIFFrameCount = 200
+    private nonisolated static let maximumDecodedPixelCount: Int64 = 16_777_216
     private static var imageInFlightLeases: [String: PTImageInFlightLease] = [:]
 
     nonisolated private static func detectImageType(from data: Data) -> PTImageType {
@@ -359,25 +443,49 @@ public class PTLoadImageFunction: NSObject {
         if let existing = imageInFlightLeases[key] {
             lease = existing
         } else {
-            let task = Task { @MainActor in
-                await handleURL(url,
-                                iCloudDocumentName,
-                                progressHandle,
-                                targetSize,
-                                displayScale)
-            }
-            let created = PTImageInFlightLease(task: task)
+            let created = PTImageInFlightLease(key: key)
             imageInFlightLeases[key] = created
+            created.task = Task { @MainActor [weak created] in
+                let result = await handleURL(url,
+                                             iCloudDocumentName,
+                                             { [weak created] receivedSize, totalSize in
+                                                 created?.publishProgress(receivedSize: receivedSize,
+                                                                          totalSize: totalSize)
+                                             },
+                                             targetSize,
+                                             displayScale)
+                created?.finish(with: result)
+                removeInFlightLease(key: key, lease: created)
+                return result
+            }
             lease = created
         }
 
-        lease.consumerCount += 1
-        let result = await lease.task.value
-        lease.consumerCount = max(0, lease.consumerCount - 1)
-        if lease.consumerCount == 0, imageInFlightLeases[key] === lease {
-            imageInFlightLeases[key] = nil
-        }
-        return result
+        let subscriberID = UUID()
+        return await withTaskCancellationHandler(operation: {
+            await withCheckedContinuation { continuation in
+                guard !Task.isCancelled else {
+                    continuation.resume(returning: emptyResult())
+                    return
+                }
+                lease.addSubscriber(id: subscriberID,
+                                    progressHandle: progressHandle,
+                                    continuation: continuation)
+            }
+        }, onCancel: {
+            Task { @MainActor in
+                guard lease.cancelSubscriber(id: subscriberID) else { return }
+                lease.task?.cancel()
+                removeInFlightLease(key: key, lease: lease)
+            }
+        })
+    }
+
+    @MainActor
+    private static func removeInFlightLease(key: String, lease: PTImageInFlightLease?) {
+        guard let lease,
+              imageInFlightLeases[key] === lease else { return }
+        imageInFlightLeases[key] = nil
     }
 
     @MainActor public static func loadImage(source: PTImageSource,
@@ -755,18 +863,24 @@ public class PTLoadImageFunction: NSObject {
                                            displayScale: displayScale,
                                            animated: animated)
         let cacheKey = requestKey.cacheKey
-        let cacheOptions = animated ? options + [.preloadAllAnimationData] : options
+        // Do not ask Kingfisher to materialize every animation frame before
+        // the shared ImageIO budget has inspected the original payload.
+        let cacheOptions = options.filter {
+            if case .preloadAllAnimationData = $0 { return false }
+            return true
+        }
         let keys = targetSize == nil ? [cacheKey, url.cacheKey] : [cacheKey]
         for key in keys {
             do {
                 let result = try await ImageCache.default.retrieveImage(forKey: key, options: cacheOptions)
-                guard let image = result.image else { continue }
-                if let frames = image.images, !frames.isEmpty {
-                    return PTLoadImageResult(allImages: frames,
-                                             firstImage: frames.first,
-                                             loadTime: image.duration,
-                                             imageType: .gif)
+                if let animatedResult = await animatedResult(from: result,
+                                                             allowDataFallback: true,
+                                                             maximumPixelSize: maximumPixelSize(for: targetSize,
+                                                                                                displayScale: displayScale),
+                                                             displayScale: displayScale) {
+                    return animatedResult
                 }
+                guard let image = result.image else { continue }
                 return imageResult(image)
             } catch {
                 continue
@@ -782,18 +896,36 @@ public class PTLoadImageFunction: NSObject {
         guard !Task.isCancelled else { return emptyResult() }
 
         do {
-            let shouldPreloadAnimation = isGIFURL(url)
-            let value = try await retrieveRemoteImage(from: url,
-                                                      preloadAnimation: shouldPreloadAnimation,
-                                                      progressHandle: progressHandle,
-                                                      targetSize: targetSize,
-                                                      displayScale: displayScale)
+            if let cachedResult = await cachedImage(from: url,
+                                                    targetSize: targetSize,
+                                                    displayScale: displayScale) {
+                return cachedResult
+            }
+
+            let data = try await downloadData(from: url,
+                                              progressHandle: progressHandle)
             try Task.checkCancellation()
-            return await animatedResult(from: value,
-                                        allowDataFallback: shouldPreloadAnimation || (value.image.kf.imageFrameCount ?? 0) > 1,
-                                        maximumPixelSize: maximumPixelSize(for: targetSize,
-                                                                           displayScale: displayScale),
-                                        displayScale: displayScale) ?? imageResult(value.image)
+            let result = await loadImageFromData(data,
+                                                 targetSize: targetSize,
+                                                 displayScale: displayScale)
+            if let image = result.firstImage {
+                let animated = result.imageType == .gif
+                let cacheKey = PTImageRequestKey(url: url,
+                                                 targetSize: targetSize,
+                                                 displayScale: displayScale,
+                                                 animated: animated).cacheKey
+                let nonAnimatedKey = PTImageRequestKey(url: url,
+                                                       targetSize: targetSize,
+                                                       displayScale: displayScale,
+                                                       animated: false).cacheKey
+                try await ImageCache.default.store(image, original: data, forKey: cacheKey)
+                if animated, nonAnimatedKey != cacheKey {
+                    // Content type is authoritative; keep the extensionless
+                    // lookup from bypassing a safely cached GIF.
+                    try await ImageCache.default.store(image, original: data, forKey: nonAnimatedKey)
+                }
+            }
+            return result
         } catch {
             return emptyResult()
         }
@@ -802,33 +934,27 @@ public class PTLoadImageFunction: NSObject {
     /// Restores animated GIF frames from Kingfisher's downloaded data only when needed.
     /// Recupera los fotogramas GIF animados desde los datos descargados de Kingfisher solo cuando hace falta.
     /// 仅在需要时从 Kingfisher 的下载数据恢复 GIF 动画帧。
-    private static func animatedResult(from value: RetrieveImageResult,
+    private static func animatedResult(from value: ImageCacheResult,
                                        allowDataFallback: Bool,
                                        maximumPixelSize: Int? = nil,
                                        displayScale: CGFloat = 1) async -> PTLoadImageResult? {
-        if let frames = value.image.images, !frames.isEmpty {
+        guard let image = value.image else { return nil }
+
+        if let frames = image.images, !frames.isEmpty {
             return PTLoadImageResult(allImages: frames,
                                      firstImage: frames.first,
-                                     loadTime: value.image.duration,
+                                     loadTime: image.duration,
                                      imageType: .gif)
         }
 
         guard allowDataFallback else { return nil }
-        // Prefer Kingfisher's embedded original bytes before asking the cache serializer for data.
-        // Prefiere los bytes originales integrados de Kingfisher antes de pedir datos al serializador de caché.
-        // 优先使用 Kingfisher 内嵌的原始数据，再向缓存序列化器请求数据。
-        let embeddedData = value.image.kf.gifRepresentation()
-        let dataProvider = value.data
-        let data: Data?
-        if let embeddedData {
-            data = embeddedData
-        } else {
-            // English: The provider belongs to Kingfisher; invoke it before the detached decode task.
-            // Español: El proveedor pertenece a Kingfisher; ejecútalo antes de la tarea detached de decodificación.
-            // 中文：该 provider 属于 Kingfisher，先在当前边界读取数据，再进入 detached 解码任务。
-            data = dataProvider()
-        }
+        // ImageCacheResult has no RetrieveImageResult.data provider. Use the
+        // cached image's GIF representation as the cache-local fallback.
+        // ImageCacheResult 不提供 RetrieveImageResult.data 闭包，因此只从
+        // 缓存图片本身提取 GIF 原始数据。
+        let data = image.kf.gifRepresentation()
         guard let data,
+              data.count <= maximumImageDataBytes,
               detectImageType(from: data) == .gif else {
             return nil
         }
@@ -858,33 +984,53 @@ public class PTLoadImageFunction: NSObject {
         url.pathExtension.caseInsensitiveCompare("gif") == .orderedSame
     }
 
-    private nonisolated static func retrieveRemoteImage(from url: URL,
-                                                        preloadAnimation: Bool,
-                                                        progressHandle: PTLoadImageProgressBlock?,
-                                                        targetSize: CGSize?,
-                                                        displayScale: CGFloat) async throws -> RetrieveImageResult {
-        var options: KingfisherOptionsInfo = preloadAnimation ? [.preloadAllAnimationData] : []
-        options.append(.scaleFactor(normalizedDisplayScale(displayScale)))
-        if !preloadAnimation,
-           let targetSize,
-           let validSize = validatedTargetSize(targetSize) {
-            options.append(.processor(DownsamplingImageProcessor(size: validSize)))
-            options.append(.cacheOriginalImage)
+    private nonisolated static func downloadData(from url: URL,
+                                                 progressHandle: PTLoadImageProgressBlock?) async throws -> Data {
+        let request = URLRequest(url: url,
+                                 cachePolicy: .useProtocolCachePolicy,
+                                 timeoutInterval: 60)
+        let (bytes, response) = try await URLSession.shared.bytes(for: request)
+        guard let httpResponse = response as? HTTPURLResponse,
+              (200..<400).contains(httpResponse.statusCode) else {
+            throw PTImageLoadingError.invalidResponse
         }
-        let resource = KF.ImageResource(downloadURL: url,
-                                     cacheKey: PTImageRequestKey(url: url,
-                                                                  targetSize: targetSize,
-                                                                  displayScale: displayScale,
-                                                                  animated: preloadAnimation).cacheKey)
-        return try await KingfisherManager.shared.retrieveImage(
-            with: resource,
-            options: options,
-            progressBlock: { receivedSize, totalSize in
-                Task { @MainActor in
-                    progressHandle?(receivedSize, totalSize)
+        if httpResponse.expectedContentLength > Int64(maximumImageDataBytes) {
+            throw PTImageLoadingError.resourceTooLarge
+        }
+
+        var data = Data()
+        if httpResponse.expectedContentLength > 0 {
+            data.reserveCapacity(min(Int(httpResponse.expectedContentLength), maximumImageDataBytes))
+        }
+        var receivedSize: Int64 = 0
+        let totalSize = max(0, httpResponse.expectedContentLength)
+        let progressStride: Int64 = 64 * 1024
+        var lastReportedSize: Int64 = 0
+        for try await byte in bytes {
+            guard receivedSize < Int64(maximumImageDataBytes) else {
+                throw PTImageLoadingError.resourceTooLarge
+            }
+            data.append(byte)
+            receivedSize += 1
+            let shouldReport = receivedSize - lastReportedSize >= progressStride
+                || (totalSize > 0 && receivedSize >= totalSize)
+            if shouldReport, let progressHandle {
+                lastReportedSize = receivedSize
+                let reportedSize = receivedSize
+                await MainActor.run {
+                    progressHandle(reportedSize, totalSize)
                 }
             }
-        )
+        }
+        if let progressHandle, lastReportedSize != receivedSize {
+            await MainActor.run {
+                progressHandle(receivedSize, totalSize)
+            }
+        }
+        guard data.count <= maximumImageDataBytes else {
+            throw PTImageLoadingError.resourceTooLarge
+        }
+        return data
     }
 
     /// Converts GIF data into frames without isolating the operation to MainActor.
@@ -907,28 +1053,41 @@ public class PTLoadImageFunction: NSObject {
     private nonisolated static func decodeGIF(data: Data,
                                               maximumPixelSize: Int?,
                                               displayScale: CGFloat = 1) -> (images: [UIImage], duration: TimeInterval)? {
+        guard data.count <= maximumImageDataBytes else {
+            return nil
+        }
         guard let source = CGImageSourceCreateWithData(data as CFData, nil) else {
             return nil
         }
 
         let count = CGImageSourceGetCount(source)
-        guard count > 0, count <= 200,
+        guard count > 0, count <= maximumGIFFrameCount,
               canDecodeImage(source: source,
                              frameCount: count,
                              maximumPixelSize: maximumPixelSize) else { return nil }
         var images: [UIImage] = []
         images.reserveCapacity(count)
         var totalDuration: TimeInterval = 0
+        var decodedPixelCount: Int64 = 0
         var decodeFailed = false
 
         let options = imageDecodeOptions(maximumPixelSize: maximumPixelSize)
         for i in 0..<count {
             guard !Task.isCancelled else { return nil }
             autoreleasepool {
-                guard let cgImage = CGImageSourceCreateImageAtIndex(source, i, options) else {
+                guard let cgImage = CGImageSourceCreateThumbnailAtIndex(source, i, options) else {
                     decodeFailed = true
                     return
                 }
+                let pixels = cgImage.width.multipliedReportingOverflow(by: cgImage.height)
+                let accumulated = decodedPixelCount.addingReportingOverflow(Int64(pixels.partialValue))
+                guard !pixels.overflow,
+                      !accumulated.overflow,
+                      accumulated.partialValue <= maximumDecodedPixelCount else {
+                    decodeFailed = true
+                    return
+                }
+                decodedPixelCount = accumulated.partialValue
 
                 let frameDuration = PTLoadImageFunction.gifFrameDuration(source: source, index: i)
                 totalDuration += frameDuration
@@ -955,6 +1114,12 @@ public class PTLoadImageFunction: NSObject {
 
     private nonisolated static func canDecodeImage(at url: URL,
                                                    maximumPixelSize: Int?) -> Bool {
+        guard let attributes = try? FileManager.default.attributesOfItem(atPath: url.path),
+              let fileSize = attributes[.size] as? NSNumber,
+              fileSize.int64Value >= 0,
+              fileSize.int64Value <= Int64(maximumImageDataBytes) else {
+            return false
+        }
         guard let source = CGImageSourceCreateWithURL(url as CFURL, nil) else {
             return false
         }
@@ -970,7 +1135,7 @@ public class PTLoadImageFunction: NSObject {
                                                    maximumPixelSize: Int?) -> Bool {
         let safeFrameCount = max(1, frameCount)
         let dimensionLimit = Int64(max(1, maximumPixelSize ?? PTImageDownsampler.defaultMaximumPixelSize))
-        let pixelBudget: Int64 = 16_777_216
+        let pixelBudget = maximumDecodedPixelCount
         var totalPixels: Int64 = 0
 
         for index in 0..<safeFrameCount {
@@ -1036,18 +1201,23 @@ public class PTLoadImageFunction: NSObject {
            let image = PTImageDownsampler.decode(data: data,
                                                  targetSize: targetSize,
                                                  scale: displayScale) {
-            return image
+            return imageFitsPixelBudget(image) ? image : nil
         }
         guard let source = CGImageSourceCreateWithData(data as CFData, nil),
-              let cgImage = CGImageSourceCreateImageAtIndex(source, 0, [
-                kCGImageSourceShouldCache as String: false,
-                kCGImageSourceShouldCacheImmediately as String: false
-              ] as CFDictionary) else {
-            return UIImage(data: data)
+              let cgImage = CGImageSourceCreateThumbnailAtIndex(source, 0,
+                                                               imageDecodeOptions(maximumPixelSize: maximumPixelSize)) else {
+            return nil
         }
-        return UIImage(cgImage: cgImage,
-                       scale: normalizedDisplayScale(displayScale),
-                       orientation: .up)
+        let image = UIImage(cgImage: cgImage,
+                            scale: normalizedDisplayScale(displayScale),
+                            orientation: .up)
+        return imageFitsPixelBudget(image) ? image : nil
+    }
+
+    private nonisolated static func imageFitsPixelBudget(_ image: UIImage) -> Bool {
+        guard let cgImage = image.cgImage else { return false }
+        let pixels = cgImage.width.multipliedReportingOverflow(by: cgImage.height)
+        return !pixels.overflow && Int64(pixels.partialValue) <= maximumDecodedPixelCount
     }
 
     private nonisolated static func validatedTargetSize(_ size: CGSize) -> CGSize? {

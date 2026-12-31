@@ -32,10 +32,17 @@ public struct PTFormSectionSnapshot: Sendable {
 public struct PTFormSnapshot: Sendable {
     public let revision: UInt64
     public let sections: [PTFormSectionSnapshot]
+    /// Stable per-field incarnation. Value edits may advance the form
+    /// revision, but a remove/reinsert receives a new incarnation so UI focus
+    /// restoration can distinguish the two cases.
+    public let fieldIncarnations: [PTFormFieldID: UInt64]
 
-    public init(revision: UInt64 = 0, sections: [PTFormSectionSnapshot]) {
+    public init(revision: UInt64 = 0,
+                sections: [PTFormSectionSnapshot],
+                fieldIncarnations: [PTFormFieldID: UInt64] = [:]) {
         self.revision = revision
         self.sections = sections
+        self.fieldIncarnations = fieldIncarnations
     }
 
     public var fields: [PTFormField] {

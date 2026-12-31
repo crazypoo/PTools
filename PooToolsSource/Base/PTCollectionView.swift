@@ -661,7 +661,7 @@ public class PTCollectionView: UIView {
         }
         updateCoordinator.cancelPending()
         autoScrollCoordinator.setVisible(false)
-        photoPrefetchCoordinator.teardown()
+        photoPrefetchCoordinator.detach()
         cellBindingReceipts.removeAll(keepingCapacity: true)
         resetSmartPrefetchGateInternal()
         smartPrefetchNoMoreData = false

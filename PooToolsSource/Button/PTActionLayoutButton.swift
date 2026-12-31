@@ -83,8 +83,16 @@ public class PTActionLayoutButton: UIControl {
         didSet { if oldValue != imageSize { setNeedsConstraintUpdate() } }
     }
     
-    public var midSpacing: CGFloat = 0 {
-        didSet { if oldValue != midSpacing { setNeedsConstraintUpdate() } }
+    private var configuredMidSpacing: CGFloat = 0
+    private var hasExplicitMidSpacing = false
+    public var midSpacing: CGFloat {
+        get { configuredMidSpacing }
+        set {
+            hasExplicitMidSpacing = true
+            guard configuredMidSpacing != newValue else { return }
+            configuredMidSpacing = newValue
+            setNeedsConstraintUpdate()
+        }
     }
         
     public var labelLineSpace: CGFloat = 2 {
@@ -115,6 +123,13 @@ public class PTActionLayoutButton: UIControl {
     public var buttonSizeStyle: SizeStyle = .none {
         didSet { if oldValue != buttonSizeStyle { setNeedsConstraintUpdate() } }
     }
+
+    /// Uses the legacy `textAlignment` value when set to `.automatic`; the
+    /// explicit style is the single canonical alignment override.
+    public var titleAlignmentStyle: TitleAlignmentStyle = .automatic {
+        didSet { if oldValue != titleAlignmentStyle { updateAppearance() } }
+    }
+
     public var titlePadding: CGFloat = 0 {
         didSet { if oldValue != titlePadding { setNeedsConstraintUpdate() } }
     }
@@ -122,11 +137,15 @@ public class PTActionLayoutButton: UIControl {
     /// Content insets retained for compatibility with the former PTLayoutButton API.
     /// They participate in intrinsic-size calculation and invalidate the layout
     /// whenever their value changes.
-    public var contentEdges: NSDirectionalEdgeInsets = .zero {
-        didSet {
-            if oldValue != contentEdges {
-                setNeedsConstraintUpdate()
-            }
+    private var configuredContentEdges: NSDirectionalEdgeInsets = .zero
+    private var hasExplicitContentEdges = false
+    public var contentEdges: NSDirectionalEdgeInsets {
+        get { configuredContentEdges }
+        set {
+            hasExplicitContentEdges = true
+            guard configuredContentEdges != newValue else { return }
+            configuredContentEdges = newValue
+            setNeedsConstraintUpdate()
         }
     }
 
@@ -136,7 +155,14 @@ public class PTActionLayoutButton: UIControl {
 
     public var showHightlightActivity: Bool = false
     public var activityColor: UIColor = .systemPurple
-    public var loadingCanTap: Bool = false
+    public var loadingCanTap: Bool = false {
+        didSet {
+            if oldValue != loadingCanTap {
+                loadingCoordinator.updateInteractionPolicy()
+                updateAppearance()
+            }
+        }
+    }
     
     public var textAlignment: NSTextAlignment = .center {
         didSet { if oldValue != textAlignment { updateAppearance() } }
@@ -203,7 +229,7 @@ public class PTActionLayoutButton: UIControl {
     private var lastLayoutSize: CGSize = .zero
     private var needsConstraintUpdate: Bool = true
     private var renderedImageToken: String?
-    private var lastRenderSignature: String?
+    private var lastRenderSignature: RenderSignature?
     private enum ImageLoadState: Equatable {
         case idle
         case loading(token: String, generation: UInt64)
@@ -216,7 +242,6 @@ public class PTActionLayoutButton: UIControl {
     private var renderStyleRevision: UInt64 = 0
     private var renderLayoutRevision: UInt64 = 0
     private var renderResourceRevision: UInt64 = 0
-    private var compatibilityImageLoadID = UUID()
     // English: Every button gets an opaque instance identity; receipts must never
     // be interchangeable merely because the controls share the same class.
     // Español: Cada botón recibe una identidad opaca de instancia; los recibos no
@@ -236,8 +261,8 @@ public class PTActionLayoutButton: UIControl {
         return view
     }()
     private var loadingIndicatorColor: UIColor = .white
-    private var loadingAccessibilityTraits: UIAccessibilityTraits?
-    private var loadingAccessibilityValue: String?
+    private var managedAccessibilityValue: String?
+    private var loadingInsertedNotEnabledTrait = false
     private lazy var loadingCoordinator = PTControlLoadingCoordinator(
         isInteractionEnabled: { [weak self] in self?.isUserInteractionEnabled ?? false },
         setInteractionEnabled: { [weak self] isEnabled in self?.isUserInteractionEnabled = isEnabled },
@@ -255,21 +280,215 @@ public class PTActionLayoutButton: UIControl {
         let horizontalInsets: CGFloat
         let verticalInsets: CGFloat
         let titleInset: CGFloat
+        let minimumSize: CGSize
+    }
+
+    private struct SizePreset {
+        let minimumSize: CGSize
+        let contentEdges: NSDirectionalEdgeInsets
+        let spacing: CGFloat
+    }
+
+    private struct ColorSignature: Equatable {
+        let token: String
+    }
+
+    private struct FontSignature: Equatable {
+        let name: String
+        let pointSize: CGFloat
+        let symbolicTraits: UInt32
+        let textStyle: String
+    }
+
+    private struct ContentRenderKey: Equatable {
+        let title: String
+        let attributedHash: String
+        let font: FontSignature
+        let alignment: Int
+        let lineSpacing: CGFloat
+        let lineCount: Int
+        let lineBreakMode: Int
+    }
+
+    private struct StyleRenderKey: Equatable {
+        let state: UInt
+        let titleColor: ColorSignature
+        let backgroundColor: ColorSignature
+        let clearGlass: Bool
+        let isLoading: Bool
+        let loadingCanTap: Bool
+        let cornerStyle: Int
+        let cornerRadius: CGFloat
+        let borderWidth: CGFloat
+        let borderColor: ColorSignature
+    }
+
+    private struct LayoutRenderKey: Equatable {
+        let layoutStyle: Int
+        let imageSize: CGSize
+        let spacing: CGFloat
+        let contentEdges: NSDirectionalEdgeInsets
+        let titlePadding: CGFloat
+        let sizeStyle: Int
+        let titleAlignmentStyle: Int
+        let layoutDirection: Int
+    }
+
+    private struct ResourceRenderKey: Equatable {
+        let imageToken: String
+        let imageContentMode: Int
+        let radius: CGFloat
+        let topLeft: CGFloat
+        let topRight: CGFloat
+        let bottomLeft: CGFloat
+        let bottomRight: CGFloat
+        let corner: UInt
+        let capsule: Bool
+        let borderWidth: CGFloat
+        let borderColor: ColorSignature
+        let showValueLabel: Bool
+        let valueLabelFont: FontSignature
+        let valueLabelColor: ColorSignature
+        let uniCount: Int
+    }
+
+    private struct RenderSignature: Equatable {
+        let content: ContentRenderKey
+        let style: StyleRenderKey
+        let layout: LayoutRenderKey
+        let resource: ResourceRenderKey
+    }
+
+    private var resolvedContentEdges: NSDirectionalEdgeInsets {
+        hasExplicitContentEdges ? configuredContentEdges : sizePreset.contentEdges
+    }
+
+    private var resolvedMidSpacing: CGFloat {
+        hasExplicitMidSpacing ? configuredMidSpacing : sizePreset.spacing
+    }
+
+    private var sizePreset: SizePreset {
+        switch buttonSizeStyle {
+        case .none:
+            return SizePreset(minimumSize: .zero,
+                              contentEdges: .zero,
+                              spacing: 0)
+        case .mini:
+            return SizePreset(minimumSize: CGSize(width: 44, height: 32),
+                              contentEdges: NSDirectionalEdgeInsets(top: 6, leading: 8, bottom: 6, trailing: 8),
+                              spacing: 4)
+        case .small:
+            return SizePreset(minimumSize: CGSize(width: 64, height: 36),
+                              contentEdges: NSDirectionalEdgeInsets(top: 8, leading: 10, bottom: 8, trailing: 10),
+                              spacing: 6)
+        case .medium:
+            return SizePreset(minimumSize: CGSize(width: 88, height: 40),
+                              contentEdges: NSDirectionalEdgeInsets(top: 10, leading: 12, bottom: 10, trailing: 12),
+                              spacing: 8)
+        case .large:
+            return SizePreset(minimumSize: CGSize(width: 120, height: 48),
+                              contentEdges: NSDirectionalEdgeInsets(top: 12, leading: 16, bottom: 12, trailing: 16),
+                              spacing: 10)
+        }
+    }
+
+    private var resolvedTitleAlignment: NSTextAlignment {
+        switch titleAlignmentStyle {
+        case .automatic:
+            return textAlignment
+        case .leading:
+            return .natural
+        case .center:
+            return .center
+        case .trailing:
+            return .right
+        }
+    }
+
+    private func measuredTitleSize(maxWidth: CGFloat,
+                                   maxHeight: CGFloat) -> CGSize {
+        guard maxWidth > 0, maxHeight > 0,
+              !currentString.isEmpty || currentAtt != nil else {
+            return .zero
+        }
+
+        let attributedTitle: NSAttributedString
+        if let currentAtt {
+            attributedTitle = currentAtt.value
+        } else {
+            let paragraphStyle = NSMutableParagraphStyle()
+            paragraphStyle.alignment = resolvedTitleAlignment
+            paragraphStyle.lineSpacing = max(0, labelLineSpace)
+            paragraphStyle.lineBreakMode = textLineBreakMode
+            attributedTitle = NSAttributedString(string: currentString,
+                                                  attributes: [
+                                                    .font: currentFont,
+                                                    .foregroundColor: currentTitleColor,
+                                                    .paragraphStyle: paragraphStyle
+                                                  ])
+        }
+
+        let safeWidth = maxWidth.isFinite ? max(0, maxWidth) : CGFloat.greatestFiniteMagnitude
+        let safeHeight = maxHeight.isFinite ? max(0, maxHeight) : CGFloat.greatestFiniteMagnitude
+        guard safeWidth > 0, safeHeight > 0 else { return .zero }
+
+        let measured = attributedTitle.boundingRect(
+            with: CGSize(width: safeWidth, height: safeHeight),
+            options: [.usesLineFragmentOrigin, .usesFontLeading],
+            context: nil)
+        var result = CGSize(width: ceil(max(0, measured.width)),
+                            height: ceil(max(0, measured.height)))
+
+        if numbersOfLine > 0 {
+            let lineHeight = max(1, currentFont.lineHeight + max(0, labelLineSpace))
+            let lineLimit = ceil(lineHeight * CGFloat(numbersOfLine))
+            result.height = min(result.height, lineLimit)
+        }
+        result.width = min(result.width, safeWidth)
+        result.height = min(result.height, safeHeight)
+        return result
     }
 
     private func makeLayoutMetrics(for availableSize: CGSize? = nil) -> LayoutMetrics {
-        let size = availableSize ?? CGSize(width: CGFloat.greatestFiniteMagnitude,
-                                           height: CGFloat.greatestFiniteMagnitude)
-        let titleSize = getKitTitleSize(lineSpacing: labelLineSpace,
-                                        height: max(0, size.height),
-                                        width: max(0, size.width))
+        let edges = resolvedContentEdges
+        let safeImageSize = CGSize(width: max(0, imageSize.width),
+                                   height: max(0, imageSize.height))
+        let safeSpacing = max(0, resolvedMidSpacing)
+        let horizontalInsets = max(0, edges.leading) + max(0, edges.trailing)
+        let verticalInsets = max(0, edges.top) + max(0, edges.bottom)
+        let titleInset = max(0, titlePadding) * 2
+        let contentWidth = availableSize.map { max(0, $0.width - horizontalInsets) }
+            ?? CGFloat.greatestFiniteMagnitude
+        let contentHeight = availableSize.map { max(0, $0.height - verticalInsets) }
+            ?? CGFloat.greatestFiniteMagnitude
+
+        let titleWidthLimit: CGFloat
+        let titleHeightLimit: CGFloat
+        switch layoutStyle {
+        case .leftImageRightTitle, .leftTitleRightImage:
+            titleWidthLimit = max(0, contentWidth - safeImageSize.width - safeSpacing - titleInset)
+            titleHeightLimit = max(0, contentHeight - titleInset)
+        case .upImageDownTitle, .upTitleDownImage:
+            titleWidthLimit = max(0, contentWidth - titleInset)
+            titleHeightLimit = max(0, contentHeight - safeImageSize.height - safeSpacing - titleInset)
+        case .title:
+            titleWidthLimit = max(0, contentWidth - titleInset)
+            titleHeightLimit = contentHeight
+        case .image:
+            titleWidthLimit = 0
+            titleHeightLimit = 0
+        }
+
+        let titleSize = measuredTitleSize(maxWidth: titleWidthLimit,
+                                          maxHeight: titleHeightLimit)
         return LayoutMetrics(
-            imageSize: CGSize(width: max(0, imageSize.width), height: max(0, imageSize.height)),
+            imageSize: safeImageSize,
             titleSize: titleSize,
-            spacing: max(0, midSpacing),
-            horizontalInsets: max(0, contentEdges.leading) + max(0, contentEdges.trailing),
-            verticalInsets: max(0, contentEdges.top) + max(0, contentEdges.bottom),
-            titleInset: max(0, titlePadding) * 2)
+            spacing: safeSpacing,
+            horizontalInsets: horizontalInsets,
+            verticalInsets: verticalInsets,
+            titleInset: titleInset,
+            minimumSize: sizePreset.minimumSize)
     }
     
     public override var intrinsicContentSize: CGSize {
@@ -280,25 +499,26 @@ public class PTActionLayoutButton: UIControl {
         let verticalInsets = metrics.verticalInsets
         let titleInset = metrics.titleInset
         
+        let measuredSize: CGSize
         switch layoutStyle {
         case .image:
             // 单图模式下，固有尺寸就是图片尺寸
-            return CGSize(width: safeImageSize.width + horizontalInsets,
-                          height: safeImageSize.height + verticalInsets)
+            measuredSize = CGSize(width: safeImageSize.width + horizontalInsets,
+                                  height: safeImageSize.height + verticalInsets)
         case .title:
-            return CGSize(width: titleSize.width + horizontalInsets + titleInset,
-                          height: titleSize.height + verticalInsets)
+            measuredSize = CGSize(width: titleSize.width + horizontalInsets + titleInset,
+                                  height: titleSize.height + verticalInsets + titleInset)
         case .leftImageRightTitle, .leftTitleRightImage:
-            let width = safeImageSize.width + max(0, midSpacing) + titleSize.width + horizontalInsets + titleInset
+            let width = safeImageSize.width + max(0, resolvedMidSpacing) + titleSize.width + horizontalInsets + titleInset
             let height = max(safeImageSize.height, titleSize.height) + verticalInsets
-            return CGSize(width: width, height: height)
+            measuredSize = CGSize(width: width, height: height + titleInset)
         case .upImageDownTitle, .upTitleDownImage:
             let width = max(safeImageSize.width, titleSize.width + titleInset) + horizontalInsets
-            let height = safeImageSize.height + max(0, midSpacing) + titleSize.height + verticalInsets
-            return CGSize(width: width, height: height)
-        default:
-            return super.intrinsicContentSize
+            let height = safeImageSize.height + max(0, resolvedMidSpacing) + titleSize.height + verticalInsets
+            measuredSize = CGSize(width: width, height: height + titleInset)
         }
+        return CGSize(width: max(measuredSize.width, metrics.minimumSize.width),
+                      height: max(measuredSize.height, metrics.minimumSize.height))
     }
 
     public override init(frame: CGRect) {
@@ -318,6 +538,17 @@ public class PTActionLayoutButton: UIControl {
         accessibilityTraits = .button
         applyCornerAppearance()
         updateAppearance()
+    }
+
+    public override func traitCollectionDidChange(_ previousTraitCollection: UITraitCollection?) {
+        super.traitCollectionDidChange(previousTraitCollection)
+        guard previousTraitCollection == nil
+                || previousTraitCollection?.userInterfaceStyle != traitCollection.userInterfaceStyle
+                || previousTraitCollection?.preferredContentSizeCategory != traitCollection.preferredContentSizeCategory
+                || previousTraitCollection?.accessibilityContrast != traitCollection.accessibilityContrast else {
+            return
+        }
+        setNeedsConstraintUpdate()
     }
 
     private func applyCornerAppearance() {
@@ -354,8 +585,6 @@ public class PTActionLayoutButton: UIControl {
     /// Español: Oculta solo el contenido de acción y conserva las restricciones existentes.
     /// 中文：只隐藏动作内容，保持现有布局约束不变。
     private func applyLoadingPresentation() {
-        loadingAccessibilityTraits = accessibilityTraits
-        loadingAccessibilityValue = accessibilityValue
         if loadingIndicator.superview == nil {
             addSubview(loadingIndicator)
             loadingIndicator.snp.makeConstraints { make in
@@ -366,22 +595,20 @@ public class PTActionLayoutButton: UIControl {
         titleLabel.alpha = 0
         loadingIndicator.color = loadingIndicatorColor
         loadingIndicator.startAnimating()
-        accessibilityValue = "Loading"
-        if !loadingCanTap {
+        updateAccessibilityState()
+        if !loadingCanTap, !accessibilityTraits.contains(.notEnabled) {
             accessibilityTraits.insert(.notEnabled)
+            loadingInsertedNotEnabledTrait = true
         }
+        updateAppearance()
     }
 
     private func restoreLoadingPresentation() {
         loadingIndicator.stopAnimating()
         imageView.alpha = 1
         titleLabel.alpha = 1
-        accessibilityValue = loadingAccessibilityValue
-        if let loadingAccessibilityTraits {
-            accessibilityTraits = loadingAccessibilityTraits
-        }
-        self.loadingAccessibilityTraits = nil
-        self.loadingAccessibilityValue = nil
+        updateAccessibilityState()
+        updateAppearance()
     }
 
     /// English: Starts loading without changing the UIControl inheritance contract.
@@ -406,10 +633,57 @@ public class PTActionLayoutButton: UIControl {
         loadingCoordinator.cancel()
     }
 
+    /// Retries the current image binding after an explicit failure without
+    /// allowing an unrelated style update to create an implicit retry loop.
+    public func retryImageLoad() {
+        guard currentImage != nil else { return }
+        imageLoadGeneration &+= 1
+        imageLoadState = .idle
+        imageView.cancelImageLoad()
+        imageView.image = nil
+        updateAppearance()
+    }
+
+    private func updateAccessibilityState(currentState: UIControl.State? = nil) {
+        let resolvedState = currentState ?? {
+            let controlState = state
+            if controlState.contains(.disabled) { return UIControl.State.disabled }
+            if controlState.contains(.highlighted) { return UIControl.State.highlighted }
+            if controlState.contains(.selected) { return UIControl.State.selected }
+            return UIControl.State.normal
+        }()
+        let loadingText = "Loading".localized()
+        let disabledText = "Disabled".localized()
+
+        if isLoading {
+            if accessibilityValue == nil || accessibilityValue == managedAccessibilityValue {
+                accessibilityValue = loadingText
+                managedAccessibilityValue = loadingText
+            }
+            return
+        }
+
+        if accessibilityValue == managedAccessibilityValue {
+            if resolvedState == .disabled {
+                accessibilityValue = disabledText
+                managedAccessibilityValue = disabledText
+            } else {
+                accessibilityValue = nil
+                managedAccessibilityValue = nil
+            }
+        }
+
+        if loadingInsertedNotEnabledTrait {
+            accessibilityTraits.remove(.notEnabled)
+            loadingInsertedNotEnabledTrait = false
+        }
+        if resolvedState == .disabled {
+            accessibilityTraits.insert(.notEnabled)
+        }
+    }
+
     private func setNeedsConstraintUpdate() {
         needsConstraintUpdate = true
-        renderLayoutRevision &+= 1
-        updateRenderReceipt()
         invalidateIntrinsicContentSize()
         setNeedsLayout()
         updateAppearance()
@@ -449,13 +723,14 @@ public class PTActionLayoutButton: UIControl {
     // Español: Mantén el cálculo del diseño en un solo lugar para que todos los estados usen las mismas reglas.
     // 中文：将布局计算集中到一个入口，保证所有状态使用相同规则。
     private func updateLayoutConstraints() {
-        let leadingInset = max(0, contentEdges.leading)
-        let trailingInset = max(0, contentEdges.trailing)
-        let topInset = max(0, contentEdges.top)
-        let bottomInset = max(0, contentEdges.bottom)
+        let edges = resolvedContentEdges
+        let leadingInset = max(0, edges.leading)
+        let trailingInset = max(0, edges.trailing)
+        let topInset = max(0, edges.top)
+        let bottomInset = max(0, edges.bottom)
         contentLayoutGuide.snp.remakeConstraints { make in
-            make.left.equalToSuperview().offset(leadingInset)
-            make.right.equalToSuperview().inset(trailingInset)
+            make.leading.equalToSuperview().offset(leadingInset)
+            make.trailing.equalToSuperview().inset(trailingInset)
             make.top.equalToSuperview().offset(topInset)
             make.bottom.equalToSuperview().inset(bottomInset)
         }
@@ -464,6 +739,9 @@ public class PTActionLayoutButton: UIControl {
         let safeSpacing = metrics.spacing
         let availableWidth = max(0, bounds.width - metrics.horizontalInsets)
         let availableHeight = max(0, bounds.height - metrics.verticalInsets)
+        let safeTitlePadding = max(0, titlePadding)
+        let titleHorizontalInset = min(safeTitlePadding, availableWidth / 2)
+        let titleVerticalInset = min(safeTitlePadding, availableHeight / 2)
 
         switch layoutStyle {
         case .leftImageRightTitle:
@@ -471,75 +749,47 @@ public class PTActionLayoutButton: UIControl {
             titleLabel.isHidden = false
 
             let maxWidth = max(0, availableWidth - safeImageSize.width - safeSpacing)
-            let measuredTitleWidth = max(0, metrics.titleSize.width + metrics.titleInset + 5)
+            let measuredTitleWidth = max(0, metrics.titleSize.width + metrics.titleInset)
             let titleWidth = min(measuredTitleWidth, maxWidth)
             let labelX = max(0, (availableWidth - (safeImageSize.width + safeSpacing + titleWidth)) / 2)
-            
-            let isRTL = effectiveUserInterfaceLayoutDirection == .rightToLeft
-            if isRTL {
-                titleLabel.snp.remakeConstraints { make in
-                    make.width.equalTo(titleWidth)
-                    make.top.bottom.equalTo(contentLayoutGuide)
-                    make.left.equalTo(contentLayoutGuide).inset(labelX)
-                }
-                imageView.snp.remakeConstraints { make in
-                    make.left.equalTo(self.titleLabel.snp.right).offset(safeSpacing)
-                    make.size.equalTo(safeImageSize)
-                    make.centerY.equalTo(contentLayoutGuide)
-                }
-            } else {
-                imageView.snp.remakeConstraints { make in
-                    make.left.equalTo(contentLayoutGuide).inset(labelX)
-                    make.size.equalTo(safeImageSize)
-                    make.centerY.equalTo(contentLayoutGuide)
-                }
-                titleLabel.snp.remakeConstraints { make in
-                    make.width.equalTo(titleWidth)
-                    make.top.bottom.equalTo(contentLayoutGuide)
-                    make.left.equalTo(self.imageView.snp.right).offset(safeSpacing)
-                }
+
+            imageView.snp.remakeConstraints { make in
+                make.leading.equalTo(contentLayoutGuide).offset(labelX)
+                make.size.equalTo(safeImageSize)
+                make.centerY.equalTo(contentLayoutGuide)
             }
-            
+            titleLabel.snp.remakeConstraints { make in
+                make.width.equalTo(titleWidth)
+                make.top.bottom.equalTo(contentLayoutGuide).inset(titleVerticalInset)
+                make.leading.equalTo(self.imageView.snp.trailing).offset(safeSpacing)
+            }
+
         case .leftTitleRightImage:
             imageView.isHidden = false
             titleLabel.isHidden = false
 
             let maxWidth = max(0, availableWidth - safeImageSize.width - safeSpacing)
-            let measuredTitleWidth = max(0, metrics.titleSize.width + metrics.titleInset + 5)
+            let measuredTitleWidth = max(0, metrics.titleSize.width + metrics.titleInset)
             let titleWidth = min(measuredTitleWidth, maxWidth)
             let labelX = max(0, (availableWidth - (safeImageSize.width + safeSpacing + titleWidth)) / 2)
-            
-            let isRTL = effectiveUserInterfaceLayoutDirection == .rightToLeft
-            if isRTL {
-                imageView.snp.remakeConstraints { make in
-                    make.left.equalTo(contentLayoutGuide).inset(labelX)
-                    make.size.equalTo(safeImageSize)
-                    make.centerY.equalTo(contentLayoutGuide)
-                }
-                titleLabel.snp.remakeConstraints { make in
-                    make.width.equalTo(titleWidth)
-                    make.top.bottom.equalTo(contentLayoutGuide)
-                    make.left.equalTo(self.imageView.snp.right).offset(safeSpacing)
-                }
-            } else {
-                titleLabel.snp.remakeConstraints { make in
-                    make.width.equalTo(titleWidth)
-                    make.top.bottom.equalTo(contentLayoutGuide)
-                    make.left.equalTo(contentLayoutGuide).inset(labelX)
-                }
-                imageView.snp.remakeConstraints { make in
-                    make.left.equalTo(self.titleLabel.snp.right).offset(safeSpacing)
-                    make.size.equalTo(safeImageSize)
-                    make.centerY.equalTo(contentLayoutGuide)
-                }
+
+            titleLabel.snp.remakeConstraints { make in
+                make.width.equalTo(titleWidth)
+                make.top.bottom.equalTo(contentLayoutGuide).inset(titleVerticalInset)
+                make.leading.equalTo(contentLayoutGuide).offset(labelX)
             }
-            
+            imageView.snp.remakeConstraints { make in
+                make.leading.equalTo(self.titleLabel.snp.trailing).offset(safeSpacing)
+                make.size.equalTo(safeImageSize)
+                make.centerY.equalTo(contentLayoutGuide)
+            }
+
         case .upImageDownTitle:
             imageView.isHidden = false
             titleLabel.isHidden = false
 
             let maxHeight = max(0, availableHeight - safeImageSize.height - safeSpacing)
-            let measuredTitleHeight = max(0, metrics.titleSize.height + 5)
+            let measuredTitleHeight = max(0, metrics.titleSize.height + metrics.titleInset)
             let titleHeight = min(measuredTitleHeight, maxHeight)
             let labelY = max(0, (availableHeight - (titleHeight + safeImageSize.height + safeSpacing)) / 2)
             imageView.snp.remakeConstraints { make in
@@ -549,7 +799,7 @@ public class PTActionLayoutButton: UIControl {
             }
 
             titleLabel.snp.remakeConstraints { make in
-                make.left.right.equalTo(contentLayoutGuide)
+                make.leading.trailing.equalTo(contentLayoutGuide).inset(titleHorizontalInset)
                 make.top.equalTo(self.imageView.snp.bottom).offset(safeSpacing)
                 make.height.equalTo(titleHeight)
             }
@@ -559,12 +809,12 @@ public class PTActionLayoutButton: UIControl {
             titleLabel.isHidden = false
             
             let maxHeight = max(0, availableHeight - safeImageSize.height - safeSpacing)
-            let measuredTitleHeight = max(0, metrics.titleSize.height + 5)
+            let measuredTitleHeight = max(0, metrics.titleSize.height + metrics.titleInset)
             let titleHeight = min(measuredTitleHeight, maxHeight)
             let labelY = max(0, (availableHeight - (titleHeight + safeImageSize.height + safeSpacing)) / 2)
 
             titleLabel.snp.remakeConstraints { make in
-                make.left.right.equalTo(contentLayoutGuide)
+                make.leading.trailing.equalTo(contentLayoutGuide).inset(titleHorizontalInset)
                 make.top.equalTo(contentLayoutGuide).inset(labelY)
                 make.height.equalTo(titleHeight)
             }
@@ -578,9 +828,10 @@ public class PTActionLayoutButton: UIControl {
         case .title:
             titleLabel.isHidden = false
             imageView.isHidden = true
-            
+
             titleLabel.snp.remakeConstraints { make in
-                make.edges.equalTo(contentLayoutGuide) // 简写
+                make.leading.trailing.equalTo(contentLayoutGuide).inset(titleHorizontalInset)
+                make.top.bottom.equalTo(contentLayoutGuide).inset(titleVerticalInset)
             }
             
         case .image:
@@ -592,10 +843,6 @@ public class PTActionLayoutButton: UIControl {
                 make.size.equalTo(safeImageSize)
                 make.edges.equalTo(contentLayoutGuide).priority(.high)
             }
-            
-        default:
-            imageView.isHidden = true
-            titleLabel.isHidden = true
         }
     }
     
@@ -726,19 +973,19 @@ public class PTActionLayoutButton: UIControl {
     fileprivate var selectedAtt: PTRichText?
     public var currentAtt: PTRichText? = nil
 
-    public var progressLayerRadius: CGFloat = 0
-    public var progressLayerTopLeft: CGFloat = 0
-    public var progressLayerTopRight: CGFloat = 0
-    public var progressLayerBottomLeft: CGFloat = 0
-    public var progressLayerBottomRight: CGFloat = 0
-    public var progressLayerCorner: UIRectCorner = .allCorners
-    public var progressLayerCapsule: Bool = false
-    public var progressLayerBorderWidth: CGFloat = PTAppBaseConfig.share.loadImageProgressBorderWidth
-    public var progressLayerBorderColor: UIColor = PTAppBaseConfig.share.loadImageProgressBorderColor
-    public var progressLayerShowValueLabel: Bool = PTAppBaseConfig.share.loadImageShowValueLabel
-    public var progressLayerValueLabelFont: UIFont = PTAppBaseConfig.share.loadImageShowValueFont
-    public var progressLayerValueLabelColor: UIColor = PTAppBaseConfig.share.loadImageShowValueColor
-    public var progressLayerUniCount: Int = PTAppBaseConfig.share.loadImageShowValueUniCount
+    public var progressLayerRadius: CGFloat = 0 { didSet { if oldValue != progressLayerRadius { updateAppearance() } } }
+    public var progressLayerTopLeft: CGFloat = 0 { didSet { if oldValue != progressLayerTopLeft { updateAppearance() } } }
+    public var progressLayerTopRight: CGFloat = 0 { didSet { if oldValue != progressLayerTopRight { updateAppearance() } } }
+    public var progressLayerBottomLeft: CGFloat = 0 { didSet { if oldValue != progressLayerBottomLeft { updateAppearance() } } }
+    public var progressLayerBottomRight: CGFloat = 0 { didSet { if oldValue != progressLayerBottomRight { updateAppearance() } } }
+    public var progressLayerCorner: UIRectCorner = .allCorners { didSet { if oldValue != progressLayerCorner { updateAppearance() } } }
+    public var progressLayerCapsule: Bool = false { didSet { if oldValue != progressLayerCapsule { updateAppearance() } } }
+    public var progressLayerBorderWidth: CGFloat = PTAppBaseConfig.share.loadImageProgressBorderWidth { didSet { if oldValue != progressLayerBorderWidth { updateAppearance() } } }
+    public var progressLayerBorderColor: UIColor = PTAppBaseConfig.share.loadImageProgressBorderColor { didSet { if oldValue != progressLayerBorderColor { updateAppearance() } } }
+    public var progressLayerShowValueLabel: Bool = PTAppBaseConfig.share.loadImageShowValueLabel { didSet { if oldValue != progressLayerShowValueLabel { updateAppearance() } } }
+    public var progressLayerValueLabelFont: UIFont = PTAppBaseConfig.share.loadImageShowValueFont { didSet { if oldValue != progressLayerValueLabelFont { updateAppearance() } } }
+    public var progressLayerValueLabelColor: UIColor = PTAppBaseConfig.share.loadImageShowValueColor { didSet { if oldValue != progressLayerValueLabelColor { updateAppearance() } } }
+    public var progressLayerUniCount: Int = PTAppBaseConfig.share.loadImageShowValueUniCount { didSet { if oldValue != progressLayerUniCount { updateAppearance() } } }
     
     // English: Render the complete appearance for the current control state.
     // Español: Renderiza la apariencia completa del estado actual del control.
@@ -797,10 +1044,34 @@ public class PTActionLayoutButton: UIControl {
         let imageToken = imageSourceToken(currentImage,
                                           targetSize: resolvedImageTargetSize())
         let renderSignature = makeRenderSignature(for: controlState, imageToken: imageToken)
-        guard lastRenderSignature != renderSignature else { return }
+        let previousSignature = lastRenderSignature
+        guard previousSignature != renderSignature else { return }
         lastRenderSignature = renderSignature
+
+        let contentChanged = previousSignature?.content != renderSignature.content
+        let styleChanged = previousSignature?.style != renderSignature.style
+        let layoutChanged = previousSignature?.layout != renderSignature.layout
+        let resourceChanged = previousSignature?.resource != renderSignature.resource
+        if contentChanged {
+            renderContentRevision &+= 1
+            invalidateIntrinsicContentSize()
+        }
+        if styleChanged {
+            renderStyleRevision &+= 1
+        }
+        if layoutChanged {
+            renderLayoutRevision &+= 1
+            needsConstraintUpdate = true
+            invalidateIntrinsicContentSize()
+        }
+        if resourceChanged {
+            renderResourceRevision &+= 1
+        }
+        updateRenderReceipt()
         
         titleLabel.numberOfLines = numbersOfLine
+        titleLabel.textAlignment = resolvedTitleAlignment
+        titleLabel.lineBreakMode = textLineBreakMode
         
         if let att = currentAtt {
             titleLabel.attributedText = att.value
@@ -827,8 +1098,6 @@ public class PTActionLayoutButton: UIControl {
         
         if renderedImageToken != imageToken {
             renderedImageToken = imageToken
-            renderResourceRevision &+= 1
-            imageLoadGeneration &+= 1
             imageView.cancelImageLoad()
             imageView.image = nil
             imageLoadState = .idle
@@ -849,31 +1118,31 @@ public class PTActionLayoutButton: UIControl {
                 imageLoadState = .loading(token: imageToken, generation: generation)
                 imageView.cancelImageLoad()
                 imageView.image = nil
-            imageView.loadImage(contentData: currentImage,
-                                radius: self.progressLayerRadius,
-                                topLeft: self.progressLayerTopLeft,
-                                topRight: self.progressLayerTopRight,
-                                bottomLeft: self.progressLayerBottomLeft,
-                                bottomRight: self.progressLayerBottomRight,
-                                corner: self.progressLayerCorner,
-                                capsule: self.progressLayerCapsule,
-                                borderWidth: self.progressLayerBorderWidth,
-                                borderColor: self.progressLayerBorderColor,
-                                showValueLabel: self.progressLayerShowValueLabel,
-                                valueLabelFont: self.progressLayerValueLabelFont,
-                                valueLabelColor: self.progressLayerValueLabelColor,
-                                uniCount: self.progressLayerUniCount,
-                                targetSize: resolvedImageTargetSize(),
-                                loadFinish: { [weak self] result in
-                guard let self,
-                      self.renderedImageToken == imageToken,
-                      self.imageLoadGeneration == generation else { return }
-                if result.firstImage != nil {
-                    self.imageLoadState = .loaded(token: imageToken, generation: generation)
-                } else {
-                    self.imageLoadState = .failed(token: imageToken, generation: generation)
-                }
-            })
+                imageView.loadImage(contentData: currentImage,
+                                    radius: self.progressLayerRadius,
+                                    topLeft: self.progressLayerTopLeft,
+                                    topRight: self.progressLayerTopRight,
+                                    bottomLeft: self.progressLayerBottomLeft,
+                                    bottomRight: self.progressLayerBottomRight,
+                                    corner: self.progressLayerCorner,
+                                    capsule: self.progressLayerCapsule,
+                                    borderWidth: self.progressLayerBorderWidth,
+                                    borderColor: self.progressLayerBorderColor,
+                                    showValueLabel: self.progressLayerShowValueLabel,
+                                    valueLabelFont: self.progressLayerValueLabelFont,
+                                    valueLabelColor: self.progressLayerValueLabelColor,
+                                    uniCount: self.progressLayerUniCount,
+                                    targetSize: resolvedImageTargetSize(),
+                                    loadFinish: { [weak self] result in
+                    guard let self,
+                          self.renderedImageToken == imageToken,
+                          self.imageLoadGeneration == generation else { return }
+                    if result.firstImage != nil {
+                        self.imageLoadState = .loaded(token: imageToken, generation: generation)
+                    } else {
+                        self.imageLoadState = .failed(token: imageToken, generation: generation)
+                    }
+                })
             }
         } else {
             imageLoadGeneration &+= 1
@@ -881,10 +1150,7 @@ public class PTActionLayoutButton: UIControl {
         }
         
         accessibilityLabel = currentString
-        accessibilityValue = currentState == .disabled ? "Disabled" : nil
-        renderContentRevision &+= 1
-        renderStyleRevision &+= 1
-        updateRenderReceipt()
+        updateAccessibilityState(currentState: currentState)
         renderState = PTActionLayoutButtonRenderState(controlStateRawValue: controlState.rawValue,
                                                        title: currentString,
                                                        imageToken: imageToken,
@@ -892,55 +1158,86 @@ public class PTActionLayoutButton: UIControl {
         setNeedsLayout()
     }
 
-    private func makeRenderSignature(for state: UIControl.State, imageToken: String) -> String {
-        let fontSignature = "\(currentFont.fontName):\(currentFont.pointSize):\(currentFont.fontDescriptor.symbolicTraits.rawValue)"
-        let backgroundSignature = String(describing: currentBGColor)
-        let titleColorSignature = String(describing: currentTitleColor)
+    private func makeRenderSignature(for state: UIControl.State, imageToken: String) -> RenderSignature {
+        let content = ContentRenderKey(
+            title: currentString,
+            attributedHash: currentAtt?.contentHash ?? "",
+            font: fontSignature(currentFont),
+            alignment: resolvedTitleAlignment.rawValue,
+            lineSpacing: labelLineSpace,
+            lineCount: numbersOfLine,
+            lineBreakMode: textLineBreakMode.rawValue)
 
-        // Keep each conversion separate. A large heterogeneous-looking array
-        // of interpolated values makes Swift's type checker spend excessive
-        // time inferring the element type in this hot path.
-        let stateToken = renderValueToken(state.rawValue)
-        let layoutToken = renderValueToken(layoutStyle.rawValue)
-        let imageWidthToken = renderValueToken(imageSize.width)
-        let imageHeightToken = renderValueToken(imageSize.height)
-        let spacingToken = renderValueToken(midSpacing)
-        let lineSpacingToken = renderValueToken(labelLineSpace)
-        let alignmentToken = renderValueToken(textAlignment.rawValue)
-        let lineCountToken = renderValueToken(numbersOfLine)
-        let lineBreakToken = renderValueToken(textLineBreakMode.rawValue)
-        let imageContentModeToken = renderValueToken(imageContentMode.rawValue)
-        let leadingInsetToken = renderValueToken(contentEdges.leading)
-        let trailingInsetToken = renderValueToken(contentEdges.trailing)
-        let topInsetToken = renderValueToken(contentEdges.top)
-        let bottomInsetToken = renderValueToken(contentEdges.bottom)
-        let titlePaddingToken = renderValueToken(titlePadding)
-        let attributedTitleToken = currentAtt?.value.string ?? ""
+        let style = StyleRenderKey(
+            state: state.rawValue,
+            titleColor: colorSignature(currentTitleColor),
+            backgroundColor: colorSignature(currentBGColor),
+            clearGlass: clearGlass,
+            isLoading: isLoading,
+            loadingCanTap: loadingCanTap,
+            cornerStyle: cornerStyle.rawValue,
+            cornerRadius: cornerRadius,
+            borderWidth: borderWidth,
+            borderColor: colorSignature(borderColor))
 
-        let components: [String] = [
-            stateToken,
-            currentString,
-            imageToken,
-            fontSignature,
-            titleColorSignature,
-            backgroundSignature,
-            layoutToken,
-            imageWidthToken,
-            imageHeightToken,
-            spacingToken,
-            lineSpacingToken,
-            alignmentToken,
-            lineCountToken,
-            lineBreakToken,
-            imageContentModeToken,
-            leadingInsetToken,
-            trailingInsetToken,
-            topInsetToken,
-            bottomInsetToken,
-            titlePaddingToken,
-            attributedTitleToken
-        ]
-        return components.joined(separator: "|")
+        let layout = LayoutRenderKey(
+            layoutStyle: layoutStyle.rawValue,
+            imageSize: imageSize,
+            spacing: resolvedMidSpacing,
+            contentEdges: resolvedContentEdges,
+            titlePadding: titlePadding,
+            sizeStyle: buttonSizeStyle.rawValue,
+            titleAlignmentStyle: titleAlignmentStyle.rawValue,
+            layoutDirection: effectiveUserInterfaceLayoutDirection.rawValue)
+
+        let resource = ResourceRenderKey(
+            imageToken: imageToken,
+            imageContentMode: imageContentMode.rawValue,
+            radius: progressLayerRadius,
+            topLeft: progressLayerTopLeft,
+            topRight: progressLayerTopRight,
+            bottomLeft: progressLayerBottomLeft,
+            bottomRight: progressLayerBottomRight,
+            corner: progressLayerCorner.rawValue,
+            capsule: progressLayerCapsule,
+            borderWidth: progressLayerBorderWidth,
+            borderColor: colorSignature(progressLayerBorderColor),
+            showValueLabel: progressLayerShowValueLabel,
+            valueLabelFont: fontSignature(progressLayerValueLabelFont),
+            valueLabelColor: colorSignature(progressLayerValueLabelColor),
+            uniCount: progressLayerUniCount)
+
+        return RenderSignature(content: content,
+                               style: style,
+                               layout: layout,
+                               resource: resource)
+    }
+
+    private func fontSignature(_ font: UIFont) -> FontSignature {
+        FontSignature(name: font.fontName,
+                      pointSize: font.pointSize,
+                      symbolicTraits: font.fontDescriptor.symbolicTraits.rawValue,
+                      textStyle: String(describing: font.fontDescriptor.object(forKey: .textStyle) ?? ""))
+    }
+
+    private func colorSignature(_ color: UIColor) -> ColorSignature {
+        let resolved = color.resolvedColor(with: traitCollection)
+        var red: CGFloat = 0
+        var green: CGFloat = 0
+        var blue: CGFloat = 0
+        var alpha: CGFloat = 0
+        if resolved.getRed(&red, green: &green, blue: &blue, alpha: &alpha) {
+            return ColorSignature(token: [red, green, blue, alpha]
+                .map { String(format: "%.5f", Double($0)) }
+                .joined(separator: ","))
+        }
+        var white: CGFloat = 0
+        if resolved.getWhite(&white, alpha: &alpha) {
+            return ColorSignature(token: [white, alpha]
+                .map { String(format: "%.5f", Double($0)) }
+                .joined(separator: ","))
+        }
+        return ColorSignature(token: resolved.description)
     }
 
     private func renderValueToken<T>(_ value: T) -> String {
@@ -979,29 +1276,48 @@ public class PTActionLayoutButton: UIControl {
             renderValueToken(progressLayerBottomLeft),
             renderValueToken(progressLayerBottomRight),
             renderValueToken(progressLayerBorderWidth),
+            colorSignature(progressLayerBorderColor).token,
+            renderValueToken(progressLayerShowValueLabel),
+            fontSignature(progressLayerValueLabelFont).name,
+            renderValueToken(progressLayerValueLabelFont.pointSize),
+            colorSignature(progressLayerValueLabelColor).token,
             renderValueToken(progressLayerUniCount),
             renderValueToken(progressLayerCapsule)
         ]
-        let processingToken = processingComponents.joined(separator: ",")
-        let prefix = "size:" + sizeToken + "|processing:" + processingToken + "|"
+        let processingToken = encodedRenderToken(processingComponents)
+        let prefix = encodedRenderToken(["size", sizeToken, "processing", processingToken])
         if let image = source as? UIImage {
             let imageIdentifier = String(describing: ObjectIdentifier(image))
             let imageWidth = renderValueToken(image.size.width)
             let imageHeight = renderValueToken(image.size.height)
-            return prefix + "image:" + imageIdentifier + ":" + imageWidth + "x" + imageHeight
+            return encodedRenderToken([prefix, "image", imageIdentifier, imageWidth, imageHeight])
         }
         if let url = source as? URL {
-            return prefix + "url:" + url.absoluteString
+            return encodedRenderToken([prefix, "url", url.absoluteString])
         }
         if let string = source as? String {
-            return prefix + "string:" + string
+            return encodedRenderToken([prefix, "string", string])
         }
         if let data = source as? Data {
             let dataCount = renderValueToken(data.count)
-            let dataHash = renderValueToken(data.hashValue)
-            return prefix + "data:" + dataCount + ":" + dataHash
+            return encodedRenderToken([prefix, "data", dataCount, stableDataToken(data)])
         }
-        return prefix + String(reflecting: source)
+        return encodedRenderToken([prefix, "other", String(reflecting: source)])
+    }
+
+    private func encodedRenderToken(_ components: [String]) -> String {
+        components.map { value in
+            "\(value.utf8.count):\(value)"
+        }.joined(separator: "|")
+    }
+
+    private func stableDataToken(_ data: Data) -> String {
+        var hash: UInt64 = 14_695_981_039_346_656_037
+        for byte in data {
+            hash ^= UInt64(byte)
+            hash &*= 1_099_511_628_211
+        }
+        return String(format: "%016llx", hash)
     }
 
     private func applyGlassBackground(isVisible: Bool) {
@@ -1022,14 +1338,30 @@ public class PTActionLayoutButton: UIControl {
         guard isEnabled, (!isLoading || loadingCanTap) else { return }
         self.sendActions(for: .touchUpInside)
     }
+
+    public override func accessibilityActivate() -> Bool {
+        guard isEnabled, (!isLoading || loadingCanTap) else { return false }
+        sendActions(for: .touchUpInside)
+        return true
+    }
     
     public func getKitTitleSize(lineSpacing:CGFloat = 2.5,
                                 height:CGFloat = CGFloat.greatestFiniteMagnitude,
                                 width:CGFloat = CGFloat.greatestFiniteMagnitude) -> CGSize {
         if let att = currentAtt {
-            return att.value.sizeOfAttributedString()
+            let safeWidth = width.isFinite ? max(0, width) : CGFloat.greatestFiniteMagnitude
+            let safeHeight = height.isFinite ? max(0, height) : CGFloat.greatestFiniteMagnitude
+            guard safeWidth > 0, safeHeight > 0 else { return .zero }
+            return att.value.boundingRect(with: CGSize(width: safeWidth, height: safeHeight),
+                                          options: [.usesLineFragmentOrigin, .usesFontLeading],
+                                          context: nil).size
         } else {
-            return UIView.sizeFor(string: currentString, font: currentFont,lineSpacing: lineSpacing,height: height,width: width)
+            return UIView.sizeFor(string: currentString,
+                                  font: currentFont,
+                                  lineSpacing: lineSpacing,
+                                  lineBreakMode: textLineBreakMode,
+                                  height: height,
+                                  width: width)
         }
     }
     
@@ -1039,11 +1371,11 @@ public class PTActionLayoutButton: UIControl {
         var total:CGFloat = 0
         switch layoutStyle {
         case .leftImageRightTitle,.leftTitleRightImage:
-            total = self.getKitTitleSize(lineSpacing: lineSpacing,height: height,width: width).width + 5 + imageSize.width + midSpacing
+            total = self.getKitTitleSize(lineSpacing: lineSpacing,height: height,width: width).width + imageSize.width + resolvedMidSpacing
         case .title:
-            total = self.getKitTitleSize(lineSpacing: lineSpacing,height: height,width: width).width + 5
+            total = self.getKitTitleSize(lineSpacing: lineSpacing,height: height,width: width).width
         default:
-            total = self.getKitTitleSize(lineSpacing: lineSpacing,height: height,width: width).height + 5 + imageSize.height + midSpacing
+            total = self.getKitTitleSize(lineSpacing: lineSpacing,height: height,width: width).height + imageSize.height + resolvedMidSpacing
         }
         return total
     }
@@ -1151,36 +1483,6 @@ public extension PTActionLayoutButton {
         updateAppearance()
     }
 
-    /// Compatibility loader for callers migrated from PTLayoutButton. The
-    /// result is still committed through the canonical button state/token path.
-    @MainActor
-    func layoutLoadImage(contentData: Any,
-                                iCloudDocumentName: String = "",
-                                borderWidth: CGFloat? = nil,
-                                borderColor: UIColor? = nil,
-                                showValueLabel: Bool? = nil,
-                                valueLabelFont: UIFont? = nil,
-                                valueLabelColor: UIColor? = nil,
-                                uniCount: Int? = nil,
-                                emptyImage: UIImage? = nil,
-                                controlState: UIControl.State = .normal) {
-        let requestID = UUID()
-        compatibilityImageLoadID = requestID
-        imageView.loadImage(contentData: contentData,
-                            iCloudDocumentName: iCloudDocumentName,
-                            borderWidth: borderWidth,
-                            borderColor: borderColor,
-                            showValueLabel: showValueLabel,
-                            valueLabelFont: valueLabelFont,
-                            valueLabelColor: valueLabelColor,
-                            uniCount: uniCount,
-                            emptyImage: emptyImage,
-                            loadFinish: { [weak self] result in
-            guard let self, self.compatibilityImageLoadID == requestID else { return }
-            setImage(result.firstImage ?? emptyImage, state: controlState)
-        })
-    }
-    
     func setAtt(_ att:PTRichText?,state:UIControl.State) {
         switch state {
         case .normal:

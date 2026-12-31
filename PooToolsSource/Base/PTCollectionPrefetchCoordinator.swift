@@ -153,6 +153,10 @@ final class PTCollectionPhotoPrefetchCoordinator {
         var seenIndexPaths = Set<IndexPath>()
         for indexPath in indexPaths where seenIndexPaths.insert(indexPath).inserted {
             if cancellationQuarantineActive {
+                // A callback without an identity cannot be allowed to consume
+                // a newer lease. It may still retire a pending intent because
+                // that intent has not acquired a physical PhotoKit lease yet.
+                removeQuarantine(for: indexPath)
                 continue
             }
             if ambiguousIndexPaths.contains(indexPath) {
@@ -217,6 +221,19 @@ final class PTCollectionPhotoPrefetchCoordinator {
         pruneRetiredLeasesIfNeeded()
     }
 
+    /// Releases the physical PhotoKit cache when the collection temporarily
+    /// leaves a window, but deliberately keeps callback tombstones and path
+    /// queues. UIKit can deliver a cancellation after detach; clearing the
+    /// evidence here would let that old callback consume a new lease after
+    /// reattachment.
+    func detach() {
+        quarantinedEntries.removeAll(keepingCapacity: true)
+        quarantineOrder.removeAll(keepingCapacity: true)
+        releaseCachedAssets()
+        pruneRetiredLeasesIfNeeded()
+        pruneRetiredPathMappings()
+    }
+
     /// Clear callback evidence only when the collection leaves its lifecycle
     /// session for good. `removeAll()` is deliberately weaker because it is
     /// also used for memory pressure and structural refreshes.
@@ -237,7 +254,9 @@ final class PTCollectionPhotoPrefetchCoordinator {
         guard activeGeneration != generation else { return }
         quarantinedEntries.removeAll(keepingCapacity: true)
         quarantineOrder.removeAll(keepingCapacity: true)
-        cancellationQuarantineActive = false
+        // A model/size generation change is not proof that UIKit stopped
+        // delivering callbacks from the previous generation. Only final
+        // teardown may discard the callback shield.
         activeGeneration = generation
         for (leaseID, var lease) in Array(leases) where !lease.isReleased && lease.generation != generation {
             release(assetIdentifiers: lease.assetIdentifiers, targetSize: lease.targetSize)
@@ -294,7 +313,6 @@ final class PTCollectionPhotoPrefetchCoordinator {
                                        targetSize: targetSize,
                                        contentMode: .aspectFill,
                                        options: nil)
-        drainQuarantine()
     }
 
     private func quarantine(_ entry: (indexPath: IndexPath, asset: PHAsset),
@@ -311,6 +329,11 @@ final class PTCollectionPhotoPrefetchCoordinator {
         while quarantineOrder.count > maximumQuarantinedEntries {
             let removed = quarantineOrder.removeFirst()
             quarantinedEntries.removeValue(forKey: removed)
+            // An evicted intent still needs a bounded tombstone. Otherwise a
+            // late cancel for this path could consume a future lease at the
+            // same IndexPath.
+            shieldAmbiguousPath(removed,
+                                leaseIDs: leaseIDsByIndexPath[removed] ?? [])
         }
     }
 

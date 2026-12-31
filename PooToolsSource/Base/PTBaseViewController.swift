@@ -926,7 +926,7 @@ fileprivate class PTBaseScreenShotAlert:UIView {
         view.normalTitleFont = .appfont(size: 13)
         view.normalTitle = title
         view.normalTitleColor = .white
-        view.layoutLoadImage(contentData: image)
+        view.setImage(image, state: .normal)
         return view
     }
 }
