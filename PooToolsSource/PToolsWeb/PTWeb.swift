@@ -9,10 +9,11 @@ import WebKit
 #if SWIFT_PACKAGE
 import PToolsWebBridge
 import PToolsWebCore
+import ptools
 #endif
 
 @MainActor
-public final class PTWebViewController: UIViewController, WKNavigationDelegate {
+public final class PTWebViewController: PTBaseViewController, WKNavigationDelegate {
     public let webView: WKWebView
     public let securityPolicy: PTWebSecurityPolicy
     public private(set) var bridge: PTWebBridge!
