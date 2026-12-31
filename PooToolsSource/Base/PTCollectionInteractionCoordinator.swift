@@ -263,7 +263,7 @@ extension PTCollectionView: UICollectionViewDragDelegate, UICollectionViewDropDe
     // MARK: - Drag Delegate
     public func collectionView(_ collectionView: UICollectionView, itemsForBeginning session: UIDragSession, at indexPath: IndexPath) -> [UIDragItem] {
         guard viewConfig.canMoveItem else { return [] }
-        let snapshot = diffableDataSource.snapshot()
+        let _ = diffableDataSource.snapshot()
         guard let physicalRowID = diffableDataSource.itemIdentifier(for: indexPath) else { return [] }
         let rowID = logicalRowIdentifier(for: physicalRowID)
         guard let location = modelStore.rowLocation(for: rowID),

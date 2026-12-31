@@ -148,7 +148,7 @@ enum PTDebugShareManager {
         }
     }
 
-    private static func isVisiblePresenter(_ presenter: UIViewController) -> Bool {
+    @MainActor private static func isVisiblePresenter(_ presenter: UIViewController) -> Bool {
         presenter.viewIfLoaded?.window != nil &&
             !presenter.isBeingDismissed &&
             !presenter.isMovingFromParent

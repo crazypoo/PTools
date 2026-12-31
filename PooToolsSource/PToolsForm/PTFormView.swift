@@ -272,12 +272,12 @@ public final class PTFormView: UIView {
                 if needsApproval {
                     try await form.setFieldLoading(true, for: id)
                     await refresh()
-                    guard await isCurrent() else { return }
+                    guard isCurrent() else { return }
                 }
                 let committed = try await onValueChangeRequest?(id, value) ?? value
-                guard await isCurrent() else { return }
+                guard isCurrent() else { return }
                 try await form.setValue(committed, for: id)
-                guard await isCurrent() else { return }
+                guard isCurrent() else { return }
                 validationIssues[id] = nil
                 validationPresentationRevision = nil
                 onEvent?(.valueChanged(id, committed))
@@ -285,7 +285,7 @@ public final class PTFormView: UIView {
                     let validationStartRevision = await form.revision
                     let result = await form.validateField(id)
                     let validationRevision = await form.revision
-                    guard await isCurrent() else { return }
+                    guard isCurrent() else { return }
                     if result.isStale || validationStartRevision != validationRevision {
                         validationIssues[id] = nil
                         validationPresentationRevision = nil
@@ -298,15 +298,15 @@ public final class PTFormView: UIView {
                 }
             } catch {
                 // Never commit a rejected switch value; a refresh restores the displayed value.
-                if await isCurrent() {
+                if isCurrent() {
                     PTFeedbackCenter.shared.emit(.error)
                 }
             }
-            if needsApproval, await isCurrent() {
+            if needsApproval, isCurrent() {
                 try? await form.setFieldLoading(false, for: id)
                 await refresh()
             }
-            guard await isCurrent() else { return }
+            guard isCurrent() else { return }
             fieldMutationReceipts[id] = nil
             fieldMutationTasks[id] = nil
             if needsApproval { pendingFieldIDs.remove(id) }
