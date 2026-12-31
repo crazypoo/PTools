@@ -623,6 +623,17 @@
     }
   },
   {
+    "name": "PToolsLocalization",
+    "targets": [
+      "PToolsLocalization"
+    ],
+    "type": {
+      "library": [
+        "automatic"
+      ]
+    }
+  },
+  {
     "name": "PToolsLogging",
     "targets": [
       "PToolsLogging"

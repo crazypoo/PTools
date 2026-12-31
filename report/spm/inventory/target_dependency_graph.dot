@@ -93,6 +93,7 @@ digraph PToolsSwiftPM {
   "PToolsDebugInspectorUI" -> "PToolsDebugInspectorCore";
   "PToolsDebugInspectorUI" -> "PToolsDebugInspectorRuntime";
   "PToolsDebugInspectorUI" -> "PToolsInspectorFontRuntime";
+  "PToolsDebugInspectorUI" -> "PToolsLocalization";
   "PToolsDebugInspectorUI" -> "PToolsOverlay";
   "PToolsDebugInspectorUI" -> "PToolsSymbols";
   "PToolsDebugInspectorUI" -> "PToolsUIFoundation";
@@ -106,7 +107,6 @@ digraph PToolsSwiftPM {
   "PToolsDebugRuntime" -> "PToolsDebugInventoryCore";
   "PToolsDebugRuntime" -> "PToolsDebugMetricsCore";
   "PToolsDebugRuntime" -> "PToolsLogging";
-  "PToolsDebugRuntime" -> "ptools";
   "PToolsDebugStorageCore" -> "PToolsDebugInventoryCore";
   "PToolsDebugStorageCoreTests" -> "PToolsDebugStorageCore";
   "PToolsDebugStudioBridge" -> "PToolsDebugInspectorCore";
@@ -151,6 +151,8 @@ digraph PToolsSwiftPM {
   "PToolsHTTPServerTests" -> "PToolsHTTPServer";
   "PToolsInspectorFontRuntime" -> "PToolsFontCatalogCore";
   "PToolsListTests" -> "ptools";
+  "PToolsLocalization";
+  "PToolsLocalizationTests" -> "PToolsLocalization";
   "PToolsLogging" -> "PToolsCore";
   "PToolsLoggingTests" -> "PToolsLogging";
   "PToolsMap" -> "PToolsMapCore";
@@ -249,6 +251,7 @@ digraph PToolsSwiftPM {
   "PToolsUIFoundationTests" -> "ptools";
   "PToolsVariantCore";
   "PToolsWeb" -> "PToolsWebBridge";
+  "PToolsWeb" -> "ptools";
   "PToolsWebBridge" -> "PToolsWebCore";
   "PToolsWebCore";
   "PToolsWidgetCore" -> "PToolsDeepLink";
@@ -445,6 +448,7 @@ digraph PToolsSwiftPM {
   "ptools" -> "PToolsDate";
   "ptools" -> "PToolsDevice";
   "ptools" -> "PToolsFontCatalogCore";
+  "ptools" -> "PToolsLocalization";
   "ptools" -> "PToolsLogging";
   "ptools" -> "PToolsPermissionCore";
   "ptools" -> "PToolsSecurityCore";

@@ -11,6 +11,13 @@
 - [x] PT604-V1-073～080 已完成 SPM/API 所有权、Demo/消费者矩阵、迁移文档、A/B runbook、静态门禁和 handoff；当前 PTools 入口没有 active CocoaPods pod 声明。
 - [ ] Xcode consumer、宿主 runtime、真机、视觉/Accessibility、本地化、Instruments、Release Archive/signing 和正式 `6.0.4` tag 仍由 Jax 验收；本轮不自动创建 tag、不推送远端。
 
+## 6.0.4 PT604-V2 高频运行时与发布收口
+
+- [x] 已建立 `Data/pt604-v2-scope.json`、`Data/pt604-v2-task-ledger.json`、`Data/pt604-v2-release-contract.json`、`Data/pt604-v2-acceptance-matrix.json` 和 `Data/pt604-v2-ab-manifest.json`。
+- [x] 当前 workflow 按 `VERSION` 路由 6.0.2、6.0.3、6.0.4；V2 gate 只接受显式 candidate 的 exact commit/tree，working-tree 仅用于开发反馈。
+- [x] PT604-V2-001～030 已完成六阶段源码、静态合同、Demo/消费者矩阵、PTWeb 依赖闭环和 release handoff；对应任务台账已全部标记 `DONE`。
+- [ ] Xcode consumer、宿主 runtime、真机、视觉、Accessibility、本地化、Instruments、Release Archive/signing 和正式 `6.0.4` tag 仍由 Jax 验收；本轮不自动创建 tag、不推送远端。
+
 ## 6.0.3 PTCollectionView V1
 
 - [x] `VERSION`、README、ROADMAP、CHANGELOG 和 PT603-V1～V4 task/scope ledger 已切换到 `6.0.3` 候选边界。

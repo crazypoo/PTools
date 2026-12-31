@@ -180,6 +180,46 @@ final class PTCollectionLayoutSwitchLabViewController: PTBaseViewController {
     @available(*, unavailable)
     required init?(coder: NSCoder) { nil }
 
+    lazy var StressButton:PTBaseButton = {
+        let view = PTBaseButton(type: .custom)
+        view.setTitle("YD Sequence", for: .normal)
+        view.addActionHandlers(handler: { _ in
+            self.runStress()
+        })
+        view.bounds = .init(origin: .zero, size: .init(width: PTAppBaseConfig.share.navBarButtonSize, height: PTAppBaseConfig.share.navBarButtonSize))
+        return view
+    }()
+    
+    lazy var InfiniteButton:PTBaseButton = {
+        let view = PTBaseButton(type: .custom)
+        view.setTitle("YD Sequence", for: .normal)
+        view.addActionHandlers(handler: { _ in
+            self.runInfiniteStress()
+        })
+        view.bounds = .init(origin: .zero, size: .init(width: PTAppBaseConfig.share.navBarButtonSize, height: PTAppBaseConfig.share.navBarButtonSize))
+        return view
+    }()
+    
+    lazy var SkeletonButton:PTBaseButton = {
+        let view = PTBaseButton(type: .custom)
+        view.setTitle("YD Sequence", for: .normal)
+        view.addActionHandlers(handler: { _ in
+            self.toggleSkeleton()
+        })
+        view.bounds = .init(origin: .zero, size: .init(width: PTAppBaseConfig.share.navBarButtonSize, height: PTAppBaseConfig.share.navBarButtonSize))
+        return view
+    }()
+    
+    lazy var PerfButton:PTBaseButton = {
+        let view = PTBaseButton(type: .custom)
+        view.setTitle("YD Sequence", for: .normal)
+        view.addActionHandlers(handler: { _ in
+            self.togglePerformanceDiagnostics()
+        })
+        view.bounds = .init(origin: .zero, size: .init(width: PTAppBaseConfig.share.navBarButtonSize, height: PTAppBaseConfig.share.navBarButtonSize))
+        return view
+    }()
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         navigationItem.title = "Collection Layout Switch Lab"
@@ -242,12 +282,7 @@ final class PTCollectionLayoutSwitchLabViewController: PTBaseViewController {
         headerSwitch.addTarget(self, action: #selector(dataConfigurationChanged), for: .valueChanged)
         footerSwitch.addTarget(self, action: #selector(dataConfigurationChanged), for: .valueChanged)
         nestedSwitch.addTarget(self, action: #selector(dataConfigurationChanged), for: .valueChanged)
-        navigationItem.rightBarButtonItems = [
-            UIBarButtonItem(title: "Stress", style: .plain, target: self, action: #selector(runStress)),
-            UIBarButtonItem(title: "Skeleton", style: .plain, target: self, action: #selector(toggleSkeleton)),
-            UIBarButtonItem(title: "Perf", style: .plain, target: self, action: #selector(togglePerformanceDiagnostics)),
-            UIBarButtonItem(title: "Infinite", style: .plain, target: self, action: #selector(runInfiniteStress))
-        ]
+        setCustomRightButtons(buttons: [StressButton,SkeletonButton,PerfButton,InfiniteButton])
 
         statusLabel.font = .monospacedSystemFont(ofSize: 10, weight: .regular)
         statusLabel.textColor = .secondaryLabel

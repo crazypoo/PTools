@@ -1114,6 +1114,7 @@ extension PTCollectionView {
         guard let previous = lastCommittedModelReceipt,
               previous.sectionIdentifiers == modelStore.sectionIdentifiers() else {
             lastCommittedModelReceipt = modelStore.makeReceipt()
+            refreshCommittedPhysicalBindings()
             return
         }
         var logicalRowIDs = rowIDs
@@ -1142,6 +1143,18 @@ extension PTCollectionView {
             sectionLayoutVersions: sectionLayoutVersions,
             sectionMetadata: sectionMetadata
         )
+        refreshCommittedPhysicalBindings()
+    }
+
+    // A visible-cell fast path can finish without a Diffable apply. Keep the
+    // physical-slot receipt current in that case as well; otherwise the next
+    // content refresh compares against an older logical occupant and may
+    // reload a slot that was already rebound successfully.
+    private func refreshCommittedPhysicalBindings() {
+        let snapshot = diffableDataSource.snapshot()
+        lastCommittedPhysicalBindings = physicalBindings(for: snapshot,
+                                                         receipt: lastCommittedModelReceipt)
+        lastCommittedSectionIDs = Set(snapshot.sectionIdentifiers)
     }
 
     private func snapshotSection(at index: Int) -> PTSectionIdentifier? {
@@ -1733,6 +1746,11 @@ extension PTCollectionView {
 
     public func insertRows(_ rows:[PTRows],section:Int,completion:PTActionTask? = nil) {
         let legacyToken = activeLegacySmartPrefetchToken
+        let legacyAdmissionSectionID: PTSectionIdentifier? = legacyToken.flatMap { _ in
+            let sectionIDs = modelStore.sectionIdentifiers()
+            guard sectionIDs.indices.contains(section) else { return nil }
+            return sectionIDs[section]
+        }
         updateCoordinator.enqueue(name: "appendRows",
                                   cancellationCompletion: { @MainActor [weak self] in
                                       if let self, let legacyToken {
@@ -1745,18 +1763,36 @@ extension PTCollectionView {
                 return
             }
 
-            let sectionIDs = self.modelStore.sectionIdentifiers()
-            guard !rows.isEmpty, section >= 0, section < sectionIDs.count else {
-                if section < 0 || section >= sectionIDs.count {
-                    self.reportUpdateError(.invalidSectionIndex(section))
+            let sectionID: PTSectionIdentifier
+            if let legacyToken {
+                // The old callback carries no request identity of its own.
+                // Re-admit it at execution time using both the token's dataset
+                // epoch and the stable Section ID captured before queuing. An
+                // index that now points at another section must never receive
+                // page A's rows after dataset B replaced the model.
+                guard !rows.isEmpty,
+                      self.isCurrentSmartPrefetchToken(legacyToken, allowingLegacy: true),
+                      let admittedSectionID = legacyAdmissionSectionID,
+                      self.modelStore.sectionIdentifiers().contains(admittedSectionID) else {
+                    _ = self.finishSmartPrefetch(legacyToken)
+                    completion?()
+                    finish()
+                    return
                 }
-                if let legacyToken { _ = self.finishSmartPrefetch(legacyToken) }
-                completion?()
-                finish()
-                return
+                sectionID = admittedSectionID
+            } else {
+                let sectionIDs = self.modelStore.sectionIdentifiers()
+                guard !rows.isEmpty, section >= 0, section < sectionIDs.count else {
+                    if section < 0 || section >= sectionIDs.count {
+                        self.reportUpdateError(.invalidSectionIndex(section))
+                    }
+                    completion?()
+                    finish()
+                    return
+                }
+                sectionID = sectionIDs[section]
             }
 
-            let sectionID = sectionIDs[section]
             guard self.modelStore.insert(rows: rows, in: sectionID, at: nil) else {
                 self.reportUpdateError(.duplicateRowIdentifier("appendRows"))
                 if let legacyToken { _ = self.finishSmartPrefetch(legacyToken) }

@@ -285,6 +285,9 @@ open class PTGifManager {
         
         displayViews.remove(at: index)
         updateCacheSize(for: imageView, add: false)
+        if displayViews.isEmpty {
+            stopTimer()
+        }
     }
     
     open func updateCacheSize(for imageView: PlatformImageView, add: Bool) {
@@ -334,18 +337,29 @@ open class PTGifManager {
     /// This is what create the animation.
     @objc func updateImageView() {
         let liveViews = compactDisplayViews()
-        guard !liveViews.isEmpty else {
+        liveViews.filter { $0.isDiscarded($0) }.forEach(deleteImageView)
+        let managedViews = compactDisplayViews()
+        guard !managedViews.isEmpty else {
+            stopTimer()
+            return
+        }
+
+        let runnableViews = managedViews.filter {
+            !$0.isDiscarded($0) &&
+            $0.isDisplayedInScreen($0) &&
+            $0.isAnimatingGif() &&
+            $0.gifImage != nil
+        }
+        guard !runnableViews.isEmpty else {
             stopTimer()
             return
         }
         
-        for imageView in liveViews {
+        for imageView in runnableViews {
             imageView.image = imageView.currentImage
             
             if imageView.isAnimatingGif() {
                 imageView.updateCurrentImage()
-            } else if imageView.isDiscarded(imageView) {
-                deleteImageView(imageView)
             }
         }
     }

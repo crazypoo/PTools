@@ -284,9 +284,31 @@ public enum PTFormError: Error, Sendable, Equatable {
     case invalid(PTFormValidationResult)
     case cancelled
     case validationInvalidated
+    case mutationInvalidated
     case submissionInProgress
     case duplicateField(PTFormFieldID)
     case duplicateSection(String)
+}
+
+/// A MainActor form view uses this lease when an editable value needs an
+/// approval round-trip. The actor validates the lease at every mutation
+/// boundary, so a late approval cannot commit over a newer value or a field
+/// that was removed and recreated with the same public ID.
+public struct PTFormMutationLease: Sendable, Hashable {
+    public let id: UUID
+    public let fieldID: PTFormFieldID
+    public let fieldGeneration: UInt64
+    public let revision: UInt64
+
+    public init(id: UUID = UUID(),
+                fieldID: PTFormFieldID,
+                fieldGeneration: UInt64,
+                revision: UInt64) {
+        self.id = id
+        self.fieldID = fieldID
+        self.fieldGeneration = fieldGeneration
+        self.revision = revision
+    }
 }
 
 public actor PTFormEngine {
@@ -298,6 +320,8 @@ public actor PTFormEngine {
     private var generations: [PTFormFieldID: UInt64] = [:]
     private var validationTasks: [PTFormFieldID: Task<PTFormValidationResult, Never>] = [:]
     private var validationOperationIDs: [PTFormFieldID: UUID] = [:]
+    private var fieldMutationLeases: [PTFormFieldID: PTFormMutationLease] = [:]
+    private var committedFieldMutationLeases: [PTFormFieldID: PTFormMutationLease] = [:]
     private let crossValidators: [PTFormCrossValidator]
     private let messageProvider: PTFormValidationMessageProvider
     public let configuration: PTFormConfiguration
@@ -359,6 +383,51 @@ public actor PTFormEngine {
         fields[id] = field
         revision &+= 1
         generations[id, default: 0] &+= 1
+        fieldMutationLeases.removeValue(forKey: id)
+        committedFieldMutationLeases.removeValue(forKey: id)
+        validationTasks[id]?.cancel()
+        validationTasks[id] = nil
+        validationOperationIDs[id] = nil
+    }
+
+    /// Starts an actor-owned value mutation session. Replacing a lease for the
+    /// same field invalidates the previous approval without relying on the UI
+    /// task cancellation timing.
+    public func beginFieldMutation(for id: PTFormFieldID) throws -> PTFormMutationLease {
+        guard fields[id] != nil else { throw PTFormError.missingField(id) }
+        let lease = PTFormMutationLease(fieldID: id,
+                                        fieldGeneration: generations[id, default: 0],
+                                        revision: revision)
+        fieldMutationLeases[id] = lease
+        committedFieldMutationLeases.removeValue(forKey: id)
+        return lease
+    }
+
+    private func validateFieldMutation(_ lease: PTFormMutationLease) throws {
+        let generation = generations[lease.fieldID, default: 0]
+        let isBeforeCommit = generation == lease.fieldGeneration
+        let isAfterCommit = committedFieldMutationLeases[lease.fieldID] == lease
+            && generation == lease.fieldGeneration &+ 1
+        guard fields[lease.fieldID] != nil,
+              fieldMutationLeases[lease.fieldID] == lease,
+              isBeforeCommit || isAfterCommit else {
+            throw PTFormError.mutationInvalidated
+        }
+    }
+
+    /// Commits an approved value only while its actor-owned lease is current.
+    /// The lease remains releasable until the caller has restored loading state.
+    public func setValue(_ value: PTFormValue,
+                         for id: PTFormFieldID,
+                         using lease: PTFormMutationLease) throws {
+        guard lease.fieldID == id else { throw PTFormError.mutationInvalidated }
+        try validateFieldMutation(lease)
+        guard var field = fields[id] else { throw PTFormError.missingField(id) }
+        field.value = value
+        fields[id] = field
+        revision &+= 1
+        generations[id, default: 0] &+= 1
+        committedFieldMutationLeases[id] = lease
         validationTasks[id]?.cancel()
         validationTasks[id] = nil
         validationOperationIDs[id] = nil
@@ -371,6 +440,8 @@ public actor PTFormEngine {
         fields[field.id] = field
         revision &+= 1
         generations[field.id, default: 0] &+= 1
+        fieldMutationLeases.removeValue(forKey: field.id)
+        committedFieldMutationLeases.removeValue(forKey: field.id)
         validationTasks[field.id]?.cancel()
         validationTasks[field.id] = nil
         validationOperationIDs[field.id] = nil
@@ -421,6 +492,29 @@ public actor PTFormEngine {
         try updateField(field)
     }
 
+    /// Changes loading presentation without invalidating the value mutation
+    /// lease that owns it. A stale task cannot clear a newer task's loading UI.
+    public func setFieldLoading(_ loading: Bool,
+                                for id: PTFormFieldID,
+                                using lease: PTFormMutationLease) throws {
+        guard lease.fieldID == id else { throw PTFormError.mutationInvalidated }
+        try validateFieldMutation(lease)
+        guard var field = fields[id] else { throw PTFormError.missingField(id) }
+        guard field.isLoading != loading else { return }
+        field.isLoading = loading
+        fields[id] = field
+        revision &+= 1
+    }
+
+    /// Releases the actor-side ownership after the UI has finished restoring
+    /// loading/accessibility state. Releasing an old lease is intentionally a
+    /// no-op when a newer task has already taken over.
+    public func releaseFieldMutation(_ lease: PTFormMutationLease) {
+        guard fieldMutationLeases[lease.fieldID] == lease else { return }
+        fieldMutationLeases.removeValue(forKey: lease.fieldID)
+        committedFieldMutationLeases.removeValue(forKey: lease.fieldID)
+    }
+
     public func insertField(_ field: PTFormField, in sectionID: String? = nil, at index: Int? = nil) throws {
         guard fields[field.id] == nil else { throw PTFormError.duplicateField(field.id) }
         let destinationID = sectionID ?? "__pt_form_implicit_section__"
@@ -445,6 +539,8 @@ public actor PTFormEngine {
         order.removeAll { $0 == id }
         initialValues.removeValue(forKey: id)
         generations.removeValue(forKey: id)
+        fieldMutationLeases.removeValue(forKey: id)
+        committedFieldMutationLeases.removeValue(forKey: id)
         validationTasks[id]?.cancel()
         validationTasks.removeValue(forKey: id)
         validationOperationIDs.removeValue(forKey: id)
@@ -591,6 +687,8 @@ public actor PTFormEngine {
         validationTasks.values.forEach { $0.cancel() }
         validationTasks.removeAll()
         validationOperationIDs.removeAll()
+        fieldMutationLeases.removeAll()
+        committedFieldMutationLeases.removeAll()
     }
 
     public func reset(field id: PTFormFieldID) throws {
@@ -1149,6 +1247,11 @@ final class PTFormFieldCell: UICollectionViewCell {
 
     var isEditingField: Bool {
         renderedView?.isFirstResponder ?? false
+    }
+
+    var hasMarkedText: Bool {
+        guard let input = renderedView as? UITextInput else { return false }
+        return input.markedTextRange != nil
     }
 
     // English: Remove arranged views from both the stack and its hierarchy before reusing them.

@@ -204,6 +204,7 @@ public extension NSImageView {
     /// Start displaying the gif for this NSImageView.
     func startAnimatingGif() {
         isPlaying = true
+        animationManager?.startTimerIfNeeded()
     }
     
     /// Stop displaying the gif for this NSImageView.

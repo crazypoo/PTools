@@ -899,6 +899,7 @@
       "PToolsWidgetCore",
       "PooToolsSplitView",
       "PToolsAuth",
+      "PToolsWeb",
       "PToolsRealtime",
       "PooToolsCustomerLabel",
       "PooToolsProgressBar",
@@ -961,7 +962,6 @@
       "PooToolsTipsView",
       "PooToolsPicker",
       "PooToolsDEBUG",
-      "PToolsDebugStudioBridge",
       "PooToolsDEBUGTrackingEyes",
       "PooToolsLaunchTimeProfiler",
       "PooToolsAll"
@@ -1440,6 +1440,7 @@
       "PToolsWidgetCore",
       "PooToolsSplitView",
       "PToolsAuth",
+      "PToolsWeb",
       "PToolsRealtime",
       "PooToolsCustomerLabel",
       "PooToolsProgressBar",
@@ -1502,7 +1503,6 @@
       "PooToolsTipsView",
       "PooToolsPicker",
       "PooToolsDEBUG",
-      "PToolsDebugStudioBridge",
       "PooToolsDEBUGTrackingEyes",
       "PooToolsLaunchTimeProfiler",
       "PooToolsAll"
@@ -1589,6 +1589,7 @@
       "PToolsAuth",
       "PToolsObservabilityCore",
       "PToolsObservability",
+      "PToolsWeb",
       "PToolsRealtime",
       "PooToolsCustomerLabel",
       "PooToolsProgressBar",
@@ -1793,6 +1794,7 @@
       "PToolsDate",
       "PooToolsSplitView",
       "PToolsAuth",
+      "PToolsWeb",
       "PToolsRealtime",
       "PooToolsCustomerLabel",
       "PooToolsProgressBar",
@@ -1855,7 +1857,6 @@
       "PooToolsTipsView",
       "PooToolsPicker",
       "PooToolsDEBUG",
-      "PToolsDebugStudioBridge",
       "PooToolsDEBUGTrackingEyes",
       "PooToolsLaunchTimeProfiler",
       "PooToolsAll"
@@ -1990,9 +1991,14 @@
       "PooToolsAll"
     ],
     "resources": [],
-    "source_count": 2,
+    "source_count": 7,
     "sources": [
+      "PooToolsSource/PToolsDebugCore/PTDebugCapabilityContracts.swift",
       "PooToolsSource/PToolsDebugCore/PTDebugConsoleExports.swift",
+      "PooToolsSource/PToolsDebugCore/PTDebugDashboardModels.swift",
+      "PooToolsSource/PToolsDebugCore/PTDebugDiagnosticPackage.swift",
+      "PooToolsSource/PToolsDebugCore/PTDebugEnvironmentSettings.swift",
+      "PooToolsSource/PToolsDebugCore/PTDebugPlatformDiagnostics.swift",
       "PooToolsSource/PToolsDebugCore/PTDebugSessionOwnerLedger.swift"
     ],
     "swift_settings": [
@@ -2045,8 +2051,9 @@
       "PooToolsAll"
     ],
     "resources": [],
-    "source_count": 2,
+    "source_count": 3,
     "sources": [
+      "PooToolsSource/PToolsDebugInspectorCore/PTDebugInspectorPixelBudget.swift",
       "PooToolsSource/PToolsDebugInspectorCore/PTDebugInspectorSnapshotModels.swift",
       "PooToolsSource/PToolsDebugInspectorCore/PTDebugInspectorSnapshotSignature.swift"
     ],
@@ -2123,12 +2130,13 @@
       "PToolsDebugInspectorCore",
       "PToolsDebugInspectorRuntime",
       "PToolsInspectorFontRuntime",
+      "PToolsLocalization",
       "PToolsOverlay",
       "PToolsSymbols",
       "PToolsUIFoundation"
     ],
     "name": "PToolsDebugInspectorUI",
-    "path": "PooToolsSource",
+    "path": "PooToolsSource/Inspector",
     "product_memberships": [
       "PToolsDebugInspectorUI",
       "PooToolsDEBUG",
@@ -2138,7 +2146,7 @@
     ],
     "resources": [
       {
-        "path": "Resource",
+        "path": "Resources",
         "rule": {
           "process": {}
         }
@@ -2633,8 +2641,7 @@
       "PToolsDebugCore",
       "PToolsDebugInventoryCore",
       "PToolsDebugMetricsCore",
-      "PToolsLogging",
-      "ptools"
+      "PToolsLogging"
     ],
     "name": "PToolsDebugRuntime",
     "path": "PooToolsSource/PToolsDebugRuntime",
@@ -2873,6 +2880,7 @@
       "PToolsWidgetCore",
       "PooToolsSplitView",
       "PToolsAuth",
+      "PToolsWeb",
       "PToolsRealtime",
       "PooToolsCustomerLabel",
       "PooToolsProgressBar",
@@ -2935,7 +2943,6 @@
       "PooToolsTipsView",
       "PooToolsPicker",
       "PooToolsDEBUG",
-      "PToolsDebugStudioBridge",
       "PooToolsDEBUGTrackingEyes",
       "PooToolsLaunchTimeProfiler",
       "PooToolsAll"
@@ -3065,6 +3072,7 @@
       "PToolsWidgetCore",
       "PooToolsSplitView",
       "PToolsAuth",
+      "PToolsWeb",
       "PToolsRealtime",
       "PooToolsCustomerLabel",
       "PooToolsProgressBar",
@@ -3369,11 +3377,133 @@
     "path": "Tests/PToolsListTests",
     "product_memberships": [],
     "resources": [],
-    "source_count": 3,
+    "source_count": 7,
     "sources": [
       "Tests/PToolsListTests/PTCollectionHeaderSpacingTests.swift",
+      "Tests/PToolsListTests/PTCollectionPerformanceFixture.swift",
       "Tests/PToolsListTests/PTCollectionScrollContractTests.swift",
+      "Tests/PToolsListTests/PTCollectionTransactionTests.swift",
+      "Tests/PToolsListTests/PTCollectionV3ClosureTests.swift",
+      "Tests/PToolsListTests/PTCollectionV4ClosureTests.swift",
       "Tests/PToolsListTests/PTListQualityTests.swift"
+    ],
+    "swift_settings": [],
+    "type": "test"
+  },
+  {
+    "dependencies": [],
+    "name": "PToolsLocalization",
+    "path": "PooToolsSource/PToolsLocalization",
+    "product_memberships": [
+      "ptools",
+      "PToolsAcknowledgements",
+      "PToolsLocalization",
+      "PToolsStorage",
+      "PToolsContentState",
+      "PToolsForm",
+      "PToolsDocuments",
+      "PToolsConfiguration",
+      "PToolsWidgetCore",
+      "PooToolsSplitView",
+      "PToolsAuth",
+      "PToolsWeb",
+      "PToolsRealtime",
+      "PooToolsCustomerLabel",
+      "PooToolsProgressBar",
+      "PooToolsPageControl",
+      "PooToolsLoading",
+      "PooToolsHud",
+      "PooToolsLivePhoto",
+      "PooToolsShare",
+      "PooToolsPDF",
+      "PooToolsSVG",
+      "PooToolsNetwork",
+      "PooToolsSearchBar",
+      "PooToolsSearch",
+      "PooToolsMediaViewer",
+      "PooToolsVideoCache",
+      "PooToolsImagePicker",
+      "PooToolsPhotoPicker",
+      "PooToolsHarbethKit",
+      "PooToolsFilterCamera",
+      "PooToolsWebKit",
+      "PooToolsImageEditor",
+      "PooToolsVideoEditor",
+      "PooToolsStepper",
+      "PooToolsBankCard",
+      "PooToolsBioID",
+      "PooToolsCalendar",
+      "PooToolsTelephony",
+      "PooToolsCodeView",
+      "PooToolsCountry",
+      "PooToolsGuide",
+      "PooToolsInput",
+      "PooToolsKeyboard",
+      "PooToolsKeyChain",
+      "PooToolsMotion",
+      "PooToolsRateView",
+      "PooToolsScrollBanner",
+      "PooToolsSegmented",
+      "PooToolsHandSign",
+      "PooToolsCheckUpdate",
+      "PooToolsLayout",
+      "PooToolsLocation",
+      "PooToolsSmartScreenshot",
+      "PooToolsPagingControl",
+      "PooToolsScanQRCode",
+      "PooToolsStepCount",
+      "PooToolsContact",
+      "PooToolsVision",
+      "PooToolsRouter",
+      "PooToolsPing",
+      "PooToolsSpeedPanel",
+      "PooToolsNetworkSpeedTest",
+      "PooToolsOSSKitSpeech",
+      "PooToolsiOS17Tips",
+      "PooToolsWhatsNewsKit",
+      "PooToolsHeartRate",
+      "PooToolsChinesePinyin",
+      "PooToolsCircle",
+      "PooToolsMessageKit",
+      "PooToolsSocketKit",
+      "PooToolsTipsView",
+      "PooToolsPicker",
+      "PToolsDebugInspectorUI",
+      "PooToolsDEBUG",
+      "PToolsDebugStudioBridge",
+      "PooToolsDEBUGTrackingEyes",
+      "PooToolsLaunchTimeProfiler",
+      "PooToolsAll"
+    ],
+    "resources": [
+      {
+        "path": "Resources",
+        "rule": {
+          "process": {}
+        }
+      }
+    ],
+    "source_count": 4,
+    "sources": [
+      "PooToolsSource/PToolsLocalization/PTLocalizationCore.swift",
+      "PooToolsSource/PToolsLocalization/PTLocalizationKey.swift",
+      "PooToolsSource/PToolsLocalization/PTLocalizationResourceBundle.swift",
+      "PooToolsSource/PToolsLocalization/PTLocalizationService.swift"
+    ],
+    "swift_settings": [],
+    "type": "regular"
+  },
+  {
+    "dependencies": [
+      "PToolsLocalization"
+    ],
+    "name": "PToolsLocalizationTests",
+    "path": "Tests/PToolsLocalizationTests",
+    "product_memberships": [],
+    "resources": [],
+    "source_count": 1,
+    "sources": [
+      "Tests/PToolsLocalizationTests/PTLocalizationTests.swift"
     ],
     "swift_settings": [],
     "type": "test"
@@ -3401,6 +3531,7 @@
       "PooToolsPopover",
       "PToolsAuth",
       "PToolsObservability",
+      "PToolsWeb",
       "PToolsRealtime",
       "PooToolsCustomerLabel",
       "PooToolsProgressBar",
@@ -4089,6 +4220,7 @@
       "PToolsPermissionCore",
       "PToolsPermissionUI",
       "PToolsAuth",
+      "PToolsWeb",
       "PToolsRealtime",
       "PooToolsCustomerLabel",
       "PooToolsProgressBar",
@@ -4166,7 +4298,6 @@
       "PooToolsTipsView",
       "PooToolsPicker",
       "PooToolsDEBUG",
-      "PToolsDebugStudioBridge",
       "PooToolsDEBUGTrackingEyes",
       "PooToolsLaunchTimeProfiler",
       "PooToolsAll"
@@ -4439,6 +4570,7 @@
       "PToolsWidgetCore",
       "PooToolsSplitView",
       "PToolsAuth",
+      "PToolsWeb",
       "PToolsRealtime",
       "PooToolsCustomerLabel",
       "PooToolsProgressBar",
@@ -4502,7 +4634,6 @@
       "PooToolsTipsView",
       "PooToolsPicker",
       "PooToolsDEBUG",
-      "PToolsDebugStudioBridge",
       "PooToolsDEBUGTrackingEyes",
       "PooToolsLaunchTimeProfiler",
       "PooToolsAll"
@@ -4764,6 +4895,7 @@
       "PooToolsPopover",
       "PToolsSymbols",
       "PToolsAuth",
+      "PToolsWeb",
       "PToolsRealtime",
       "PooToolsCustomerLabel",
       "PooToolsProgressBar",
@@ -4951,6 +5083,7 @@
       "PToolsWidgetCore",
       "PooToolsSplitView",
       "PToolsAuth",
+      "PToolsWeb",
       "PToolsRealtime",
       "PooToolsCustomerLabel",
       "PooToolsProgressBar",
@@ -5013,7 +5146,6 @@
       "PooToolsTipsView",
       "PooToolsPicker",
       "PooToolsDEBUG",
-      "PToolsDebugStudioBridge",
       "PooToolsDEBUGTrackingEyes",
       "PooToolsLaunchTimeProfiler",
       "PooToolsAll"
@@ -5080,6 +5212,7 @@
       "PToolsAuth",
       "PToolsTransferCore",
       "PToolsTransfer",
+      "PToolsWeb",
       "PToolsRealtime",
       "PooToolsCustomerLabel",
       "PooToolsProgressBar",
@@ -5142,7 +5275,6 @@
       "PooToolsTipsView",
       "PooToolsPicker",
       "PooToolsDEBUG",
-      "PToolsDebugStudioBridge",
       "PooToolsDEBUGTrackingEyes",
       "PooToolsLaunchTimeProfiler",
       "PooToolsAll"
@@ -5189,6 +5321,7 @@
       "PooToolsPopover",
       "PToolsPermissionUI",
       "PToolsAuth",
+      "PToolsWeb",
       "PToolsRealtime",
       "PooToolsCustomerLabel",
       "PooToolsProgressBar",
@@ -5351,7 +5484,8 @@
   },
   {
     "dependencies": [
-      "PToolsWebBridge"
+      "PToolsWebBridge",
+      "ptools"
     ],
     "name": "PToolsWeb",
     "path": "PooToolsSource/PToolsWeb",
@@ -5880,7 +6014,7 @@
       "PooToolsAll"
     ],
     "resources": [],
-    "source_count": 100,
+    "source_count": 102,
     "sources": [
       "PooToolsSource/DEBUGLocation/CLLocationManager+PTDebugEx.swift",
       "PooToolsSource/DEBUGLocation/PTDebugLocationKit.swift",
@@ -5891,8 +6025,10 @@
       "PooToolsSource/Debug/PTApplicationDirectories.swift",
       "PooToolsSource/Debug/PTBaseViewController+Debug.swift",
       "PooToolsSource/Debug/PTDebugCoreExports.swift",
+      "PooToolsSource/Debug/PTDebugDashboardView.swift",
       "PooToolsSource/Debug/PTDebugFunction.swift",
       "PooToolsSource/Debug/PTDebugHookRegistry.swift",
+      "PooToolsSource/Debug/PTDebugLogFileWriter.swift",
       "PooToolsSource/Debug/PTDebugRuntimeExports.swift",
       "PooToolsSource/Debug/PTDebugShareManager.swift",
       "PooToolsSource/Debug/PTDebugStorageCoreExports.swift",
@@ -5910,7 +6046,6 @@
       "PooToolsSource/DebugCategory/UIView+PTSwizzle.swift",
       "PooToolsSource/DebugCategory/UIWindow+PTDebugEx.swift",
       "PooToolsSource/DebugCategory/URLCache+PTDebugEX.swift",
-      "PooToolsSource/DebugCategory/URLSessionConfiguration+PTSwizzle.swift",
       "PooToolsSource/DebugColor/PTColorPickPlugin.swift",
       "PooToolsSource/DebugCrash/PTCallStackParser.swift",
       "PooToolsSource/DebugCrash/PTCrashDetailModel.swift",
@@ -5943,6 +6078,7 @@
       "PooToolsSource/DebugNetwork/PTHttpDatasource.swift",
       "PooToolsSource/DebugNetwork/PTHttpModel.swift",
       "PooToolsSource/DebugNetwork/PTNetworkCaptureCoreExport.swift",
+      "PooToolsSource/DebugNetwork/PTNetworkCaptureSessionAdapter.swift",
       "PooToolsSource/DebugNetwork/PTNetworkDebugSupport.swift",
       "PooToolsSource/DebugNetwork/PTNetworkExporters.swift",
       "PooToolsSource/DebugNetwork/PTNetworkHelper.swift",
@@ -7986,6 +8122,7 @@
       "PToolsDate",
       "PToolsDevice",
       "PToolsFontCatalogCore",
+      "PToolsLocalization",
       "PToolsLogging",
       "PToolsPermissionCore",
       "PToolsSecurityCore",
@@ -8007,6 +8144,7 @@
       "PToolsWidgetCore",
       "PooToolsSplitView",
       "PToolsAuth",
+      "PToolsWeb",
       "PToolsRealtime",
       "PooToolsCustomerLabel",
       "PooToolsProgressBar",
@@ -8069,7 +8207,6 @@
       "PooToolsTipsView",
       "PooToolsPicker",
       "PooToolsDEBUG",
-      "PToolsDebugStudioBridge",
       "PooToolsDEBUGTrackingEyes",
       "PooToolsLaunchTimeProfiler",
       "PooToolsAll"
@@ -8082,7 +8219,7 @@
         }
       }
     ],
-    "source_count": 339,
+    "source_count": 340,
     "sources": [
       "PooToolsSource/ActionsheetAndAlert/PTActionSheetController.swift",
       "PooToolsSource/ActionsheetAndAlert/PTAlertConfig.swift",
@@ -8159,6 +8296,7 @@
       "PooToolsSource/Base/PTCollectionInteractionCoordinator.swift",
       "PooToolsSource/Base/PTCollectionLayoutTransition.swift",
       "PooToolsSource/Base/PTCollectionModelStore.swift",
+      "PooToolsSource/Base/PTCollectionPerformanceDiagnostics.swift",
       "PooToolsSource/Base/PTCollectionPrefetchCoordinator.swift",
       "PooToolsSource/Base/PTCollectionPresentationAdapter.swift",
       "PooToolsSource/Base/PTCollectionPresentationCoordinator.swift",
@@ -8223,7 +8361,6 @@
       "PooToolsSource/Button/PFloatingButton.swift",
       "PooToolsSource/Button/PTActionLayoutButton.swift",
       "PooToolsSource/Button/PTCollectionAnimationButton.swift",
-      "PooToolsSource/Button/PTLayoutButton.swift",
       "PooToolsSource/Button/PTLoginDescButton.swift",
       "PooToolsSource/Button/PTMenuSheetArrowButton.swift",
       "PooToolsSource/Button/PTMenuSheetButtonItems.swift",
@@ -8373,6 +8510,7 @@
       "PooToolsSource/Core/PTMediaSaveService.swift",
       "PooToolsSource/Core/PTPropertyWrapperFunction.swift",
       "PooToolsSource/Core/PTTimeUtils.swift",
+      "PooToolsSource/Core/PTUIRenderReceipt.swift",
       "PooToolsSource/Core/PTUpdateTipsViewController.swift",
       "PooToolsSource/Core/PTUrlChange.swift",
       "PooToolsSource/Core/PTUtils+SceneConcurrency.swift",

@@ -32,11 +32,22 @@ final class PTCollectionPhotoPrefetchCoordinator {
         var isReleased: Bool
     }
 
+    // A prefetch callback may arrive while the bounded PhotoKit cache is full.
+    // Keep only the latest bounded intent so a later cancellation can never
+    // manufacture an empty lease, while a later release can reattach the
+    // request without requiring UIKit to repeat the prefetch callback.
+    private struct QuarantinedEntry {
+        let generation: Generation
+        let asset: PHAsset
+        let targetSize: CGSize
+    }
+
     private let imageManager = PHCachingImageManager()
     private let maximumCachedAssets = 256
     private let maximumRetainedLeases = 1024
     private let maximumRetainedIndexPaths = 512
     private let maximumAmbiguousIndexPaths = 512
+    private let maximumQuarantinedEntries = 512
     private var cachedAssets: [String: CachedAsset] = [:]
     private var cachedTargetSize: CGSize = .zero
     private var activeGeneration: Generation?
@@ -50,6 +61,12 @@ final class PTCollectionPhotoPrefetchCoordinator {
     // duplicate/late callback to release a newer lease.
     private var ambiguousIndexPaths = Set<IndexPath>()
     private var ambiguousIndexPathOrder: [IndexPath] = []
+    private var quarantinedEntries: [IndexPath: QuarantinedEntry] = [:]
+    private var quarantineOrder: [IndexPath] = []
+    // Once the ambiguity budget is exhausted, fail closed for every later
+    // cancel callback until a new generation or teardown. This prevents an
+    // unrepresentable late callback from consuming a newer lease.
+    private var cancellationQuarantineActive = false
 
     // Each UIKit prefetch callback owns one lease per index path. Resolving the
     // asset again during cancellation is unsafe because a Diffable snapshot may
@@ -82,7 +99,10 @@ final class PTCollectionPhotoPrefetchCoordinator {
             // An ambiguous path is still allowed to acquire a new lease. Its
             // cancel callback is shielded, but prefetch must not be disabled
             // for the remainder of the view lifetime.
-            guard canRetainLease(for: entry.indexPath) else { continue }
+            guard canRetainLease(for: entry.indexPath) else {
+                quarantine(entry, generation: generation, targetSize: normalizedSize)
+                continue
+            }
             let identifier = entry.asset.localIdentifier
             var acquiredIdentifiers: [String] = []
             if var cachedAsset = cachedAssets[identifier] {
@@ -99,7 +119,11 @@ final class PTCollectionPhotoPrefetchCoordinator {
 
             // A full asset pool is a valid no-op. Do not retain an empty lease
             // or an index-path mapping that a later cancel could misinterpret.
-            guard !acquiredIdentifiers.isEmpty else { continue }
+            guard !acquiredIdentifiers.isEmpty else {
+                quarantine(entry, generation: generation, targetSize: normalizedSize)
+                continue
+            }
+            removeQuarantine(for: entry.indexPath)
             let leaseID = makeLeaseID()
             leases[leaseID] = Lease(generation: generation,
                                     assetIdentifiers: acquiredIdentifiers,
@@ -110,6 +134,7 @@ final class PTCollectionPhotoPrefetchCoordinator {
         }
         pruneRetiredLeasesIfNeeded()
         pruneRetiredPathMappings()
+        drainQuarantine()
         guard !assetsToStart.isEmpty else { return }
         imageManager.startCachingImages(for: assetsToStart,
                                         targetSize: normalizedSize,
@@ -127,7 +152,27 @@ final class PTCollectionPhotoPrefetchCoordinator {
         }
         var seenIndexPaths = Set<IndexPath>()
         for indexPath in indexPaths where seenIndexPaths.insert(indexPath).inserted {
-            guard !ambiguousIndexPaths.contains(indexPath) else { continue }
+            if cancellationQuarantineActive {
+                continue
+            }
+            if ambiguousIndexPaths.contains(indexPath) {
+                removeQuarantine(for: indexPath)
+                continue
+            }
+            if quarantinedEntries[indexPath] != nil {
+                let hasActiveLease = (leaseIDsByIndexPath[indexPath] ?? []).contains {
+                    leases[$0]?.isReleased == false
+                }
+                removeQuarantine(for: indexPath)
+                if hasActiveLease {
+                    // There is no identity in UIKit's cancellation callback.
+                    // Do not guess whether this cancel belongs to the active
+                    // lease or the quarantined request.
+                    shieldAmbiguousPath(indexPath,
+                                        leaseIDs: leaseIDsByIndexPath[indexPath] ?? [])
+                }
+                continue
+            }
             guard var leaseIDs = leaseIDsByIndexPath[indexPath],
                   !leaseIDs.isEmpty else { continue }
             let leaseID = leaseIDs[0]
@@ -158,6 +203,7 @@ final class PTCollectionPhotoPrefetchCoordinator {
         }
         pruneRetiredLeasesIfNeeded()
         pruneRetiredPathMappings()
+        drainQuarantine()
     }
 
     func removeAll() {
@@ -165,6 +211,8 @@ final class PTCollectionPhotoPrefetchCoordinator {
         // UIKit may still deliver a cancellation for an older index-path
         // occupant after a reset or memory warning; keep released tombstones
         // and path queues so that callback cannot consume a newer lease.
+        quarantinedEntries.removeAll(keepingCapacity: true)
+        quarantineOrder.removeAll(keepingCapacity: true)
         releaseCachedAssets()
         pruneRetiredLeasesIfNeeded()
     }
@@ -179,11 +227,17 @@ final class PTCollectionPhotoPrefetchCoordinator {
         indexPathByLeaseID.removeAll(keepingCapacity: false)
         ambiguousIndexPaths.removeAll(keepingCapacity: false)
         ambiguousIndexPathOrder.removeAll(keepingCapacity: false)
+        quarantinedEntries.removeAll(keepingCapacity: false)
+        quarantineOrder.removeAll(keepingCapacity: false)
+        cancellationQuarantineActive = false
         activeGeneration = nil
     }
 
     private func activateGeneration(_ generation: Generation) {
         guard activeGeneration != generation else { return }
+        quarantinedEntries.removeAll(keepingCapacity: true)
+        quarantineOrder.removeAll(keepingCapacity: true)
+        cancellationQuarantineActive = false
         activeGeneration = generation
         for (leaseID, var lease) in Array(leases) where !lease.isReleased && lease.generation != generation {
             release(assetIdentifiers: lease.assetIdentifiers, targetSize: lease.targetSize)
@@ -240,6 +294,88 @@ final class PTCollectionPhotoPrefetchCoordinator {
                                        targetSize: targetSize,
                                        contentMode: .aspectFill,
                                        options: nil)
+        drainQuarantine()
+    }
+
+    private func quarantine(_ entry: (indexPath: IndexPath, asset: PHAsset),
+                            generation: Generation,
+                            targetSize: CGSize) {
+        guard generation == activeGeneration,
+              !entry.asset.localIdentifier.isEmpty else { return }
+        if quarantinedEntries[entry.indexPath] == nil {
+            quarantineOrder.append(entry.indexPath)
+        }
+        quarantinedEntries[entry.indexPath] = QuarantinedEntry(generation: generation,
+                                                               asset: entry.asset,
+                                                               targetSize: targetSize)
+        while quarantineOrder.count > maximumQuarantinedEntries {
+            let removed = quarantineOrder.removeFirst()
+            quarantinedEntries.removeValue(forKey: removed)
+        }
+    }
+
+    private func removeQuarantine(for indexPath: IndexPath) {
+        quarantinedEntries.removeValue(forKey: indexPath)
+        quarantineOrder.removeAll { $0 == indexPath }
+    }
+
+    private func drainQuarantine() {
+        guard let generation = activeGeneration,
+              cachedTargetSize != .zero,
+              !quarantineOrder.isEmpty else { return }
+
+        var assetsToStart: [PHAsset] = []
+        var assetsStarted = Set<String>()
+        var cursor = 0
+        while cursor < quarantineOrder.count {
+            let indexPath = quarantineOrder[cursor]
+            guard let entry = quarantinedEntries[indexPath] else {
+                quarantineOrder.remove(at: cursor)
+                continue
+            }
+            guard entry.generation == generation, entry.targetSize == cachedTargetSize else {
+                removeQuarantine(for: indexPath)
+                continue
+            }
+            guard canRetainLease(for: indexPath) else {
+                cursor += 1
+                continue
+            }
+
+            let identifier = entry.asset.localIdentifier
+            var acquiredIdentifiers: [String] = []
+            if var cachedAsset = cachedAssets[identifier] {
+                cachedAsset.leaseCount += 1
+                cachedAssets[identifier] = cachedAsset
+                acquiredIdentifiers.append(identifier)
+            } else if cachedAssets.count < maximumCachedAssets {
+                cachedAssets[identifier] = CachedAsset(asset: entry.asset, leaseCount: 1)
+                acquiredIdentifiers.append(identifier)
+                if assetsStarted.insert(identifier).inserted {
+                    assetsToStart.append(entry.asset)
+                }
+            }
+            guard !acquiredIdentifiers.isEmpty else {
+                cursor += 1
+                continue
+            }
+
+            removeQuarantine(for: indexPath)
+            let leaseID = makeLeaseID()
+            leases[leaseID] = Lease(generation: generation,
+                                    assetIdentifiers: acquiredIdentifiers,
+                                    targetSize: cachedTargetSize,
+                                    isReleased: false)
+            leaseIDsByIndexPath[indexPath, default: []].append(leaseID)
+            indexPathByLeaseID[leaseID] = indexPath
+        }
+        pruneRetiredLeasesIfNeeded()
+        pruneRetiredPathMappings()
+        guard !assetsToStart.isEmpty else { return }
+        imageManager.startCachingImages(for: assetsToStart,
+                                        targetSize: cachedTargetSize,
+                                        contentMode: .aspectFill,
+                                        options: nil)
     }
 
     private func makeLeaseID() -> UInt64 {
@@ -335,7 +471,13 @@ final class PTCollectionPhotoPrefetchCoordinator {
 
     private func shieldAmbiguousPath(_ indexPath: IndexPath, leaseIDs: [UInt64]) {
         if !ambiguousIndexPaths.contains(indexPath) {
-            guard ambiguousIndexPaths.count < maximumAmbiguousIndexPaths else { return }
+            if ambiguousIndexPaths.count >= maximumAmbiguousIndexPaths {
+                // The callback has no identity and the bounded shield cannot
+                // represent another path. Ignore later cancellation callbacks
+                // for the session instead of releasing an unknown newer lease.
+                cancellationQuarantineActive = true
+                return
+            }
             ambiguousIndexPaths.insert(indexPath)
             ambiguousIndexPathOrder.append(indexPath)
         }

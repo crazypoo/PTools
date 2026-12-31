@@ -621,7 +621,7 @@ private final class PTAcknowledgementsHeadlessDemoViewController: PTBaseViewCont
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        navigationItem.title = "许可证纯数据"
+        pt_Title = "许可证纯数据"
         view.backgroundColor = .systemBackground
         textView.isEditable = false
         textView.adjustsFontForContentSizeCategory = true
@@ -681,7 +681,7 @@ private final class PTDuoRegressionDemoViewController: PTBaseViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        navigationItem.title = descriptor.titleKey
+        pt_Title = descriptor.titleKey
         view.backgroundColor = .systemBackground
         configureContent()
     }
@@ -902,7 +902,7 @@ private final class PTInspectorUIKitDemoViewController: PTBaseViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        navigationItem.title = "Inspector · UIKit Scene"
+        pt_Title = "Inspector · UIKit Scene"
         view.backgroundColor = .systemBackground
 
         sceneLabel.font = .preferredFont(forTextStyle: .footnote)
@@ -1003,7 +1003,7 @@ private final class PTInspectorSwiftUIDemoViewController: PTBaseViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        navigationItem.title = "Inspector · SwiftUI Scene"
+        pt_Title = "Inspector · SwiftUI Scene"
         let host = UIHostingController(rootView: PTInspectorSwiftUIDemo())
         self.host = host
         addChild(host)
@@ -1062,7 +1062,7 @@ private final class PTDebugConsoleDemoViewController: PTBaseViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        navigationItem.title = "Debug Console · Session"
+        pt_Title = "Debug Console · Session"
         view.backgroundColor = .systemBackground
 
         statusLabel.font = .preferredFont(forTextStyle: .body)
@@ -1140,7 +1140,7 @@ private final class PTDebugConsoleDemoViewController: PTBaseViewController {
 private final class PTInspectorNegativeDemoViewController: PTBaseViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
-        navigationItem.title = "Inspector · Ordinary App Negative"
+        pt_Title = "Inspector · Ordinary App Negative"
         view.backgroundColor = .systemBackground
 
         let title = UILabel()
@@ -1458,6 +1458,20 @@ private final class PTDuoAdaptiveScenarioViewController: PTBaseViewController {
     private let scenarioTitle: String
     private let scenarios: [(String, String)]
 
+    lazy var saveButton:PTBaseButton = {
+        let view = PTBaseButton(type: .system)
+        view.setImage(UIImage(.safari), for: .normal)
+        view.bounds = .init(origin: .zero, size: .init(width: PTAppBaseConfig.share.navBarButtonSize, height: PTAppBaseConfig.share.navBarButtonSize))
+        return view
+    }()
+
+    lazy var organizeButton:PTBaseButton = {
+        let view = PTBaseButton(type: .system)
+        view.setImage(UIImage(.doc), for: .normal)
+        view.bounds = .init(origin: .zero, size: .init(width: PTAppBaseConfig.share.navBarButtonSize, height: PTAppBaseConfig.share.navBarButtonSize))
+        return view
+    }()
+    
     init(title: String, scenarios: [(String, String)]) {
         scenarioTitle = title
         self.scenarios = scenarios
@@ -1473,10 +1487,7 @@ private final class PTDuoAdaptiveScenarioViewController: PTBaseViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         pt_Title = scenarioTitle
-        navigationItem.rightBarButtonItems = [
-            UIBarButtonItem(systemItem: .save),
-            UIBarButtonItem(systemItem: .organize)
-        ]
+        setCustomRightButtons(buttons: [saveButton,organizeButton])
 
         let scrollView = UIScrollView()
         let stack = UIStackView()
@@ -2656,18 +2667,35 @@ private final class PTCollectionRefreshLabViewController: PTBaseViewController {
     @available(*, unavailable)
     required init?(coder: NSCoder) { nil }
 
+    lazy var stressButton:PTBaseButton = {
+        let view = PTBaseButton(type: .custom)
+        view.setTitle("Stress", for: .normal)
+        view.addActionHandlers(handler: { _ in
+            self.runStress()
+        })
+        view.bounds = .init(origin: .zero, size: .init(width: PTAppBaseConfig.share.navBarButtonSize, height: PTAppBaseConfig.share.navBarButtonSize))
+        return view
+    }()
+    
+    lazy var oooButton:PTBaseButton = {
+        let view = PTBaseButton(type: .custom)
+        view.setTitle("YD Sequence", for: .normal)
+        view.addActionHandlers(handler: { _ in
+            self.runYDSearchSideSequence()
+        })
+        view.bounds = .init(origin: .zero, size: .init(width: PTAppBaseConfig.share.navBarButtonSize, height: PTAppBaseConfig.share.navBarButtonSize))
+        return view
+    }()
+    
     override func viewDidLoad() {
         super.viewDidLoad()
-        navigationItem.title = "Diffable Refresh Lab"
+        pt_Title = "Diffable Refresh Lab"
         view.backgroundColor = .systemBackground
         modeControl.selectedSegmentIndex = RefreshMode.item.rawValue
         modeControl.addTarget(self, action: #selector(modeChanged), for: .valueChanged)
         dataModeControl.selectedSegmentIndex = DataMode.reference.rawValue
         dataModeControl.addTarget(self, action: #selector(dataModeChanged), for: .valueChanged)
-        navigationItem.rightBarButtonItems = [
-            UIBarButtonItem(title: "Stress", style: .plain, target: self, action: #selector(runStress)),
-            UIBarButtonItem(title: "YD Sequence", style: .plain, target: self, action: #selector(runYDSearchSideSequence))
-        ]
+        setCustomRightButtons(buttons: [stressButton,oooButton])
         statusLabel.font = .monospacedSystemFont(ofSize: 10, weight: .regular)
         statusLabel.textColor = .secondaryLabel
         statusLabel.numberOfLines = 2

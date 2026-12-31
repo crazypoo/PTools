@@ -56,6 +56,7 @@ PToolsForm,PToolsForm,"{""library"": [""automatic""]}",ios;macos;tvos;watchos;vi
 PToolsHTTPFilePortal,PToolsHTTPFilePortal,"{""library"": [""automatic""]}",ios;macos;tvos;watchos;visionos,yes
 PToolsHTTPServer,PToolsHTTPServer,"{""library"": [""automatic""]}",ios;macos;tvos;watchos;visionos,yes
 PToolsInspectorFontRuntime,PToolsInspectorFontRuntime,"{""library"": [""automatic""]}",ios;macos;tvos;watchos;visionos,yes
+PToolsLocalization,PToolsLocalization,"{""library"": [""automatic""]}",ios;macos;tvos;watchos;visionos,yes
 PToolsLogging,PToolsLogging,"{""library"": [""automatic""]}",ios;macos;tvos;watchos;visionos,yes
 PToolsMap,PToolsMap,"{""library"": [""automatic""]}",ios;macos;tvos;watchos;visionos,yes
 PToolsMapCore,PToolsMapCore,"{""library"": [""automatic""]}",ios;macos;tvos;watchos;visionos,yes

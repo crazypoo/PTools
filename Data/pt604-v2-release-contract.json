@@ -1,0 +1,33 @@
+{
+  "schema": "PT604-V2-High-Frequency-Release-Contract/1",
+  "version": "6.0.4",
+  "status": "IN_PROGRESS",
+  "externalValidation": "PENDING_JAX",
+  "baseline": {
+    "commit": "25ebb9be427adf60d0a67eb6cb4f5cfdb831e4c6",
+    "tree": "824c3d2a0d3eceac61083cb409bb056900657ba7",
+    "tag": "6.0.3"
+  },
+  "v1Anchor": {
+    "commit": "4adf1d1a9139f3544aaba659f79a71f03d8dd696",
+    "tree": "65011acba938d0c88b780a59bce1724e62cd31fc"
+  },
+  "candidatePolicy": {
+    "requiresExactCommitAndTree": true,
+    "requiresAncestryFromV1Anchor": true,
+    "rejectsWorkingTreeAsReleaseEvidence": true,
+    "rejectsPlaceholderCandidate": true
+  },
+  "moduleContract": {
+    "packageManager": "SwiftPM-only",
+    "minimumOS": "iOS 17.0",
+    "swift": "Swift 6",
+    "newProducts": [],
+    "externalValidation": "PENDING_JAX"
+  },
+  "releaseDecision": {
+    "staticGate": "IN_PROGRESS",
+    "runtimeGate": "PENDING_JAX",
+    "tagPolicy": "Do not create or mutate the 6.0.4 tag automatically"
+  }
+}

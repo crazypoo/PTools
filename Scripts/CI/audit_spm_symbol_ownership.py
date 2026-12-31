@@ -74,7 +74,6 @@ KNOWN_SYMBOLS = {
     # 中文：字体运行时现在由独立的 SwiftPM target 直接持有，Inspector UI
     # 不再依赖已经移除的旧 umbrella target。
     "PTFontRuntime": "PToolsInspectorFontRuntime",
-    "PTLayoutButton": "ptools",
     "PTMediaSaveService": "ptools",
     "PTNavBar": "ptools",
     "PTNSLogConsole": "ptools",

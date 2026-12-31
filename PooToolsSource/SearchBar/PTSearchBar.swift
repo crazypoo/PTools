@@ -445,9 +445,12 @@ public class PTSearchBar: UISearchBar {
             return
         }
         requestedSearchImageSize = targetSize
+        let displayScale = window?.screen.scale ?? PTSceneContext.activeWindow()?.screen.scale ?? 1
         searchImageTask = Task { @MainActor [weak self] in
             guard let self else { return }
-            let result = await PTLoadImageFunction.loadImage(contentData: content)
+            let result = await PTLoadImageFunction.loadImage(contentData: content,
+                                                             targetSize: targetSize,
+                                                             displayScale: displayScale)
             guard !Task.isCancelled, self.searchImageGeneration == generation else { return }
             self.processAndSetImage(result: result, targetHeight: targetSize.height, iconState: .search)
         }
@@ -466,10 +469,13 @@ public class PTSearchBar: UISearchBar {
             return
         }
         requestedClearImageSize = targetSize
+        let displayScale = window?.screen.scale ?? PTSceneContext.activeWindow()?.screen.scale ?? 1
 
         clearImageTask = Task { @MainActor [weak self] in
             guard let self = self else { return }
-            let result = await PTLoadImageFunction.loadImage(contentData: clearImage)
+            let result = await PTLoadImageFunction.loadImage(contentData: clearImage,
+                                                             targetSize: targetSize,
+                                                             displayScale: displayScale)
             guard !Task.isCancelled, self.clearImageGeneration == generation else { return }
 
             // 使用原生的 .clear 状态设置图片，无需手动干预控件大小，系统会自适应我们传入的图片尺寸

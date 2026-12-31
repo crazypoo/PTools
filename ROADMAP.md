@@ -10,6 +10,11 @@
 - ✅ H（073～080）已完成 SPM/API/模块所有权审计、Demo/消费者矩阵、现行 PTools pod 残留检查、发布迁移文档、A/B 可复现 runbook、静态门禁和 handoff；证据见 `Data/pt604-v1-*`。
 - ⬜ Xcode consumer、Archive、宿主 runtime、真机、视觉/Accessibility、本地化和 Instruments 性能证据仍由 Jax 验收；未执行项保持 `PENDING_JAX`，不以静态准备替代真实证据。
 
+## PTools 6.0.4 PT604-V2-001～030 高频运行时与发布收口
+
+- ✅ 阶段 A～F（001～030）已完成源码与静态收口：scope/版本门禁、按钮/Cell/RichText、图片/GIF、Collection/Form、Overlay/TabBar/Banner、行为合同、Demo/消费者矩阵、String Catalog/可访问性/隐私合同、PTWeb 依赖闭环和 handoff 均已纳入台账；strict ownership 当前 open=0。
+- ⬜ Xcode、宿主、Archive、真机、视觉、Accessibility、本地化和 Instruments 证据由 Jax 验收；静态门禁不会把 `PENDING_JAX` 记为通过。
+
 ## PTools 6.0.3 PT603-V1-001～060 PTCollectionView 性能专项
 
 - ✅ 阶段 A～F（001～060）已完成源码和静态收口：稳定 ID/事务 owner、增量 geometry、Banner projection、PhotoKit/Skeleton/runtime 生命周期、Performance Lab、consumer acceptance matrix、A/B 模板、release contract 和 candidate-aware gate 均已纳入 ledger。

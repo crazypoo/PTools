@@ -1,0 +1,37 @@
+{
+  "schema": "PT604-V2-High-Frequency-Consumer-Matrix/1",
+  "version": "6.0.4",
+  "phase": "F",
+  "tasks": "PT604-V2-026..030",
+  "status": "STATIC_REVIEWED",
+  "externalValidation": "PENDING_JAX",
+  "directConsumers": [
+    {"path": "PooToolsSource/Button/PTActionLayoutButton.swift", "owner": "canonical high-frequency action control", "contract": "loading/image/render receipt"},
+    {"path": "PooToolsSource/Base/PTFusionCell.swift", "owner": "reusable collection cell", "contract": "dirty domains and async image/text binding"},
+    {"path": "PooToolsSource/PToolsUIFoundation/PTRichTextMediaController.swift", "owner": "rich text media", "contract": "attachment generation and cancellation"},
+    {"path": "PooToolsSource/Core/PTLoadImageFunction.swift", "owner": "shared image loader", "contract": "downsample/cache/in-flight lease"},
+    {"path": "PooToolsSource/Core/PTGifManager.swift", "owner": "GIF scheduler", "contract": "visible-view timer ownership"},
+    {"path": "PooToolsSource/SearchBar/PTSearchBar.swift", "owner": "search input", "contract": "target-size icon loading"},
+    {"path": "PooToolsSource/Base/PTCollectionPrefetchCoordinator.swift", "owner": "PhotoKit prefetch", "contract": "bounded quarantine and lease reattach"},
+    {"path": "PooToolsSource/Base/PTCollectionView.swift", "owner": "collection transaction host", "contract": "stable IDs, physical receipts and pagination admission"},
+    {"path": "PooToolsSource/PToolsForm/PTForm.swift", "owner": "form engine", "contract": "field mutation lease and submit receipt"},
+    {"path": "PooToolsSource/PToolsForm/PTFormView.swift", "owner": "form renderer", "contract": "focus/input refresh and stale approval fencing"},
+    {"path": "PooToolsSource/Overlay/PTOverlayPresentation.swift", "owner": "overlay host", "contract": "same-scene window ownership"},
+    {"path": "PooToolsSource/Base/PTTabBarView.swift", "owner": "tab bar renderer", "contract": "environment-complete presentation signature"},
+    {"path": "PooToolsSource/ScrollBanner/PTBannerView.swift", "owner": "banner renderer", "contract": "logical page and animation callback ordering"},
+    {"path": "PooToolsSource/PToolsWeb/PTWeb.swift", "owner": "UIKit web host", "contract": "explicit SwiftPM bridge/core/umbrella dependencies"}
+  ],
+  "demoConsumers": [
+    {"id": "ui.control-menu", "path": "PooTools/PTDemoCatalog.swift", "scenario": "PTActionLayoutButton menu/loading behavior"},
+    {"id": "ui.tabbar-presentation-gallery", "path": "PooTools/PTDemoCatalog.swift", "scenario": "TabBar modes, overflow, rail, glass and drag physics"},
+    {"id": "ui.cycle-banner", "path": "PooTools/PTDemoCatalog.swift", "scenario": "Banner paging/media lifecycle"},
+    {"id": "ui.collection-refresh-lab", "path": "PooTools/PTDemoCatalog.swift", "scenario": "Collection refresh and stable identity"},
+    {"id": "ui.collection-layout-switch-lab", "path": "PooTools/PTDemoCatalog.swift", "scenario": "Collection layout and waterfall stress"},
+    {"id": "input.form3-controller", "path": "PooTools/PTDemoCatalog.swift", "scenario": "Form validation, keyboard and submit"},
+    {"id": "modern.web-lab", "path": "PooTools/PTDemoCatalog.swift", "scenario": "Offline PTWebViewController consumer"}
+  ],
+  "externalHosts": [
+    {"name": "YD1688", "status": "PENDING_JAX"},
+    {"name": "NeonOcean", "status": "PENDING_JAX"}
+  ]
+}

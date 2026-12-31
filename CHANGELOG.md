@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `6.0.4 PT604-V2`：完成 PT604-V2-001～030 高频运行时与发布收口，覆盖六阶段源码、行为合同、Demo/消费者矩阵、String Catalog/可访问性/隐私合同、PTWeb SwiftPM 依赖闭环、ledger 和 handoff。Xcode、宿主、真机、性能、Archive 与正式 tag 仍由 Jax 验收。
 - `6.0.4 PT604-V1`：PT604-V1-001～080 完成高频 UIKit、Collection 延期项、图片/GIF、PTActionLayoutButton、导航/Overlay/HUD、输入/Picker、TabBar/Banner/Segment/PageControl 的源码与静态收口；H 阶段补齐 SPM/API 所有权、Demo/消费者矩阵、PTLayoutButton 正式迁移、可复现 A/B runbook、版本文档与 release handoff。`PTLayoutButton` 不保留 alias/wrapper，`PTLayoutButtonStyle` 继续由 `PTActionLayoutButton.swift` 提供。Xcode、宿主、真机、视觉、性能、Archive 与正式 tag 仍由 Jax 验收。
 - `6.0.3 PT603-V4`：PT603-V4-001～009 完成 PTCollectionView 最小兼容性/性能发布收口，包含 legacy refresh intent/可信 receipt、Normal/Infinite physical Slot 刷新、Smart Prefetch dataset epoch、PhotoKit reset/teardown、Waterfall append checkpoint/结构化 geometry key、Grid repeated group、公共 API A/B fixture、严格配对 harness、V4 ledger、release contract 和当前 candidate-aware gate。脚本不伪造性能样本；Xcode、宿主、Archive、真机、视觉、Instruments 证据和正式 tag 继续由 Jax 验收。
 - `6.0.3 PT603-V3`：PT603-V3-001～013 完成 PTCollectionView 最终运行时/布局/发布收口，包含 legacy refresh/no-op、ModelStore 结构 owner、projection、Normal/Grid/Waterfall geometry、Waterfall checkpoint、Item Snap、PhotoKit 有界 lease、Smart Prefetch/refresh token、公共 API A/B fixture、真实样本 validator、handoff 和统一 candidate-aware gate。脚本不生成性能样本；Xcode、宿主、Archive、真机、视觉、Instruments 证据和正式 tag 继续由 Jax 验收。

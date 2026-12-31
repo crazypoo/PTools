@@ -27,20 +27,28 @@ jobs:
         with:
           fetch-depth: 0
       # A pushed tag has no workflow_dispatch inputs. Route the candidate by
-      # VERSION; current 6.0.3 uses the unified V3 gate and historical 6.0.2
-      # remains on its immutable Debug gate.
+      # VERSION; every supported version has an explicit candidate gate.
       - name: Validate tagged source candidate
         run: |
-          if [ "$(tr -d '\\n' < VERSION)" = "6.0.3" ]; then
+          version="$(tr -d '\\n' < VERSION)"
+          if [ "$version" = "6.0.4" ]; then
+            python3 Scripts/CI/validate_pt604_v2_release_gate.py --candidate "$GITHUB_SHA" --require-complete --portable-source
+          elif [ "$version" = "6.0.3" ]; then
             python3 Scripts/CI/validate_pt603_v4_release_gate.py --candidate "$GITHUB_SHA" --require-complete --portable-source
-          else
+          elif [ "$version" = "6.0.2" ]; then
             python3 Scripts/CI/validate_pt602_release_gate.py --candidate "$GITHUB_SHA" --portable-source
+          else
+            echo "Unsupported VERSION: $version" >&2
+            exit 1
           fi
       - name: Validate current collection ledger and historical contracts
         run: |
-          if [ "$(tr -d '\\n' < VERSION)" = "6.0.3" ]; then
+          version="$(tr -d '\\n' < VERSION)"
+          if [ "$version" = "6.0.4" ]; then
+            python3 Scripts/CI/validate_pt604_v2_release_gate.py --candidate "$GITHUB_SHA" --require-complete --portable-source
+          elif [ "$version" = "6.0.3" ]; then
             python3 Scripts/CI/validate_pt603_v4_release_gate.py --candidate "$GITHUB_SHA" --require-complete --portable-source
-          else
+          elif [ "$version" = "6.0.2" ]; then
             python3 Scripts/CI/validate_pt602_v3_phase.py
             python3 Scripts/CI/validate_pt602_v4_phase.py --require-complete
             python3 Scripts/CI/validate_pt602_v5_phase.py --require-complete
@@ -48,4 +56,7 @@ jobs:
             python3 Scripts/CI/validate_pt6_consumer_release_contract.py
             python3 Scripts/CI/validate_pt6_privacy_contract.py
             python3 Scripts/CI/validate_pt6_documentation_gate.py
+          else
+            echo "Unsupported VERSION: $version" >&2
+            exit 1
           fi

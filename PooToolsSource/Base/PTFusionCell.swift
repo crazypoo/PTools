@@ -57,13 +57,27 @@ public final class PTFusionContentView: UIView {
     
     public var switchValueChangeBlock: PTCellSwitchBlock?
 
-    public var textActionRegistry: PTTextActionRegistry?
+    public var textActionRegistry: PTTextActionRegistry? {
+        didSet {
+            guard oldValue !== textActionRegistry else { return }
+            lastRenderSignature = nil
+            applyText(cellModel)
+        }
+    }
 
-    public var textInteractionMode: PTTextInteractionMode = .hybrid
+    public var textInteractionMode: PTTextInteractionMode = .hybrid {
+        didSet {
+            guard oldValue != textInteractionMode else { return }
+            lastRenderSignature = nil
+            applyText(cellModel)
+        }
+    }
     
     // MARK: - View Pool（一次创建）
     private var cellModel = PTFusionCellModel()
     private var lastRenderSignature: PTFusionRenderSignature?
+    private var bindingID: String?
+    private var bindingGeneration: UInt64 = 0
     private let leftIcon = UIImageView()
     private let rightIcon = UIImageView()
     private let titleLabel = UILabel()
@@ -249,6 +263,12 @@ extension PTFusionContentView {
     public func configure(model: PTFusionCellModel) {
         let nextSignature = makeRenderSignature(model)
         let previousSignature = lastRenderSignature
+        let bindingChanged = bindingID != model.diffId
+        if bindingChanged {
+            bindingID = model.diffId
+            bindingGeneration &+= 1
+            cancelImageLoads()
+        }
         cellModel = model
 
         // Keep the model reference current for callbacks even when no visual
@@ -263,7 +283,7 @@ extension PTFusionContentView {
         if previousSignature?.text != nextSignature.text {
             applyText(model)
         }
-        if previousSignature?.images != nextSignature.images {
+        if bindingChanged || previousSignature?.images != nextSignature.images {
             applyImages(model)
         }
         lastRenderSignature = nextSignature
@@ -271,6 +291,9 @@ extension PTFusionContentView {
 
     /// 清理复用状态，但保留事件桥接，避免每次复用重复添加按钮事件。
     func resetForReuse() {
+        bindingGeneration &+= 1
+        bindingID = nil
+        cancelImageLoads()
         cellModel = PTFusionCellModel()
         lastRenderSignature = nil
         titleLabel.attributedText = nil
@@ -505,7 +528,6 @@ extension PTFusionContentView {
             ptFusionValueToken(model.moreDisclosureIndicatorSize.width),
             ptFusionValueToken(model.moreDisclosureIndicatorSize.height),
             ptFusionValueToken(model.moreLayoutStyle.rawValue),
-            ptFusionValueToken(model.iCloudDocument),
             ptFusionValueToken(model.haveLine.rawValue),
             ptFusionValueToken(model.haveTopLine.rawValue),
             ptFusionValueToken(model.topLineColor),
@@ -521,11 +543,16 @@ extension PTFusionContentView {
             title.contentHash,
             content.contentHash,
             ptFusionValueToken(model.contentNumberOfLines),
-            ptFusionValueToken(model.contentLineBreakMode.rawValue)
+            ptFusionValueToken(model.contentLineBreakMode.rawValue),
+            textActionRegistry.map { String(describing: ObjectIdentifier($0)) } ?? "none",
+            String(describing: textInteractionMode),
+            ptFusionValueToken(titleLabel.numberOfLines),
+            ptFusionValueToken(contentLabel.numberOfLines)
         ]
         let text = textComponents.joined(separator: "|")
 
         let imageComponents: [String] = [
+            "iCloud:" + model.iCloudDocument,
             ptFusionSourceToken(model.leftImage),
             ptFusionSourceToken(model.contentIcon),
             ptFusionSourceToken(model.disclosureIndicatorImage)
@@ -556,6 +583,13 @@ extension PTFusionContentView {
             return
         }
         imageView.loadImage(contentData: value, iCloudDocumentName: iCloudDocumentName)
+    }
+
+    private func cancelImageLoads() {
+        [leftIcon, rightIcon, disclosure].forEach { imageView in
+            imageView.cancelImageLoad()
+            imageView.image = nil
+        }
     }
     
     private func applySwitch(_ model: PTFusionCellModel) {

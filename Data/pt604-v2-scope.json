@@ -1,0 +1,85 @@
+{
+  "schema": "PT604-V2-High-Frequency-Scope/1",
+  "version": "6.0.4",
+  "baseline": {
+    "commit": "25ebb9be427adf60d0a67eb6cb4f5cfdb831e4c6",
+    "tree": "824c3d2a0d3eceac61083cb409bb056900657ba7",
+    "tag": "6.0.3"
+  },
+  "v1Anchor": {
+    "commit": "4adf1d1a9139f3544aaba659f79a71f03d8dd696",
+    "tree": "65011acba938d0c88b780a59bce1724e62cd31fc"
+  },
+  "scope": {
+    "allowedSourcePatterns": [
+      "PooToolsSource/Core/**",
+      "PooToolsSource/PToolsCore/**",
+      "PooToolsSource/Base/**",
+      "PooToolsSource/Button/**",
+      "PooToolsSource/Cell/**",
+      "PooToolsSource/PToolsUIFoundation/**",
+      "PooToolsSource/ActionsheetAndAlert/**",
+      "PooToolsSource/PhotoPicker/**",
+      "PooToolsSource/ScrollBanner/**",
+      "PooToolsSource/PageControl/**",
+      "PooToolsSource/Search/**",
+      "PooToolsSource/SearchBar/**",
+      "PooToolsSource/SegmentControl/**",
+      "PooToolsSource/Segmented/**",
+      "PooToolsSource/Stepper/**",
+      "PooToolsSource/PToolsForm/**",
+      "PooToolsSource/Input/**",
+      "PooToolsSource/Picker/**",
+      "PooToolsSource/Switch/**",
+      "PooToolsSource/Category/**",
+      "PooToolsSource/Overlay/**",
+      "PooToolsSource/Popover/**",
+      "PooToolsSource/Banner/**",
+      "PooToolsSource/Hud/**",
+      "PooToolsSource/Loading/**",
+      "PooToolsSource/PToolsWeb/PTWeb.swift"
+    ],
+    "allowedSupportPatterns": [
+      "Package.swift",
+      "PooTools.xcodeproj/project.pbxproj",
+      "PooTools/PTDemoCatalog.swift",
+      "PooTools/PTFuncDetailViewController.swift",
+      "PooTools/PTFuncNameViewController.swift",
+      "PooTools/PTSwiftViewController.swift",
+      "PooTools/PTCollectionLayoutSwitchLabViewController.swift",
+      "PooTools/PTImageListViewController.swift",
+      "PooTools/PTTabBarTestOneViewController.swift",
+      "PooTools/PTTestTabbarViewController.swift",
+      "VERSION",
+      "README.md",
+      "ROADMAP.md",
+      "CHANGELOG.md",
+      "RELEASE.md",
+      "Data/pt604-v2-*.json",
+      "Data/pt604-v2-*.md",
+      "Scripts/CI/validate_pt604_v2*.py",
+      "Scripts/CI/pt604_v2*.py",
+      "Scripts/CI/audit_spm_symbol_ownership.py",
+      "Tests/CI/test_validate_pt604_v2*.py",
+      "Tests/CI/test_pt604_v2*.py",
+      "Tests/Fixtures/PT604/**",
+    "report/spm/**",
+      ".github/workflows/pt604-v2-*.yml",
+      ".github/workflows/ptools-governance.yml",
+      ".github/workflows/release-validation.yml"
+    ],
+    "protectedPrefixes": [
+      "PooToolsSource/Debug/",
+      "PooToolsSource/DebugCrash/",
+      "PooToolsSource/DebugFile/",
+      "PooToolsSource/DebugLibs/",
+      "PooToolsSource/DebugUserDefault/"
+    ]
+  },
+  "policy": {
+    "workingTreeIsDevelopmentOnly": true,
+    "releaseRequiresExplicitCandidate": true,
+    "rejectVersionTemporaryFiles": true,
+    "externalValidation": "PENDING_JAX"
+  }
+}

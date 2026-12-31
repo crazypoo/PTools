@@ -19,6 +19,10 @@ PT604-V1-001～080 已完成源码与静态收口。范围包括 Collection 延�
 
 6.0.4 仅使用 Swift Package Manager 的 PTools 入口；Demo 的 CocoaPods 依赖仅服务第三方宿主能力，不包含 PTools/PooTools pod 声明。`PTLayoutButton` 是明确的 breaking change，复杂图文按钮请迁移到 `PTActionLayoutButton`，共享 `PTLayoutButtonStyle` 仍保留在 `PooToolsSource/Button/PTActionLayoutButton.swift`。Xcode、宿主、真机、性能、Accessibility/本地化视觉和 Archive 证据保持 `PENDING_JAX`，本轮不自动创建 tag 或推送。
 
+### 6.0.4 PT604-V2 高频运行时与发布收口
+
+PT604-V2-001～030 已完成六个阶段（A～F）的源码与静态收口，并补齐行为合同、Demo/消费者矩阵、String Catalog/可访问性/隐私合同、PTWeb SwiftPM 依赖闭环和交接记录。V2 继续保持 SwiftPM-only，重点覆盖按钮/加载协调器、Fusion/RichText、图片/GIF、Collection/Form、Overlay/TabBar/Banner/Segment 及最新 PTWeb SwiftPM 依赖闭环。源码门禁、Python 合同和 `git diff --check` 已纳入交接；Xcode、宿主、真机、性能、Archive 和最终 tag 保持 `PENDING_JAX`，详见 `Data/pt604-v2-handoff.md`。
+
 ### 6.0.3 PTCollectionView 性能专项 release boundary
 
 6.0.3 已完成 PT603-V1-001～060 的源码和静态收口，范围锁定在 PTCollectionView、直接关联的布局/滚动/Banner/Prefetch/Skeleton/Cell 协作者、Demo/测试和发布合同。稳定 ID、事务更新、增量 geometry、Banner projection、资源生命周期、Performance Lab、consumer acceptance matrix、A/B 模板和 candidate-aware release gate 由 `Data/pt603-v1-task-ledger.json` 跟踪；基准脚本不伪造耗时，Xcode、宿主、Archive、真机、视觉和 Instruments 证据保持 `PENDING_JAX`。6.0.2 tag 与历史 Debug 代码不被改写，正式 `6.0.3` tag 由 Jax 在外部验收后决定。

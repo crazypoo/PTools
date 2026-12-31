@@ -24,6 +24,7 @@ final class PTRichTextMediaController: NSObject {
     private var resolvedImages: [UUID: (image: UIImage, size: CGSize)] = [:]
     private var pendingMediaIDs: Set<UUID> = []
     private var renderTask: Task<Void, Never>?
+    private var ownerGeneration: UInt64 = 0
 
     init(richText: PTRichText,
          label: UILabel? = nil,
@@ -37,6 +38,9 @@ final class PTRichTextMediaController: NSObject {
     }
 
     func start() {
+        // A controller can be reused by a host. Invalidate every prior load
+        // before admitting the new attachment set.
+        cancel()
         var attachments: [PTRichTextMediaAttachment] = []
         richText.value.enumerateAttribute(.attachment,
                                           in: NSRange(location: 0, length: richText.value.length),
@@ -51,6 +55,7 @@ final class PTRichTextMediaController: NSObject {
     }
 
     func cancel() {
+        ownerGeneration &+= 1
         tokens.values.forEach { $0.cancel() }
         tokens.removeAll(keepingCapacity: false)
         generations.removeAll(keepingCapacity: false)
@@ -61,6 +66,7 @@ final class PTRichTextMediaController: NSObject {
     }
 
     private func load(_ media: PTRichTextMediaAttachment) {
+        let ownerGeneration = self.ownerGeneration
         let generation = (generations[media.id] ?? 0) &+ 1
         generations[media.id] = generation
         media.generation = generation
@@ -103,6 +109,7 @@ final class PTRichTextMediaController: NSObject {
                 }
 
                 guard !Task.isCancelled,
+                      self.ownerGeneration == ownerGeneration,
                       generations[media.id] == generation,
                       media.generation == generation else {
                     return
@@ -117,11 +124,13 @@ final class PTRichTextMediaController: NSObject {
                 pendingMediaIDs.insert(media.id)
                 scheduleRender()
             } catch is CancellationError {
-                guard generations[media.id] == generation else { return }
+                guard self.ownerGeneration == ownerGeneration,
+                      generations[media.id] == generation else { return }
                 media.loadState = .cancelled
                 tokens[media.id] = nil
             } catch {
-                guard generations[media.id] == generation else { return }
+                guard self.ownerGeneration == ownerGeneration,
+                      generations[media.id] == generation else { return }
                 media.loadState = .failed
                 tokens[media.id] = nil
                 let failureImage = media.failureImage
@@ -139,9 +148,12 @@ final class PTRichTextMediaController: NSObject {
 
     private func scheduleRender() {
         guard renderTask == nil else { return }
+        let ownerGeneration = self.ownerGeneration
         renderTask = Task { @MainActor [weak self] in
             await Task.yield()
-            guard let self, !Task.isCancelled else { return }
+            guard let self,
+                  !Task.isCancelled,
+                  self.ownerGeneration == ownerGeneration else { return }
             self.renderTask = nil
             self.applyResolvedAttachments()
         }

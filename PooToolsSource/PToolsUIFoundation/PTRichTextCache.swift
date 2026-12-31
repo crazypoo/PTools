@@ -146,11 +146,31 @@ public struct PTRichTextCacheKey: Hashable, Sendable {
     }
 
     fileprivate var storageKey: String {
-        [kind, contentHash, fontSignature, themeIdentifier, localeIdentifier,
-         String(constrainedWidth), String(constrainedHeight), String(displayScale),
-         contentSizeCategory, String(maximumNumberOfLines), String(lineBreakMode),
-         semanticRevision]
-            .joined(separator: "|")
+        // Length-prefix every field instead of joining raw values with a
+        // delimiter. Locales, semantic revisions, and content hashes may all
+        // contain punctuation; the old delimiter form could alias two
+        // different contexts. The version prefix makes future key changes
+        // explicit while keeping the hot path allocation-light.
+        let fields = [
+            kind,
+            contentHash,
+            fontSignature,
+            themeIdentifier,
+            localeIdentifier,
+            String(constrainedWidth),
+            String(constrainedHeight),
+            String(displayScale),
+            contentSizeCategory,
+            String(maximumNumberOfLines),
+            String(lineBreakMode),
+            semanticRevision
+        ]
+        return fields.reduce(into: "pt-rich-text-key-v2") { key, field in
+            key.append(":")
+            key.append(String(field.utf8.count))
+            key.append(":")
+            key.append(field)
+        }
     }
 }
 

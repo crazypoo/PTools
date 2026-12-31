@@ -26,21 +26,28 @@ jobs:
           pt6_swift_package dump-package > /dev/null
       - name: Validate current PT603 V4 ledger and candidate gate
         run: |
-          if [ "$(tr -d '\\n' < VERSION)" = "6.0.3" ]; then
+          version="$(tr -d '\\n' < VERSION)"
+          if [ "$version" = "6.0.4" ]; then
+            python3 Scripts/CI/validate_pt604_v2_release_gate.py --working-tree
+          elif [ "$version" = "6.0.3" ]; then
             python3 Scripts/CI/validate_pt603_v4_release_gate.py --working-tree --phase A --portable-source
-          else
+          elif [ "$version" = "6.0.2" ]; then
             python3 Scripts/CI/validate_pt602_v3_phase.py
             python3 Scripts/CI/validate_pt602_v4_phase.py --require-complete
             python3 Scripts/CI/validate_pt602_v5_phase.py --require-complete
             python3 Scripts/CI/validate_pt602_release_gate.py --candidate "$GITHUB_SHA" --portable-source
+          else
+            echo "Unsupported VERSION: $version" >&2
+            exit 1
           fi
       - name: Validate current PT6 consumer, privacy and documentation contracts
         run: |
-          if [ "$(tr -d '\\n' < VERSION)" = "6.0.3" ]; then
+          version="$(tr -d '\\n' < VERSION)"
+          if [ "$version" = "6.0.4" ]; then
+            python3 Scripts/CI/validate_pt604_v2_release_gate.py --working-tree
+          elif [ "$version" = "6.0.3" ]; then
             python3 Scripts/CI/validate_pt603_v4_release_gate.py --working-tree --phase A --portable-source
-          else
-            # The historical V6 contract defaults to the PT601 tree. The
-            # 6.0.2 route remains unchanged for historical replay.
+          elif [ "$version" = "6.0.2" ]; then
             python3 Scripts/CI/validate_pt6_v6_contract.py --expected-version 6.0.2
             python3 Scripts/CI/validate_pt6_consumer_release_contract.py
             python3 Scripts/CI/validate_pt6_privacy_contract.py
@@ -49,4 +56,7 @@ jobs:
             python3 Scripts/CI/generate_pt6_api_diff_evidence.py
             python3 Scripts/CI/validate_pt6_host_migration_packet.py
             python3 Scripts/CI/validate_pt6_rc_readiness.py
+          else
+            echo "Unsupported VERSION: $version" >&2
+            exit 1
           fi

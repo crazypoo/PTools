@@ -358,7 +358,10 @@ public extension UIImageView {
     }
     
     /// Start displaying the gif for this UIImageView.
-    func startAnimatingGif() { isPlaying = true }
+    func startAnimatingGif() {
+        isPlaying = true
+        animationManager?.startTimerIfNeeded()
+    }
     
     /// Stop displaying the gif for this UIImageView.
     func stopAnimatingGif() { isPlaying = false }

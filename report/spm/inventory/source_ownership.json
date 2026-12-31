@@ -253,6 +253,9 @@
     "PooToolsSource/Base/PTCollectionModelStore.swift": [
       "ptools"
     ],
+    "PooToolsSource/Base/PTCollectionPerformanceDiagnostics.swift": [
+      "ptools"
+    ],
     "PooToolsSource/Base/PTCollectionPrefetchCoordinator.swift": [
       "ptools"
     ],
@@ -455,9 +458,6 @@
       "ptools"
     ],
     "PooToolsSource/Button/PTCollectionAnimationButton.swift": [
-      "ptools"
-    ],
-    "PooToolsSource/Button/PTLayoutButton.swift": [
       "ptools"
     ],
     "PooToolsSource/Button/PTLoginDescButton.swift": [
@@ -976,6 +976,9 @@
     "PooToolsSource/Core/PTTimeUtils.swift": [
       "ptools"
     ],
+    "PooToolsSource/Core/PTUIRenderReceipt.swift": [
+      "ptools"
+    ],
     "PooToolsSource/Core/PTUpdateTipsViewController.swift": [
       "ptools"
     ],
@@ -1042,10 +1045,16 @@
     "PooToolsSource/Debug/PTDebugCoreExports.swift": [
       "PooToolsDEBUG"
     ],
+    "PooToolsSource/Debug/PTDebugDashboardView.swift": [
+      "PooToolsDEBUG"
+    ],
     "PooToolsSource/Debug/PTDebugFunction.swift": [
       "PooToolsDEBUG"
     ],
     "PooToolsSource/Debug/PTDebugHookRegistry.swift": [
+      "PooToolsDEBUG"
+    ],
+    "PooToolsSource/Debug/PTDebugLogFileWriter.swift": [
       "PooToolsDEBUG"
     ],
     "PooToolsSource/Debug/PTDebugRuntimeExports.swift": [
@@ -1097,9 +1106,6 @@
       "PooToolsDEBUG"
     ],
     "PooToolsSource/DebugCategory/URLCache+PTDebugEX.swift": [
-      "PooToolsDEBUG"
-    ],
-    "PooToolsSource/DebugCategory/URLSessionConfiguration+PTSwizzle.swift": [
       "PooToolsDEBUG"
     ],
     "PooToolsSource/DebugColor/PTColorPickPlugin.swift": [
@@ -1200,6 +1206,9 @@
     ],
     "PooToolsSource/DebugNetwork/PTNetworkCaptureModels.swift": [
       "PToolsDebugNetworkCore"
+    ],
+    "PooToolsSource/DebugNetwork/PTNetworkCaptureSessionAdapter.swift": [
+      "PooToolsDEBUG"
     ],
     "PooToolsSource/DebugNetwork/PTNetworkCaptureStore.swift": [
       "PToolsDebugNetworkCore"
@@ -3391,14 +3400,32 @@
     "PooToolsSource/PToolsDebugConsoleUI/PTConsoleWindow.swift": [
       "PToolsDebugConsoleUI"
     ],
+    "PooToolsSource/PToolsDebugCore/PTDebugCapabilityContracts.swift": [
+      "PToolsDebugCore"
+    ],
     "PooToolsSource/PToolsDebugCore/PTDebugConsoleExports.swift": [
+      "PToolsDebugCore"
+    ],
+    "PooToolsSource/PToolsDebugCore/PTDebugDashboardModels.swift": [
+      "PToolsDebugCore"
+    ],
+    "PooToolsSource/PToolsDebugCore/PTDebugDiagnosticPackage.swift": [
+      "PToolsDebugCore"
+    ],
+    "PooToolsSource/PToolsDebugCore/PTDebugEnvironmentSettings.swift": [
       "PToolsDebugCore"
     ],
     "PooToolsSource/PToolsDebugCore/PTDebugEvents.swift": [
       "PToolsDebugConsoleCore"
     ],
+    "PooToolsSource/PToolsDebugCore/PTDebugPlatformDiagnostics.swift": [
+      "PToolsDebugCore"
+    ],
     "PooToolsSource/PToolsDebugCore/PTDebugSessionOwnerLedger.swift": [
       "PToolsDebugCore"
+    ],
+    "PooToolsSource/PToolsDebugInspectorCore/PTDebugInspectorPixelBudget.swift": [
+      "PToolsDebugInspectorCore"
     ],
     "PooToolsSource/PToolsDebugInspectorCore/PTDebugInspectorSnapshotModels.swift": [
       "PToolsDebugInspectorCore"
@@ -3525,6 +3552,18 @@
     ],
     "PooToolsSource/PToolsHTTPServer/PTHTTPTypes.swift": [
       "PToolsHTTPServer"
+    ],
+    "PooToolsSource/PToolsLocalization/PTLocalizationCore.swift": [
+      "PToolsLocalization"
+    ],
+    "PooToolsSource/PToolsLocalization/PTLocalizationKey.swift": [
+      "PToolsLocalization"
+    ],
+    "PooToolsSource/PToolsLocalization/PTLocalizationResourceBundle.swift": [
+      "PToolsLocalization"
+    ],
+    "PooToolsSource/PToolsLocalization/PTLocalizationService.swift": [
+      "PToolsLocalization"
     ],
     "PooToolsSource/PToolsLogging/Core/PTLogTypes.swift": [
       "PToolsLogging"
@@ -4483,11 +4522,26 @@
     "Tests/PToolsListTests/PTCollectionHeaderSpacingTests.swift": [
       "PToolsListTests"
     ],
+    "Tests/PToolsListTests/PTCollectionPerformanceFixture.swift": [
+      "PToolsListTests"
+    ],
     "Tests/PToolsListTests/PTCollectionScrollContractTests.swift": [
+      "PToolsListTests"
+    ],
+    "Tests/PToolsListTests/PTCollectionTransactionTests.swift": [
+      "PToolsListTests"
+    ],
+    "Tests/PToolsListTests/PTCollectionV3ClosureTests.swift": [
+      "PToolsListTests"
+    ],
+    "Tests/PToolsListTests/PTCollectionV4ClosureTests.swift": [
       "PToolsListTests"
     ],
     "Tests/PToolsListTests/PTListQualityTests.swift": [
       "PToolsListTests"
+    ],
+    "Tests/PToolsLocalizationTests/PTLocalizationTests.swift": [
+      "PToolsLocalizationTests"
     ],
     "Tests/PToolsLoggingTests/PTLoggingFoundationTests.swift": [
       "PToolsLoggingTests"
@@ -4679,5 +4733,5 @@
       "PTAcknowledgementsGenerator"
     ]
   },
-  "source_count": 1559
+  "source_count": 1577
 }

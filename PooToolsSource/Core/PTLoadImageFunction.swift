@@ -280,6 +280,21 @@ private struct PTLoadImageRequestState: Sendable {
     var finished = false
 }
 
+// English: A shared MainActor lease prevents duplicate URL decodes while
+// allowing each view to keep its own cancellation/token boundary.
+// Español: Un lease compartido en MainActor evita decodificaciones URL
+// duplicadas y conserva el límite de cancelación/token de cada vista.
+// 中文：共享的 MainActor lease 防止同一 URL 重复解码，同时保留每个视图自己的取消/token 边界。
+@MainActor
+private final class PTImageInFlightLease {
+    let task: Task<PTLoadImageResult, Never>
+    var consumerCount = 0
+
+    init(task: Task<PTLoadImageResult, Never>) {
+        self.task = task
+    }
+}
+
 @MainActor
 @objcMembers
 public class PTLoadImageFunction: NSObject {
@@ -287,6 +302,7 @@ public class PTLoadImageFunction: NSObject {
     /// Hard upper bound before any image decoder is allowed to materialize
     /// bytes. The bound is intentionally independent from the view size.
     public nonisolated static let maximumImageDataBytes = 64 * 1024 * 1024
+    private static var imageInFlightLeases: [String: PTImageInFlightLease] = [:]
 
     nonisolated private static func detectImageType(from data: Data) -> PTImageType {
         let imageType = data.detectImageType()
@@ -313,6 +329,57 @@ public class PTLoadImageFunction: NSObject {
                           imageType: imageType)
     }
 
+    private static func imageInFlightKey(url: URL,
+                                         iCloudDocumentName: String,
+                                         targetSize: CGSize?,
+                                         displayScale: CGFloat) -> String {
+        let requestKey = PTImageRequestKey(url: url,
+                                           targetSize: targetSize,
+                                           displayScale: displayScale,
+                                           animated: isGIFURL(url))
+        let fields = [requestKey.cacheKey, iCloudDocumentName]
+        return fields.reduce(into: "pt-image-inflight-v1") { key, field in
+            key.append(":")
+            key.append(String(field.utf8.count))
+            key.append(":")
+            key.append(field)
+        }
+    }
+
+    private static func loadURLWithInFlightLease(_ url: URL,
+                                                 iCloudDocumentName: String,
+                                                 progressHandle: PTLoadImageProgressBlock?,
+                                                 targetSize: CGSize?,
+                                                 displayScale: CGFloat) async -> PTLoadImageResult {
+        let key = imageInFlightKey(url: url,
+                                   iCloudDocumentName: iCloudDocumentName,
+                                   targetSize: targetSize,
+                                   displayScale: displayScale)
+        let lease: PTImageInFlightLease
+        if let existing = imageInFlightLeases[key] {
+            lease = existing
+        } else {
+            let task = Task { @MainActor in
+                await handleURL(url,
+                                iCloudDocumentName,
+                                progressHandle,
+                                targetSize,
+                                displayScale)
+            }
+            let created = PTImageInFlightLease(task: task)
+            imageInFlightLeases[key] = created
+            lease = created
+        }
+
+        lease.consumerCount += 1
+        let result = await lease.task.value
+        lease.consumerCount = max(0, lease.consumerCount - 1)
+        if lease.consumerCount == 0, imageInFlightLeases[key] === lease {
+            imageInFlightLeases[key] = nil
+        }
+        return result
+    }
+
     @MainActor public static func loadImage(source: PTImageSource,
                                             iCloudDocumentName: String = "",
                                             progressHandle: PTLoadImageProgressBlock? = nil,
@@ -328,7 +395,11 @@ public class PTLoadImageFunction: NSObject {
         case .color(let color):
             return imageResult(color.createImageWithColor())
         case .url(let url):
-            return await handleURL(url, iCloudDocumentName, progressHandle, targetSize, displayScale)
+            return await loadURLWithInFlightLease(url,
+                                                  iCloudDocumentName: iCloudDocumentName,
+                                                  progressHandle: progressHandle,
+                                                  targetSize: targetSize,
+                                                  displayScale: displayScale)
         case .named(let name):
             return await handleStringContent(name, iCloudDocumentName, progressHandle, targetSize, displayScale)
         case .videoURL(let url, let frameNumber, let maximumSize):
@@ -405,7 +476,11 @@ public class PTLoadImageFunction: NSObject {
         if let url = URL(string: normalizedString),
            let scheme = url.scheme,
            !scheme.isEmpty {
-            return await handleURL(url, iCloudDocumentName, progressHandle, targetSize, displayScale)
+            return await loadURLWithInFlightLease(url,
+                                                  iCloudDocumentName: iCloudDocumentName,
+                                                  progressHandle: progressHandle,
+                                                  targetSize: targetSize,
+                                                  displayScale: displayScale)
         }
 
         if dataUrlString.isSingleEmoji {
@@ -554,6 +629,10 @@ public class PTLoadImageFunction: NSObject {
                   fileSize.int64Value >= 0,
                   fileSize.int64Value <= Int64(maximumDataBytes) else {
                 return nil as UIImage?
+            }
+            guard PTLoadImageFunction.canDecodeImage(at: URL(fileURLWithPath: path),
+                                                     maximumPixelSize: maximumPixelSize) else {
+                return nil
             }
             let image: UIImage?
             if maximumPixelSize != nil {
@@ -833,11 +912,13 @@ public class PTLoadImageFunction: NSObject {
         }
 
         let count = CGImageSourceGetCount(source)
-        guard count > 0, count <= 200 else { return nil }
+        guard count > 0, count <= 200,
+              canDecodeImage(source: source,
+                             frameCount: count,
+                             maximumPixelSize: maximumPixelSize) else { return nil }
         var images: [UIImage] = []
         images.reserveCapacity(count)
         var totalDuration: TimeInterval = 0
-        var totalPixelCount: Int64 = 0
         var decodeFailed = false
 
         let options = imageDecodeOptions(maximumPixelSize: maximumPixelSize)
@@ -849,21 +930,6 @@ public class PTLoadImageFunction: NSObject {
                     return
                 }
 
-                let width = Int64(cgImage.width)
-                let height = Int64(cgImage.height)
-                let framePixels = width.multipliedReportingOverflow(by: height)
-                guard !framePixels.overflow, framePixels.partialValue > 0 else {
-                    decodeFailed = true
-                    return
-                }
-                let totalPixels = totalPixelCount.addingReportingOverflow(framePixels.partialValue)
-                guard !totalPixels.overflow,
-                      totalPixels.partialValue <= 16_777_216 else {
-                    decodeFailed = true
-                    return
-                }
-                totalPixelCount = totalPixels.partialValue
-
                 let frameDuration = PTLoadImageFunction.gifFrameDuration(source: source, index: i)
                 totalDuration += frameDuration
                 images.append(UIImage(cgImage: cgImage,
@@ -874,6 +940,71 @@ public class PTLoadImageFunction: NSObject {
 
         guard !decodeFailed, images.count == count else { return nil }
         return (images, totalDuration)
+    }
+
+    private nonisolated static func canDecodeImage(data: Data,
+                                                   maximumPixelSize: Int?) -> Bool {
+        guard data.count <= maximumImageDataBytes,
+              let source = CGImageSourceCreateWithData(data as CFData, nil) else {
+            return false
+        }
+        return canDecodeImage(source: source,
+                              frameCount: 1,
+                              maximumPixelSize: maximumPixelSize)
+    }
+
+    private nonisolated static func canDecodeImage(at url: URL,
+                                                   maximumPixelSize: Int?) -> Bool {
+        guard let source = CGImageSourceCreateWithURL(url as CFURL, nil) else {
+            return false
+        }
+        return canDecodeImage(source: source,
+                              frameCount: 1,
+                              maximumPixelSize: maximumPixelSize)
+    }
+
+    /// Reads only ImageIO metadata before any frame is materialized. This
+    /// prevents a large source from being decoded first and rejected later.
+    private nonisolated static func canDecodeImage(source: CGImageSource,
+                                                   frameCount: Int,
+                                                   maximumPixelSize: Int?) -> Bool {
+        let safeFrameCount = max(1, frameCount)
+        let dimensionLimit = Int64(max(1, maximumPixelSize ?? PTImageDownsampler.defaultMaximumPixelSize))
+        let pixelBudget: Int64 = 16_777_216
+        var totalPixels: Int64 = 0
+
+        for index in 0..<safeFrameCount {
+            guard let properties = CGImageSourceCopyPropertiesAtIndex(source, index, nil) as NSDictionary?,
+                  let rawWidth = (properties[kCGImagePropertyPixelWidth] as? NSNumber)?.int64Value,
+                  let rawHeight = (properties[kCGImagePropertyPixelHeight] as? NSNumber)?.int64Value,
+                  rawWidth > 0,
+                  rawHeight > 0 else {
+                return false
+            }
+
+            let largestDimension = max(rawWidth, rawHeight)
+            let scale = min(1.0, Double(dimensionLimit) / Double(largestDimension))
+            let scaledWidth = (Double(rawWidth) * scale).rounded(.up)
+            let scaledHeight = (Double(rawHeight) * scale).rounded(.up)
+            guard scaledWidth.isFinite,
+                  scaledHeight.isFinite,
+                  scaledWidth <= Double(Int64.max),
+                  scaledHeight <= Double(Int64.max) else {
+                return false
+            }
+            let width = max(1, Int64(scaledWidth))
+            let height = max(1, Int64(scaledHeight))
+            let framePixels = width.multipliedReportingOverflow(by: height)
+            guard !framePixels.overflow, framePixels.partialValue > 0 else {
+                return false
+            }
+            let nextTotal = totalPixels.addingReportingOverflow(framePixels.partialValue)
+            guard !nextTotal.overflow, nextTotal.partialValue <= pixelBudget else {
+                return false
+            }
+            totalPixels = nextTotal.partialValue
+        }
+        return true
     }
 
     /// Creates ImageIO options that keep decoding lazy and constrain peak pixel memory.
@@ -898,6 +1029,9 @@ public class PTLoadImageFunction: NSObject {
                                                 targetSize: CGSize?,
                                                 maximumPixelSize: Int?,
                                                 displayScale: CGFloat) -> UIImage? {
+        guard canDecodeImage(data: data, maximumPixelSize: maximumPixelSize) else {
+            return nil
+        }
         if maximumPixelSize != nil,
            let image = PTImageDownsampler.decode(data: data,
                                                  targetSize: targetSize,

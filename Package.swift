@@ -906,7 +906,11 @@ let package = Package(
         ),
         .target(
             name: "PToolsWeb",
-            dependencies: ["PToolsWebBridge", "SnapKit"],
+            // PTWeb.swift imports both Web bridge layers directly and inherits
+            // PTBaseViewController from the umbrella UIKit target. Keep every
+            // imported module explicit so SwiftPM does not rely on transitive
+            // dependency visibility.
+            dependencies: ["PToolsWebBridge", "PToolsWebCore", "ptools", "SnapKit"],
             path: "PooToolsSource/PToolsWeb",
             swiftSettings: [.enableUpcomingFeature("StrictConcurrency")]
         ),

@@ -174,6 +174,11 @@ final public class PTTabBarView: UIView {
         let hasOverflowProjection: Bool
         let hasCenterAction: Bool
         let usesScrollableFallback: Bool
+        let safeAreaInsets: UIEdgeInsets
+        let layoutDirection: UIUserInterfaceLayoutDirection
+        let userInterfaceStyle: UIUserInterfaceStyle
+        let contentSizeCategory: String
+        let displayScale: CGFloat
         let effectiveTouchTarget: CGFloat
         let tabContentSpacing: CGFloat
         let reduceMotion: Bool
@@ -829,6 +834,11 @@ final public class PTTabBarView: UIView {
             hasOverflowProjection: dynamicSurface != nil,
             hasCenterAction: hasCenterAction,
             usesScrollableFallback: usesScrollableFallback,
+            safeAreaInsets: safeAreaInsets,
+            layoutDirection: effectiveUserInterfaceLayoutDirection,
+            userInterfaceStyle: traitCollection.userInterfaceStyle,
+            contentSizeCategory: traitCollection.preferredContentSizeCategory.rawValue,
+            displayScale: traitCollection.displayScale,
             effectiveTouchTarget: effectiveTouchTarget,
             tabContentSpacing: appearanceSnapshot.layout.tabContentSpacing,
             reduceMotion: UIAccessibility.isReduceMotionEnabled,
@@ -1129,6 +1139,7 @@ final public class PTTabBarView: UIView {
 
     public override func safeAreaInsetsDidChange() {
         super.safeAreaInsetsDidChange()
+        lastPresentationInputSignature = nil
         setNeedsLayout()
     }
 

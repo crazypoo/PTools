@@ -1907,6 +1907,19 @@ public extension UIView {
                     }
                     try? await Task.sleep(nanoseconds: 16_000_000)
                 }
+
+                // A view that never receives a usable size must reach a
+                // terminal state. Keep the placeholder, release the pending
+                // task reference, and notify the caller instead of silently
+                // leaving an immortal zero-size request behind.
+                guard let self,
+                      self.ptLoadUUID == loadID,
+                      !Task.isCancelled else { return }
+                loadFinish?(PTLoadImageResult(allImages: nil,
+                                              firstImage: nil,
+                                              loadTime: 0,
+                                              imageType: .unknown))
+                self.ptLoadTask = nil
             }
             return
         }

@@ -13,6 +13,12 @@ import PToolsAccessibility
 
 @MainActor
 public final class PTFormView: UIView {
+    private struct FocusIntent {
+        let fieldID: PTFormFieldID
+        let wasEditing: Bool
+        let hadMarkedText: Bool
+    }
+
     public let form: PTFormEngine
     public let listView: PTCollectionView
     public let rendererRegistry: PTFormFieldRendererRegistry
@@ -169,7 +175,7 @@ public final class PTFormView: UIView {
     public func refresh() async {
         refreshTicket &+= 1
         let ticket = refreshTicket
-        let focusedFieldID = currentlyFocusedFieldID()
+        let focusIntent = currentFocusIntent()
         let snapshot = await form.makeSnapshot()
         guard ticket == refreshTicket else { return }
         let snapshotIssues = validationPresentationRevision == snapshot.revision
@@ -190,10 +196,19 @@ public final class PTFormView: UIView {
                                                        configuration: configuration,
                                                        themeAdapter: formTheme,
                                                        validationIssues: snapshotIssues)
-        listView.showCollectionDetail(collectionData: sections, animated: false)
-        if let focusedFieldID {
-            restoreFocusIfNeeded(for: focusedFieldID)
-        }
+        // Diffable may still be holding the old cell immediately after this
+        // call. Restore focus only from the latest apply completion and only
+        // when the same field still represents the user's editing intent.
+        listView.showCollectionDetail(collectionData: sections,
+                                      animated: false,
+                                      finishTask: { [weak self, focusIntent, ticket] _ in
+            guard let self,
+                  ticket == self.refreshTicket,
+                  let focusIntent,
+                  focusIntent.wasEditing,
+                  self.shouldRestoreFocus(focusIntent) else { return }
+            self.restoreFocusIfNeeded(for: focusIntent.fieldID)
+        })
     }
 
     private func dispatchAction(for field: PTFormField) {
@@ -264,20 +279,51 @@ public final class PTFormView: UIView {
 
         let task = Task { @MainActor [weak self] in
             guard let self else { return }
+            var lease: PTFormMutationLease?
             let isCurrent = { @MainActor [weak self] in
                 guard let self else { return false }
                 return !Task.isCancelled && self.fieldMutationReceipts[id] == receipt
             }
+            let cleanup: @MainActor () async -> Bool = { [weak self] in
+                guard let self else { return false }
+                if let lease {
+                    if needsApproval {
+                        try? await self.form.setFieldLoading(false, for: id, using: lease)
+                    }
+                    await self.form.releaseFieldMutation(lease)
+                }
+                guard self.fieldMutationReceipts[id] == receipt else { return false }
+                self.fieldMutationReceipts[id] = nil
+                self.fieldMutationTasks[id] = nil
+                if needsApproval { self.pendingFieldIDs.remove(id) }
+                return true
+            }
             do {
+                lease = try await form.beginFieldMutation(for: id)
+                guard isCurrent() else {
+                    _ = await cleanup()
+                    return
+                }
                 if needsApproval {
-                    try await form.setFieldLoading(true, for: id)
+                    if let lease {
+                        try await form.setFieldLoading(true, for: id, using: lease)
+                    }
                     await refresh()
-                    guard isCurrent() else { return }
+                    guard isCurrent() else {
+                        _ = await cleanup()
+                        return
+                    }
                 }
                 let committed = try await onValueChangeRequest?(id, value) ?? value
-                guard isCurrent() else { return }
-                try await form.setValue(committed, for: id)
-                guard isCurrent() else { return }
+                guard isCurrent(), let lease else {
+                    _ = await cleanup()
+                    return
+                }
+                try await form.setValue(committed, for: id, using: lease)
+                guard isCurrent() else {
+                    _ = await cleanup()
+                    return
+                }
                 validationIssues[id] = nil
                 validationPresentationRevision = nil
                 onEvent?(.valueChanged(id, committed))
@@ -285,7 +331,10 @@ public final class PTFormView: UIView {
                     let validationStartRevision = await form.revision
                     let result = await form.validateField(id)
                     let validationRevision = await form.revision
-                    guard isCurrent() else { return }
+                    guard isCurrent() else {
+                        _ = await cleanup()
+                        return
+                    }
                     if result.isStale || validationStartRevision != validationRevision {
                         validationIssues[id] = nil
                         validationPresentationRevision = nil
@@ -298,19 +347,14 @@ public final class PTFormView: UIView {
                 }
             } catch {
                 // Never commit a rejected switch value; a refresh restores the displayed value.
-                if isCurrent() {
+                if isCurrent(), !isMutationInvalidated(error) {
                     PTFeedbackCenter.shared.emit(.error)
                 }
             }
-            if needsApproval, isCurrent() {
-                try? await form.setFieldLoading(false, for: id)
+            let didCleanup = await cleanup()
+            if didCleanup {
                 await refresh()
             }
-            guard isCurrent() else { return }
-            fieldMutationReceipts[id] = nil
-            fieldMutationTasks[id] = nil
-            if needsApproval { pendingFieldIDs.remove(id) }
-            await refresh()
         }
         fieldMutationTasks[id] = task
     }
@@ -349,16 +393,33 @@ public final class PTFormView: UIView {
         defer {
             if submitReceipt == receipt { submitReceipt = nil }
         }
-        let result = await validate()
-        guard submitReceipt == receipt, !Task.isCancelled else { throw PTFormError.cancelled }
-        guard result.isValid else { throw PTFormError.invalid(result) }
         do {
             try await form.submit(operation)
             guard submitReceipt == receipt, !Task.isCancelled else { throw PTFormError.cancelled }
             PTFeedbackCenter.shared.emit(.success)
             onEvent?(.submissionChanged(.succeeded))
         } catch {
-            PTFeedbackCenter.shared.emit(.error)
+            guard submitReceipt == receipt else { throw PTFormError.cancelled }
+            if case let PTFormError.invalid(result) = error {
+                let revision = await form.revision
+                validationPresentationRevision = revision
+                validationIssues = Dictionary(result.issues.map { ($0.fieldID, $0.message) },
+                                              uniquingKeysWith: { _, last in last })
+                if let issue = result.issues.first {
+                    PTFormAccessibilityAdapter.announceValidationFailure(issue)
+                    PTFeedbackCenter.shared.emit(.validationFailure)
+                    if configuration.validationPolicy.focusesFirstInvalidField {
+                        focusField(issue.fieldID)
+                    }
+                    onEvent?(.validationChanged(issue.fieldID))
+                }
+                await refresh()
+            } else if isValidationInvalidated(error) {
+                await refresh()
+            }
+            if !isMutationInvalidated(error), !isCancellation(error) {
+                PTFeedbackCenter.shared.emit(.error)
+            }
             throw error
         }
     }
@@ -407,6 +468,52 @@ public final class PTFormView: UIView {
             }
         }
         return nil
+    }
+
+    private func currentFocusIntent() -> FocusIntent? {
+        for location in latestLocations {
+            let indexPath = IndexPath(item: location.itemIndex, section: location.sectionIndex)
+            guard let cell = listView.contentCollectionView.cellForItem(at: indexPath) as? PTFormFieldCell,
+                  cell.isEditingField else { continue }
+            return FocusIntent(fieldID: location.fieldID,
+                               wasEditing: true,
+                               hadMarkedText: cell.hasMarkedText)
+        }
+        return nil
+    }
+
+    private func shouldRestoreFocus(_ intent: FocusIntent) -> Bool {
+        guard latestLocations.contains(where: { $0.fieldID == intent.fieldID }) else { return false }
+        // If the user explicitly hid the keyboard while an async refresh was
+        // pending, do not resurrect it. A still-first-responder cell is already
+        // the authoritative editing owner and needs no second focus call.
+        if currentlyFocusedFieldID() == intent.fieldID { return false }
+        if currentlyFocusedFieldID() != nil { return false }
+        // The marked-text bit is captured as part of the IME intent. It does
+        // not force a new responder by itself, but documents that we only
+        // restore the same field rather than a relocated index path.
+        _ = intent.hadMarkedText
+        return true
+    }
+
+    private func isMutationInvalidated(_ error: Error) -> Bool {
+        guard let formError = error as? PTFormError else { return false }
+        if case .mutationInvalidated = formError { return true }
+        return false
+    }
+
+    private func isValidationInvalidated(_ error: Error) -> Bool {
+        guard let formError = error as? PTFormError else { return false }
+        if case .validationInvalidated = formError { return true }
+        return false
+    }
+
+    private func isCancellation(_ error: Error) -> Bool {
+        guard let formError = error as? PTFormError else {
+            return error is CancellationError
+        }
+        if case .cancelled = formError { return true }
+        return false
     }
 
     private func restoreFocusIfNeeded(for id: PTFormFieldID) {

@@ -1,0 +1,31 @@
+{
+  "schema": "PT604-V2-High-Frequency-AB-Manifest/1",
+  "version": "6.0.4",
+  "status": "READY_MANIFEST",
+  "externalValidation": "PENDING_JAX",
+  "candidate": {
+    "commit": "EXACT_CANDIDATE_REQUIRED",
+    "tree": "EXACT_CANDIDATE_REQUIRED"
+  },
+  "host": {
+    "id": "PT604V2HighFrequencyHost",
+    "seed": "0x604_0002",
+    "workloadVersion": "PT604-V2-AB/1"
+  },
+  "schemes": [
+    {"id": "PT604-AB-6.0.3", "revision": "6.0.3", "configuration": "Release"},
+    {"id": "PT604-AB-6.0.4-candidate", "revision": "EXACT_CANDIDATE_REQUIRED", "configuration": "Release"}
+  ],
+  "sampleRules": {
+    "pairedSamples": 5,
+    "warmupRuns": 2,
+    "sameDeviceAndOS": true,
+    "sameSeed": true,
+    "recordedMetrics": ["launch", "render", "memory", "droppedFrames"]
+  },
+  "fixture": {
+    "source": "Tests/Fixtures/PT604/PT604HighFrequencyABHost.swift",
+    "publicAPIOnly": true,
+    "privateDependencies": false
+  }
+}

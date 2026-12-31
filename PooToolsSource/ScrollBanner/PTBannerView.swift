@@ -180,6 +180,7 @@ public class PTBannerView: UIView {
     private var lastReportedPage = -1
     private var lastLayoutSize: CGSize = .zero
     private var reloadGeneration: UInt = 0
+    private var pendingProgrammaticPage: Int?
     private var navigationButtonsInstalled = false
     private var navigationButtonImageGeneration: UInt = 0
     private var appliedNavigationButtonImageGeneration: UInt = 0
@@ -480,6 +481,7 @@ public class PTBannerView: UIView {
 
     private func bannerPageChanged(_ context: PTCollectionPageContext) {
         let index = max(0, min(context.page, max(0, bannerModel.count - 1)))
+        pendingProgrammaticPage = nil
         updatePageControl(index: index, fraction: 0)
         setDescViewHeight(index: index)
         setDescView(index: index)
@@ -488,6 +490,7 @@ public class PTBannerView: UIView {
     private func bannerPageScrollCompleted(_ context: PTCollectionPageContext) {
         isUserDragging = false
         isDecelerating = false
+        pendingProgrammaticPage = nil
         scrollToClosure?(context.page)
         if viewConfig.autoPlayMedia {
             playVisibleVideo()
@@ -794,6 +797,7 @@ extension PTBannerView {
     func reloadBanner(preservingLogicalIdentifier identifier: String? = nil) {
         resumeTask?.cancel()
         resumeTask = nil
+        pendingProgrammaticPage = nil
         layoutIfNeeded()
         reloadGeneration &+= 1
         let generation = reloadGeneration
@@ -1052,13 +1056,25 @@ extension PTBannerView {
         pauseAutomaticScroll()
         resumeTask?.cancel()
 
-        collectionViewHost.scrollToPage(index: index,
-                                         animated: !UIAccessibility.isReduceMotionEnabled)
-        self.setDescView(index: index)
-        self.setDescViewHeight(index: index)
+        let animated = !UIAccessibility.isReduceMotionEnabled
+        guard collectionViewHost.scrollToPage(index: index, animated: animated) else { return }
+        pendingProgrammaticPage = index
+        // The collection host owns the actual page transition. For an animated
+        // jump, wait for its page callback instead of updating the title from a
+        // page that is not visible yet. Reduce-motion jumps update synchronously.
+        if !animated {
+            pendingProgrammaticPage = nil
+            let resolvedIndex = currentIndex()
+            setDescView(index: resolvedIndex)
+            setDescViewHeight(index: resolvedIndex)
+        }
         resumeTask = Task { @MainActor [weak self] in
             try? await Task.sleep(nanoseconds: 1_000_000_000)
-            guard let self, !Task.isCancelled, self.canScheduleAutoScroll else { return }
+            guard let self,
+                  !Task.isCancelled,
+                  self.canScheduleAutoScroll,
+                  self.currentIndex() == index else { return }
+            self.pendingProgrammaticPage = nil
             self.resumeAutomaticScroll()
             self.resumeTask = nil
         }

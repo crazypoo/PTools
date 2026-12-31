@@ -1,0 +1,21 @@
+name: PT604 V2 current candidate safety
+
+on:
+  pull_request:
+  push:
+  workflow_dispatch:
+
+jobs:
+  current-candidate:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Validate PT604 V2 development candidate
+        run: python3 Scripts/CI/validate_pt604_v2_release_gate.py --working-tree
+      - name: Validate PT604 V2 phase A contract
+        run: python3 -m unittest Tests/CI/test_validate_pt604_v2_release_gate.py

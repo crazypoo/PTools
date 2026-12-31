@@ -1,0 +1,56 @@
+{
+  "schema": "PT604-V2-High-Frequency-Task-Ledger/1",
+  "plan": "PTools_6.0.4_V2_High_Frequency_Runtime_Release_Closure_Master_Plan.md",
+  "version": "6.0.4",
+  "baseline": {
+    "commit": "25ebb9be427adf60d0a67eb6cb4f5cfdb831e4c6",
+    "tree": "824c3d2a0d3eceac61083cb409bb056900657ba7",
+    "tag": "6.0.3"
+  },
+  "v1Anchor": {
+    "commit": "4adf1d1a9139f3544aaba659f79a71f03d8dd696",
+    "tree": "65011acba938d0c88b780a59bce1724e62cd31fc"
+  },
+  "statusPolicy": ["PLANNED", "IN_PROGRESS", "DONE", "NO_CHANGE_VERIFIED", "BLOCKED"],
+  "externalValidation": "PENDING_JAX",
+  "phases": [
+    {"id": "A", "tasks": "PT604-V2-001..005", "status": "DONE"},
+    {"id": "B", "tasks": "PT604-V2-006..012", "status": "DONE"},
+    {"id": "C", "tasks": "PT604-V2-013..017", "status": "DONE"},
+    {"id": "D", "tasks": "PT604-V2-018..022", "status": "DONE"},
+    {"id": "E", "tasks": "PT604-V2-023..025", "status": "DONE"},
+    {"id": "F", "tasks": "PT604-V2-026..030", "status": "DONE"}
+  ],
+  "tasks": [
+    {"id":"PT604-V2-001","phase":"A","priority":"P0","status":"DONE","title":"修复当前 scope 的真实变更准入","sourceFiles":["Data/pt604-v2-scope.json","Scripts/CI/validate_pt604_v2_release_gate.py"],"notes":"使用 exact path/directory matching，保护 Debug 历史路径并拒绝 VERSION.tmp。"},
+    {"id":"PT604-V2-002","phase":"A","priority":"P0","status":"DONE","title":"修正 V1 测试和历史证据的可信度","sourceFiles":["Tests/CI/test_validate_pt604_v2_release_gate.py","Data/pt604-v2-task-ledger.json"],"notes":"V2 ledger 连续编号与负例合同已加入；V1 历史台账未改写。"},
+    {"id":"PT604-V2-003","phase":"A","priority":"P0","status":"DONE","title":"统一所有工作流按 VERSION 和 exact SHA 分流","sourceFiles":[".github/workflows/ptools-governance.yml",".github/workflows/release-validation.yml"],"notes":"6.0.2/6.0.3/6.0.4/未知版本均显式路由，未知版本 fail。"},
+    {"id":"PT604-V2-004","phase":"A","priority":"P0","status":"DONE","title":"确定版本、SPM 和 API 的正式入口","sourceFiles":["Package.swift","Scripts/CI/audit_spm_symbol_ownership.py","Data/pt604-v2-release-contract.json"],"notes":"PToolsWeb 明确依赖 ptools；移除已退役 PTLayoutButton ownership probe；当前 target graph cycles=0、strict ownership open=0。"},
+    {"id":"PT604-V2-005","phase":"A","priority":"P0","status":"DONE","title":"A/B manifest 拒绝错候选及伪造 host","sourceFiles":["Data/pt604-v2-ab-manifest.json","Tests/CI/test_validate_pt604_v2_release_gate.py"],"notes":"固定 host/seed/双 Release scheme/sample rules；release mode 拒绝 placeholder candidate，working-tree 仅作开发反馈。"},
+    {"id":"PT604-V2-006","phase":"B","priority":"P0","status":"DONE","title":"PTControlLoadingCoordinator 代际隔离","sourceFiles":["PooToolsSource/Core/PTControlLoadingCoordinator.swift"],"notes":"每次 perform 获得独立 session token；过期 finish/cancel 不得清理新 session；重复请求以 completion(false) 明确拒绝。"},
+    {"id":"PT604-V2-007","phase":"B","priority":"P0","status":"DONE","title":"PTActionLayoutButton 图片状态真正一次加载","sourceFiles":["PooToolsSource/Button/PTActionLayoutButton.swift"],"notes":"使用 token + generation 的 idle/loading/loaded/failed 状态；同资源标题或样式重绘不会重复加载，旧回调不能提交到新资源。"},
+    {"id":"PT604-V2-008","phase":"B","priority":"P0","status":"DONE","title":"渲染等价性、真实布局及 intrinsic 一致","sourceFiles":["PooToolsSource/Button/PTActionLayoutButton.swift"],"notes":"统一 LayoutMetrics，并以 contentLayoutGuide 让 contentEdges 同时参与 intrinsic 与真实约束；布局尺寸变化重新评估图片 token。"},
+    {"id":"PT604-V2-009","phase":"B","priority":"P0","status":"DONE","title":"清理旧专用枚举且保留现代功能","sourceFiles":["PooToolsSource/Button/PTActionLayoutButton.swift"],"notes":"移除 PTLayoutButtonConnerStyle/PTLayoutButtonSizeStyle/PTLayoutButtonTitleAlignmentStyle，全量替换为 PTActionLayoutButton 的 canonical nested types。"},
+    {"id":"PT604-V2-010","phase":"B","priority":"P0","status":"DONE","title":"可交互状态、玻璃和可访问性","sourceFiles":["PooToolsSource/Button/PTActionLayoutButton.swift"],"notes":"保留 UIKit 复合 UIControl.State bitmask；loadingCanTap 与 label 点击一致；loading 前后的 accessibility traits/value 精确恢复。"},
+    {"id":"PT604-V2-011","phase":"B","priority":"P0","status":"DONE","title":"Fusion Cell dirty domain 和异步复用","sourceFiles":["PooToolsSource/Base/PTFusionCell.swift"],"notes":"文本签名包含 registry/mode，图片签名包含 iCloud namespace；binding ID/generation 与复用时 cancelImageLoads 共同隔离旧资源。"},
+    {"id":"PT604-V2-012","phase":"B","priority":"P1","status":"DONE","title":"RichText 缓存键与 TextKit/附件生命周期闭环","sourceFiles":["PooToolsSource/PToolsUIFoundation/PTRichTextCache.swift","PooToolsSource/PToolsUIFoundation/PTRichTextMediaController.swift","PooToolsSource/PToolsUIFoundation/PTRichTextLayout.swift"],"notes":"缓存键改为版本化长度前缀字段；media controller 在 start/cancel 时推进 owner generation，TextKit cache 继续按内容与几何归属 controller。"},
+    {"id":"PT604-V2-013","phase":"C","priority":"P0","status":"DONE","title":"零尺寸图片的终态和释放","sourceFiles":["PooToolsSource/Category/UIView+PTEX.swift"],"notes":"零尺寸等待窗口结束后发出空结果终态并清空任务引用，不再留下无反馈的 pending request。"},
+    {"id":"PT604-V2-014","phase":"C","priority":"P0","status":"DONE","title":"真正共享 image in-flight lease 和缓存 key","sourceFiles":["PooToolsSource/Core/PTLoadImageFunction.swift"],"notes":"URL 与目标尺寸/scale/iCloud namespace 组成版本化 request key；同一 key 共享 MainActor in-flight lease，consumer 归零后释放。"},
+    {"id":"PT604-V2-015","phase":"C","priority":"P0","status":"DONE","title":"GIF / 静态图片解码预算真正位于解码之前","sourceFiles":["PooToolsSource/Core/PTLoadImageFunction.swift"],"notes":"在 CGImageSourceCreateImageAtIndex/UIImage materialize 前读取 ImageIO metadata，预检帧数、降采样尺寸和累计 pixel budget；本地文件同样预检。"},
+    {"id":"PT604-V2-016","phase":"C","priority":"P0","status":"DONE","title":"GIF manager timer、可见性与资源释放","sourceFiles":["PooToolsSource/Core/PTGifManager.swift","PooToolsSource/Category/UIImageView+PTEX.swift","PooToolsSource/Category/NSImageView+PTEX.swift"],"notes":"仅对可见且播放中的 view 推进帧；无 runnable view 或无 managed view 时停止 timer；丢失 superview 的 view 在 tick 中清理。"},
+    {"id":"PT604-V2-017","phase":"C","priority":"P1","status":"DONE","title":"高频图片消费者逐个接上新入口","sourceFiles":["PooToolsSource/SearchBar/PTSearchBar.swift"],"notes":"SearchBar search/clear icon 请求均传入真实 targetSize 与 displayScale，接入统一 downsampling/cache key 管线并保留 generation guard。"},
+    {"id":"PT604-V2-018","phase":"D","priority":"P0","status":"DONE","title":"PhotoKit quarantine 容量耗尽和重新 attach","sourceFiles":["PooToolsSource/Base/PTCollectionPrefetchCoordinator.swift"],"notes":"池满/路径容量不足时进入有界 quarantine，释放后按 generation/targetSize 重新 attach；ambiguity 达上限后对后续取消回调全局 fail-closed，真正 teardown 才清空 callback proof。"},
+    {"id":"PT604-V2-019","phase":"D","priority":"P0","status":"DONE","title":"Legacy pagination admission 与实际 mutation 一致","sourceFiles":["PooToolsSource/Base/PTCollectionView.swift"],"notes":"legacy append 在 queued closure 执行时重新验证当前 token、dataset epoch 和入场时稳定 Section ID；数据集替换或 token 过期时不再污染新数据集，普通无 token insert 保持原兼容行为。"},
+    {"id":"PT604-V2-020","phase":"D","priority":"P1","status":"DONE","title":"Collection geometry/cache 和物理 binding 回归证明","sourceFiles":["PooToolsSource/Base/PTCollectionView.swift"],"notes":"保留 603 的显式 geometry/measurement proof 与 bounded cache；补齐 visible content fast path 后的 physical-slot receipt 提交，避免下一次更新依据旧 logical occupant 误 reload。"},
+    {"id":"PT604-V2-021","phase":"D","priority":"P0","status":"DONE","title":"Form 字段 mutator 与 submit receipt 原子化","sourceFiles":["PooToolsSource/PToolsForm/PTForm.swift","PooToolsSource/PToolsForm/PTFormView.swift"],"notes":"PTFormEngine 新增 actor-owned PTFormMutationLease，旧审批无法提交到新字段代次；loading cleanup 只由当前 lease 执行；submit 改为直接使用 engine 的 snapshot/validation/submit 原子链，保留 invalid 结果展示。"},
+    {"id":"PT604-V2-022","phase":"D","priority":"P1","status":"DONE","title":"Form refresh 与焦点、Search/Input/Picker 增量回归","sourceFiles":["PooToolsSource/PToolsForm/PTForm.swift","PooToolsSource/PToolsForm/PTFormView.swift"],"notes":"refresh 的焦点恢复移动到最新 Diffable completion，并按 field ID/编辑状态/IME marked-text 意图校验；Cell 保留正在编辑的输入视图，避免异步 refresh 依据旧 indexPath 重唤起错误字段。"},
+    {"id":"PT604-V2-023","phase":"E","priority":"P0","status":"DONE","title":"Overlay Host 同 Scene 约束必须在 API 边界生效","sourceFiles":["PooToolsSource/Overlay/PTOverlayPresentation.swift"],"notes":"Host 固定保存创建时 owningScene；attached 初始窗口、attach 和 rebind 均要求严格同一 UIWindowScene，且不允许把自有 overlay window 当作 attached 宿主。"},
+    {"id":"PT604-V2-024","phase":"E","priority":"P1","status":"DONE","title":"TabBar、Banner、Segment/Page 的渲染签名及动画一致性","sourceFiles":["PooToolsSource/Base/PTTabBarView.swift","PooToolsSource/ScrollBanner/PTBannerView.swift"],"notes":"TabBar presentation signature 纳入 safe area、布局方向、界面风格、动态字体类别和 display scale；Banner 的 page-control 跳转等待 Collection Host 的真实 page callback，避免动画未到达时提前切换标题，并保留 reload generation/稳定 ID 恢复。Segment/Page 已核对稳定 ID 增量路径，无需额外重建。"},
+    {"id":"PT604-V2-025","phase":"E","priority":"P1","status":"DONE","title":"真实 render receipt 与 shared UI 环境隔离","sourceFiles":["PooToolsSource/Core/PTUIRenderReceipt.swift","PooToolsSource/Button/PTActionLayoutButton.swift"],"notes":"PTUIRenderReceipt 保持无 payload 的不可变 revision proof；PTActionLayoutButton 改为每个实例独立 UUID ownerID，renderReceipt/renderState 和异步图片代次均不会与同类按钮共享身份。"},
+    {"id":"PT604-V2-026","phase":"F","priority":"P0","status":"DONE","title":"V1 marker 测试提升为可执行行为合同","sourceFiles":["Tests/CI/test_pt604_v2_behavior_contract.py"],"notes":"把 generation/scene/render/collection/form/web 的关键行为边界转成可执行的源码合同，并纳入阶段门禁。"},
+    {"id":"PT604-V2-027","phase":"F","priority":"P0","status":"DONE","title":"Demo 与直接消费者完整落地","sourceFiles":["PooTools/PTDemoCatalog.swift","Data/pt604-v2-consumer-matrix.json"],"notes":"审计现有 Demo 路由与高频直接消费者，补齐可追溯消费矩阵；宿主运行时仍由 Jax 验收。"},
+    {"id":"PT604-V2-028","phase":"F","priority":"P0","status":"DONE","title":"String Catalog、可访问性/隐私的语义差异","sourceFiles":["Tests/CI/test_pt604_v2_localization_privacy_contract.py"],"notes":"增加 String Catalog locale/plural 完整性、按钮可访问性语义与 payload-free render receipt 的合同，并复用隐私清单校验。"},
+    {"id":"PT604-V2-029","phase":"F","priority":"P0","status":"DONE","title":"最新 PTWebViewController 继承变更的 SwiftPM 依赖闭环","sourceFiles":["PooToolsSource/PToolsWeb/PTWeb.swift","Package.swift"],"notes":"PToolsWeb target 显式声明 PToolsWebCore、PToolsWebBridge、ptools 和 SnapKit，解除对传递依赖的隐式编译假设。"},
+    {"id":"PT604-V2-030","phase":"F","priority":"P0","status":"DONE","title":"正式 6.0.4 candidate 交付及是否打 tag 的决策","sourceFiles":["Data/pt604-v2-handoff.md","README.md","ROADMAP.md","CHANGELOG.md","RELEASE.md"],"notes":"完成六阶段源码/静态交接与外部验收边界说明；未创建 tag 或推送，正式 6.0.4 tag 仍由 Jax 在外部验证后决定。"}
+  ]
+}
