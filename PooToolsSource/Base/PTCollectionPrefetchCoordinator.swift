@@ -19,6 +19,7 @@ final class PTCollectionPhotoPrefetchCoordinator {
         let asset: PHAsset
         var leaseCount: Int
         var lastUseTick: UInt64
+        var isStarted: Bool
     }
 
     private struct Generation: Equatable {
@@ -73,6 +74,11 @@ final class PTCollectionPhotoPrefetchCoordinator {
     // unrepresentable late callback from consuming a newer lease.
     private var cancellationQuarantineActive = false
     private var accessTick: UInt64 = 0
+    // Bounded authoritative near-viewport window used while draining an
+    // older quarantined intent. This prevents the drain from evicting an
+    // asset that is still held by a recent visible/adjacent lease.
+    private var authoritativeHotAssetIdentifiers = Set<String>()
+    private var authoritativeHotIndexPaths = Set<IndexPath>()
 
     // Each UIKit prefetch callback owns one lease per index path. Resolving the
     // asset again during cancellation is unsafe because a Diffable snapshot may
@@ -99,10 +105,10 @@ final class PTCollectionPhotoPrefetchCoordinator {
             uniqueEntries.append(entry)
         }
 
-        var assetsToStart: [PHAsset] = []
-        var assetsStarted = Set<String>()
         let hotAssetIdentifiers = Set(uniqueEntries.map { $0.asset.localIdentifier })
         let hotIndexPaths = Set(uniqueEntries.map(\.indexPath))
+        let protectedAssetIdentifiers = authoritativeHotAssetIdentifiers.union(hotAssetIdentifiers)
+        let protectedIndexPaths = authoritativeHotIndexPaths.union(hotIndexPaths)
         for entry in uniqueEntries {
             let identifier = entry.asset.localIdentifier
             accessTick &+= 1
@@ -117,9 +123,9 @@ final class PTCollectionPhotoPrefetchCoordinator {
                 continue
             }
             if cachedAssets[identifier] == nil {
-                ensureAssetCapacity(protecting: hotAssetIdentifiers)
+                ensureAssetCapacity(protecting: protectedAssetIdentifiers)
             }
-            ensureLogicalCapacity(protecting: hotIndexPaths)
+            ensureLogicalCapacity(protecting: protectedIndexPaths)
             // An ambiguous path is still allowed to acquire a new lease. Its
             // cancel callback is shielded, but prefetch must not be disabled
             // for the remainder of the view lifetime.
@@ -136,11 +142,9 @@ final class PTCollectionPhotoPrefetchCoordinator {
             } else if cachedAssets.count < maximumCachedAssets {
                 cachedAssets[identifier] = CachedAsset(asset: entry.asset,
                                                        leaseCount: 1,
-                                                       lastUseTick: accessTick)
+                                                       lastUseTick: accessTick,
+                                                       isStarted: false)
                 acquiredIdentifiers.append(identifier)
-                if assetsStarted.insert(identifier).inserted {
-                    assetsToStart.append(entry.asset)
-                }
             }
 
             // A full asset pool is a valid no-op. Do not retain an empty lease
@@ -163,12 +167,13 @@ final class PTCollectionPhotoPrefetchCoordinator {
         }
         pruneRetiredLeasesIfNeeded()
         pruneRetiredPathMappings()
-        drainQuarantine()
-        guard !assetsToStart.isEmpty else { return }
-        imageManager.startCachingImages(for: assetsToStart,
-                                        targetSize: normalizedSize,
-                                        contentMode: .aspectFill,
-                                        options: nil)
+        pruneLogicalRecency()
+        authoritativeHotIndexPaths.formUnion(hotIndexPaths)
+        authoritativeHotAssetIdentifiers.formUnion(hotAssetIdentifiers)
+        refreshAuthoritativeWindow()
+        drainQuarantine(protectingAssetIdentifiers: protectedAssetIdentifiers,
+                        protectingIndexPaths: protectedIndexPaths)
+        settlePhotoKitCache()
     }
 
     func cancel(indexPaths: [IndexPath], targetSize: CGSize, displayScale: CGFloat) {
@@ -236,7 +241,11 @@ final class PTCollectionPhotoPrefetchCoordinator {
         }
         pruneRetiredLeasesIfNeeded()
         pruneRetiredPathMappings()
-        drainQuarantine()
+        pruneLogicalRecency()
+        refreshAuthoritativeWindow()
+        drainQuarantine(protectingAssetIdentifiers: authoritativeHotAssetIdentifiers,
+                        protectingIndexPaths: authoritativeHotIndexPaths)
+        settlePhotoKitCache()
     }
 
     func removeAll() {
@@ -248,6 +257,7 @@ final class PTCollectionPhotoPrefetchCoordinator {
         quarantineOrder.removeAll(keepingCapacity: true)
         releaseCachedAssets()
         pruneRetiredLeasesIfNeeded()
+        pruneLogicalRecency()
     }
 
     /// Releases the physical PhotoKit cache when the collection temporarily
@@ -261,6 +271,7 @@ final class PTCollectionPhotoPrefetchCoordinator {
         releaseCachedAssets()
         pruneRetiredLeasesIfNeeded()
         pruneRetiredPathMappings()
+        pruneLogicalRecency()
     }
 
     /// Clear callback evidence only when the collection leaves its lifecycle
@@ -278,6 +289,8 @@ final class PTCollectionPhotoPrefetchCoordinator {
         quarantineOrder.removeAll(keepingCapacity: false)
         cancellationQuarantineActive = false
         accessTick = 0
+        authoritativeHotAssetIdentifiers.removeAll(keepingCapacity: false)
+        authoritativeHotIndexPaths.removeAll(keepingCapacity: false)
         activeGeneration = nil
     }
 
@@ -299,11 +312,14 @@ final class PTCollectionPhotoPrefetchCoordinator {
         }
         pruneRetiredLeasesIfNeeded()
         pruneRetiredPathMappings()
+        pruneLogicalRecency()
     }
 
     private func releaseCachedAssets() {
         if !cachedAssets.isEmpty {
-            let assets = cachedAssets.values.map(\.asset)
+            let assets = cachedAssets.values
+                .filter { $0.isStarted }
+                .map(\.asset)
             let targetSize = cachedTargetSize
             cachedAssets.removeAll(keepingCapacity: false)
             cachedTargetSize = .zero
@@ -324,6 +340,7 @@ final class PTCollectionPhotoPrefetchCoordinator {
         }
         pruneRetiredLeasesIfNeeded()
         pruneRetiredPathMappings()
+        pruneLogicalRecency()
     }
 
     private func release(assetIdentifiers: [String], targetSize: CGSize) {
@@ -334,7 +351,9 @@ final class PTCollectionPhotoPrefetchCoordinator {
             cachedAsset.leaseCount -= 1
             if cachedAsset.leaseCount <= 0 {
                 cachedAssets.removeValue(forKey: identifier)
-                assetsToStop.append(cachedAsset.asset)
+                if cachedAsset.isStarted {
+                    assetsToStop.append(cachedAsset.asset)
+                }
             } else {
                 cachedAssets[identifier] = cachedAsset
             }
@@ -367,10 +386,12 @@ final class PTCollectionPhotoPrefetchCoordinator {
 
     private func evictCachedAsset(identifier: String) {
         guard let cachedAsset = cachedAssets.removeValue(forKey: identifier) else { return }
-        imageManager.stopCachingImages(for: [cachedAsset.asset],
-                                       targetSize: cachedTargetSize,
-                                       contentMode: .aspectFill,
-                                       options: nil)
+        if cachedAsset.isStarted {
+            imageManager.stopCachingImages(for: [cachedAsset.asset],
+                                           targetSize: cachedTargetSize,
+                                           contentMode: .aspectFill,
+                                           options: nil)
+        }
 
         for (leaseID, var lease) in Array(leases) {
             guard !lease.isReleased,
@@ -406,6 +427,9 @@ final class PTCollectionPhotoPrefetchCoordinator {
                             targetSize: CGSize) {
         guard generation == activeGeneration,
               !entry.asset.localIdentifier.isEmpty else { return }
+        if !pathHasActiveLease(entry.indexPath) {
+            lastUseTickByIndexPath.removeValue(forKey: entry.indexPath)
+        }
         if quarantinedEntries[entry.indexPath] == nil {
             quarantineOrder.append(entry.indexPath)
         }
@@ -415,6 +439,9 @@ final class PTCollectionPhotoPrefetchCoordinator {
         while quarantineOrder.count > maximumQuarantinedEntries {
             let removed = quarantineOrder.removeFirst()
             quarantinedEntries.removeValue(forKey: removed)
+            if !pathHasActiveLease(removed) {
+                lastUseTickByIndexPath.removeValue(forKey: removed)
+            }
             // An evicted intent still needs a bounded tombstone. Otherwise a
             // late cancel for this path could consume a future lease at the
             // same IndexPath.
@@ -428,13 +455,12 @@ final class PTCollectionPhotoPrefetchCoordinator {
         quarantineOrder.removeAll { $0 == indexPath }
     }
 
-    private func drainQuarantine() {
+    private func drainQuarantine(protectingAssetIdentifiers: Set<String>,
+                                 protectingIndexPaths: Set<IndexPath>) {
         guard let generation = activeGeneration,
               cachedTargetSize != .zero,
               !quarantineOrder.isEmpty else { return }
 
-        var assetsToStart: [PHAsset] = []
-        var assetsStarted = Set<String>()
         var cursor = 0
         while cursor < quarantineOrder.count {
             let indexPath = quarantineOrder[cursor]
@@ -446,7 +472,7 @@ final class PTCollectionPhotoPrefetchCoordinator {
                 removeQuarantine(for: indexPath)
                 continue
             }
-            ensureLogicalCapacity(protecting: [indexPath])
+            ensureLogicalCapacity(protecting: protectingIndexPaths.union([indexPath]))
             guard canRetainLease(for: indexPath) else {
                 cursor += 1
                 continue
@@ -463,15 +489,13 @@ final class PTCollectionPhotoPrefetchCoordinator {
                 cachedAssets[identifier] = cachedAsset
                 acquiredIdentifiers.append(identifier)
             } else {
-                ensureAssetCapacity(protecting: [identifier])
+                ensureAssetCapacity(protecting: protectingAssetIdentifiers.union([identifier]))
                 if cachedAssets.count < maximumCachedAssets {
                     cachedAssets[identifier] = CachedAsset(asset: entry.asset,
                                                            leaseCount: 1,
-                                                           lastUseTick: accessTick)
+                                                           lastUseTick: accessTick,
+                                                           isStarted: false)
                     acquiredIdentifiers.append(identifier)
-                    if assetsStarted.insert(identifier).inserted {
-                        assetsToStart.append(entry.asset)
-                    }
                 }
             }
             guard !acquiredIdentifiers.isEmpty else {
@@ -490,17 +514,79 @@ final class PTCollectionPhotoPrefetchCoordinator {
         }
         pruneRetiredLeasesIfNeeded()
         pruneRetiredPathMappings()
-        guard !assetsToStart.isEmpty else { return }
-        imageManager.startCachingImages(for: assetsToStart,
+    }
+
+    /// Completes one physical PhotoKit transaction after all logical lease
+    /// changes and evictions have settled. Only assets still retained by the
+    /// final ledger are started, and an asset is stopped only if it was really
+    /// started earlier in this coordinator.
+    private func settlePhotoKitCache() {
+        guard cachedTargetSize != .zero else { return }
+        let pending = cachedAssets.values.filter { !$0.isStarted }
+        guard !pending.isEmpty else { return }
+
+        let assets = pending.map(\.asset)
+        imageManager.startCachingImages(for: assets,
                                         targetSize: cachedTargetSize,
                                         contentMode: .aspectFill,
                                         options: nil)
+        for asset in assets {
+            let identifier = asset.localIdentifier
+            guard var cachedAsset = cachedAssets[identifier] else { continue }
+            cachedAsset.isStarted = true
+            cachedAssets[identifier] = cachedAsset
+        }
     }
 
     private func makeLeaseID() -> UInt64 {
         nextLeaseID &+= 1
         if nextLeaseID == 0 { nextLeaseID = 1 }
         return nextLeaseID
+    }
+
+    private func pathHasActiveLease(_ indexPath: IndexPath) -> Bool {
+        (leaseIDsByIndexPath[indexPath] ?? []).contains {
+            leases[$0]?.isReleased == false
+        }
+    }
+
+    private func pruneLogicalRecency() {
+        let activePaths = Set(leaseIDsByIndexPath.keys.filter { pathHasActiveLease($0) })
+        lastUseTickByIndexPath = lastUseTickByIndexPath.filter {
+            activePaths.contains($0.key)
+        }
+    }
+
+    /// Keeps the protected near-viewport window derived from active leases,
+    /// rather than from every historical prefetch callback.
+    private func refreshAuthoritativeWindow() {
+        pruneLogicalRecency()
+        authoritativeHotIndexPaths = Set(authoritativeHotIndexPaths.filter {
+            pathHasActiveLease($0)
+        })
+        if authoritativeHotIndexPaths.count > maximumRetainedIndexPaths {
+            let sorted = authoritativeHotIndexPaths.sorted {
+                (lastUseTickByIndexPath[$0] ?? 0) > (lastUseTickByIndexPath[$1] ?? 0)
+            }
+            authoritativeHotIndexPaths = Set(sorted.prefix(maximumRetainedIndexPaths))
+        }
+
+        var identifiers = authoritativeHotAssetIdentifiers.filter {
+            cachedAssets[$0] != nil
+        }
+        for indexPath in authoritativeHotIndexPaths {
+            for leaseID in leaseIDsByIndexPath[indexPath] ?? [] {
+                guard let lease = leases[leaseID], !lease.isReleased else { continue }
+                identifiers.formUnion(lease.assetIdentifiers)
+            }
+        }
+        if identifiers.count > maximumCachedAssets {
+            let sorted = identifiers.sorted {
+                (cachedAssets[$0]?.lastUseTick ?? 0) > (cachedAssets[$1]?.lastUseTick ?? 0)
+            }
+            identifiers = Set(sorted.prefix(maximumCachedAssets))
+        }
+        authoritativeHotAssetIdentifiers = identifiers
     }
 
     private func pruneRetiredLeasesIfNeeded(reserving additionalLeaseCount: Int = 0) {
@@ -657,6 +743,7 @@ final class PTCollectionPhotoPrefetchCoordinator {
                     indexPathByLeaseID.removeValue(forKey: leaseID)
                 }
             }
+            lastUseTickByIndexPath.removeValue(forKey: removed)
         }
         // Retain the queue and active leases while the path is shielded. A
         // later cancellation for this path is ignored conservatively, so

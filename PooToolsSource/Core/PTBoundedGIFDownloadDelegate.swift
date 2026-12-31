@@ -11,6 +11,7 @@ enum PTGIFDownloadFailure: Error, Sendable {
     case invalidResponse
     case resourceTooLarge
     case transport(String)
+    case customSessionDelegateUnsupported
 }
 
 /// Keeps GIF downloads bounded even when a caller supplies a custom URLSession.

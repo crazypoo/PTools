@@ -419,10 +419,15 @@ public class PTLoadImageFunction: NSObject {
     }
 
     private static func imageCacheFormat(for key: String, image: UIImage) -> PTImageCacheFormat {
-        if imageCacheMetadata[key]?.format == .gif {
-            return .gif
+        let resolvedFormat = imageCacheFormat(for: image)
+        if let metadata = imageCacheMetadata[key], metadata.format != resolvedFormat {
+            // Metadata is only a bounded hint. If the cache payload no longer
+            // agrees with it, discard the hint instead of turning a static
+            // payload into a GIF (or vice versa).
+            imageCacheMetadata.removeValue(forKey: key)
+            imageCacheMetadataOrder.removeAll { $0 == key }
         }
-        return imageCacheFormat(for: image)
+        return resolvedFormat
     }
 
     private static func imageCacheFormat(for image: UIImage) -> PTImageCacheFormat {
@@ -430,7 +435,7 @@ public class PTLoadImageFunction: NSObject {
            detectImageType(from: data) == .gif {
             return .gif
         }
-        if (image.images?.count ?? 0) > 1 || (image.kf.imageFrameCount ?? 0) > 1 {
+        if image.images != nil || (image.kf.imageFrameCount ?? 0) > 0 {
             return .gif
         }
         return .staticImage
@@ -752,11 +757,12 @@ public class PTLoadImageFunction: NSObject {
         }
         let imageType = detectImageType(from: data)
         let maximumPixelSize = maximumPixelSize(for: targetSize, displayScale: displayScale)
-        let maximumPixelBounds = pixelTargetSize(targetSize, scale: displayScale)
+        let maximumPixelBounds = imagePixelBounds(targetSize, scale: displayScale)
 
         if imageType == .gif {
             let decodeTask = Task.detached(priority: .userInitiated) {
                 PTLoadImageFunction.decodeGIF(data: data,
+                                              targetSize: targetSize,
                                               maximumPixelSize: maximumPixelSize,
                                               maximumPixelBounds: maximumPixelBounds,
                                               displayScale: displayScale)
@@ -778,7 +784,6 @@ public class PTLoadImageFunction: NSObject {
         let decodeTask = Task.detached(priority: .userInitiated) {
             PTLoadImageFunction.decodeImage(data: data,
                                             targetSize: targetSize,
-                                            maximumPixelSize: maximumPixelSize,
                                             maximumPixelBounds: maximumPixelBounds,
                                             displayScale: displayScale)
         }
@@ -794,8 +799,7 @@ public class PTLoadImageFunction: NSObject {
     private static func loadFromLocalFileAsync(path: String,
                                                targetSize: CGSize? = nil,
                                                displayScale: CGFloat = 1) async -> PTLoadImageResult {
-        let maximumPixelSize = maximumPixelSize(for: targetSize, displayScale: displayScale)
-        let maximumPixelBounds = pixelTargetSize(targetSize, scale: displayScale)
+        let maximumPixelBounds = imagePixelBounds(targetSize, scale: displayScale)
         let maximumDataBytes = maximumImageDataBytes
         let decodeTask = Task.detached(priority: .userInitiated) {
             guard !Task.isCancelled,
@@ -806,17 +810,13 @@ public class PTLoadImageFunction: NSObject {
                 return nil as UIImage?
             }
             guard PTLoadImageFunction.canDecodeImage(at: URL(fileURLWithPath: path),
-                                                     maximumPixelSize: maximumPixelSize) else {
+                                                     targetSize: targetSize,
+                                                     displayScale: displayScale) else {
                 return nil
             }
-            let image: UIImage?
-            if maximumPixelSize != nil {
-                image = PTImageDownsampler.decode(url: URL(fileURLWithPath: path),
+            let image = PTImageDownsampler.decode(url: URL(fileURLWithPath: path),
                                                   targetSize: targetSize,
                                                   scale: displayScale)
-            } else {
-                image = UIImage(contentsOfFile: path)
-            }
             guard !Task.isCancelled,
                   let image,
                   imageFitsPixelBudget(image, maximumPixelBounds: maximumPixelBounds) else {
@@ -939,7 +939,7 @@ public class PTLoadImageFunction: NSObject {
             if case .preloadAllAnimationData = $0 { return false }
             return true
         }
-        let maximumPixelBounds = pixelTargetSize(targetSize, scale: displayScale)
+        let maximumPixelBounds = imagePixelBounds(targetSize, scale: displayScale)
         for key in imageCacheKeys(for: url,
                                   targetSize: targetSize,
                                   displayScale: displayScale) {
@@ -951,6 +951,7 @@ public class PTLoadImageFunction: NSObject {
                     guard let animatedResult = await animatedResult(
                         from: result,
                         allowDataFallback: true,
+                        targetSize: targetSize,
                         maximumPixelSize: maximumPixelSize(for: targetSize,
                                                           displayScale: displayScale),
                         maximumPixelBounds: maximumPixelBounds,
@@ -1045,6 +1046,7 @@ public class PTLoadImageFunction: NSObject {
     /// 仅在需要时从 Kingfisher 的下载数据恢复 GIF 动画帧。
     private static func animatedResult(from value: ImageCacheResult,
                                        allowDataFallback: Bool,
+                                       targetSize: CGSize? = nil,
                                        maximumPixelSize: Int? = nil,
                                        maximumPixelBounds: CGSize? = nil,
                                        cacheFormat: PTImageCacheFormat? = nil,
@@ -1078,7 +1080,9 @@ public class PTLoadImageFunction: NSObject {
 
         let decodeTask = Task.detached(priority: .userInitiated, operation: {
             PTLoadImageFunction.decodeGIF(data: data,
+                                          targetSize: targetSize,
                                           maximumPixelSize: maximumPixelSize,
+                                          maximumPixelBounds: maximumPixelBounds,
                                           displayScale: displayScale)
         })
         let gifResult = await withTaskCancellationHandler(operation: {
@@ -1176,6 +1180,7 @@ public class PTLoadImageFunction: NSObject {
     /// Decodifica fotogramas GIF con reducción opcional y libera los objetos temporales por fotograma.
     /// 解码 GIF 帧，可选按目标像素降采样，并在每帧结束后释放临时对象。
     private nonisolated static func decodeGIF(data: Data,
+                                              targetSize: CGSize? = nil,
                                               maximumPixelSize: Int?,
                                               maximumPixelBounds: CGSize? = nil,
                                               displayScale: CGFloat = 1) -> (images: [UIImage], duration: TimeInterval)? {
@@ -1185,22 +1190,32 @@ public class PTLoadImageFunction: NSObject {
         guard let source = CGImageSourceCreateWithData(data as CFData, nil) else {
             return nil
         }
+        let effectivePixelBounds = maximumPixelBounds
+            ?? PTImageDownsampler.pixelBounds(for: targetSize, scale: displayScale)
 
         let count = CGImageSourceGetCount(source)
         guard count > 0, count <= maximumGIFFrameCount,
               canDecodeImage(source: source,
                              frameCount: count,
-                             maximumPixelSize: maximumPixelSize) else { return nil }
+                             targetSize: targetSize,
+                             displayScale: displayScale) else { return nil }
         var images: [UIImage] = []
         images.reserveCapacity(count)
         var totalDuration: TimeInterval = 0
         var decodedPixelCount: Int64 = 0
         var decodeFailed = false
 
-        let options = imageDecodeOptions(maximumPixelSize: maximumPixelSize)
         for i in 0..<count {
             guard !Task.isCancelled else { return nil }
             autoreleasepool {
+                let sourceMaximumPixelSize = PTImageDownsampler.maximumPixelSize(
+                    for: source,
+                    index: i,
+                    targetSize: targetSize,
+                    scale: displayScale)
+                let frameMaximumPixelSize = min(maximumPixelSize ?? sourceMaximumPixelSize,
+                                                sourceMaximumPixelSize)
+                let options = imageDecodeOptions(maximumPixelSize: frameMaximumPixelSize)
                 guard let cgImage = CGImageSourceCreateThumbnailAtIndex(source, i, options) else {
                     decodeFailed = true
                     return
@@ -1226,25 +1241,15 @@ public class PTLoadImageFunction: NSObject {
         guard !decodeFailed,
               images.count == count,
               animatedFramesFitPixelBudget(images,
-                                           maximumPixelBounds: maximumPixelBounds) else {
+                                           maximumPixelBounds: effectivePixelBounds) else {
             return nil
         }
         return (images, totalDuration)
     }
 
-    private nonisolated static func canDecodeImage(data: Data,
-                                                   maximumPixelSize: Int?) -> Bool {
-        guard data.count <= maximumImageDataBytes,
-              let source = CGImageSourceCreateWithData(data as CFData, nil) else {
-            return false
-        }
-        return canDecodeImage(source: source,
-                              frameCount: 1,
-                              maximumPixelSize: maximumPixelSize)
-    }
-
     private nonisolated static func canDecodeImage(at url: URL,
-                                                   maximumPixelSize: Int?) -> Bool {
+                                                   targetSize: CGSize?,
+                                                   displayScale: CGFloat) -> Bool {
         guard let attributes = try? FileManager.default.attributesOfItem(atPath: url.path),
               let fileSize = attributes[.size] as? NSNumber,
               fileSize.int64Value >= 0,
@@ -1256,40 +1261,49 @@ public class PTLoadImageFunction: NSObject {
         }
         return canDecodeImage(source: source,
                               frameCount: 1,
-                              maximumPixelSize: maximumPixelSize)
+                              targetSize: targetSize,
+                              displayScale: displayScale)
     }
 
     /// Reads only ImageIO metadata before any frame is materialized. This
     /// prevents a large source from being decoded first and rejected later.
     private nonisolated static func canDecodeImage(source: CGImageSource,
                                                    frameCount: Int,
-                                                   maximumPixelSize: Int?) -> Bool {
+                                                   targetSize: CGSize?,
+                                                   displayScale: CGFloat) -> Bool {
         let safeFrameCount = max(1, frameCount)
-        let dimensionLimit = Int64(max(1, maximumPixelSize ?? PTImageDownsampler.defaultMaximumPixelSize))
+        let bounds = PTImageDownsampler.pixelBounds(for: targetSize,
+                                                    scale: displayScale)
+        let widthLimit = bounds.width.rounded(.up)
+        let heightLimit = bounds.height.rounded(.up)
         let pixelBudget = maximumDecodedPixelCount
         var totalPixels: Int64 = 0
 
         for index in 0..<safeFrameCount {
-            guard let properties = CGImageSourceCopyPropertiesAtIndex(source, index, nil) as NSDictionary?,
-                  let rawWidth = (properties[kCGImagePropertyPixelWidth] as? NSNumber)?.int64Value,
-                  let rawHeight = (properties[kCGImagePropertyPixelHeight] as? NSNumber)?.int64Value,
-                  rawWidth > 0,
-                  rawHeight > 0 else {
+            guard let sourceSize = PTImageDownsampler.sourcePixelSize(for: source, index: index) else {
                 return false
             }
 
-            let largestDimension = max(rawWidth, rawHeight)
-            let scale = min(1.0, Double(dimensionLimit) / Double(largestDimension))
-            let scaledWidth = (Double(rawWidth) * scale).rounded(.up)
-            let scaledHeight = (Double(rawHeight) * scale).rounded(.up)
+            let maximumPixelSize = PTImageDownsampler.maximumPixelSize(
+                for: source,
+                index: index,
+                targetSize: targetSize,
+                scale: displayScale)
+            let decodeScale = min(1,
+                                  CGFloat(maximumPixelSize) / max(sourceSize.width,
+                                                                    sourceSize.height))
+            let scaledWidth = (sourceSize.width * decodeScale).rounded(.up)
+            let scaledHeight = (sourceSize.height * decodeScale).rounded(.up)
             guard scaledWidth.isFinite,
                   scaledHeight.isFinite,
-                  scaledWidth <= Double(Int64.max),
-                  scaledHeight <= Double(Int64.max) else {
+                  scaledWidth >= 1,
+                  scaledHeight >= 1,
+                  scaledWidth <= widthLimit,
+                  scaledHeight <= heightLimit else {
                 return false
             }
-            let width = max(1, Int64(scaledWidth))
-            let height = max(1, Int64(scaledHeight))
+            let width = Int64(scaledWidth)
+            let height = Int64(scaledHeight)
             let framePixels = width.multipliedReportingOverflow(by: height)
             guard !framePixels.overflow, framePixels.partialValue > 0 else {
                 return false
@@ -1323,29 +1337,24 @@ public class PTLoadImageFunction: NSObject {
     /// 按请求的最大像素尺寸解码静态图片。
     private nonisolated static func decodeImage(data: Data,
                                                 targetSize: CGSize?,
-                                                maximumPixelSize: Int?,
                                                 maximumPixelBounds: CGSize? = nil,
                                                 displayScale: CGFloat) -> UIImage? {
-        guard canDecodeImage(data: data, maximumPixelSize: maximumPixelSize) else {
-            return nil
-        }
-        if maximumPixelSize != nil,
-           let image = PTImageDownsampler.decode(data: data,
-                                                 targetSize: targetSize,
-                                                 scale: displayScale) {
-            return imageFitsPixelBudget(image,
-                                       maximumPixelBounds: maximumPixelBounds) ? image : nil
-        }
         guard let source = CGImageSourceCreateWithData(data as CFData, nil),
-              let cgImage = CGImageSourceCreateThumbnailAtIndex(source, 0,
-                                                               imageDecodeOptions(maximumPixelSize: maximumPixelSize)) else {
+              canDecodeImage(source: source,
+                             frameCount: 1,
+                             targetSize: targetSize,
+                             displayScale: displayScale) else {
             return nil
         }
-        let image = UIImage(cgImage: cgImage,
-                            scale: normalizedDisplayScale(displayScale),
-                            orientation: .up)
+        guard let image = PTImageDownsampler.decode(data: data,
+                                                    targetSize: targetSize,
+                                                    scale: displayScale) else {
+            return nil
+        }
+        let effectivePixelBounds = maximumPixelBounds
+            ?? PTImageDownsampler.pixelBounds(for: targetSize, scale: displayScale)
         return imageFitsPixelBudget(image,
-                                   maximumPixelBounds: maximumPixelBounds) ? image : nil
+                                   maximumPixelBounds: effectivePixelBounds) ? image : nil
     }
 
     private nonisolated static func imageFitsPixelBudget(_ image: UIImage,
@@ -1386,10 +1395,14 @@ public class PTLoadImageFunction: NSObject {
     private nonisolated static func imageFitsPixelBounds(_ image: CGImage,
                                                          maximumPixelBounds: CGSize?) -> Bool {
         guard let maximumPixelBounds else { return true }
-        let widthLimit = Int(ceil(maximumPixelBounds.width))
-        let heightLimit = Int(ceil(maximumPixelBounds.height))
-        guard widthLimit > 0, heightLimit > 0 else { return false }
-        return image.width <= widthLimit && image.height <= heightLimit
+        guard maximumPixelBounds.width.isFinite,
+              maximumPixelBounds.height.isFinite,
+              maximumPixelBounds.width > 0,
+              maximumPixelBounds.height > 0 else {
+            return false
+        }
+        return CGFloat(image.width) <= maximumPixelBounds.width.rounded(.up)
+            && CGFloat(image.height) <= maximumPixelBounds.height.rounded(.up)
     }
 
     private nonisolated static func validatedTargetSize(_ size: CGSize) -> CGSize? {
@@ -1404,26 +1417,20 @@ public class PTLoadImageFunction: NSObject {
 
     private nonisolated static func pixelTargetSize(_ size: CGSize?, scale: CGFloat) -> CGSize? {
         guard let size, let validSize = validatedTargetSize(size) else { return nil }
-        let safeScale = normalizedDisplayScale(scale)
-        let pixelSize = CGSize(width: validSize.width * safeScale,
-                               height: validSize.height * safeScale)
-        guard let validPixelSize = validatedTargetSize(pixelSize) else { return nil }
-        let budget = CGFloat(PTImageDownsampler.defaultMaximumPixelSize)
-        let ratio = min(1, budget / max(validPixelSize.width, validPixelSize.height))
-        return validatedTargetSize(CGSize(width: validPixelSize.width * ratio,
-                                          height: validPixelSize.height * ratio))
+        return PTImageDownsampler.pixelBounds(for: validSize,
+                                              scale: normalizedDisplayScale(scale))
+    }
+
+    private nonisolated static func imagePixelBounds(_ size: CGSize?, scale: CGFloat) -> CGSize {
+        PTImageDownsampler.pixelBounds(for: size,
+                                       scale: normalizedDisplayScale(scale))
     }
 
     private nonisolated static func maximumPixelSize(for size: CGSize?, displayScale: CGFloat = 1) -> Int? {
-        guard let size = size, let validSize = validatedTargetSize(size) else {
-            return PTImageDownsampler.defaultMaximumPixelSize
-        }
-        let dimension = max(validSize.width, validSize.height)
-        let pixelSize = dimension * normalizedDisplayScale(displayScale)
-        guard pixelSize.isFinite, pixelSize > 0 else { return nil }
-        let clampedPixelSize = min(pixelSize, CGFloat(PTImageDownsampler.defaultMaximumPixelSize))
-        guard clampedPixelSize.isFinite, clampedPixelSize > 0 else { return nil }
-        return max(1, Int(clampedPixelSize.rounded(.up)))
+        let bounds = imagePixelBounds(size, scale: displayScale)
+        let edge = max(bounds.width, bounds.height)
+        guard edge.isFinite, edge > 0 else { return nil }
+        return max(1, Int(edge.rounded(.up)))
     }
 
     private nonisolated static func gifFrameDuration(source: CGImageSource, index: Int) -> TimeInterval {

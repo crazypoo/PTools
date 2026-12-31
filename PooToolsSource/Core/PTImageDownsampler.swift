@@ -49,7 +49,11 @@ public enum PTImageDownsampler {
                                            targetSize: CGSize?,
                                            scale: CGFloat,
                                            budget: PTImageMemoryBudget) -> UIImage? {
-        let maximumPixelSize = maximumPixelSize(for: targetSize, scale: scale, budget: budget)
+        let maximumPixelSize = maximumPixelSize(for: source,
+                                                index: 0,
+                                                targetSize: targetSize,
+                                                scale: scale,
+                                                budget: budget)
         let options: CFDictionary = [
             kCGImageSourceCreateThumbnailFromImageAlways as String: true,
             kCGImageSourceCreateThumbnailWithTransform as String: true,
@@ -65,28 +69,78 @@ public enum PTImageDownsampler {
         return UIImage(cgImage: image, scale: safeScale, orientation: .up)
     }
 
-    private nonisolated static func maximumPixelSize(for targetSize: CGSize?,
-                                                     scale: CGFloat,
-                                                     budget: PTImageMemoryBudget) -> Int {
+    /// Returns the absolute pixel rectangle that a decoded image is allowed
+    /// to occupy. A missing target is still bounded by the global edge budget.
+    ///
+    /// The rectangle is a decode bound, not a crop or stretch instruction.
+    public nonisolated static func pixelBounds(for targetSize: CGSize?,
+                                               scale: CGFloat = 1,
+                                               budget: PTImageMemoryBudget = .default) -> CGSize {
         let safeScale = scale.isFinite && scale > 0 ? scale : 1
         guard let targetSize,
               targetSize.width.isFinite,
               targetSize.height.isFinite,
               targetSize.width > 0,
               targetSize.height > 0 else {
+            let edge = CGFloat(budget.maximumPixelSize)
+            return CGSize(width: edge, height: edge)
+        }
+
+        let width = targetSize.width * safeScale
+        let height = targetSize.height * safeScale
+        guard width.isFinite, height.isFinite, width > 0, height > 0 else {
+            let edge = CGFloat(budget.maximumPixelSize)
+            return CGSize(width: edge, height: edge)
+        }
+
+        let ratio = min(1, CGFloat(budget.maximumPixelSize) / max(width, height))
+        return CGSize(width: max(1, width * ratio),
+                      height: max(1, height * ratio))
+    }
+
+    /// Calculates the ImageIO thumbnail edge from the source's oriented pixel
+    /// size and the rectangular decode bound. Using the source aspect ratio is
+    /// what keeps both output axes inside a non-square target rectangle.
+    public nonisolated static func maximumPixelSize(for source: CGImageSource,
+                                                    index: Int = 0,
+                                                    targetSize: CGSize?,
+                                                    scale: CGFloat = 1,
+                                                    budget: PTImageMemoryBudget = .default) -> Int {
+        guard let sourceSize = sourcePixelSize(for: source, index: index) else {
             return budget.maximumPixelSize
         }
 
-        let size = max(targetSize.width, targetSize.height) * safeScale
-        guard size.isFinite, size > 0 else { return budget.maximumPixelSize }
-
-        // Clamp in the floating-point domain before converting to Int. A
-        // finite CGFloat can still be larger than Int.max, so converting first
-        // is not a safe overflow check.
-        let clampedSize = min(size, CGFloat(budget.maximumPixelSize))
-        guard clampedSize.isFinite, clampedSize > 0 else {
+        let bounds = pixelBounds(for: targetSize, scale: scale, budget: budget)
+        let fitScale = min(1,
+                           bounds.width / sourceSize.width,
+                           bounds.height / sourceSize.height)
+        let outputEdge = max(sourceSize.width, sourceSize.height) * fitScale
+        guard outputEdge.isFinite, outputEdge > 0 else {
             return budget.maximumPixelSize
         }
-        return max(1, Int(clampedSize.rounded(.up)))
+
+        let clampedEdge = min(outputEdge, CGFloat(budget.maximumPixelSize))
+        return max(1, Int(clampedEdge.rounded(.up)))
+    }
+
+    /// Returns the source dimensions after applying the EXIF orientation that
+    /// ImageIO will apply when `kCGImageSourceCreateThumbnailWithTransform`
+    /// is enabled.
+    public nonisolated static func sourcePixelSize(for source: CGImageSource,
+                                                   index: Int = 0) -> CGSize? {
+        guard index >= 0, index < CGImageSourceGetCount(source),
+              let properties = CGImageSourceCopyPropertiesAtIndex(source, index, nil) as NSDictionary?,
+              let rawWidth = (properties[kCGImagePropertyPixelWidth] as? NSNumber)?.doubleValue,
+              let rawHeight = (properties[kCGImagePropertyPixelHeight] as? NSNumber)?.doubleValue,
+              rawWidth.isFinite, rawHeight.isFinite,
+              rawWidth > 0, rawHeight > 0 else {
+            return nil
+        }
+
+        let orientation = (properties[kCGImagePropertyOrientation] as? NSNumber)?.intValue ?? 1
+        if (5...8).contains(orientation) {
+            return CGSize(width: rawHeight, height: rawWidth)
+        }
+        return CGSize(width: rawWidth, height: rawHeight)
     }
 }

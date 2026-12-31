@@ -29,6 +29,12 @@ private final class PTGIFLoaderOwner {
 public typealias PTGIFImageTask = (NSImageView) -> Void
 public typealias PTGIFImageFailTask = (NSImageView,URL,Error?) -> Void
 
+private enum PTNSImageViewGIFAdvanceResult {
+    case advanced
+    case terminal
+    case interrupted
+}
+
 public extension NSImageView {
     /// Set an image and a manager to an existing NSImageView. If the image is not an GIF image, set it in normal way and remove self form SwiftyGifManager
     ///
@@ -40,11 +46,8 @@ public extension NSImageView {
         if let _ = image.imageData {
             setGifImage(image, manager: manager, loopCount: loopCount)
         } else {
-            gifPlaybackGeneration &+= 1
-            animationManager?.deleteImageView(self)
-            stopAnimatingGif()
-            gifImage?.clear()
-            gifImage = nil
+            cancelGifDownload()
+            guard resetGIFBinding(notifyStop: true) else { return }
             self.image = image
         }
     }
@@ -79,16 +82,23 @@ public extension NSImageView {
     /// - Parameter manager: The manager to handle the gif display
     /// - Parameter loopCount: The number of loops we want for this gif. -1 means infinite.
     func setGifImage(_ gifImage: NSImage, manager: PTGifManager = .defaultManager, loopCount: Int = -1) {
-        gifPlaybackGeneration &+= 1
-        animationManager?.deleteImageView(self)
-        stopAnimatingGif()
+        _ = applyGIFImage(gifImage,
+                          manager: manager,
+                          loopCount: loopCount,
+                          bindingID: UUID())
+    }
+
+    @discardableResult
+    private func applyGIFImage(_ gifImage: NSImage,
+                               manager: PTGifManager,
+                               loopCount: Int,
+                               bindingID: UUID) -> UUID? {
+        cancelGifDownload()
+        guard resetGIFBinding(notifyStop: true) else { return nil }
+        gifBindingID = bindingID
         if let imageData = gifImage.imageData, (gifImage.imageCount ?? 0) < 1 {
-            self.gifImage?.clear()
-            self.gifImage = nil
-            animationManager = nil
-            frameDurations = []
             image = NSImage(data: imageData)
-            return
+            return gifBindingID == bindingID ? bindingID : nil
         }
         
         self.loopCount = loopCount < 0 ? -1 : loopCount
@@ -103,7 +113,9 @@ public extension NSImageView {
         cache = frameCache
         haveCache = false
         
-        if let source = gifImage.imageSource, let cgImage = boundedGIFFrame(source: source, at: 0) {
+        if let source = gifImage.imageSource,
+           let firstFrameIndex = gifImage.displayOrder?.first,
+           let cgImage = boundedGIFFrame(source: source, at: firstFrameIndex) {
             currentImage = NSImage(cgImage: cgImage, size: .zero)
             image = currentImage
             
@@ -112,6 +124,33 @@ public extension NSImageView {
                 startAnimatingGif()
             }
         }
+        guard gifBindingID == bindingID else { return nil }
+        return bindingID
+    }
+
+    /// Tears down only this view's playback state. Shared NSImage backing data
+    /// is never cleared here.
+    @discardableResult
+    private func resetGIFBinding(notifyStop: Bool) -> Bool {
+        let wasPlaying = isPlaying
+        gifPlaybackGeneration &+= 1
+        animationManager?.deleteImageView(self)
+        setPlaybackState(false, notify: false)
+        displaying = false
+        lastFrameTimestamp = 0
+        cache?.removeAllObjects()
+        haveCache = false
+        gifImage = nil
+        currentImage = nil
+        frameDurations = []
+        loopCount = 0
+        animationManager = nil
+        gifBindingID = nil
+
+        guard notifyStop, wasPlaying else { return true }
+        let expectedGeneration = gifPlaybackGeneration
+        gifDidStop?(self)
+        return gifPlaybackGeneration == expectedGeneration
     }
 
     private func boundedGIFFrame(source: CGImageSource, at index: Int) -> CGImage? {
@@ -147,6 +186,7 @@ public extension NSImageView {
                        showLoader: Bool = true,
                        customLoader: NSView? = nil) -> URLSessionDataTask? {
         cancelGifDownload()
+        guard prepareForGIFDownload() else { return nil }
         let loadToken = UUID()
         let ownerID = UUID()
         gifDownloadToken = loadToken
@@ -168,7 +208,10 @@ public extension NSImageView {
             return nil
         }
         
-        stopAnimatingGif()
+        guard session.delegate == nil else {
+            report(url: url, error: PTGIFDownloadFailure.customSessionDelegateUnsupported)
+            return nil
+        }
         
         let loader: NSView? = showLoader ? createLoader(from: customLoader) : nil
         gifDownloadLoader = loader
@@ -195,7 +238,7 @@ public extension NSImageView {
         gifDownloadDelegate = delegate
         let boundedSession = URLSession(configuration: session.configuration,
                                         delegate: delegate,
-                                        delegateQueue: nil)
+                                        delegateQueue: session.delegateQueue)
         gifDownloadSession = boundedSession
         let task = boundedSession.dataTask(with: url)
         gifDownloadTask = task
@@ -242,8 +285,12 @@ public extension NSImageView {
         do {
             let image = try NSImage(gifData: data, levelOfIntegrity: levelOfIntegrity)
             manager.cacheRemoteData(data, for: url)
-            setGifImage(image, manager: manager, loopCount: loopCount)
-            startAnimatingGif()
+            let bindingID = UUID()
+            guard applyGIFImage(image,
+                                manager: manager,
+                                loopCount: loopCount,
+                                bindingID: bindingID) != nil,
+                  gifBindingID == bindingID else { return }
             gifURLDidFinish?(self)
         } catch {
             report(url: url, error: error)
@@ -270,6 +317,20 @@ public extension NSImageView {
     
     private func report(url: URL, error: Error?) {
         gifURLDidFail?(self,url,error)
+    }
+
+    private func prepareForGIFDownload() -> Bool {
+        let wasPlaying = isPlaying
+        gifPlaybackGeneration &+= 1
+        setPlaybackState(false, notify: false)
+        displaying = false
+        lastFrameTimestamp = 0
+        updateCache()
+
+        guard wasPlaying else { return true }
+        let expectedGeneration = gifPlaybackGeneration
+        gifDidStop?(self)
+        return gifPlaybackGeneration == expectedGeneration
     }
 
     func cancelGifDownload() {
@@ -305,23 +366,33 @@ public extension NSImageView {
     
     /// Start displaying the gif for this NSImageView.
     func startAnimatingGif() {
+        let wasPlaying = isPlaying
+        let generationBefore = gifPlaybackGeneration
         guard loopCount != 0 else {
-            if isPlaying { isPlaying = false }
+            isPlaying = false
+            let expectedGeneration = wasPlaying ? generationBefore &+ 1 : generationBefore
+            guard gifPlaybackGeneration == expectedGeneration else { return }
             stopDisplay()
             return
         }
-        if !isPlaying {
+        if !wasPlaying {
             isPlaying = true
         }
+        let expectedGeneration = wasPlaying ? generationBefore : generationBefore &+ 1
         if loopCount != 0 && isDisplayedInScreen(self) {
             startDisplay()
         }
+        guard gifPlaybackGeneration == expectedGeneration else { return }
         animationManager?.startTimerIfNeeded()
     }
     
     /// Stop displaying the gif for this NSImageView.
     func stopAnimatingGif() {
+        let wasPlaying = isPlaying
+        let generationBefore = gifPlaybackGeneration
         isPlaying = false
+        let expectedGeneration = wasPlaying ? generationBefore &+ 1 : generationBefore
+        guard gifPlaybackGeneration == expectedGeneration else { return }
         stopDisplay()
     }
     
@@ -337,16 +408,11 @@ public extension NSImageView {
     /// - Parameter delta: The delsta from current frame we want
     func showFrameForIndexDelta(_ delta: Int) {
         guard let gifImage = gifImage else { return }
-        var nextIndex = displayOrderIndex + delta
-        
-        while nextIndex >= gifImage.framesCount() {
-            nextIndex -= gifImage.framesCount()
-        }
-        
-        while nextIndex < 0 {
-            nextIndex += gifImage.framesCount()
-        }
-        
+        let frameCount = gifImage.framesCount()
+        guard frameCount > 0 else { return }
+        let currentIndex = ((displayOrderIndex % frameCount) + frameCount) % frameCount
+        let normalizedDelta = delta % frameCount
+        let nextIndex = ((currentIndex + normalizedDelta) % frameCount + frameCount) % frameCount
         showFrameAtIndex(nextIndex)
     }
     
@@ -354,8 +420,12 @@ public extension NSImageView {
     ///
     /// - Parameter index: The index of frame to show
     func showFrameAtIndex(_ index: Int) {
+        guard let frameCount = gifImage?.framesCount(),
+              frameCount > 0,
+              (0..<frameCount).contains(index) else { return }
         displayOrderIndex = index
         updateFrame()
+        image = currentImage
     }
     
     /// Update cache for the current imageView.
@@ -412,14 +482,20 @@ public extension NSImageView {
             guard elapsed >= duration else { break }
             elapsed -= duration
             advanceCount += 1
-            guard advanceFrame() else {
-                guard gifPlaybackGeneration == playbackGeneration else { return false }
-                updateFrame(expectedGeneration: playbackGeneration)
+            switch advanceFrame() {
+            case .terminal:
+                let terminalGeneration = gifPlaybackGeneration
+                updateFrame(expectedGeneration: terminalGeneration)
                 lastFrameTimestamp = currentTimestamp
+                guard gifPlaybackGeneration == terminalGeneration else { return true }
+                gifDidStop?(self)
                 return true
+            case .interrupted:
+                return false
+            case .advanced:
+                guard gifPlaybackGeneration == playbackGeneration else { return false }
+                advanced = true
             }
-            guard gifPlaybackGeneration == playbackGeneration else { return false }
-            advanced = true
         }
         lastFrameTimestamp = currentTimestamp - elapsed
         if advanced {
@@ -499,20 +575,8 @@ public extension NSImageView {
     }
     
     func clear() {
-        gifPlaybackGeneration &+= 1
-        animationManager?.deleteImageView(self)
-        stopAnimatingGif()
         cancelGifDownload()
-        if let gifImage = gifImage {
-            gifImage.clear()
-        }
-        
-        gifImage = nil
-        currentImage = nil
-        cache?.removeAllObjects()
-        frameDurations = []
-        lastFrameTimestamp = 0
-        animationManager = nil
+        guard resetGIFBinding(notifyStop: true) else { return }
         image = nil
     }
     
@@ -524,36 +588,37 @@ public extension NSImageView {
     }
 
     @discardableResult
-    private func advanceFrame() -> Bool {
+    private func advanceFrame() -> PTNSImageViewGIFAdvanceResult {
         guard let frameCount = gifImage?.framesCount(), frameCount > 0 else {
             loopCount = 0
-            isPlaying = false
+            setPlaybackState(false, notify: false)
             stopDisplay()
-            return false
+            return .terminal
         }
         let nextIndex = displayOrderIndex + 1
         guard nextIndex >= frameCount else {
             displayOrderIndex = nextIndex
-            return true
+            return .advanced
         }
 
         if loopCount == -1 {
             displayOrderIndex = 0
+            let callbackGeneration = gifPlaybackGeneration
             gifDidLoop?(self)
-            return true
+            return gifPlaybackGeneration == callbackGeneration ? .advanced : .interrupted
         }
         if loopCount > 1 {
             loopCount -= 1
             displayOrderIndex = 0
+            let callbackGeneration = gifPlaybackGeneration
             gifDidLoop?(self)
-            return true
+            return gifPlaybackGeneration == callbackGeneration ? .advanced : .interrupted
         }
 
         loopCount = 0
-        isPlaying = false
+        setPlaybackState(false, notify: false)
         stopDisplay()
-        gifDidStop?(self)
-        return false
+        return .terminal
     }
 
     private func makeFrameDurations(for gifImage: NSImage) -> [TimeInterval] {
@@ -623,6 +688,7 @@ public extension NSImageView {
         static var NSImageViewGIFDownloadSessionKey = malloc(4)
         static var NSImageViewGIFDownloadDelegateKey = malloc(4)
         static var NSImageViewGIFPlaybackGenerationKey = malloc(4)
+        static var NSImageViewGIFBindingIDKey = malloc(4)
     }
 
     var gifImage: NSImage? {
@@ -658,6 +724,11 @@ public extension NSImageView {
     private var gifPlaybackGeneration: UInt64 {
         get { return (objc_getAssociatedObject(self, AssociatedKeys.NSImageViewGIFPlaybackGenerationKey!) as? NSNumber)?.uint64Value ?? 0 }
         set { objc_setAssociatedObject(self, AssociatedKeys.NSImageViewGIFPlaybackGenerationKey!, NSNumber(value: newValue), .OBJC_ASSOCIATION_RETAIN_NONATOMIC) }
+    }
+
+    private var gifBindingID: UUID? {
+        get { return objc_getAssociatedObject(self, AssociatedKeys.NSImageViewGIFBindingIDKey!) as? UUID }
+        set { objc_setAssociatedObject(self, AssociatedKeys.NSImageViewGIFBindingIDKey!, newValue, .OBJC_ASSOCIATION_RETAIN_NONATOMIC) }
     }
     
     var loopCount: Int {
@@ -709,14 +780,22 @@ public extension NSImageView {
         get {
             return value(AssociatedKeys.NSImageViewGIFIsPlayingKey, false)
         }
-        set {
-            objc_setAssociatedObject(self, AssociatedKeys.NSImageViewGIFIsPlayingKey!, newValue, .OBJC_ASSOCIATION_RETAIN_NONATOMIC)
-            
-            if newValue {
-                gifDidStart?(self)
-            } else {
-                gifDidStop?(self)
-            }
+        set { setPlaybackState(newValue) }
+    }
+
+    private func setPlaybackState(_ newValue: Bool, notify: Bool = true) {
+        let oldValue = value(AssociatedKeys.NSImageViewGIFIsPlayingKey, false)
+        guard oldValue != newValue else { return }
+        objc_setAssociatedObject(self,
+                                 AssociatedKeys.NSImageViewGIFIsPlayingKey!,
+                                 newValue,
+                                 .OBJC_ASSOCIATION_RETAIN_NONATOMIC)
+        gifPlaybackGeneration &+= 1
+        guard notify else { return }
+        if newValue {
+            gifDidStart?(self)
+        } else {
+            gifDidStop?(self)
         }
     }
     
