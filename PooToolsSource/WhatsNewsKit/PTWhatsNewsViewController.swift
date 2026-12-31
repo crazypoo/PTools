@@ -252,8 +252,8 @@ public class PTWhatsNewsViewController: PTBaseViewController {
         return view
     }()
     
-    fileprivate lazy var iKnowButton:PTLayoutButton = {
-        let view = PTLayoutButton()
+    fileprivate lazy var iKnowButton:PTActionLayoutButton = {
+        let view = PTActionLayoutButton()
         view.cornerStyle = .small
         view.cornerRadius = 10
         view.addActionHandlers { sender in
@@ -362,7 +362,9 @@ public class PTWhatsNewsViewController: PTBaseViewController {
             iKnowButton.imageSize = CGSize(width: 44, height: 44)
             iKnowButton.layoutStyle = iKnowItem.itemLayout == .leftImageRightTitle ? .leftImageRightTitle : .leftTitleRightImage
             iKnowButton.midSpacing = iKnowItem.itemSpace
-            iKnowButton.loadImage(contentData: iKnowItem.image!)
+            if let knownImage = iKnowItem.image {
+                iKnowButton.setImage(knownImage, state: .normal)
+            }
         }
     }
     

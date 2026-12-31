@@ -597,17 +597,26 @@ public final class PTNavigationBarManager:NSObject {
             exclusionRects: exclusions
         )
         let edgeChanged = container.applyContentRowEdgeInsets(leading: edgeInsets.leading,
-                                                               trailing: edgeInsets.trailing)
+                                                               trailing: edgeInsets.trailing,
+                                                               leftWidth: container.leftContainerWidth,
+                                                               rightWidth: container.rightContainerWidth)
 
-        container.leftContainer.snp.remakeConstraints { make in
-            make.left.equalToSuperview().inset(edgeInsets.leading)
-            make.top.bottom.equalToSuperview()
-            make.width.equalTo(container.leftContainerWidth)
-        }
-        container.rightContainer.snp.remakeConstraints { make in
-            make.right.equalToSuperview().inset(edgeInsets.trailing)
-            make.top.bottom.equalToSuperview()
-            make.width.equalTo(container.rightContainerWidth)
+        // English: Do not remake the two edge constraint groups when measured
+        // geometry and item widths are unchanged during repeated UIKit layouts.
+        // Español: No reconstruye los grupos laterales cuando geometría y anchos
+        // no cambian durante los layouts repetidos de UIKit.
+        // 中文：UIKit 重复布局且几何/宽度不变时，不再重复 remake 两侧约束。
+        if edgeChanged {
+            container.leftContainer.snp.remakeConstraints { make in
+                make.left.equalToSuperview().inset(edgeInsets.leading)
+                make.top.bottom.equalToSuperview()
+                make.width.equalTo(container.leftContainerWidth)
+            }
+            container.rightContainer.snp.remakeConstraints { make in
+                make.right.equalToSuperview().inset(edgeInsets.trailing)
+                make.top.bottom.equalToSuperview()
+                make.width.equalTo(container.rightContainerWidth)
+            }
         }
         if edgeChanged || !exclusions.isEmpty {
             refreshTitleLayout(in: nav, container: container)
@@ -1576,8 +1585,9 @@ extension PTNavigationBarManager: UINavigationControllerDelegate {
                     startDisplayLink()
                     coordinator.animate(alongsideTransition: { _ in
                     }, completion: { context in
-                        self.stopTransition(for: navigationController)
+                        guard self.ownsTransition(coordinator, for: navigationController) else { return }
                         self.finishTransition(context: context, container: container, fromStyle: fromStyle, toStyle: toStyle, fromVC: fromVC, toVC: viewController)
+                        self.stopTransition(for: navigationController)
                     })
                 } else {
                     coordinator.animate(alongsideTransition: { context in
@@ -1589,12 +1599,14 @@ extension PTNavigationBarManager: UINavigationControllerDelegate {
                             self.apply(item: item, in: navigationController, viewController: viewController)
                         }, completion: nil)
                     }, completion: { context in
-                        self.stopTransition(for: navigationController)
+                        guard self.ownsTransition(coordinator, for: navigationController) else { return }
                         self.finishTransition(context: context, container: container, fromStyle: fromStyle, toStyle: toStyle, fromVC: fromVC, toVC: viewController)
+                        self.stopTransition(for: navigationController)
                     })
                 }
                 
                 coordinator.notifyWhenInteractionChanges { context in
+                    guard self.ownsTransition(coordinator, for: navigationController) else { return }
                     if context.isCancelled {
                         StatusBarManager.shared.update(with: fromStyle)
                         fromVC?.setNeedsStatusBarAppearanceUpdate()

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "version": "6.0.4",
+  "status": "IN_PROGRESS",
+  "externalValidation": "PENDING_JAX",
+  "baseline": {
+    "commit": "25ebb9be427adf60d0a67eb6cb4f5cfdb831e4c6",
+    "tree": "824c3d2a0d3eceac61083cb409bb056900657ba7",
+    "tag": "6.0.3"
+  },
+  "moduleContract": {
+    "packageManager": "SwiftPM-only",
+    "affectedProducts": ["ptools", "PooToolsPhotoPicker", "PooToolsScrollBanner"],
+    "newProducts": [],
+    "newResources": [],
+    "newLocalizationKeys": false
+  },
+  "compatibility": {
+    "minimumOS": "iOS 17.0",
+    "swift": "Swift 6",
+    "sourceCompatibility": "Existing public call sites remain source-compatible unless explicitly retired by PT604-V1-037.",
+    "externalHosts": ["YD1688", "NeonOcean_iOS"]
+  },
+  "privacy": {
+    "newCollectionDataCollection": false,
+    "diagnosticsPayloadFree": true,
+    "networkAccess": false,
+    "userContentStored": false,
+    "photoIdentifiersPersisted": false,
+    "privacyManifestChangeRequired": false
+  },
+  "releaseDecision": {
+    "staticGate": "IN_PROGRESS",
+    "runtimeGate": "PENDING_JAX",
+    "tagPolicy": "Do not create or mutate the 6.0.4 tag automatically. Jax owns real-device validation and tagging."
+  }
+}

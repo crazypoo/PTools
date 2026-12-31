@@ -25,6 +25,7 @@ open class PTSnakePageControl: PTBasePageControl {
     /// 内部用于驱动 UI 绘制的视觉进度
     private var visualProgress: CGFloat = 0 {
         didSet {
+            guard oldValue != visualProgress else { return }
             layoutActivePageIndicator(visualProgress)
         }
     }

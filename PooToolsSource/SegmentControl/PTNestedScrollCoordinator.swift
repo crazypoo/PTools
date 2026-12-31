@@ -24,6 +24,7 @@ open class PTNestedScrollCoordinator {
 
     private var isApplyingCorrection = false
     private var innerProxy: PTScrollDelegateProxy?
+    private var lastReportedCollapseProgress: CGFloat?
 
     public init() {}
 
@@ -31,12 +32,23 @@ open class PTNestedScrollCoordinator {
                      inner: UIScrollView?,
                      pageID: AnyHashable? = nil,
                      collapseLimit: CGFloat) {
+        let resolvedLimit = max(0, collapseLimit)
+        if outerScrollView === outer,
+           innerScrollView === inner,
+           activePageID == pageID,
+           collapseLimit == resolvedLimit,
+           let inner,
+           innerProxy != nil,
+           inner.delegate === innerProxy {
+            return
+        }
         innerProxy?.detach()
         outerScrollView = outer
         innerScrollView = inner
         activePageID = pageID
-        self.collapseLimit = max(0, collapseLimit)
+        self.collapseLimit = resolvedLimit
         ownership = .outer
+        lastReportedCollapseProgress = nil
         if let inner {
             let proxy = PTScrollDelegateProxy(scrollView: inner, original: inner.delegate)
             proxy.onDidScroll = { [weak self] scrollView in
@@ -58,8 +70,6 @@ open class PTNestedScrollCoordinator {
         guard !isApplyingCorrection else { return }
         let topInset = scrollView.adjustedContentInset.top
         let y = max(0, scrollView.contentOffset.y + topInset)
-        let progress = collapseLimit == 0 ? 1 : min(1, y / collapseLimit)
-        onCollapseProgress?(progress)
         if let innerScrollView,
            innerScrollView.contentOffset.y + innerScrollView.adjustedContentInset.top > 0,
            y < collapseLimit {
@@ -119,6 +129,8 @@ open class PTNestedScrollCoordinator {
             isApplyingCorrection = false
         }
         let progress = collapseLimit == 0 ? 1 : min(1, y / collapseLimit)
+        guard lastReportedCollapseProgress != progress else { return }
+        lastReportedCollapseProgress = progress
         onCollapseProgress?(progress)
     }
 }

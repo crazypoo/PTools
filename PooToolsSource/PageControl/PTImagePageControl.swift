@@ -58,6 +58,10 @@ open class PTImagePageControl: PTBasePageControl {
     // MARK: - 重写基类模板方法
     
     override open func updateNumberOfPages(_ count: Int) {
+        guard count != dots.count else {
+            updateDots()
+            return
+        }
         contentGeneration &+= 1
         let generation = contentGeneration
         dots.forEach { $0.removeFromSuperview() }

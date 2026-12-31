@@ -26,7 +26,10 @@ open class PTPageContainer: UIView, UIScrollViewDelegate {
         didSet { attachLoadedViewControllers() }
     }
     public var cachePolicy: PTPageCachePolicy = .adjacent(radius: 1) {
-        didSet { updateLoadedPages() }
+        didSet {
+            guard oldValue != cachePolicy else { return }
+            updateLoadedPages()
+        }
     }
     public private(set) var descriptors: [PTPageDescriptor] = []
     public private(set) var selectedID: AnyHashable?
@@ -48,6 +51,7 @@ open class PTPageContainer: UIView, UIScrollViewDelegate {
     private var pendingAnimatedSelectionID: AnyHashable?
     private var selectionObservers = [((PTPageSelectionEvent) -> Void)]()
     private var transitionObservers = [((PTPageTransition) -> Void)]()
+    private var lastLayoutBounds: CGRect?
 
     public override init(frame: CGRect) {
         super.init(frame: frame)
@@ -73,10 +77,14 @@ open class PTPageContainer: UIView, UIScrollViewDelegate {
 
     open override func layoutSubviews() {
         super.layoutSubviews()
-        scrollView.frame = bounds
-        scrollView.contentSize = CGSize(width: bounds.width * CGFloat(descriptors.count), height: bounds.height)
-        for loaded in loadedPages.values {
-            layout(loaded)
+        let layoutChanged = lastLayoutBounds != bounds
+        if layoutChanged {
+            lastLayoutBounds = bounds
+            scrollView.frame = bounds
+            scrollView.contentSize = CGSize(width: bounds.width * CGFloat(descriptors.count), height: bounds.height)
+            for loaded in loadedPages.values {
+                layout(loaded)
+            }
         }
         if let selectedID,
            let index = descriptors.firstIndex(where: { $0.id == selectedID }),
@@ -114,6 +122,7 @@ open class PTPageContainer: UIView, UIScrollViewDelegate {
         }
 
         descriptors = nextDescriptors
+        lastLayoutBounds = nil
         isApplyingDescriptors = true
         if let nextID, nextID == oldID {
             selectedID = nextID

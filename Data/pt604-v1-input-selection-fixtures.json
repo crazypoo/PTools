@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "phase": "F",
+  "tasks": "PT604-V1-053..062",
+  "scenarios": [
+    {"id": "search-cjk-ime", "fixture": "synthetic", "assertions": ["marked text cancels pending search", "committed query owns one snapshot", "same snapshot is not submitted twice"]},
+    {"id": "search-slow-a-fast-b", "fixture": "synthetic", "assertions": ["generation token rejects stale result", "pagination keeps current query owner", "history return does not re-submit identical snapshot"]},
+    {"id": "form-focus-trait-refresh", "fixture": "synthetic", "assertions": ["trait refresh uses form adapter", "stable field ID is retained", "first responder is restored when the field remains visible"]},
+    {"id": "form-approval-revision", "fixture": "synthetic", "assertions": ["old approval cannot commit after a newer value request", "loading is cleared only by its current receipt", "submit is exactly once"]},
+    {"id": "picker-long-tree", "fixture": "synthetic", "assertions": ["selection result carries stable identity", "same row emits no duplicate selection event", "long CJK text keeps the full-name escape hatch"]},
+    {"id": "light-control-boundaries", "fixture": "synthetic", "assertions": ["switch programmatic setOn has no user callback", "sort layout is invalidated only after real visual changes", "stepper refresh coalesces delayed data rendering"]}
+  ],
+  "externalValidation": "PENDING_JAX"
+}

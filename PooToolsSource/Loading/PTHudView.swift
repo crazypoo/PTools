@@ -87,6 +87,7 @@ public class PTHudView: UIView {
     // own a mutable configuration without touching the process-wide singleton.
     fileprivate var hudConfig = PTHudConfig.share
     private var isShowing = false
+    private var sessionGeneration: UInt64 = 0
     
     lazy var centerView: UIView = {
         let view = UIView()
@@ -154,6 +155,8 @@ public class PTHudView: UIView {
             return
         }
 
+        sessionGeneration &+= 1
+        let generation = sessionGeneration
         backgroundColor = hudConfig.backgroundColor
         if superview !== window {
             removeFromSuperview()
@@ -169,10 +172,12 @@ public class PTHudView: UIView {
         centerView.transform = CGAffineTransform(scaleX: 0.001, y: 0.001)
         UIView.animate(withDuration: 0.3 / 1.5, animations: {
             self.centerView.transform = CGAffineTransform(scaleX: 1.1, y: 1.1)
-        }) { _ in
+        }) { [weak self] _ in
+            guard let self, self.sessionGeneration == generation, self.isShowing else { return }
             UIView.animate(withDuration: 0.3 / 2, animations: {
                 self.centerView.transform = CGAffineTransform(scaleX: 0.9, y: 0.9)
-            }) { _ in
+            }) { [weak self] _ in
+                guard let self, self.sessionGeneration == generation, self.isShowing else { return }
                 UIView.animate(withDuration: 0.3 / 2) {
                     self.centerView.transform = .identity
                 }
@@ -185,10 +190,14 @@ public class PTHudView: UIView {
             completion?()
             return
         }
+        sessionGeneration &+= 1
+        let generation = sessionGeneration
         isShowing = false
+        hudView.stopAnimating()
         UIView.animate(withDuration: duration, animations: {
             self.centerView.alpha = 0
-        }) { _ in
+        }) { [weak self] _ in
+            guard let self, self.sessionGeneration == generation else { return }
             self.removeFromSuperview()
             self.centerView.alpha = 1
             self.centerView.transform = .identity
@@ -347,6 +356,10 @@ public class PTLoadingHud: UIView {
     private func invalidateDisplayLink() {
         displayLink?.invalidate()
         displayLink = nil
+    }
+
+    func stopAnimating() {
+        invalidateDisplayLink()
     }
 }
 

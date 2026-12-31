@@ -36,6 +36,10 @@ public class PTSearchBar: UISearchBar {
     private var searchGeneration: UInt = 0
     private var searchImageTask: Task<Void, Never>?
     private var clearImageTask: Task<Void, Never>?
+    private var searchImageGeneration: UInt = 0
+    private var clearImageGeneration: UInt = 0
+    private var requestedSearchImageSize: CGSize?
+    private var requestedClearImageSize: CGSize?
     private var previousSearchText = ""
     private var didInstallTextFieldTargets = false
     private var visualBackgroundView: UIVisualEffectView?
@@ -95,7 +99,12 @@ public class PTSearchBar: UISearchBar {
     public private(set) var isSearching = false {
         didSet { updateLoadingAccessibility() }
     }
-    open var searchImageTopSpacing: CGFloat = 2
+    open var searchImageTopSpacing: CGFloat = 2 {
+        didSet {
+            requestedSearchImageSize = nil
+            reloadIconImagesIfNeeded()
+        }
+    }
     open var searchBarImage: Any? {
         didSet { loadSearchImage() }
     }
@@ -258,6 +267,28 @@ public class PTSearchBar: UISearchBar {
         setupClearAction()
         installTextFieldTargetsIfNeeded()
         updateVisualStyleLayout()
+        reloadIconImagesIfNeeded()
+    }
+
+    public override func didMoveToWindow() {
+        super.didMoveToWindow()
+        if window == nil {
+            searchImageGeneration &+= 1
+            clearImageGeneration &+= 1
+            searchImageTask?.cancel()
+            clearImageTask?.cancel()
+            searchImageTask = nil
+            clearImageTask = nil
+        } else {
+            requestedSearchImageSize = nil
+            requestedClearImageSize = nil
+            reloadIconImagesIfNeeded()
+        }
+    }
+
+    deinit {
+        searchImageTask?.cancel()
+        clearImageTask?.cancel()
     }
 
     // MARK: - 🖌 私有更新方法
@@ -370,37 +401,79 @@ public class PTSearchBar: UISearchBar {
 
     // MARK: - 🖼 图片加载逻辑
 
+    private func targetIconSize(topSpacing: CGFloat) -> CGSize? {
+        guard bounds.height.isFinite, bounds.height > 0 else { return nil }
+        let safeTopSpacing = min(max(topSpacing.isFinite ? topSpacing : 0, 0), bounds.height * 0.5)
+        let height = max(16, bounds.height - safeTopSpacing * 2)
+        let scale = max(window?.screen.scale ?? PTSceneContext.activeWindow()?.screen.scale ?? 1, 1)
+        let rounded = (height * scale).rounded() / scale
+        guard rounded.isFinite, rounded > 0 else { return nil }
+        return CGSize(width: rounded, height: rounded)
+    }
+
+    private func reloadIconImagesIfNeeded() {
+        if searchBarImage == nil {
+            requestedSearchImageSize = nil
+        } else if let target = targetIconSize(topSpacing: searchImageTopSpacing),
+                  requestedSearchImageSize != target {
+            loadSearchImage()
+        }
+
+        guard clearConfig?.clearImage != nil else {
+            requestedClearImageSize = nil
+            if clearConfig == nil {
+                clearImageTask?.cancel()
+            }
+            return
+        }
+        if let target = targetIconSize(topSpacing: clearConfig?.clearTopSpace ?? 2),
+           requestedClearImageSize != target {
+            loadClearImage()
+        }
+    }
+
     /// 异步加载放大镜图标
     private func loadSearchImage() {
-
+        searchImageGeneration &+= 1
+        let generation = searchImageGeneration
         searchImageTask?.cancel()
 
+        guard let content = searchBarImage,
+              let targetSize = targetIconSize(topSpacing: searchImageTopSpacing) else {
+            requestedSearchImageSize = nil
+            setImage(nil, for: .search, state: .normal)
+            return
+        }
+        requestedSearchImageSize = targetSize
         searchImageTask = Task { @MainActor [weak self] in
             guard let self else { return }
-            guard let clearImage = self.searchBarImage else { return }
-            let clearTopSpace = min(max(self.searchImageTopSpacing, 0), self.frame.height * 0.5)
-            let clearHeight = max(self.frame.height - clearTopSpace * 2, 16)
-            let result = await PTLoadImageFunction.loadImage(contentData: clearImage)
-            guard !Task.isCancelled else { return }
-            self.processAndSetImage(result: result, targetHeight: clearHeight, iconState: .search)
+            let result = await PTLoadImageFunction.loadImage(contentData: content)
+            guard !Task.isCancelled, self.searchImageGeneration == generation else { return }
+            self.processAndSetImage(result: result, targetHeight: targetSize.height, iconState: .search)
         }
     }
 
     /// 异步加载清除按钮图标
     private func loadClearImage() {
-
+        clearImageGeneration &+= 1
+        let generation = clearImageGeneration
         clearImageTask?.cancel()
-        guard let config = clearConfig, let clearImage = config.clearImage else { return }
-        let clearTopSpace = min(max(config.clearTopSpace, 0), self.frame.height * 0.5)
-        let clearHeight = max(self.frame.height - clearTopSpace * 2, 16)
+        guard let config = clearConfig,
+              let clearImage = config.clearImage,
+              let targetSize = targetIconSize(topSpacing: config.clearTopSpace) else {
+            requestedClearImageSize = nil
+            setImage(nil, for: .clear, state: .normal)
+            return
+        }
+        requestedClearImageSize = targetSize
 
         clearImageTask = Task { @MainActor [weak self] in
             guard let self = self else { return }
             let result = await PTLoadImageFunction.loadImage(contentData: clearImage)
-            guard !Task.isCancelled else { return }
+            guard !Task.isCancelled, self.clearImageGeneration == generation else { return }
 
             // 使用原生的 .clear 状态设置图片，无需手动干预控件大小，系统会自适应我们传入的图片尺寸
-            self.processAndSetImage(result: result, targetHeight: clearHeight, iconState: .clear)
+            self.processAndSetImage(result: result, targetHeight: targetSize.height, iconState: .clear)
         }
     }
 

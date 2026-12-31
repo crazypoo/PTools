@@ -111,15 +111,22 @@ public extension UIView {
                                    constant: CGFloat,
                                    multiplier: CGFloat,
                                    relatedBy: NSLayoutConstraint.Relation) -> NSLayoutConstraint {
+        // English: UIKit cannot represent non-finite constants or multipliers;
+        // normalize them before SnapKit creates a native constraint.
+        // Español: UIKit no puede representar constantes o multiplicadores no
+        // finitos; normalízalos antes de crear la restricción nativa.
+        // 中文：UIKit 无法表示非有限常量或 multiplier，先归一化再交给 SnapKit。
+        let safeConstant = constant.isFinite ? constant : 0
+        let safeMultiplier = multiplier.isFinite ? multiplier : 1
         let prepared = first.snp.prepareConstraints { make in
             let lhs = attribute.maker(from: make)
             if let second {
                 let rhs: ConstraintRelatableTarget = attribute.item(from: second)
                 pt_relation(lhs, rhs: rhs, relation: relatedBy)
-                    .multipliedBy(multiplier)
-                    .offset(constant)
+                    .multipliedBy(safeMultiplier)
+                    .offset(safeConstant)
             } else {
-                let rhs: ConstraintRelatableTarget = constant
+                let rhs: ConstraintRelatableTarget = safeConstant
                 let _ = pt_relation(lhs, rhs: rhs, relation: relatedBy)
             }
         }

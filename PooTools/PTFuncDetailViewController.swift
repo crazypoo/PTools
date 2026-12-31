@@ -686,10 +686,9 @@ private final class PTLegacyDemoDetailViewController: PTBaseViewController {
                 make.height.equalTo(300)
             }
         case String.movieCutOutput,String.share,String.menu:
-            let layoutBtn = PTLayoutButton()
+            let layoutBtn = PTActionLayoutButton()
             layoutBtn.layoutStyle = .leftImageRightTitle
             layoutBtn.normalTitle = "Title"
-            layoutBtn.normalSubTitle = "SubTitle"
             layoutBtn.selectedTitleColor = .red
             layoutBtn.selectedTitleFont = .appfont(size: 16)
             layoutBtn.midSpacing = 0
@@ -697,6 +696,14 @@ private final class PTLegacyDemoDetailViewController: PTBaseViewController {
             layoutBtn.imageSize = CGSizeMake(30, 30)
             layoutBtn.normalImage = UIImage(named: "DemoImage")!
             layoutBtn.selectedImage = UIImage(named: "image_day_normal_3")!
+            let normalRichText = PTRichText("Title", .foreground(.label), .font(.appfont(size: 14)))
+                + "\n"
+                + PTRichText("SubTitle", .foreground(.secondaryLabel), .font(.appfont(size: 12)))
+            let selectedRichText = PTRichText("Title", .foreground(.red), .font(.appfont(size: 16)))
+                + "\n"
+                + PTRichText("SubTitle", .foreground(.secondaryLabel), .font(.appfont(size: 12)))
+            layoutBtn.setAtt(normalRichText, state: .normal)
+            layoutBtn.setAtt(selectedRichText, state: .selected)
 //            layoutBtn.configBackgroundColor = .AlmondColor
 //            layoutBtn.configBackgroundSelectedColor = .systemBlue
             view.addSubview(layoutBtn)

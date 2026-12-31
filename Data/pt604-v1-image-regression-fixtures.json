@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "phase": "C",
+  "status": "STATIC_PASS",
+  "externalValidation": "PENDING_JAX",
+  "limits": {
+    "maximumImageDataBytes": 67108864,
+    "maximumDecodedGIFFrames": 200,
+    "maximumDecodedGIFPixels": 16777216,
+    "defaultMaximumPixelSize": 4096,
+    "zeroSizeAdmissionWindowMilliseconds": 1440
+  },
+  "cases": [
+    {
+      "id": "image-zero-size-deferred",
+      "input": "UIImageView request admitted before bounds are non-zero",
+      "expected": "placeholder remains visible; decode starts only after a valid size or bounded timeout"
+    },
+    {
+      "id": "image-owner-reuse",
+      "input": "same reusable view receives two image requests",
+      "expected": "UUID owner gate accepts only the latest request; stale progress and result are ignored"
+    },
+    {
+      "id": "image-key-size-isolation",
+      "input": "same URL requested at two target sizes or animation modes",
+      "expected": "request keys and Kingfisher cache entries remain distinct"
+    },
+    {
+      "id": "image-cancelled-decode",
+      "input": "view reuse cancels a still-image or GIF detached decode",
+      "expected": "detached decode task is cancelled and no result is committed"
+    },
+    {
+      "id": "gif-manager-owner-release",
+      "input": "managed UIImageView leaves the hierarchy and is released",
+      "expected": "weak display box is compacted; manager does not retain the view"
+    },
+    {
+      "id": "gif-remote-cache-budget",
+      "input": "many or oversized remote GIF payloads are inserted",
+      "expected": "entry and byte budgets evict old values and reject oversized payloads"
+    },
+    {
+      "id": "photokit-cancel",
+      "input": "PhotoKit request is cancelled during cell reuse",
+      "expected": "PHImageManager request is cancelled and continuation resumes once"
+    },
+    {
+      "id": "attachment-video-boundary",
+      "input": "rich-text attachment or video thumbnail uses the shared loader",
+      "expected": "target size, cancellation and source ownership remain on the canonical pipeline"
+    }
+  ]
+}

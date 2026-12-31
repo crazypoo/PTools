@@ -598,6 +598,17 @@ private extension PTAlertManager {
     // 中文：UIKit 会在主线程投递场景生命周期通知，使用 selector 可避免 Sendable 闭包捕获。
     @objc func sceneDidDisconnect(_ notification: Notification) {
         guard let scene = notification.object as? UIWindowScene else { return }
-        sceneContainers.removeValue(forKey: scene.session.persistentIdentifier)
+        guard let box = sceneContainers.removeValue(forKey: scene.session.persistentIdentifier) else { return }
+        // English: Explicitly tear down alert windows before dropping the
+        // scene container so a disconnected scene cannot retain its controllers.
+        // Español: Destruye explícitamente las ventanas antes de soltar el
+        // contenedor para no retener controladores de una escena desconectada.
+        // 中文：丢弃 Scene 容器前显式拆除窗口，避免断开的 Scene 继续持有控制器。
+        box.value.waitQueue.forEach { $0.completion?() }
+        box.value.showingWindows.values.forEach { window in
+            window.isHidden = true
+            window.resignKey()
+            window.rootViewController = nil
+        }
     }
 }

@@ -1,0 +1,16 @@
+# PTools 6.0.4 V1 handoff
+
+- Baseline: immutable `6.0.3` tag, commit `25ebb9be427adf60d0a67eb6cb4f5cfdb831e4c6`, tree `824c3d2a0d3eceac61083cb409bb056900657ba7`.
+- Candidate: `VERSION` is `6.0.4`; no tag or remote push is created by the implementation.
+- External validation: `PENDING_JAX` for Xcode host builds, real-device behavior, performance and Archive/signing.
+- Render ownership: `PTUIRenderReceipt` is immutable, value-semantic, and payload-free. It is intended for stale async-result rejection, not for transporting UIKit objects or user content.
+- Completed phases: A (`PT604-V1-001..008`), B (`PT604-V1-009..016`), C (`PT604-V1-017..028`), D (`PT604-V1-029..042`), E (`PT604-V1-043..052`), F (`PT604-V1-053..062`), G (`PT604-V1-063..072`) and H (`PT604-V1-073..080`).
+- B covered Collection physical bindings, prefetch token admission, PhotoKit lease capacity, waterfall proof, native grid, A/B fixtures and the version-aware route.
+- C covered image request ownership, zero-size admission, bounded downsampling/cancellation, Kingfisher adapters, GIF ownership/cache/scheduling and shared media boundaries.
+- D covered PTActionLayoutButton state/image/render ownership, old-button migration and deletion, reusable cell task cleanup, Fusion dirty rebind, bounded rich-text cache identity and attachment/TextKit ownership.
+- E covered idempotent navigation-edge reconciliation, stale transition callback fencing, scene-aware overlay/popover ownership, geometry signatures, banner/HUD lifecycle cleanup, ActionSheet exactly-once actions, feedback throttling, finite constraint normalization and a navigation/overlay regression contract.
+- F covered SearchBar image/request ownership, query-generation fencing, form adapter refresh and first-responder preservation, async field approval/submission receipts, password/input deduplication, picker stable identity, long-text placeholder rendering and lightweight control invalidation/coalescing.
+- G covered TabBar presentation-input deduplication and preview admission, stable Banner logical-ID restoration, same-ID Segment content refresh without duplicate Diffable transactions, bounded PageContainer/PTPaging/nested-scroll layout and callback work, and bounded PageControl page/progress rendering across all custom variants. Banner media prefetch remains `NO_CHANGE_VERIFIED` because the existing cell/video lifecycle already owns cancellation and does not duplicate CollectionView prefetch.
+- H covered the final SPM/API/source ownership audit, Demo and cross-consumer matrix, active PTools CocoaPods residue check, localization/accessibility/privacy review boundary, deterministic CI contract coverage, reproducible two-version A/B runbook, release documentation and candidate handoff. `PTLayoutButton` is actively retired; `PTLayoutButtonStyle` remains the shared public enum in `PTActionLayoutButton.swift`.
+- H evidence: `Data/pt604-v1-source-ownership-audit.json`, `Data/pt604-v1-consumer-matrix.json`, `Data/pt604-v1-ab-runbook.md`, `Data/pt604-v1-phase-h-evidence.json` and `Tests/CI/test_pt604_v1_phase_h_contract.py`.
+- Actual Xcode host/module compile, UIKit behavior, VoiceOver/RTL/Reduce Motion/Dynamic Type visual checks, same-device A/B measurements, Release Archive/signing and formal tag remain `PENDING_JAX`; no implementation step fabricates those results.

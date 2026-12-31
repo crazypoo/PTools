@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "phase": "H",
+  "tasks": "PT604-V1-073..078",
+  "candidateVersion": "6.0.4",
+  "status": "STATIC_PASS",
+  "externalValidation": "PENDING_JAX",
+  "baseline": {
+    "tag": "6.0.3",
+    "commit": "25ebb9be427adf60d0a67eb6cb4f5cfdb831e4c6",
+    "tree": "824c3d2a0d3eceac61083cb409bb056900657ba7"
+  },
+  "auditMethod": [
+    "Package.swift product/target ownership scan",
+    "PooTools.xcodeproj active source-reference scan",
+    "active Swift source and Demo construction scan",
+    "PTools/PooTools CocoaPods declaration scan",
+    "consumer matrix path and migration-document review"
+  ],
+  "swiftPackage": {
+    "manifest": "Package.swift",
+    "publicLibraryProductCountObserved": 168,
+    "publicProductNamesUnique": true,
+    "ptoolsProductOccurrences": 1,
+    "ptoolsTargetOwner": "ptools",
+    "directDependencyPolicy": "Retain SnapKit, Kingfisher, Lottie, PhoneNumberKit and IQKeyboardManager; do not add a second UI implementation target.",
+    "iosMinimum": "17.0",
+    "swiftLanguageMode": "6"
+  },
+  "buttonRetirement": {
+    "retiredClass": "PTLayoutButton",
+    "retiredFile": "PooToolsSource/Button/PTLayoutButton.swift",
+    "retiredFileExists": false,
+    "activeXcodeFileReferences": 0,
+    "activeConstructionSites": 0,
+    "classDeclarations": 0,
+    "sharedEnumOwner": "PooToolsSource/Button/PTActionLayoutButton.swift",
+    "sharedEnum": "PTLayoutButtonStyle",
+    "compatibilityAliasOrWrapper": false,
+    "migrationContract": "Data/pt604-v1-button-cell-richtext-migration.md"
+  },
+  "cocoaPodsBoundary": {
+    "rootPodfileExists": true,
+    "rootPodfileRole": "Demo host third-party dependencies only",
+    "activePToolsPodDeclaration": false,
+    "podLockPToolsEntry": false,
+    "PooToolsPodspecTracked": false,
+    "historicalPodScriptsUntouched": true,
+    "note": "The word PTools may occur in comments or historical scripts; this audit only treats an active PTools/PooTools pod declaration or lock entry as residue."
+  },
+  "ownershipRows": [
+    {"owner": "PTActionLayoutButton", "path": "PooToolsSource/Button/PTActionLayoutButton.swift", "status": "STATIC_REVIEWED"},
+    {"owner": "PTCollection", "path": "PooToolsSource/Base/PTCollectionView.swift", "status": "STATIC_REVIEWED"},
+    {"owner": "PTImageAndGIF", "path": "PooToolsSource/Core/PTLoadImageFunction.swift", "status": "STATIC_REVIEWED"},
+    {"owner": "PTNavigationOverlay", "path": "PooToolsSource/Overlay/PTOverlayPresentation.swift", "status": "STATIC_REVIEWED"},
+    {"owner": "PTInputSelection", "path": "PooToolsSource/Input/PTInputBoxView.swift", "status": "STATIC_REVIEWED"},
+    {"owner": "PTTabBar", "path": "PooToolsSource/Base/PTTabBarView.swift", "status": "STATIC_REVIEWED"},
+    {"owner": "PTBanner", "path": "PooToolsSource/ScrollBanner/PTBannerView.swift", "status": "STATIC_REVIEWED"},
+    {"owner": "PTSegmentAndPaging", "path": "PooToolsSource/SegmentControl/PTSegmentedView.swift", "status": "STATIC_REVIEWED"},
+    {"owner": "PTPageControl", "path": "PooToolsSource/PageControl/PTPageControllable.swift", "status": "STATIC_REVIEWED"}
+  ],
+  "consumerImportFixture": "Data/pt604-v1-consumer-matrix.json",
+  "protectedHistory": {
+    "baselineTagMoved": false,
+    "historicalDebugPathsChanged": false,
+    "historicalEvidenceRewritten": false
+  }
+}

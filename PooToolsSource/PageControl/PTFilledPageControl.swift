@@ -25,6 +25,7 @@ open class PTFilledPageControl: PTBasePageControl {
     /// 内部用于驱动 UI 遮罩形变的视觉进度
     private var visualProgress: CGFloat = 0 {
         didSet {
+            guard oldValue != visualProgress else { return }
             updateActivePageIndicatorMasks(forProgress: visualProgress)
         }
     }

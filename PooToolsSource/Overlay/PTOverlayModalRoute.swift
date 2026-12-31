@@ -88,6 +88,7 @@ public final class PTModalRoute {
 
     private weak var presenter: UIViewController?
     private weak var presentedViewController: UIViewController?
+    private var lifecycleGeneration: UInt64 = 0
 
     public init(id: PTOverlayID = PTOverlayID()) {
         self.id = id
@@ -114,10 +115,14 @@ public final class PTModalRoute {
         configuration.apply(to: viewController)
         self.presenter = resolvedPresenter
         self.presentedViewController = viewController
+        lifecycleGeneration &+= 1
+        let generation = lifecycleGeneration
         state = .presenting
 
         resolvedPresenter.present(viewController, animated: animated) { [weak self] in
-            guard let self else { return }
+            guard let self,
+                  self.lifecycleGeneration == generation,
+                  self.state == .presenting else { return }
             self.state = .visible
             completion?()
         }
@@ -134,24 +139,29 @@ public final class PTModalRoute {
             return
         }
 
+        lifecycleGeneration &+= 1
+        let generation = lifecycleGeneration
         state = .dismissing
         guard let viewController = presentedViewController else {
-            finishDismissal(completion: completion)
+            finishDismissal(generation: generation, completion: completion)
             return
         }
 
         viewController.dismiss(animated: animated) { [weak self] in
-            self?.finishDismissal(completion: completion)
+            self?.finishDismissal(generation: generation, completion: completion)
         }
     }
 
     public func invalidate() {
+        lifecycleGeneration &+= 1
         presenter = nil
         presentedViewController = nil
         state = .dismissed
     }
 
-    private func finishDismissal(completion: (@MainActor () -> Void)?) {
+    private func finishDismissal(generation: UInt64,
+                                 completion: (@MainActor () -> Void)?) {
+        guard lifecycleGeneration == generation else { return }
         presenter = nil
         presentedViewController = nil
         state = .dismissed

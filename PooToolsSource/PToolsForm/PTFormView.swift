@@ -35,6 +35,9 @@ public final class PTFormView: UIView {
     private var refreshTask: Task<Void, Never>?
     private var refreshTicket: UInt64 = 0
     private var pendingFieldIDs: Set<PTFormFieldID> = []
+    private var fieldMutationTasks: [PTFormFieldID: Task<Void, Never>] = [:]
+    private var fieldMutationReceipts: [PTFormFieldID: UUID] = [:]
+    private var submitReceipt: UUID?
     // The UI renders one immutable form snapshot at a time.  Validation issues
     // from a different engine revision are kept out of that snapshot even if a
     // previous async validation finishes after a field mutation.
@@ -73,13 +76,17 @@ public final class PTFormView: UIView {
 
     deinit {
         refreshTask?.cancel()
+        fieldMutationTasks.values.forEach { $0.cancel() }
     }
 
     private func configureView() {
         registerForTraitChanges([UITraitUserInterfaceStyle.self, UITraitAccessibilityContrast.self]) { [weak self] (_: PTFormView, _: UITraitCollection) in
             guard let self else { return }
             self.rendererRegistry.themeAdapter = self.formTheme
-            self.listView.contentCollectionView.reloadData()
+            self.refreshTask?.cancel()
+            self.refreshTask = Task { @MainActor [weak self] in
+                await self?.refresh()
+            }
         }
         addSubview(listView)
         listView.snp.makeConstraints { make in
@@ -162,6 +169,7 @@ public final class PTFormView: UIView {
     public func refresh() async {
         refreshTicket &+= 1
         let ticket = refreshTicket
+        let focusedFieldID = currentlyFocusedFieldID()
         let snapshot = await form.makeSnapshot()
         guard ticket == refreshTicket else { return }
         let snapshotIssues = validationPresentationRevision == snapshot.revision
@@ -183,6 +191,9 @@ public final class PTFormView: UIView {
                                                        themeAdapter: formTheme,
                                                        validationIssues: snapshotIssues)
         listView.showCollectionDetail(collectionData: sections, animated: false)
+        if let focusedFieldID {
+            restoreFocusIfNeeded(for: focusedFieldID)
+        }
     }
 
     private func dispatchAction(for field: PTFormField) {
@@ -240,26 +251,41 @@ public final class PTFormView: UIView {
             return
         }
         let needsApproval = onValueChangeRequest != nil
-        if needsApproval {
-            guard !pendingFieldIDs.contains(id) else { return }
-            pendingFieldIDs.insert(id)
+        if pendingFieldIDs.contains(id), fieldMutationReceipts[id] == nil {
+            // An action row owns this field's busy state. Do not let an input
+            // callback race that action, but allow a newer approved value to
+            // replace an older approved value request for the same field.
+            return
         }
-        Task { @MainActor [weak self] in
+        fieldMutationTasks[id]?.cancel()
+        let receipt = UUID()
+        fieldMutationReceipts[id] = receipt
+        if needsApproval { pendingFieldIDs.insert(id) }
+
+        let task = Task { @MainActor [weak self] in
             guard let self else { return }
+            let isCurrent = { @MainActor [weak self] in
+                guard let self else { return false }
+                return !Task.isCancelled && self.fieldMutationReceipts[id] == receipt
+            }
             do {
                 if needsApproval {
                     try await form.setFieldLoading(true, for: id)
                     await refresh()
+                    guard await isCurrent() else { return }
                 }
                 let committed = try await onValueChangeRequest?(id, value) ?? value
+                guard await isCurrent() else { return }
                 try await form.setValue(committed, for: id)
-                validationIssues.removeAll(keepingCapacity: true)
+                guard await isCurrent() else { return }
+                validationIssues[id] = nil
                 validationPresentationRevision = nil
                 onEvent?(.valueChanged(id, committed))
                 if configuration.validationPolicy.trigger == .onChange {
                     let validationStartRevision = await form.revision
                     let result = await form.validateField(id)
                     let validationRevision = await form.revision
+                    guard await isCurrent() else { return }
                     if result.isStale || validationStartRevision != validationRevision {
                         validationIssues[id] = nil
                         validationPresentationRevision = nil
@@ -272,14 +298,21 @@ public final class PTFormView: UIView {
                 }
             } catch {
                 // Never commit a rejected switch value; a refresh restores the displayed value.
-                PTFeedbackCenter.shared.emit(.error)
+                if await isCurrent() {
+                    PTFeedbackCenter.shared.emit(.error)
+                }
             }
-            if needsApproval {
+            if needsApproval, await isCurrent() {
                 try? await form.setFieldLoading(false, for: id)
-                pendingFieldIDs.remove(id)
+                await refresh()
             }
+            guard await isCurrent() else { return }
+            fieldMutationReceipts[id] = nil
+            fieldMutationTasks[id] = nil
+            if needsApproval { pendingFieldIDs.remove(id) }
             await refresh()
         }
+        fieldMutationTasks[id] = task
     }
 
     public func validate() async -> PTFormValidationResult {
@@ -310,10 +343,18 @@ public final class PTFormView: UIView {
     }
 
     public func submit(_ operation: @escaping @Sendable ([PTFormFieldID: PTFormValue]) async throws -> Void) async throws {
+        guard submitReceipt == nil else { throw PTFormError.submissionInProgress }
+        let receipt = UUID()
+        submitReceipt = receipt
+        defer {
+            if submitReceipt == receipt { submitReceipt = nil }
+        }
         let result = await validate()
+        guard submitReceipt == receipt, !Task.isCancelled else { throw PTFormError.cancelled }
         guard result.isValid else { throw PTFormError.invalid(result) }
         do {
             try await form.submit(operation)
+            guard submitReceipt == receipt, !Task.isCancelled else { throw PTFormError.cancelled }
             PTFeedbackCenter.shared.emit(.success)
             onEvent?(.submissionChanged(.succeeded))
         } catch {
@@ -355,6 +396,27 @@ public final class PTFormView: UIView {
             await Task.yield()
             (self?.listView.contentCollectionView.cellForItem(at: indexPath) as? PTFormFieldCell)?.focusField()
         }
+    }
+
+    private func currentlyFocusedFieldID() -> PTFormFieldID? {
+        for location in latestLocations {
+            let indexPath = IndexPath(item: location.itemIndex, section: location.sectionIndex)
+            if let cell = listView.contentCollectionView.cellForItem(at: indexPath) as? PTFormFieldCell,
+               cell.isEditingField {
+                return location.fieldID
+            }
+        }
+        return nil
+    }
+
+    private func restoreFocusIfNeeded(for id: PTFormFieldID) {
+        guard let location = latestLocations.first(where: { $0.fieldID == id }) else { return }
+        let indexPath = IndexPath(item: location.itemIndex, section: location.sectionIndex)
+        if let cell = listView.contentCollectionView.cellForItem(at: indexPath) as? PTFormFieldCell,
+           cell.isEditingField {
+            return
+        }
+        focus(location: location)
     }
 
     private func focusableLocation(for id: PTFormFieldID, step: Int) -> PTFormFieldLocation? {

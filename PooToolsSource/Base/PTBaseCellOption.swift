@@ -31,34 +31,47 @@ public extension PTCellBindable {
 // 中文：集中管理 Cell 的可复用任务，确保复用时取消旧模型的异步工作。
 @MainActor
 public final class PTReusableTaskBag {
-    private var tasks: [UUID: Task<Void, Never>] = [:]
+    private struct Entry {
+        let generation: UUID
+        let task: Task<Void, Never>
+    }
+
+    private var tasks: [UUID: Entry] = [:]
 
     public init() {}
 
     @discardableResult
     public func insert(_ task: Task<Void, Never>, replacing identifier: UUID? = nil) -> UUID {
-        if let identifier {
-            tasks[identifier]?.cancel()
-            tasks[identifier] = task
-            return identifier
-        }
+        let identifier = identifier ?? UUID()
+        tasks[identifier]?.task.cancel()
+        let generation = UUID()
+        tasks[identifier] = Entry(generation: generation, task: task)
 
-        let identifier = UUID()
-        tasks[identifier] = task
+        // A completed task must leave the bag by itself. The generation check
+        // prevents an older replacement from removing the current task.
+        Task { @MainActor [weak self] in
+            await task.value
+            self?.finish(identifier: identifier, generation: generation)
+        }
         return identifier
     }
 
     public func cancel(_ identifier: UUID) {
-        tasks.removeValue(forKey: identifier)?.cancel()
+        tasks.removeValue(forKey: identifier)?.task.cancel()
     }
 
     public func cancelAll() {
-        tasks.values.forEach { $0.cancel() }
+        tasks.values.forEach { $0.task.cancel() }
         tasks.removeAll(keepingCapacity: true)
     }
 
+    private func finish(identifier: UUID, generation: UUID) {
+        guard tasks[identifier]?.generation == generation else { return }
+        tasks.removeValue(forKey: identifier)
+    }
+
     deinit {
-        tasks.values.forEach { $0.cancel() }
+        tasks.values.forEach { $0.task.cancel() }
     }
 }
 

@@ -208,6 +208,7 @@ public class PTProgressHUD: UIView {
     private var hideTimer: Timer? // 👈 新增：用于处理延迟隐藏的定时器
     private var presentationGeneration: UInt = 0
     private var didCompletePresentation = true
+    private var presentationSceneID: String?
     
     // 动态约束引用
     private var bezelCenterXConstraint: Constraint!
@@ -238,7 +239,11 @@ public class PTProgressHUD: UIView {
     // 中文：HUD 离开展示窗口时停止延迟任务。
     public override func didMoveToWindow() {
         super.didMoveToWindow()
-        guard window == nil else { return }
+        if let sceneID = window?.windowScene?.session.persistentIdentifier {
+            presentationSceneID = sceneID
+            return
+        }
+        presentationSceneID = nil
         presentationGeneration &+= 1
         graceTimer?.invalidate()
         graceTimer = nil

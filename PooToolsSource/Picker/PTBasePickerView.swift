@@ -703,9 +703,11 @@ public class PTStringPickerView: PTBasePickerView, UIPickerViewDelegate, UIPicke
         guard dataSource.indices.contains(component) else { return }
         let safeRow = normalizedRow(row, component: component)
         guard safeRow >= 0 else { return }
+        let changed = selectedRows[component] != safeRow
         selectedRows[component] = safeRow
         pickerView.selectRow(safeRow, inComponent: component, animated: animated)
         updateConfirmButtonState()
+        guard changed else { return }
         PTFeedbackCenter.shared.emit(.selectionChanged)
         if notifySelectionChanged { onSelectionChanged?(currentResults) }
     }
@@ -760,8 +762,10 @@ public class PTStringPickerView: PTBasePickerView, UIPickerViewDelegate, UIPicke
         guard dataSource.indices.contains(component) else { return }
         let safeRow = normalizedRow(row, component: component)
         guard safeRow >= 0 else { return }
+        let changed = selectedRows[component] != safeRow
         selectedRows[component] = safeRow
         updateConfirmButtonState()
+        guard changed else { return }
         PTFeedbackCenter.shared.emit(.selectionChanged)
         onSelectionChanged?(currentResults)
     }
@@ -1212,6 +1216,7 @@ public class PTDatePickerView: PTBasePickerView, UIPickerViewDelegate, UIPickerV
     public func pickerView(_ pickerView: UIPickerView, didSelectRow row: Int, inComponent component: Int) {
         guard componentLayout.indices.contains(component) else { return }
         let type = componentLayout[component]
+        let previousDate = currentSelectedDate
         
         // 更新內部選中狀態
         switch type {
@@ -1252,8 +1257,9 @@ public class PTDatePickerView: PTBasePickerView, UIPickerViewDelegate, UIPickerV
         // 最後校驗邊界，如果越界會自動動畫回彈！
         validateBoundary()
         updateConfirmButtonState()
-        PTFeedbackCenter.shared.emit(.selectionChanged)
         guard let selectedDate = currentSelectedDate else { return }
+        guard previousDate != selectedDate else { return }
+        PTFeedbackCenter.shared.emit(.selectionChanged)
         onSelectionChanged?(selectedDate, formattedSelection())
     }
 }
@@ -1483,6 +1489,7 @@ public class PTTreePickerView: PTBasePickerView, UIPickerViewDelegate, UIPickerV
         guard currentColumns.indices.contains(component),
               currentColumns[component].indices.contains(row) else { return }
 
+        let changed = selectedRows[component] != row
         selectedRows[component] = row
         if currentColumns.count > component + 1 {
             currentColumns.removeSubrange((component + 1)..<currentColumns.count)
@@ -1502,7 +1509,7 @@ public class PTTreePickerView: PTBasePickerView, UIPickerViewDelegate, UIPickerV
 
         updateConfirmButtonState()
         updateFullNameAccessory()
-        if notifySelectionChanged {
+        if changed, notifySelectionChanged {
             PTFeedbackCenter.shared.emit(.selectionChanged)
             onSelectionChanged?(currentResults)
         }

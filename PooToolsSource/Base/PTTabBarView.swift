@@ -159,6 +159,29 @@ public struct PTTabBarOverflowIndicatorAppearance {
 @MainActor
 final public class PTTabBarView: UIView {
 
+    /// The presentation renderer is driven by one immutable input signature.
+    /// UIKit can call `layoutSubviews` repeatedly without any semantic change;
+    /// rebuilding slot constraints and renderer layers for those calls creates
+    /// avoidable work and can interrupt an in-flight visual transaction.
+    private struct PTTabBarPresentationInputSignature: Equatable {
+        let configuration: PTTabBarPresentationConfiguration
+        let itemIDs: [String]
+        let bounds: CGRect
+        let visualIndex: Int
+        let intrinsicWidths: [CGFloat]
+        let adaptiveAxis: PTAdaptiveBarAxis
+        let isMinimized: Bool
+        let hasOverflowProjection: Bool
+        let hasCenterAction: Bool
+        let usesScrollableFallback: Bool
+        let effectiveTouchTarget: CGFloat
+        let tabContentSpacing: CGFloat
+        let reduceMotion: Bool
+        let transitionVelocity: CGFloat
+        let interactive: Bool
+        let transitionProgress: CGFloat?
+    }
+
     /// 是否允许选中（可拦截）
     public var shouldSelectIndex: ((Int) -> Bool)?
     /// 即将选中
@@ -182,6 +205,7 @@ final public class PTTabBarView: UIView {
     private var localPresentationOverride: PTTabBarPresentationConfiguration?
     private var lastEffectivePresentationStyle = PTTabBarEffectivePresentationStyle()
     private var lastPresentationItemIDs: [String] = []
+    private var lastPresentationInputSignature: PTTabBarPresentationInputSignature?
     private var presentationLayoutRevision: UInt64 = 0
     private var presentationWidthConstraints: [NSLayoutConstraint] = []
     private var isRefreshingPresentationSnapshot = false
@@ -591,6 +615,7 @@ final public class PTTabBarView: UIView {
     public override func didMoveToWindow() {
         super.didMoveToWindow()
         if window == nil {
+            lastPresentationInputSignature = nil
             cancelSelectionPreview()
             interruptSelectionAnimation()
             presentationLifecycle.uninstall()
@@ -599,6 +624,7 @@ final public class PTTabBarView: UIView {
             selectionAnimator?.stopAnimation(true)
             selectionFadeAnimator?.stopAnimation(true)
         } else if presentationConfiguration.isCustomMode {
+            lastPresentationInputSignature = nil
             if !presentationLifecycle.isInstalled { _ = presentationLifecycle.install() }
             setNeedsLayout()
         }
@@ -640,6 +666,7 @@ final public class PTTabBarView: UIView {
     }
 
     @objc private func accessibilityAppearanceDidChange() {
+        lastPresentationInputSignature = nil
         cancelSelectionPreview()
         interruptSelectionAnimation()
         updateVisualAppearance()
@@ -668,6 +695,7 @@ final public class PTTabBarView: UIView {
     public func applyAppearance(_ appearance: PTTabBarAppearance,
                                 adoptMediaAppearance: Bool = false,
                                 resetCenterTitleOverride: Bool = false) {
+        lastPresentationInputSignature = nil
         cancelSelectionPreview()
         interruptSelectionAnimation()
         removeClassicScrollFallback()
@@ -734,6 +762,7 @@ final public class PTTabBarView: UIView {
     // Español: Cambia el contrato compartido del renderer sin reconstruir los elementos ni sus medios.
     // 中文：切换共用 renderer 契约，但不重建 item、媒体、角标或控制器。
     private func applyPresentationConfiguration(_ configuration: PTTabBarPresentationConfiguration) {
+        lastPresentationInputSignature = nil
         cancelSelectionPreview()
         interruptSelectionAnimation()
         if configuration.isCustomMode {
@@ -789,6 +818,26 @@ final public class PTTabBarView: UIView {
             hasCenterAction: hasCenterAction,
             allowsCustomRenderer: true
         )
+        let signature = PTTabBarPresentationInputSignature(
+            configuration: configuration,
+            itemIDs: ids,
+            bounds: bounds,
+            visualIndex: visualIndex,
+            intrinsicWidths: intrinsicWidths,
+            adaptiveAxis: adaptiveAxis,
+            isMinimized: minimizedCenterView.superview != nil,
+            hasOverflowProjection: dynamicSurface != nil,
+            hasCenterAction: hasCenterAction,
+            usesScrollableFallback: usesScrollableFallback,
+            effectiveTouchTarget: effectiveTouchTarget,
+            tabContentSpacing: appearanceSnapshot.layout.tabContentSpacing,
+            reduceMotion: UIAccessibility.isReduceMotionEnabled,
+            transitionVelocity: transitionVelocity,
+            interactive: interactive,
+            transitionProgress: transitionProgress
+        )
+        guard signature != lastPresentationInputSignature else { return }
+        lastPresentationInputSignature = signature
         let effective = PTTabBarEffectivePresentationStyle.resolve(configuration: configuration,
                                                                       environment: environment)
         let centered = effective.effective == .orbitCentered
@@ -1212,6 +1261,8 @@ final public class PTTabBarView: UIView {
     private func configureItems(_ configs: [PTTabBarItemConfig],
                                 centerContent:PTTabBarItemContent? = nil,
                                 savedBadges: [String: (configuration: PTBadgeConfiguration, media: UIView)] = [:]) {
+
+        lastPresentationInputSignature = nil
 
         // 清空
         // A previous flip/renderer pass may retain item references for transform

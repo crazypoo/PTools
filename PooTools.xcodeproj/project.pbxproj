@@ -208,7 +208,6 @@
 		231D15C2272CDEE9003D6F62 /* PTSearchBar.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = PTSearchBar.swift; sourceTree = "<group>"; };
 		231D15C3272CDEE9003D6F62 /* PCleanCache.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = PCleanCache.swift; sourceTree = "<group>"; };
 		231D15C4272CDEE9003D6F62 /* SystemReport.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SystemReport.swift; sourceTree = "<group>"; };
-		231D15C5272CDEE9003D6F62 /* PTLayoutButton.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = PTLayoutButton.swift; sourceTree = "<group>"; };
 		231D15C6272CDEE9003D6F62 /* PTDevMaskView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = PTDevMaskView.swift; sourceTree = "<group>"; };
 		231D15C7272CDEE9003D6F62 /* UITextView+BKExt.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "UITextView+BKExt.swift"; sourceTree = "<group>"; };
 		231D15CB272CDEE9003D6F62 /* PTInvertedTextView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = PTInvertedTextView.swift; sourceTree = "<group>"; };
@@ -2912,7 +2911,6 @@
 				231D15B6272CDEE9003D6F62 /* PFloatingButton.swift */,
 				550F78F82D21AF680066D281 /* PTActionLayoutButton.swift */,
 				5574511F2C09ABA70008FCAD /* PTCollectionAnimationButton.swift */,
-				231D15C5272CDEE9003D6F62 /* PTLayoutButton.swift */,
 				55B374542C91F91700CB4ED1 /* PTLoginDescButton.swift */,
 				557451232C09B0A60008FCAD /* PTMenuSheetArrowButton.swift */,
 				557451252C09B0EE0008FCAD /* PTMenuSheetButtonItems.swift */,

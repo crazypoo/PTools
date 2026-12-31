@@ -104,6 +104,8 @@ open class PTSearchViewController<Item: Sendable>: PTListViewController {
     private var isSearchActive = false
     private var presentationContext: PTSearchPresentationContext?
     private var languageObserver: NSObjectProtocol?
+    private var searchGenerationToken: PTLoadGenerationToken?
+    private var lastStartedSnapshotID: UUID?
 
     private lazy var cancelButton: UIButton = {
         let button = UIButton(type: .system)
@@ -317,6 +319,8 @@ open class PTSearchViewController<Item: Sendable>: PTListViewController {
     public func cancelSearch() {
         searchWillCancel()
         taskCoordinator.cancelAll()
+        searchGenerationToken = nil
+        lastStartedSnapshotID = nil
         currentSnapshot = nil
         currentSuggestions.removeAll(keepingCapacity: true)
         pagination.reset(pageSize: searchConfiguration.paginationPageSize)
@@ -334,12 +338,12 @@ open class PTSearchViewController<Item: Sendable>: PTListViewController {
 
     public func refreshSearch() {
         guard !keyword.isEmpty else { return }
-        startSearch(keyword: keyword, refreshing: true)
+        startSearch(keyword: keyword, refreshing: true, force: true)
     }
 
     public func retryCurrentSearch() {
         guard !keyword.isEmpty else { return }
-        startSearch(keyword: keyword, refreshing: false)
+        startSearch(keyword: keyword, refreshing: false, force: true)
     }
 
     // English: Retry only the failed next page without restarting the current search.
@@ -629,6 +633,8 @@ open class PTSearchViewController<Item: Sendable>: PTListViewController {
         keywordDidChange?(nextKeyword)
         searchTextDidChange(nextKeyword)
         taskCoordinator.cancel([.debounce, .suggestion, .search, .pagination, .refresh])
+        searchGenerationToken = taskCoordinator.beginGeneration()
+        lastStartedSnapshotID = nil
         currentSnapshot = PTSearchSnapshot(keyword: nextKeyword)
         pagination.reset(pageSize: searchConfiguration.paginationPageSize)
 
@@ -670,6 +676,7 @@ open class PTSearchViewController<Item: Sendable>: PTListViewController {
 
     private func scheduleSearch(for keyword: String) {
         guard let snapshot = currentSnapshot, snapshot.keyword == keyword else { return }
+        let generationToken = searchGenerationToken
         taskCoordinator.cancel(.debounce)
         let task = Task { @MainActor [weak self] in
             guard let self else { return }
@@ -678,7 +685,9 @@ open class PTSearchViewController<Item: Sendable>: PTListViewController {
             } catch {
                 return
             }
-            guard !Task.isCancelled, self.currentSnapshot == snapshot else { return }
+            guard !Task.isCancelled,
+                  self.currentSnapshot == snapshot,
+                  generationToken.map { self.taskCoordinator.isCurrent($0) } ?? true else { return }
             self.startSearch(keyword: keyword, refreshing: false)
         }
         taskCoordinator.replace(task, for: .debounce)
@@ -689,10 +698,14 @@ open class PTSearchViewController<Item: Sendable>: PTListViewController {
               let suggestionProviderHandler,
               let snapshot = currentSnapshot else { return }
         taskCoordinator.cancel(.suggestion)
+        let generationToken = searchGenerationToken
         let task = Task { @MainActor [weak self] in
             do {
                 let suggestions = try await suggestionProviderHandler(keyword)
-                guard let self, !Task.isCancelled, self.currentSnapshot == snapshot else { return }
+                guard let self,
+                      !Task.isCancelled,
+                      self.currentSnapshot == snapshot,
+                      generationToken.map { self.taskCoordinator.isCurrent($0) } ?? true else { return }
                 self.currentSuggestions = suggestions
                 if !suggestions.isEmpty,
                    self.searchConfiguration.searchWhileTyping == false {
@@ -707,12 +720,22 @@ open class PTSearchViewController<Item: Sendable>: PTListViewController {
         taskCoordinator.replace(task, for: .suggestion)
     }
 
-    private func startSearch(keyword: String, refreshing: Bool) {
+    private func startSearch(keyword: String, refreshing: Bool, force: Bool = false) {
         let value = keyword.trimmingCharacters(in: .whitespacesAndNewlines)
         guard value.count >= searchConfiguration.minimumCharacters else { return }
 
+        let snapshot: PTSearchSnapshot
+        if !force, let currentSnapshot, currentSnapshot.keyword == value {
+            snapshot = currentSnapshot
+        } else {
+            snapshot = PTSearchSnapshot(keyword: value)
+        }
+        guard force || lastStartedSnapshotID != snapshot.id else { return }
+
         taskCoordinator.cancel([.debounce, .search, .suggestion, .pagination, .refresh])
-        let snapshot = PTSearchSnapshot(keyword: value)
+        let generationToken = taskCoordinator.beginGeneration()
+        searchGenerationToken = generationToken
+        lastStartedSnapshotID = snapshot.id
         currentSnapshot = snapshot
         pagination.reset(pageSize: searchConfiguration.paginationPageSize)
         searchWillBegin(keyword: value)
@@ -730,7 +753,9 @@ open class PTSearchViewController<Item: Sendable>: PTListViewController {
             guard let self else { return }
             do {
                 let results = try await self.performSearch(keyword: value, snapshot: snapshot)
-                guard !Task.isCancelled, self.currentSnapshot == snapshot else { return }
+                guard !Task.isCancelled,
+                      self.currentSnapshot == snapshot,
+                      self.taskCoordinator.isCurrent(generationToken) else { return }
                 self.applyResults(results, stateKeyword: value, animated: true)
                 self.searchDidFinish(keyword: value, results: results)
                 if refreshing { self.searchDidRefresh(keyword: value) }
@@ -738,7 +763,9 @@ open class PTSearchViewController<Item: Sendable>: PTListViewController {
             } catch is CancellationError {
                 return
             } catch {
-                guard !Task.isCancelled, self.currentSnapshot == snapshot else { return }
+                guard !Task.isCancelled,
+                      self.currentSnapshot == snapshot,
+                      self.taskCoordinator.isCurrent(generationToken) else { return }
                 self.renderFailure(keyword: value, error: error)
                 self.searchDidFail(keyword: value, error: error)
             }
@@ -790,18 +817,23 @@ open class PTSearchViewController<Item: Sendable>: PTListViewController {
             pagination.reset(pageSize: searchConfiguration.paginationPageSize)
             return
         }
+        let generationToken = searchGenerationToken ?? taskCoordinator.beginGeneration()
+        searchGenerationToken = generationToken
         transition(to: .loadingMore(value))
         let task = Task { @MainActor [weak self] in
             guard let self else { return }
             do {
                 let newItems = try await self.loadMore(keyword: value, page: page)
-                guard !Task.isCancelled, self.currentSnapshot == snapshot else { return }
+                guard !Task.isCancelled,
+                      self.currentSnapshot == snapshot,
+                      self.taskCoordinator.isCurrent(generationToken) else { return }
                 self.pagination.finish(hasMore: newItems.count >= self.pagination.pageSize)
                 self.applyResults(self.items + newItems, stateKeyword: value, animated: true)
             } catch is CancellationError {
                 return
             } catch {
-                guard self.currentSnapshot == snapshot else { return }
+                guard self.currentSnapshot == snapshot,
+                      self.taskCoordinator.isCurrent(generationToken) else { return }
                 self.pagination.fail(error)
                 self.transition(to: .results(value, count: self.items.count))
             }
@@ -823,6 +855,9 @@ open class PTSearchViewController<Item: Sendable>: PTListViewController {
 
     private func invalidateRunningRequests() {
         taskCoordinator.cancel([.debounce, .search, .suggestion, .pagination, .refresh])
+        taskCoordinator.invalidateGeneration()
+        searchGenerationToken = nil
+        lastStartedSnapshotID = nil
         currentSnapshot = nil
         pagination.reset(pageSize: searchConfiguration.paginationPageSize)
     }

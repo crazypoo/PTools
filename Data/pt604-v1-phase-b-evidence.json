@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "phase": "B",
+  "tasks": "PT604-V1-009..016",
+  "status": "STATIC_PASS",
+  "externalValidation": "PENDING_JAX",
+  "changes": [
+    {"task": "PT604-V1-009", "file": "PooToolsSource/Base/PTCollectionView.swift", "result": "Current and pending physical bindings now share one current ModelStore receipt."},
+    {"task": "PT604-V1-010", "file": "PooToolsSource/Base/PTCollectionView.swift", "result": "Token-aware append validates generation/dataset ownership; legacy append only preserves and closes a legacy token."},
+    {"task": "PT604-V1-011", "file": "PooToolsSource/Base/PTCollectionPrefetchCoordinator.swift", "result": "Lease pruning reserves capacity before insertion and path quarantine remains bounded."},
+    {"task": "PT604-V1-012", "file": "PooToolsSource/Base/PTCollectionView.swift", "result": "Waterfall keys include traits, scale, direction and explicit measurement strategy; unproven callbacks do not reuse geometry."},
+    {"task": "PT604-V1-013", "file": "PooToolsSource/Base/PTCollectionView.swift", "result": "Grid returns one fixed-column row template and lets the section repeat it."},
+    {"task": "PT604-V1-014", "file": "Tests/Fixtures/PT603CollectionAB/PT603CollectionABHost.swift", "result": "Fixture uses the registered reuse ID, alternates update revisions and reports first-visible failure instead of succeeding after timeout."},
+    {"task": "PT604-V1-015", "file": "Scripts/CI/pt604_v1_ab_harness.py", "result": "Complete manifests require real candidate commit/tree and candidate-bound fixture hash; placeholders are static-only."},
+    {"task": "PT604-V1-016", "file": ".github/workflows/pt604-v1-safety.yml", "result": "Current 6.0.4 route is isolated from historical PT602/PT603 routes."}
+  ],
+  "checks": [
+    "python3 -m unittest Tests/CI/test_validate_pt604_v1_release_gate.py Tests/CI/test_pt604_v1_ab_harness.py",
+    "python3 Scripts/CI/validate_pt604_v1_release_gate.py --phase A",
+    "swiftc -frontend -parse PooToolsSource/Base/PTCollectionView.swift PooToolsSource/Base/PTCollectionViewLayoutSupport.swift PooToolsSource/Base/PTCollectionPrefetchCoordinator.swift Tests/Fixtures/PT603CollectionAB/PT603CollectionABHost.swift",
+    "git diff --check"
+  ],
+  "notes": "Xcode host build, real-device behavior, performance and Archive/signing remain PENDING_JAX."
+}

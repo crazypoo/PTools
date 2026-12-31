@@ -431,8 +431,8 @@ public class PTVideoEditorToolsViewController: PTBaseViewController, PTMediaInva
         return [mov,mp4,m4v,gp,gp2,m4a,caf,wav,aiff,aifc,amr/*,mp3*/,au,ac3,eac3]
     }()
     
-    lazy var outputTypeButton:PTLayoutButton = {
-        let view = PTLayoutButton()
+    lazy var outputTypeButton:PTActionLayoutButton = {
+        let view = PTActionLayoutButton()
         view.layoutStyle = .leftTitleRightImage
         view.imageSize = CGSizeMake(15, 15)
         view.normalTitle = currentOutputType.name

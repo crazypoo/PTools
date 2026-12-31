@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "phase": "F",
+  "tasks": "PT604-V1-053..062",
+  "status": "STATIC_PASS",
+  "externalValidation": "PENDING_JAX",
+  "changes": [
+    {"task": "PT604-V1-053", "file": "PooToolsSource/SearchBar/PTSearchBar.swift", "result": "Search and clear icon loads now use generation and target-size admission, retry after zero-size layout/window attachment, and reject stale image results."},
+    {"task": "PT604-V1-054", "file": "PooToolsSource/Search/PTSearchViewController.swift", "result": "Search snapshots are paired with a generation token and last-started identity so slow results, pagination and repeated return submissions cannot cross-publish."},
+    {"task": "PT604-V1-055", "file": "PooToolsSource/Input/PTPasswordInputCoordinator.swift", "result": "Password and confirmation callbacks deduplicate unchanged text while readiness continues to publish only on a real state change."},
+    {"task": "PT604-V1-056", "file": "PooToolsSource/Input/PTGrowingText.swift", "result": "Growing text placeholder drawing now follows the empty-content path and remains width/font-driven without rebuilding during animation frames."},
+    {"task": "PT604-V1-057", "file": "PooToolsSource/PToolsForm/PTFormView.swift", "result": "Trait refreshes use the form adapter, stable field IDs and first-responder restoration instead of bypassing the collection refresh path."},
+    {"task": "PT604-V1-058", "file": "PooToolsSource/PToolsForm/PTFormView.swift", "result": "Async approved values and submit operations are receipt-fenced; stale approvals cannot commit or clear a newer field loading state."},
+    {"task": "PT604-V1-059", "file": "PooToolsSource/Picker/PTBasePickerView.swift", "result": "Picker results retain stable model identity and unchanged row/date/tree selections no longer emit duplicate selection feedback."},
+    {"task": "PT604-V1-060", "file": "Data/pt604-v1-input-selection-fixtures.json", "result": "Added synthetic search, form, picker, password, keyboard and lightweight-control regression scenarios."},
+    {"task": "PT604-V1-061", "file": "PooToolsSource/Stepper/PTStepperView.swift", "result": "Delayed stepper list updates are generation-coalesced; PTSortButton marks visual geometry dirty on real measurement changes and PTSwitch ignores same-state assignments."},
+    {"task": "PT604-V1-062", "file": "Tests/CI/test_pt604_v1_input_selection_contract.py", "result": "Added a static contract covering generation ownership, form receipts, focus preservation, input deduplication and selection identity."}
+  ],
+  "checks": [
+    "python3 -m unittest Tests/CI/test_pt604_v1_input_selection_contract.py",
+    "python3 -m unittest Tests/CI/test_validate_pt604_v1_release_gate.py Tests/CI/test_pt604_v1_ab_harness.py Tests/CI/test_pt604_v1_image_contract.py Tests/CI/test_pt604_v1_button_cell_richtext_contract.py Tests/CI/test_pt604_v1_navigation_overlay_contract.py Tests/CI/test_pt604_v1_input_selection_contract.py",
+    "swiftc -frontend -parse on 10 phase-F Swift files",
+    "python3 -m json.tool on phase-F data and fixture files",
+    "git diff --check"
+  ],
+  "notes": "Xcode host build, real-device keyboard/IME/AutoFill, search concurrency, form focus/approval, picker visual behavior, performance and Archive/signing remain PENDING_JAX. SwiftPM host build remains environment-blocked by sandbox access to the temporary module cache; this phase uses frontend parsing and static contracts rather than claiming a full build."
+}

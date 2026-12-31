@@ -44,26 +44,6 @@ class PTSwiftViewController: PTBaseViewController {
 
         PTNSLogConsole(self)
 
-//        let layoutBtn = PTLayoutButton()
-//        layoutBtn.layoutStyle = .leftImageRightTitle
-//        layoutBtn.setTitle("123", for: .normal)
-//        layoutBtn.midSpacing = 0
-//        layoutBtn.imageSize = CGSizeMake(100, 100)
-//        
-//        layoutBtn.backgroundColor = .systemBlue
-//        view.addSubview(layoutBtn)
-//        layoutBtn.snp.makeConstraints { make in
-//            make.width.height.equalTo(100)
-//            make.centerX.centerY.equalToSuperview()
-//        }
-//        
-//        PTGCDManager.gcdMain {
-//            layoutBtn.layerProgress(value: 0.5,borderWidth: 4)
-//        }
-//        
-//        layoutBtn.addActionHandlers { sender in
-//        }
-        
 //        self.view.addSubview(cycleView)
 //        cycleView.snp.makeConstraints { make in
 //            make.left.right.equalToSuperview().inset(PTAppBaseConfig.share.defaultViewSpace)

@@ -185,6 +185,17 @@ open class PTPagingView: UIView, UIScrollViewDelegate {
     private var isUpdatingLayout = false
     private var visibleRegionSignature: String?
     private var visibleContentRect: CGRect = .zero
+    private struct LayoutSignature: Equatable {
+        let bounds: CGRect
+        let visibleRegionSignature: String
+        let headerHeight: CGFloat
+        let pinnedHeight: CGFloat
+        let headerGeneration: UInt
+    }
+    private var headerLayoutGeneration: UInt = 0
+    private var cachedHeaderMeasurement: (generation: UInt, width: CGFloat, height: CGFloat)?
+    private var lastLayoutSignature: LayoutSignature?
+    private var lastReportedCollapseProgress: CGFloat?
 
     public init(pageContainer: PTPageContainer = PTPageContainer(frame: .zero)) {
         self.pageContainer = pageContainer
@@ -233,6 +244,17 @@ open class PTPagingView: UIView, UIScrollViewDelegate {
         headerHeight = resolvedHeaderHeight(width: visibleRegion.width)
         let pinnedHeight = pinnedConfiguration?.height ?? 0
         visibleRegionSignature = visibleRegionContext.signature
+        let layoutSignature = LayoutSignature(bounds: bounds,
+                                              visibleRegionSignature: visibleRegionContext.signature,
+                                              headerHeight: headerHeight,
+                                              pinnedHeight: pinnedHeight,
+                                              headerGeneration: headerLayoutGeneration)
+        guard layoutSignature != lastLayoutSignature else {
+            updatePinnedVisibility()
+            isUpdatingLayout = false
+            return
+        }
+        lastLayoutSignature = layoutSignature
         headerHost.frame = CGRect(x: visibleRegion.minX,
                                   y: visibleRegion.minY,
                                   width: visibleRegion.width,
@@ -262,6 +284,9 @@ open class PTPagingView: UIView, UIScrollViewDelegate {
     public func setHeader(_ header: PTPagingHeader?) {
         headerHost.subviews.forEach { $0.removeFromSuperview() }
         headerConfiguration = header
+        headerLayoutGeneration &+= 1
+        cachedHeaderMeasurement = nil
+        lastLayoutSignature = nil
         if let header {
             let view = header.viewProvider()
             headerHost.addSubview(view)
@@ -276,6 +301,7 @@ open class PTPagingView: UIView, UIScrollViewDelegate {
     public func setPinnedHeader(_ header: PTPagingPinnedHeader?) {
         pinnedHeaderHost.subviews.forEach { $0.removeFromSuperview() }
         pinnedConfiguration = header
+        lastLayoutSignature = nil
         if let header {
             let view = header.viewProvider()
             pinnedHeaderHost.addSubview(view)
@@ -289,6 +315,9 @@ open class PTPagingView: UIView, UIScrollViewDelegate {
     /// Español: Vuelve a medir una cabecera automática tras cambios de contenido asíncronos.
     /// 中文：异步内容变化后重新测量自动 Header。
     public func invalidateHeaderLayout(animated: Bool = false) {
+        headerLayoutGeneration &+= 1
+        cachedHeaderMeasurement = nil
+        lastLayoutSignature = nil
         let update = { [weak self] in
             guard let self else { return }
             self.setNeedsLayout()
@@ -303,18 +332,26 @@ open class PTPagingView: UIView, UIScrollViewDelegate {
 
     private func resolvedHeaderHeight(width: CGFloat) -> CGFloat {
         guard let header = headerConfiguration else { return 0 }
+        if let cachedHeaderMeasurement,
+           cachedHeaderMeasurement.generation == headerLayoutGeneration,
+           cachedHeaderMeasurement.width == width {
+            return cachedHeaderMeasurement.height
+        }
+        let measuredHeight: CGFloat
         switch header.height {
-        case .fixed(let height):
-            return max(0, height)
+        case .fixed(let value):
+            measuredHeight = max(0, value)
         case .custom(let resolver):
-            return max(0, resolver(width))
+            measuredHeight = max(0, resolver(width))
         case .automatic:
             let fitting = headerHost.systemLayoutSizeFitting(CGSize(width: width,
                                                                     height: UIView.layoutFittingCompressedSize.height),
                                                              withHorizontalFittingPriority: .required,
                                                              verticalFittingPriority: .fittingSizeLevel)
-            return max(0, fitting.height > 0 ? fitting.height : headerHost.subviews.first?.bounds.height ?? 0)
+            measuredHeight = max(0, fitting.height > 0 ? fitting.height : headerHost.subviews.first?.bounds.height ?? 0)
         }
+        cachedHeaderMeasurement = (headerLayoutGeneration, width, measuredHeight)
+        return measuredHeight
     }
 
     public func scrollViewDidScroll(_ scrollView: UIScrollView) {
@@ -339,10 +376,12 @@ open class PTPagingView: UIView, UIScrollViewDelegate {
         let logicalOffset = outerScrollView.contentOffset.y + outerScrollView.adjustedContentInset.top
         let clampedOffset = max(0, logicalOffset)
         let progress = headerHeight == 0 ? 1 : min(1, max(0, clampedOffset / headerHeight))
+        let progressChanged = lastReportedCollapseProgress != progress
         currentCollapseProgress = progress
+        lastReportedCollapseProgress = progress
         guard pinnedConfiguration != nil else {
             pinnedHeaderHost.isHidden = true
-            onCollapseProgress?(progress)
+            if progressChanged { onCollapseProgress?(progress) }
             return
         }
         pinnedHeaderHost.isHidden = false
@@ -356,7 +395,7 @@ open class PTPagingView: UIView, UIScrollViewDelegate {
                                         width: visibleContentRect.width,
                                         height: pinnedHeight)
         pinnedHeaderHost.subviews.first?.frame = pinnedHeaderHost.bounds
-        onCollapseProgress?(progress)
+        if progressChanged { onCollapseProgress?(progress) }
     }
 
     private func bindCurrentPageScroll() {

@@ -1,8 +1,14 @@
 # PTools 路线图
 
-> 当前代码基线：`6.0.3`（来自 `VERSION`，SwiftPM-only PTCollectionView 性能与架构专项）
+> 当前代码基线：`6.0.4`（来自 `VERSION`，SwiftPM-only 高频 UIKit、Collection 与发布闭环）
 >
-> 当前最新正式 Git tag：`5.67.3`；`6.0.0`/`6.0.1`/`6.0.2` 为受保护历史基线，`6.0.3` 为当前 PT603-V4 候选，真机/宿主回归与发布证据仍需由 Jax 完成。
+> 当前最新正式 Git tag：`6.0.3`（作为 `6.0.4` 的不可变基线）；`6.0.0`/`6.0.1`/`6.0.2` 为受保护历史版本，6.0.4 真机/宿主回归与发布证据仍需由 Jax 完成。
+
+## PTools 6.0.4 PT604-V1-001～080 高频 UIKit、Collection 与发布闭环
+
+- ✅ A～G（001～072）已完成源码、静态契约、图片/Cell/RichText、导航/Overlay、输入、TabBar/Banner/Segment/PageControl 收口；`PTLayoutButton` 已删除，`PTActionLayoutButton` 为复杂图文按钮唯一现代实现。
+- ✅ H（073～080）已完成 SPM/API/模块所有权审计、Demo/消费者矩阵、现行 PTools pod 残留检查、发布迁移文档、A/B 可复现 runbook、静态门禁和 handoff；证据见 `Data/pt604-v1-*`。
+- ⬜ Xcode consumer、Archive、宿主 runtime、真机、视觉/Accessibility、本地化和 Instruments 性能证据仍由 Jax 验收；未执行项保持 `PENDING_JAX`，不以静态准备替代真实证据。
 
 ## PTools 6.0.3 PT603-V1-001～060 PTCollectionView 性能专项
 

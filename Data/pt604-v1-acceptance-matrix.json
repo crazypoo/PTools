@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "version": "6.0.4",
+  "externalValidation": "PENDING_JAX",
+  "gates": [
+    {"id": "baseline", "owner": "Codex", "status": "PASS", "evidence": "6.0.3 tag commit/tree are immutable and match pt604-v1-scope.json."},
+    {"id": "source_static", "owner": "Codex", "status": "PASS", "evidence": "Version-aware Python gate, source ownership audit, JSON contracts, git diff check and Swift frontend parse for touched Swift files."},
+    {"id": "unit_tests", "owner": "Codex", "status": "PASS", "evidence": "PT604-V1 focused Python contract suite passed; broad historical PT603 mismatch remains separately recorded and is not promoted to PT604 evidence."},
+    {"id": "xcode_host", "owner": "Jax", "status": "PENDING_JAX", "evidence": "Xcode host/module compile."},
+    {"id": "real_device", "owner": "Jax", "status": "PENDING_JAX", "evidence": "Real-device compile, UI behavior and performance."},
+    {"id": "archive", "owner": "Jax", "status": "PENDING_JAX", "evidence": "Archive/signing/release validation."}
+  ],
+  "phasePolicy": "Every phase must update the ledger and handoff; no tag or push is created automatically."
+}

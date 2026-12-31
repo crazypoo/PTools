@@ -21,6 +21,86 @@ public typealias PlatformImageView = NSImageView
 public typealias PlatformImageView = UIImageView
 #endif
 
+private final class PTGifWeakImageViewBox {
+    weak var value: PlatformImageView?
+
+    init(_ value: PlatformImageView) {
+        self.value = value
+    }
+}
+
+@MainActor
+private final class PTGifRemoteDataCache {
+    private let maximumBytes: Int
+    private let maximumEntries: Int
+    private var values: [URL: Data] = [:]
+    private var order: [URL] = []
+    private var totalBytes = 0
+
+    init(maximumBytes: Int, maximumEntries: Int) {
+        self.maximumBytes = max(1, maximumBytes)
+        self.maximumEntries = max(1, maximumEntries)
+    }
+
+    func value(for url: URL) -> Data? {
+        guard let data = values[url] else { return nil }
+        touch(url)
+        return data
+    }
+
+    func insert(_ data: Data, for url: URL) {
+        removeValue(for: url)
+        guard data.count <= maximumBytes else { return }
+        values[url] = data
+        order.append(url)
+        totalBytes += data.count
+        trimToBudget()
+    }
+
+    func removeAll() {
+        values.removeAll(keepingCapacity: false)
+        order.removeAll(keepingCapacity: false)
+        totalBytes = 0
+    }
+
+    func snapshot() -> [URL: Data] {
+        values
+    }
+
+    func replace(with newValues: [URL: Data]) {
+        removeAll()
+        for (url, data) in newValues {
+            insert(data, for: url)
+        }
+    }
+
+    private func touch(_ url: URL) {
+        if let index = order.firstIndex(of: url) {
+            order.remove(at: index)
+        }
+        order.append(url)
+    }
+
+    private func removeValue(for url: URL) {
+        if let data = values.removeValue(forKey: url) {
+            totalBytes -= data.count
+        }
+        if let index = order.firstIndex(of: url) {
+            order.remove(at: index)
+        }
+    }
+
+    private func trimToBudget() {
+        while totalBytes > maximumBytes || values.count > maximumEntries {
+            guard let oldest = order.first else { break }
+            order.removeFirst()
+            if let data = values.removeValue(forKey: oldest) {
+                totalBytes -= data.count
+            }
+        }
+    }
+}
+
 public typealias PTGifLevelOfIntegrity = Float
 
 #if !os(macOS)
@@ -92,11 +172,18 @@ open class PTGifManager {
     fileprivate var timer: CADisplayLink?
     #endif
     
-    fileprivate var displayViews: [PlatformImageView] = []
+    fileprivate var displayViews: [PTGifWeakImageViewBox] = []
     fileprivate var totalGifSize: Int
     fileprivate var memoryLimit: Int
     open var haveCache: Bool
-    open var remoteCache : [URL : Data] = [:]
+    private let remoteDataCache: PTGifRemoteDataCache
+
+    /// Compatibility snapshot of the remote GIF cache. Writes are bounded by
+    /// the manager's byte and entry budgets before they become visible here.
+    open var remoteCache: [URL: Data] {
+        get { remoteDataCache.snapshot() }
+        set { remoteDataCache.replace(with: newValue) }
+    }
     public var mode: RunLoop.Mode = .common
     
     /// Initialize a manager
@@ -106,6 +193,9 @@ open class PTGifManager {
         self.memoryLimit = memoryLimit
         totalGifSize = 0
         haveCache = true
+        let boundedMemoryLimit = max(8, min(memoryLimit, 512))
+        remoteDataCache = PTGifRemoteDataCache(maximumBytes: boundedMemoryLimit * 1024 * 1024,
+                                               maximumEntries: 32)
     }
     
     deinit { }
@@ -172,13 +262,14 @@ open class PTGifManager {
     /// Add a new imageView to this manager if it doesn't exist
     /// - Parameter imageView: The image view we're adding to this manager
     open func addImageView(_ imageView: PlatformImageView) -> Bool {
+        compactDisplayViews()
         if containsImageView(imageView) {
             startTimerIfNeeded()
             return false
         }
         
+        displayViews.append(PTGifWeakImageViewBox(imageView))
         updateCacheSize(for: imageView, add: true)
-        displayViews.append(imageView)
         startTimerIfNeeded()
         
         return true
@@ -187,7 +278,8 @@ open class PTGifManager {
     /// Delete an imageView from this manager if it exists
     /// - Parameter imageView: The image view we want to delete
     open func deleteImageView(_ imageView: PlatformImageView) {
-        guard let index = displayViews.firstIndex(of: imageView) else {
+        compactDisplayViews()
+        guard let index = displayViews.firstIndex(where: { $0.value === imageView }) else {
             return
         }
         
@@ -199,14 +291,16 @@ open class PTGifManager {
         totalGifSize += (add ? 1 : -1) * (imageView.gifImage?.imageSize ?? 0)
         haveCache = totalGifSize <= memoryLimit
         
-        for imageView in displayViews {
-            DispatchQueue.global(qos: .userInteractive).sync(execute: imageView.updateCache)
+        for imageView in displayViews.compactMap(\.value) {
+            imageView.updateCache()
         }
     }
     
     open func clear() {
-        displayViews.forEach { $0.clear() }
+        compactDisplayViews().forEach { $0.clear() }
         displayViews = []
+        totalGifSize = 0
+        remoteDataCache.removeAll()
         stopTimer()
     }
     
@@ -214,7 +308,19 @@ open class PTGifManager {
     /// - Parameter imageView: The image view we're searching
     /// - Returns : a boolean for wether the imageView was found
     open func containsImageView(_ imageView: PlatformImageView) -> Bool{
-        return displayViews.contains(imageView)
+        compactDisplayViews()
+        return displayViews.contains { $0.value === imageView }
+    }
+
+    /// Returns a bounded cached GIF payload without exposing the cache's
+    /// mutable storage to callers.
+    public func cachedRemoteData(for url: URL) -> Data? {
+        remoteDataCache.value(for: url)
+    }
+
+    /// Stores a remote GIF payload under the manager's bounded cache policy.
+    public func cacheRemoteData(_ data: Data, for url: URL) {
+        remoteDataCache.insert(data, for: url)
     }
     
     /// Check if this manager has cache for an imageView
@@ -227,12 +333,13 @@ open class PTGifManager {
     /// Update imageView current image. This method is called by the main loop.
     /// This is what create the animation.
     @objc func updateImageView() {
-        guard !displayViews.isEmpty else {
+        let liveViews = compactDisplayViews()
+        guard !liveViews.isEmpty else {
             stopTimer()
             return
         }
         
-        for imageView in displayViews {
+        for imageView in liveViews {
             imageView.image = imageView.currentImage
             
             if imageView.isAnimatingGif() {
@@ -241,5 +348,16 @@ open class PTGifManager {
                 deleteImageView(imageView)
             }
         }
+    }
+
+    @discardableResult
+    private func compactDisplayViews() -> [PlatformImageView] {
+        displayViews.removeAll { $0.value == nil }
+        let liveViews = displayViews.compactMap(\.value)
+        totalGifSize = liveViews.reduce(into: 0) { total, imageView in
+            total += imageView.gifImage?.imageSize ?? 0
+        }
+        haveCache = totalGifSize <= memoryLimit
+        return liveViews
     }
 }

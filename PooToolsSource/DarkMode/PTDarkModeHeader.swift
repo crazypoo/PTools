@@ -67,8 +67,8 @@ class PTDarkModeHeader: PTBaseCollectionReusableView,@MainActor PTSupplementaryR
         return view
     }()
     
-    lazy var whiteButton:PTLayoutButton = {
-        let view = PTLayoutButton()
+    lazy var whiteButton:PTActionLayoutButton = {
+        let view = PTActionLayoutButton()
         view.imageSize = CGSizeMake(14, 14)
         view.layoutStyle = .leftImageRightTitle
         view.midSpacing = 7.5
@@ -91,8 +91,8 @@ class PTDarkModeHeader: PTBaseCollectionReusableView,@MainActor PTSupplementaryR
         return view
     }()
     
-    lazy var blackButton:PTLayoutButton = {
-        let view = PTLayoutButton()
+    lazy var blackButton:PTActionLayoutButton = {
+        let view = PTActionLayoutButton()
         view.imageSize = CGSizeMake(14, 14)
         view.layoutStyle = .leftImageRightTitle
         view.midSpacing = 7.5

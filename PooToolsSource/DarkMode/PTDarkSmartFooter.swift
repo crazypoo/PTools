@@ -68,11 +68,11 @@ public class PTDarkSmartFooter: PTBaseCollectionReusableView,@MainActor PTSupple
         return view
     }()
     
-    lazy var themeTimeButton:PTLayoutButton = {
-        let view = PTLayoutButton()
+    lazy var themeTimeButton:PTActionLayoutButton = {
+        let view = PTActionLayoutButton()
         view.layoutStyle = .leftTitleRightImage
         view.midSpacing = PTDarkSmartFooter.imageContentSpace
-        view.setTitle(PTDarkModeOption.smartPeelingTimeIntervalValue, for: .normal)
+        view.setTitle(PTDarkModeOption.smartPeelingTimeIntervalValue, state: .normal)
         view.imageSize = PTDarkSmartFooter.imageSize
         view.normalImage = PTDarkModeOption.themeSubTimeArrow
         view.normalTitleFont = PTDarkSmartFooter.imageContentFont

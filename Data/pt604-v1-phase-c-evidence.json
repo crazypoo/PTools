@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "phase": "C",
+  "tasks": "PT604-V1-017..028",
+  "status": "STATIC_PASS",
+  "externalValidation": "PENDING_JAX",
+  "changes": [
+    {"task": "PT604-V1-017", "file": "PooToolsSource/Core/PTLoadImageFunction.swift", "result": "Added a stable Sendable request key and retained the view UUID as the latest-owner commit gate."},
+    {"task": "PT604-V1-018", "file": "PooToolsSource/Category/UIView+PTEX.swift", "result": "Invalid or zero-size targets stay on a bounded admission loop and never trigger a full-size fallback decode."},
+    {"task": "PT604-V1-019", "file": "PooToolsSource/Core/PTLoadImageFunction.swift", "result": "Detached still/GIF/local decodes now receive cancellation; stale view owners remain rejected."},
+    {"task": "PT604-V1-020", "file": "PooToolsSource/Core/PTLoadImageFunction.swift", "result": "Decode dimensions are clamped before integer conversion and all ImageIO paths use a finite pixel budget."},
+    {"task": "PT604-V1-021", "file": "PooToolsSource/Core/PTLoadImageFunction.swift", "result": "Data size is bounded before decode and local-file decode is cancellable and backgrounded."},
+    {"task": "PT604-V1-022", "file": "PooToolsSource/Category/UIView+PTEX.swift", "result": "Placeholder, progress and completion callbacks remain guarded by the current request owner."},
+    {"task": "PT604-V1-023", "file": "PooToolsSource/Core/PTLoadImageFunction.swift", "result": "Kingfisher uses target-size/scale/animation-aware cache keys while preserving a legacy no-target lookup fallback."},
+    {"task": "PT604-V1-024", "file": "PooToolsSource/Category/UIImageView+PTEX.swift", "result": "GIF URL loading uses an owner token, cancelGifDownload and bounded payload admission."},
+    {"task": "PT604-V1-025", "file": "PooToolsSource/Core/PTGifManager.swift", "result": "Display owners are weak and remote GIF data is limited by byte and entry budgets."},
+    {"task": "PT604-V1-026", "file": "PooToolsSource/Core/PTGifManager.swift", "result": "Frame scheduling compacts released views and updates UIKit/AppKit views on the manager's MainActor."},
+    {"task": "PT604-V1-027", "file": "PooToolsSource/Core/PTLoadImageFunction.swift", "result": "PhotoKit cancellation, video target-size routing, rich-text adapter routing and local/remote limits remain on the shared pipeline."},
+    {"task": "PT604-V1-028", "file": "Data/pt604-v1-image-regression-fixtures.json", "result": "Added deterministic static regression cases for size admission, owner reuse, cancellation, GIF cache and media boundaries."}
+  ],
+  "checks": [
+    "python3 -m unittest Tests/CI/test_validate_pt604_v1_release_gate.py Tests/CI/test_pt604_v1_ab_harness.py Tests/CI/test_pt604_v1_image_contract.py",
+    "python3 Scripts/CI/validate_pt604_v1_release_gate.py --phase C",
+    "swiftc -frontend -parse PooToolsSource/Core/PTLoadImageFunction.swift PooToolsSource/Core/PTGifManager.swift PooToolsSource/Category/UIView+PTEX.swift PooToolsSource/Category/UIImageView+PTEX.swift PooToolsSource/Category/NSImageView+PTEX.swift",
+    "git diff --check"
+  ],
+  "notes": "Xcode host build, real-device GIF/image behavior, performance and Archive/signing remain PENDING_JAX. SwiftPM host build was environment-blocked by sandbox access to the temporary module cache; this phase was checked with Swift frontend parsing and static contracts."
+}

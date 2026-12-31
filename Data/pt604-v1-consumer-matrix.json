@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "phase": "H",
+  "tasks": "PT604-V1-074..076",
+  "candidateVersion": "6.0.4",
+  "status": "STATIC_REVIEWED",
+  "externalValidation": "PENDING_JAX",
+  "dispositionPolicy": {
+    "STATIC_REVIEWED": "Path, owner and source contract were checked locally; this is not a host compile result.",
+    "PENDING_JAX": "Requires Xcode host, UIKit runtime, visual, device or Archive evidence."
+  },
+  "productionConsumers": [
+    {"path": "PooToolsSource/Base/PTBaseViewController.swift", "owner": "Base/navigation/screenshot", "contract": "PTActionLayoutButton migration", "static": "STATIC_REVIEWED", "host": "PENDING_JAX"},
+    {"path": "PooToolsSource/C7Collector/PTTakePictureReviewer.swift", "owner": "camera/reviewer", "contract": "button action and image state", "static": "STATIC_REVIEWED", "host": "PENDING_JAX"},
+    {"path": "PooToolsSource/DarkMode/PTDarkModeHeader.swift", "owner": "theme selector", "contract": "selected state and preview", "static": "STATIC_REVIEWED", "host": "PENDING_JAX"},
+    {"path": "PooToolsSource/DarkMode/PTDarkSmartFooter.swift", "owner": "theme selector", "contract": "automatic theme action", "static": "STATIC_REVIEWED", "host": "PENDING_JAX"},
+    {"path": "PooToolsSource/PhotoPicker/PTMediaLibCell.swift", "owner": "photo picker", "contract": "selection button and image cache", "static": "STATIC_REVIEWED", "host": "PENDING_JAX"},
+    {"path": "PooToolsSource/QRCodeScan/PTScanQRController.swift", "owner": "QR scanner", "contract": "glass buttons and actions", "static": "STATIC_REVIEWED", "host": "PENDING_JAX"},
+    {"path": "PooToolsSource/VideoEditor/PTVideoEditorBaseFloatingViewController.swift", "owner": "video editor", "contract": "tool title layout", "static": "STATIC_REVIEWED", "host": "PENDING_JAX"},
+    {"path": "PooToolsSource/VideoEditor/PTVideoEditorToolsCell.swift", "owner": "video editor", "contract": "tool cell reuse and image/text", "static": "STATIC_REVIEWED", "host": "PENDING_JAX"},
+    {"path": "PooToolsSource/VideoEditor/PTVideoEditorToolsViewController.swift", "owner": "video editor", "contract": "export selection", "static": "STATIC_REVIEWED", "host": "PENDING_JAX"},
+    {"path": "PooToolsSource/WhatsNewsKit/PTWhatsNewsViewController.swift", "owner": "news overlay", "contract": "acknowledge and exit actions", "static": "STATIC_REVIEWED", "host": "PENDING_JAX"},
+    {"path": "PooToolsSource/ScrollBanner/PTBannerView.swift", "owner": "home/banner", "contract": "stable logical page and media lifecycle", "static": "STATIC_REVIEWED", "host": "PENDING_JAX"},
+    {"path": "PooToolsSource/SegmentControl/PTSegmentedView.swift", "owner": "segmented control", "contract": "stable IDs, indicators and content refresh", "static": "STATIC_REVIEWED", "host": "PENDING_JAX"},
+    {"path": "PooToolsSource/Segmented/PTSegmentView.swift", "owner": "legacy segmented entry", "contract": "shared layout enum without second button type", "static": "STATIC_REVIEWED", "host": "PENDING_JAX"},
+    {"path": "PooToolsSource/Input/PTInputBoxView.swift", "owner": "input/form", "contract": "text measurement and scene keyboard ownership", "static": "STATIC_REVIEWED", "host": "PENDING_JAX"},
+    {"path": "PooToolsSource/Picker/PTBasePickerView.swift", "owner": "picker/tree picker", "contract": "stable selection receipt", "static": "STATIC_REVIEWED", "host": "PENDING_JAX"},
+    {"path": "PooToolsSource/PageControl/PTPageControllable.swift", "owner": "page indicator", "contract": "bounded count/progress rendering", "static": "STATIC_REVIEWED", "host": "PENDING_JAX"}
+  ],
+  "demoConsumers": [
+    {"path": "PooTools/PTCollectionLayoutSwitchLabViewController.swift", "scenario": "Collection layout and stress lab", "static": "STATIC_REVIEWED", "host": "PENDING_JAX"},
+    {"path": "PooTools/PTImageListViewController.swift", "scenario": "image/GIF/list cell", "static": "STATIC_REVIEWED", "host": "PENDING_JAX"},
+    {"path": "PooTools/PTFuncDetailViewController.swift", "scenario": "button/gallery detail", "static": "STATIC_REVIEWED", "host": "PENDING_JAX"},
+    {"path": "PooTools/PTFuncNameViewController.swift", "scenario": "button/function catalog", "static": "STATIC_REVIEWED", "host": "PENDING_JAX"},
+    {"path": "PooTools/PTSwiftViewController.swift", "scenario": "historical commented example", "static": "STATIC_REVIEWED", "host": "PENDING_JAX"},
+    {"path": "PooTools/PTTabBarTestOneViewController.swift", "scenario": "TabBar modes and selection", "static": "STATIC_REVIEWED", "host": "PENDING_JAX"},
+    {"path": "PooTools/PTTestTabbarViewController.swift", "scenario": "TabBar drag/physics", "static": "STATIC_REVIEWED", "host": "PENDING_JAX"}
+  ],
+  "fixturesAndTests": [
+    {"path": "Tests/Fixtures/PT603CollectionAB/PT603CollectionABHost.swift", "scenario": "public Collection A/B host", "static": "STATIC_REVIEWED", "host": "PENDING_JAX"},
+    {"path": "Tests/PToolsListTests", "scenario": "list contracts", "static": "STATIC_REVIEWED", "host": "PENDING_JAX"},
+    {"path": "Tests/PToolsMediaTests", "scenario": "media contracts", "static": "STATIC_REVIEWED", "host": "PENDING_JAX"},
+    {"path": "Tests/PToolsScrollBannerTests", "scenario": "scroll/banner contracts", "static": "STATIC_REVIEWED", "host": "PENDING_JAX"},
+    {"path": "Tests/PToolsBannerTests", "scenario": "banner contracts", "static": "STATIC_REVIEWED", "host": "PENDING_JAX"},
+    {"path": "Tests/PToolsUIFoundationTests", "scenario": "UI foundation/rich text contracts", "static": "STATIC_REVIEWED", "host": "PENDING_JAX"}
+  ],
+  "externalHosts": [
+    {"name": "YD1688", "status": "PENDING_JAX", "note": "External host migration/compile is not claimed by this repository audit."},
+    {"name": "NeonOcean", "status": "PENDING_JAX", "note": "External host migration/compile is not claimed by this repository audit."}
+  ],
+  "oldButtonDisposition": {
+    "activePTLayoutButtonClassEntry": false,
+    "activePTLayoutButtonConstructionEntry": false,
+    "sharedPTLayoutButtonStyleRetained": true,
+    "migrationDocument": "Data/pt604-v1-button-cell-richtext-migration.md"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "phase": "D",
+  "tasks": "PT604-V1-029..042",
+  "status": "STATIC_PASS",
+  "externalValidation": "PENDING_JAX",
+  "changes": [
+    {"task": "PT604-V1-029", "file": "PooToolsSource/Button/PTActionLayoutButton.swift", "result": "Canonical button now exposes a payload-free render state and PTUIRenderReceipt."},
+    {"task": "PT604-V1-030", "file": "PooToolsSource/Button/PTActionLayoutButton.swift", "result": "Image admission uses source, target size and processing parameters with a compatibility request token."},
+    {"task": "PT604-V1-031", "file": "PooToolsSource/Button/PTActionLayoutButton.swift", "result": "Render signatures and layout dirty revisions avoid repeated identical appearance/constraint work."},
+    {"task": "PT604-V1-032", "file": "PooToolsSource/Button/PTActionLayoutButton.swift", "result": "Intrinsic sizing, RTL ordering, bounded image targets and disabled/loading title taps are covered."},
+    {"task": "PT604-V1-033", "file": "PooToolsSource/Button/PTActionLayoutButton.swift", "result": "Border, corner, clearGlass material fallback and old production visual properties are supported by the canonical control."},
+    {"task": "PT604-V1-034", "file": "PooToolsSource/Button/PTActionLayoutButton.swift", "result": "PTLayoutButtonStyle and its shared raw values remain declared directly in the canonical button file."},
+    {"task": "PT604-V1-035", "file": "PooToolsSource/Core/PTControlLoadingCoordinator.swift", "result": "PTBaseButton and PTActionLayoutButton continue to share one cancellable loading coordinator; Action loadingCanTap preserves the pre-loading interaction state."},
+    {"task": "PT604-V1-036", "file": "PooToolsSource", "result": "Ten production consumers were migrated individually, preserving sender, selection, image and callback behavior."},
+    {"task": "PT604-V1-037", "file": "PooToolsSource/Button/PTLayoutButton.swift", "result": "Old class/file and Xcode reference were removed; two active demos and one stale commented example were migrated/removed."},
+    {"task": "PT604-V1-038", "file": "PooToolsSource/Base/PTBaseCellOption.swift", "result": "Reusable tasks self-remove after completion with generation protection; normal and swipe cell reuse cancellation remains unified."},
+    {"task": "PT604-V1-039", "file": "PooToolsSource/Base/PTFusionCell.swift", "result": "Fusion configuration now separates layout, text, image and accessory dirty domains and keeps callbacks bound to the current model."},
+    {"task": "PT604-V1-040", "file": "PooToolsSource/PToolsUIFoundation/PTRichTextCache.swift", "result": "Cache identity includes height, line policy, semantic revision and traits; numeric keys clamp safely and measurement cost is bounded."},
+    {"task": "PT604-V1-041", "file": "PooToolsSource/PToolsUIFoundation/PTRichTextLayout.swift", "result": "UILabel TextKit layout is cached by content/geometry; remote and media attachment resolutions are owner-scoped and coalesced."},
+    {"task": "PT604-V1-042", "file": "Data/pt604-v1-button-cell-richtext-migration.md", "result": "Added migration guide and static contract covering canonical button, cell reuse and rich-text attachment paths."}
+  ],
+  "checks": [
+    "python3 -m unittest Tests/CI/test_validate_pt604_v1_release_gate.py Tests/CI/test_pt604_v1_ab_harness.py Tests/CI/test_pt604_v1_image_contract.py Tests/CI/test_pt604_v1_button_cell_richtext_contract.py",
+    "swiftc -frontend -parse on 9 phase-D Swift/demo files",
+    "rg active PTLayoutButton constructors/references",
+    "python3 -m json.tool Data/pt604-v1-scope.json",
+    "git diff --check"
+  ],
+  "notes": "Xcode host build, real-device button/cell/rich-text behavior, visual regression, performance, Archive and signing remain PENDING_JAX. SwiftPM host build remains environment-blocked by sandbox access to the temporary module cache; this phase uses frontend parsing and static contracts rather than claiming a full build."
+}

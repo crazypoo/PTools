@@ -34,7 +34,7 @@ open class PTStepperListConfig:NSObject {
     ///展示的类型
     public var type:PTStepperViewType = .Horizontal(type: .Normal)
     ///数据Model
-    public var stepperModels:[PTStepperListModel]!
+    public var stepperModels: [PTStepperListModel] = []
     
     ///用于横向混动的W(Scroll模式下使用)
     public var itemWidth:CGFloat = 100
@@ -105,6 +105,8 @@ open class PTStepperView: UIView {
     open var viewConfig:PTStepperListConfig = PTStepperListConfig()
     fileprivate var normalHorizontalItemWidth:CGFloat = 0
     fileprivate var itemOriginalX:CGFloat = 10
+    private var dataListWorkItem: DispatchWorkItem?
+    private var dataListGeneration: UInt = 0
     
     public lazy var listCollection:PTCollectionView = {
         let collectionConfig = PTCollectionViewConfig()
@@ -285,10 +287,16 @@ open class PTStepperView: UIView {
     
     public func viewConfigSet(viewConfig:PTStepperListConfig) {
         self.viewConfig = viewConfig
-        self.layoutSubviews()
-        PTGCDManager.shared.delayOnMain(time: 0.1, block: {
+        setNeedsLayout()
+        dataListWorkItem?.cancel()
+        dataListGeneration &+= 1
+        let generation = dataListGeneration
+        let workItem = DispatchWorkItem { [weak self] in
+            guard let self, self.dataListGeneration == generation else { return }
             self.dataListSet()
-        })
+        }
+        dataListWorkItem = workItem
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.1, execute: workItem)
     }
     
     required public init?(coder: NSCoder) {
@@ -301,8 +309,14 @@ open class PTStepperView: UIView {
         switch self.viewConfig.type {
         case .Horizontal(let type):
             if type == .Normal {
-                PTGCDManager.shared.delayOnMain(time: 0.01) {
-                    self.normalHorizontalItemWidth = self.bounds.width / CGFloat(self.viewConfig.stepperModels.count)
+                let count = self.viewConfig.stepperModels.count
+                guard count > 0, bounds.width.isFinite, bounds.width > 0 else {
+                    normalHorizontalItemWidth = 0
+                    return
+                }
+                let width = bounds.width / CGFloat(count)
+                if abs(normalHorizontalItemWidth - width) > 0.5 {
+                    normalHorizontalItemWidth = width
                 }
             }
         case .Vertical( _):

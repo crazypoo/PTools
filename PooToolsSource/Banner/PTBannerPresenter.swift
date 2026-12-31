@@ -193,9 +193,12 @@ public final class PTBannerPresenter {
         host.containerView.layoutIfNeeded()
         handle.setState(.presenting)
         record.animator.present(view: view, transition: transition(for: banner)) { [weak self, weak handle] in
-            guard let self, let handle, let record = self.records[handle.id] else { return }
+            guard let self,
+                  let handle,
+                  let currentRecord = self.records[handle.id],
+                  currentRecord === record else { return }
             handle.setState(.visible)
-            self.startTimer(for: record)
+            self.startTimer(for: currentRecord)
         }
         announceIfNeeded(banner, view: view)
         triggerHaptic(for: banner)
@@ -219,7 +222,7 @@ public final class PTBannerPresenter {
         record.handle.setState(.dismissing)
         record.animator.dismiss(view: record.view,
                                 transition: transition(for: record.banner)) { [weak self] in
-            self?.complete(id: id, result: result)
+            self?.complete(id: id, result: result, expected: record)
         }
     }
 
@@ -256,8 +259,12 @@ public final class PTBannerPresenter {
         host.detach()
     }
 
-    private func complete(id: UUID, result: PTBannerResult) {
-        guard let record = records.removeValue(forKey: id) else { return }
+    private func complete(id: UUID,
+                          result: PTBannerResult,
+                          expected: Record? = nil) {
+        guard let current = records[id],
+              expected == nil || current === expected,
+              let record = records.removeValue(forKey: id) else { return }
         order.removeAll { $0 == id }
         record.timer?.cancel()
         record.view.removeFromSuperview()
@@ -447,12 +454,19 @@ public final class PTBannerCenter {
                      context: PTOverlayPresentationContext = .automatic,
                      enqueuePosition: PTBannerEnqueuePosition = .back,
                      interruptionPolicy: PTBannerInterruptionPolicy = .enqueue) -> PTBannerHandle {
-        let handle = PTBannerHandle(id: banner.id)
         guard let scene = PTOverlaySceneResolver.scene(for: context),
               let state = state(for: scene, context: context, mode: banner.configuration.presentationMode) else {
+            let handle = PTBannerHandle(id: banner.id)
             handle.finish(.dropped)
             return handle
         }
+
+        if let existing = state.handles[banner.id] {
+            state.presenter.update(banner, id: banner.id)
+            return existing
+        }
+
+        let handle = PTBannerHandle(id: banner.id)
 
         state.handles[banner.id] = handle
         handle.setDismissAction { [weak self] result in

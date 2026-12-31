@@ -496,7 +496,7 @@ public struct PTPageDescriptor {
 /// Español: Política de caché para páginas perezosas.
 /// 中文：懒加载页面的缓存策略。
 @MainActor
-public enum PTPageCachePolicy {
+public enum PTPageCachePolicy: Equatable {
     case keepAllLoaded
     case adjacent(radius: Int)
     case limit(Int)

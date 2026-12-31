@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "phase": "E",
+  "tasks": "PT604-V1-043..052",
+  "fixtures": [
+    {
+      "id": "nav-reconcile-idempotent",
+      "owner": "PTNavigationBarManager",
+      "sequence": [
+        "same-scene repeated layout callback",
+        "same edge and item-width signature",
+        "no edge constraint remake"
+      ],
+      "staleCallbackMustNotMutate": true
+    },
+    {
+      "id": "nav-transition-a-then-b",
+      "owner": "PTNavigationBarManager",
+      "sequence": [
+        "start transition A",
+        "start transition B",
+        "finish callback A",
+        "finish callback B"
+      ],
+      "expected": "only B owns renderer completion"
+    },
+    {
+      "id": "popover-same-id-replacement",
+      "owner": "PTPopoverCenter",
+      "sequence": [
+        "present A with id",
+        "present B with same id",
+        "dismiss completion A",
+        "visible B"
+      ],
+      "expected": "A cannot remove B"
+    },
+    {
+      "id": "popover-window-rebind",
+      "owner": "PTOverlayHost",
+      "sequence": [
+        "anchor moves to another window in the same scene",
+        "rebind attached host",
+        "recalculate geometry"
+      ],
+      "expected": "same overlay follows current anchor window"
+    },
+    {
+      "id": "hud-a-then-b",
+      "owner": "PTProgressHUD/PTHudView",
+      "sequence": [
+        "show A",
+        "hide A",
+        "show B before A animation completion"
+      ],
+      "expected": "A completion cannot hide B or restart B animation"
+    },
+    {
+      "id": "feedback-burst",
+      "owner": "PTFeedbackCenter",
+      "sequence": [
+        "emitThrottled selectionChanged at 120Hz",
+        "emit ordinary error"
+      ],
+      "expected": "selection is rate-limited; error remains immediate"
+    }
+  ],
+  "externalValidation": "PENDING_JAX"
+}

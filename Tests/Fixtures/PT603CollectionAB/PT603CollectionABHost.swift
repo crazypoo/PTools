@@ -5,6 +5,11 @@ import ptools
 /// It intentionally uses only the public PTCollectionView surface and keeps
 /// the generated data independent from Demo-only cells or private counters.
 @MainActor
+public enum PT603ABFixtureError: Error, Sendable {
+    case firstVisibleCellUnavailable
+}
+
+@MainActor
 public final class PT603CollectionABHost {
     public final class PT603ABCell: UICollectionViewCell {
         public static let reuseID = "PT603ABCell"
@@ -28,6 +33,8 @@ public final class PT603CollectionABHost {
 
     public let collectionView: PTCollectionView
     public private(set) var firstVisibleRowID: String?
+    public private(set) var lastFixtureFailure: PT603ABFixtureError?
+    private var updateRevision = 0
 
     public init(frame: CGRect = .zero) {
         let configuration = PTCollectionViewConfig()
@@ -50,18 +57,33 @@ public final class PT603CollectionABHost {
     }
 
     public func loadFixedNormal10K(completion: (@MainActor () -> Void)? = nil) {
+        lastFixtureFailure = nil
         collectionView.showCollectionDetail(collectionData: Self.makeSections(rowCount: 10_000),
                                              animated: false) { [weak self] _ in
             self?.waitForFirstVisibleCell(completion: completion)
         }
     }
 
+    /// Result-bearing variant used by automation so a timeout is NOT_RUN/
+    /// failure evidence instead of a false successful completion.
+    public func loadFixedNormal10KResult(completion: @escaping @MainActor (Result<Void, PT603ABFixtureError>) -> Void) {
+        lastFixtureFailure = nil
+        collectionView.showCollectionDetail(collectionData: Self.makeSections(rowCount: 10_000),
+                                             animated: false) { [weak self] _ in
+            self?.waitForFirstVisibleCell(completion: nil, resultCompletion: completion)
+        }
+    }
+
     public func updatePublicSingleRow(completion: PTActionTask? = nil) {
         let rowID = firstVisibleRowID ?? "pt603-ab-s0-r0"
-        collectionView.updateRow(PTRows(title: "PT603 updated row",
+        updateRevision &+= 1
+        let title = updateRevision == 1
+            ? "PT603 updated row"
+            : "PT603 updated row #\(updateRevision)"
+        collectionView.updateRow(PTRows(title: title,
                                         ID: PT603ABCell.reuseID,
                                         diffId: rowID,
-                                        diffHash: 0x603_5001),
+                                        diffHash: 0x603_5000 + updateRevision),
                                completion: completion)
     }
 
@@ -90,21 +112,28 @@ public final class PT603CollectionABHost {
         return collectionView.updateScrollConfiguration(configuration, animated: false)
     }
 
-    private func waitForFirstVisibleCell(completion: (@MainActor () -> Void)?, attempt: Int = 0) {
+    private func waitForFirstVisibleCell(completion: (@MainActor () -> Void)?,
+                                         resultCompletion: (@MainActor (Result<Void, PT603ABFixtureError>) -> Void)? = nil,
+                                         attempt: Int = 0) {
         collectionView.layoutIfNeeded()
         collectionView.contentCollectionView.layoutIfNeeded()
         if let indexPath = collectionView.contentCollectionView.indexPathsForVisibleItems.sorted().first,
-           let rowID = collectionView.getRow(at: indexPath)?.diffId {
+           let rowID = collectionView.getRow(at: indexPath)?.diffId,
+           collectionView.contentCollectionView.cellForItem(at: indexPath) is PT603ABCell {
             firstVisibleRowID = rowID
             completion?()
+            resultCompletion?(.success(()))
             return
         }
         guard attempt < 60 else {
-            completion?()
+            lastFixtureFailure = .firstVisibleCellUnavailable
+            resultCompletion?(.failure(.firstVisibleCellUnavailable))
             return
         }
         DispatchQueue.main.async { [weak self] in
-            self?.waitForFirstVisibleCell(completion: completion, attempt: attempt + 1)
+            self?.waitForFirstVisibleCell(completion: completion,
+                                          resultCompletion: resultCompletion,
+                                          attempt: attempt + 1)
         }
     }
 
@@ -115,7 +144,7 @@ public final class PT603CollectionABHost {
         let rows = (0..<rowCount).map { index -> PTRows in
             state = state &* 2_862_935_775_577_941_757 &+ 3_037_004_993
             return PTRows(title: "PT603 row \(index) \(state % 17)",
-                          ID: "CELL",
+                          ID: PT603ABCell.reuseID,
                           diffId: "pt603-ab-s0-r\(index)",
                           diffHash: Int(state & 0x7fff))
         }

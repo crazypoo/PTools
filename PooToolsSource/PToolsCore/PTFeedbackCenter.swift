@@ -27,11 +27,36 @@ public final class PTFeedbackCenter {
 
     public var handler: (@MainActor @Sendable (PTFeedbackSignal) -> Void)?
     public var systemVibrationHandler: (@MainActor @Sendable () -> Void)?
+    private var lastThrottledEmission: [PTFeedbackSignal: UInt64] = [:]
 
     public init() {}
 
     public func emit(_ signal: PTFeedbackSignal) {
         handler?(signal)
+    }
+
+    // English: High-frequency controls can opt into a short semantic cooldown
+    // without changing ordinary alert/error feedback.
+    // Español: Los controles de alta frecuencia pueden optar por un cooldown
+    // corto sin cambiar el feedback normal de alertas/errores.
+    // 中文：高频控件可显式启用短暂语义冷却，普通提示和错误保持原有 emit 语义。
+    @discardableResult
+    public func emitThrottled(_ signal: PTFeedbackSignal,
+                              minimumInterval: TimeInterval = 0.05) -> Bool {
+        let safeInterval = minimumInterval.isFinite ? max(0, minimumInterval) : 0
+        let now = DispatchTime.now().uptimeNanoseconds
+        if let previous = lastThrottledEmission[signal],
+           now >= previous,
+           Double(now - previous) / 1_000_000_000 < safeInterval {
+            return false
+        }
+        lastThrottledEmission[signal] = now
+        handler?(signal)
+        return true
+    }
+
+    public func resetThrottle() {
+        lastThrottledEmission.removeAll(keepingCapacity: true)
     }
 
     // English: Keep legacy system-vibration calls behind the same optional feedback adapter.

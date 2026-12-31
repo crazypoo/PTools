@@ -1,5 +1,16 @@
 # PTools 发布清单
 
+## 6.0.4 PT604-V1 高频 UIKit、Collection 与发布闭环
+
+- [x] `VERSION`、README、ROADMAP、CHANGELOG、RELEASE 和 PT604-V1 task/scope/acceptance ledger 已切换到 `6.0.4` 候选边界。
+- [x] PT604-V1-001～016 已完成 6.0.3 基线、Collection 延期项、PhotoKit/Waterfall/Grid、公共 A/B fixture、严格候选绑定和当前版本门禁。
+- [x] PT604-V1-017～028 已完成图片请求 owner、零尺寸 admission、downsample/cancellation、Kingfisher/GIF/cache 生命周期。
+- [x] PT604-V1-029～042 已完成 PTActionLayoutButton、PTLayoutButton 退役、Cell 复用和 RichText 缓存/附件所有权。
+- [x] PT604-V1-043～062 已完成导航/Overlay/HUD/反馈与 Search/Form/Picker/Input/轻控件收口。
+- [x] PT604-V1-063～072 已完成 TabBar、Banner、Segment、PageContainer/PTPaging、NestedScroll 和 PageControl 高频更新收口。
+- [x] PT604-V1-073～080 已完成 SPM/API 所有权、Demo/消费者矩阵、迁移文档、A/B runbook、静态门禁和 handoff；当前 PTools 入口没有 active CocoaPods pod 声明。
+- [ ] Xcode consumer、宿主 runtime、真机、视觉/Accessibility、本地化、Instruments、Release Archive/signing 和正式 `6.0.4` tag 仍由 Jax 验收；本轮不自动创建 tag、不推送远端。
+
 ## 6.0.3 PTCollectionView V1
 
 - [x] `VERSION`、README、ROADMAP、CHANGELOG 和 PT603-V1～V4 task/scope ledger 已切换到 `6.0.3` 候选边界。

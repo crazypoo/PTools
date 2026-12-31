@@ -153,7 +153,10 @@ public class PTBannerView: UIView {
 
     public var bannerModel: [PTBannerModel] = [] {
         didSet {
-            reloadBanner()
+            let admittedLogicalIdentifier: String? = oldValue.indices.contains(collectionViewHost.currentPage)
+                ? oldValue[collectionViewHost.currentPage].identifier
+                : nil
+            reloadBanner(preservingLogicalIdentifier: admittedLogicalIdentifier)
         }
     }
     public var didSelectIndex: PTBannerIndexClosure? = nil
@@ -323,7 +326,7 @@ public class PTBannerView: UIView {
     internal func applyBannerConfiguration(_ configuration: PTBannerConfiguration) {
         viewConfig = configuration
         refreshBannerConfiguration()
-        reloadBanner()
+        reloadBanner(preservingLogicalIdentifier: currentLogicalIdentifier)
     }
 
     internal func refreshBannerConfiguration() {
@@ -620,7 +623,7 @@ public class PTBannerView: UIView {
     }
 
     public func reloadData() {
-        reloadBanner()
+        reloadBanner(preservingLogicalIdentifier: currentLogicalIdentifier)
     }
 
     public func startAutoScroll() {
@@ -644,6 +647,12 @@ public class PTBannerView: UIView {
 
     public func currentIndex() -> NSInteger {
         NSInteger(collectionViewHost.currentPage)
+    }
+
+    private var currentLogicalIdentifier: String? {
+        let index = collectionViewHost.currentPage
+        guard bannerModel.indices.contains(index) else { return nil }
+        return bannerModel[index].identifier
     }
 
     public func scrollToPage(index: Int, animated: Bool = true) {
@@ -782,7 +791,7 @@ public class PTBannerView: UIView {
 }
 
 extension PTBannerView {
-    func reloadBanner() {
+    func reloadBanner(preservingLogicalIdentifier identifier: String? = nil) {
         resumeTask?.cancel()
         resumeTask = nil
         layoutIfNeeded()
@@ -811,6 +820,14 @@ extension PTBannerView {
         let section = collectionAdapter.makeSection(models: bannerModel)
         collectionViewHost.showCollectionDetail(collectionData: [section], animated: false) { [weak self] _ in
             guard let self, self.reloadGeneration == generation else { return }
+            // PTCollectionView already preserves the row receipt when it can.
+            // This second logical-ID admission handles a detached/empty host
+            // or an interrupted refresh without re-creating the projection.
+            if let identifier,
+               let restoredIndex = self.bannerModel.firstIndex(where: { $0.identifier == identifier }),
+               restoredIndex != self.currentIndex() {
+                _ = self.collectionViewHost.scrollToPage(index: restoredIndex, animated: false)
+            }
             self.setupPageControl()
             let index = self.currentIndex()
             self.setDescViewHeight(index: index)

@@ -111,6 +111,7 @@ public class PTSortButton: UIView {
     public var contentImageSpace: CGFloat = 2 {
         didSet {
             if oldValue != contentImageSpace {
+                needsConstraintUpdate = true
                 setNeedsLayout()
             }
         }
@@ -119,6 +120,7 @@ public class PTSortButton: UIView {
     public var imageSpace: CGFloat = 4 {
         didSet {
             if oldValue != imageSpace {
+                needsConstraintUpdate = true
                 setNeedsLayout()
             }
         }
@@ -127,6 +129,7 @@ public class PTSortButton: UIView {
     public var imageSize: CGSize = CGSize(width: 6, height: 4) {
         didSet {
             if oldValue != imageSize {
+                needsConstraintUpdate = true
                 setNeedsLayout()
                 invalidateIntrinsicContentSize()
             }
@@ -206,6 +209,7 @@ public class PTSortButton: UIView {
 
     private func render() {
         guard hasInstalledSubviews else { return }
+        needsConstraintUpdate = true
 
         let isSelected = sortType != .Normal
         titleLabel.text = buttonTitle

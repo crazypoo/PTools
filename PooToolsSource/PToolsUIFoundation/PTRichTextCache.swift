@@ -51,21 +51,33 @@ public struct PTRichTextRenderContext: Hashable, Sendable {
     public let themeIdentifier: String
     public let localeIdentifier: String
     public let constrainedWidth: Int64
+    public let constrainedHeight: Int64
     public let displayScale: Int64
     public let contentSizeCategory: String
+    public let maximumNumberOfLines: Int
+    public let lineBreakMode: Int
+    public let semanticRevision: String
 
     public init(fontSignature: String = "system",
                 themeIdentifier: String = "default",
                 localeIdentifier: String = Locale.current.identifier,
                 constrainedWidth: CGFloat = 0,
                 displayScale: CGFloat = 1,
-                contentSizeCategory: String = "default") {
+                contentSizeCategory: String = "default",
+                constrainedHeight: CGFloat = 0,
+                maximumNumberOfLines: Int = 0,
+                lineBreakMode: Int = 0,
+                semanticRevision: String = "0") {
         self.fontSignature = fontSignature.isEmpty ? "system" : fontSignature
         self.themeIdentifier = themeIdentifier.isEmpty ? "default" : themeIdentifier
         self.localeIdentifier = localeIdentifier.isEmpty ? "default" : localeIdentifier
         self.constrainedWidth = Self.scaledKey(constrainedWidth)
+        self.constrainedHeight = Self.scaledKey(constrainedHeight)
         self.displayScale = Self.scaledKey(displayScale)
         self.contentSizeCategory = contentSizeCategory.isEmpty ? "default" : contentSizeCategory
+        self.maximumNumberOfLines = max(0, maximumNumberOfLines)
+        self.lineBreakMode = lineBreakMode
+        self.semanticRevision = semanticRevision.isEmpty ? "0" : semanticRevision
     }
 
     @MainActor
@@ -74,19 +86,31 @@ public struct PTRichTextRenderContext: Hashable, Sendable {
                 locale: Locale = .current,
                 constrainedWidth: CGFloat = 0,
                 displayScale: CGFloat = PTUIKitSceneResolver.displayScale(),
-                contentSizeCategory: String = UIApplication.shared.preferredContentSizeCategory.rawValue) {
+                contentSizeCategory: String = UIApplication.shared.preferredContentSizeCategory.rawValue,
+                constrainedHeight: CGFloat = 0,
+                maximumNumberOfLines: Int = 0,
+                lineBreakMode: Int = 0,
+                semanticRevision: String = "0") {
         let resolvedFont = font ?? UIFont.systemFont(ofSize: UIFont.systemFontSize)
         self.init(fontSignature: "\(resolvedFont.fontName):\(resolvedFont.pointSize):\(resolvedFont.fontDescriptor.symbolicTraits.rawValue)",
                   themeIdentifier: themeIdentifier,
                   localeIdentifier: locale.identifier,
                   constrainedWidth: constrainedWidth,
                   displayScale: displayScale,
-                  contentSizeCategory: contentSizeCategory)
+                  contentSizeCategory: contentSizeCategory,
+                  constrainedHeight: constrainedHeight,
+                  maximumNumberOfLines: maximumNumberOfLines,
+                  lineBreakMode: lineBreakMode,
+                  semanticRevision: semanticRevision)
     }
 
     private static func scaledKey(_ value: CGFloat) -> Int64 {
         guard value.isFinite else { return 0 }
-        return Int64((value * 1000).rounded())
+        let scaled = Double(value) * 1000
+        guard scaled.isFinite else { return 0 }
+        if scaled >= Double(Int64.max) { return Int64.max }
+        if scaled <= Double(Int64.min) { return Int64.min }
+        return Int64(scaled.rounded())
     }
 }
 
@@ -96,8 +120,12 @@ public struct PTRichTextCacheKey: Hashable, Sendable {
     public let themeIdentifier: String
     public let localeIdentifier: String
     public let constrainedWidth: Int64
+    public let constrainedHeight: Int64
     public let displayScale: Int64
     public let contentSizeCategory: String
+    public let maximumNumberOfLines: Int
+    public let lineBreakMode: Int
+    public let semanticRevision: String
     public let kind: String
 
     public init(contentHash: String,
@@ -108,14 +136,20 @@ public struct PTRichTextCacheKey: Hashable, Sendable {
         self.themeIdentifier = context.themeIdentifier
         self.localeIdentifier = context.localeIdentifier
         self.constrainedWidth = context.constrainedWidth
+        self.constrainedHeight = context.constrainedHeight
         self.displayScale = context.displayScale
         self.contentSizeCategory = context.contentSizeCategory
+        self.maximumNumberOfLines = context.maximumNumberOfLines
+        self.lineBreakMode = context.lineBreakMode
+        self.semanticRevision = context.semanticRevision
         self.kind = kind
     }
 
     fileprivate var storageKey: String {
         [kind, contentHash, fontSignature, themeIdentifier, localeIdentifier,
-         String(constrainedWidth), String(displayScale), contentSizeCategory]
+         String(constrainedWidth), String(constrainedHeight), String(displayScale),
+         contentSizeCategory, String(maximumNumberOfLines), String(lineBreakMode),
+         semanticRevision]
             .joined(separator: "|")
     }
 }
@@ -280,6 +314,7 @@ public final class PTRichTextCache: NSObject {
 public final class PTRichTextMeasurementCache {
     private struct Entry {
         let value: CGSize
+        let cost: Int
         let expiresAt: Date?
     }
 
@@ -288,6 +323,7 @@ public final class PTRichTextMeasurementCache {
     private let now: () -> Date
     private var values: [String: Entry] = [:]
     private var order: [String] = []
+    private var totalCost = 0
     private var hits: UInt64 = 0
     private var misses: UInt64 = 0
 
@@ -311,7 +347,8 @@ public final class PTRichTextMeasurementCache {
             localeIdentifier: Locale.current.identifier,
             constrainedWidth: safeSize.width,
             displayScale: PTUIKitSceneResolver.displayScale(),
-            contentSizeCategory: UIApplication.shared.preferredContentSizeCategory.rawValue)
+            contentSizeCategory: UIApplication.shared.preferredContentSizeCategory.rawValue,
+            constrainedHeight: safeSize.height)
         let key = PTRichTextCacheKey(contentHash: richText.contentHash,
                                      context: renderContext,
                                      kind: "measurement")
@@ -326,9 +363,14 @@ public final class PTRichTextMeasurementCache {
         let result = richText.value.boundingRect(with: safeSize,
                                                  options: [.usesLineFragmentOrigin, .usesFontLeading],
                                                  context: nil).integral.size
+        let safeCost = max(1, MemoryLayout<CGSize>.size)
+        guard safeCost <= policy.costLimit else { return result }
+        removeValue(forStorageKey: key.storageKey)
         values[key.storageKey] = Entry(value: result,
+                                       cost: safeCost,
                                        expiresAt: policy.expiration.map { now().addingTimeInterval($0) })
         order.append(key.storageKey)
+        totalCost += safeCost
         trimToPolicy()
         return result
     }
@@ -336,6 +378,7 @@ public final class PTRichTextMeasurementCache {
     public func invalidate() {
         values.removeAll(keepingCapacity: false)
         order.removeAll(keepingCapacity: false)
+        totalCost = 0
     }
 
     public func purgeExpired(now: Date? = nil) {
@@ -345,8 +388,7 @@ public final class PTRichTextMeasurementCache {
             return key
         }
         for key in expired {
-            values.removeValue(forKey: key)
-            order.removeAll { $0 == key }
+            removeValue(forStorageKey: key)
         }
     }
 
@@ -355,15 +397,20 @@ public final class PTRichTextMeasurementCache {
         return PTRichTextCacheMetrics(hits: hits,
                                       misses: misses,
                                       count: values.count,
-                                      totalCost: values.count * MemoryLayout<CGSize>.size)
+                                      totalCost: totalCost)
     }
 
     private func trimToPolicy() {
-        while values.count > policy.countLimit {
+        while values.count > policy.countLimit || totalCost > policy.costLimit {
             guard let oldest = order.first else { break }
-            values.removeValue(forKey: oldest)
-            order.removeFirst()
+            removeValue(forStorageKey: oldest)
         }
+    }
+
+    private func removeValue(forStorageKey key: String) {
+        guard let entry = values.removeValue(forKey: key) else { return }
+        totalCost = max(0, totalCost - entry.cost)
+        order.removeAll { $0 == key }
     }
 }
 

@@ -1056,7 +1056,7 @@ extension PTProgressHUD {
     }
     
     class func showLogo(text:String = "",image:UIImage? = nil) {
-        let layoutView = PTLayoutButton()
+        let layoutView = PTActionLayoutButton()
         layoutView.layoutStyle = .leftImageRightTitle
         layoutView.midSpacing = 0
         var imageSize:CGFloat = 0

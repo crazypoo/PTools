@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "schema": "PT604-V1-Collection-AB-Manifest/1",
+  "version": "6.0.4",
+  "status": "READY_STATIC",
+  "externalValidation": "PENDING_JAX",
+  "baseline": {
+    "tag": "6.0.3",
+    "commit": "25ebb9be427adf60d0a67eb6cb4f5cfdb831e4c6",
+    "tree": "824c3d2a0d3eceac61083cb409bb056900657ba7"
+  },
+  "candidate": {"commit": "SUPPLIED_BY_GATE", "tree": "SUPPLIED_BY_GATE"},
+  "fixture": {
+    "source": "Tests/Fixtures/PT603CollectionAB/PT603CollectionABHost.swift",
+    "hash": "PLACEHOLDER_UNTIL_CANDIDATE_BINDING",
+    "sourceHash": "PLACEHOLDER_UNTIL_CANDIDATE_BINDING",
+    "publicAPIOnly": true,
+    "privateDependencies": false
+  },
+  "host": {"id": "PT603CollectionABHost", "seed": "0x604_0001", "workloadVersion": "PT604-V1-AB/1"},
+  "schemes": [
+    {"id": "PT604-AB-6.0.3", "revision": "6.0.3", "configuration": "Release"},
+    {"id": "PT604-AB-6.0.4-candidate", "revision": "SUPPLIED_BY_GATE", "configuration": "Release"}
+  ],
+  "sampleRules": {
+    "sameDevice": true,
+    "sameOSBuild": true,
+    "sameHost": true,
+    "sameSeed": true,
+    "sameWorkloadVersion": true,
+    "noSyntheticMeasurements": true,
+    "exactSamplePlan": true,
+    "missingEvidence": "PENDING_JAX"
+  }
+}

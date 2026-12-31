@@ -174,6 +174,23 @@ public final class PTOverlayHost {
         ownedWindow?.isHidden = false
     }
 
+    // English: Attached overlays may follow the same-scene window that owns their
+    // anchor. Overlay-mode windows remain scene-owned and are not rebound.
+    // Español: Los overlays adjuntos pueden seguir la ventana de la misma escena
+    // que posee su anclaje; las ventanas overlay propias no se reubican.
+    // 中文：附着式浮层可以跟随锚点所属的同 Scene Window；独立 overlay Window 不跨宿主迁移。
+    @discardableResult
+    public func rebindAttachedWindow(_ newWindow: UIWindow) -> Bool {
+        guard ownedWindow == nil,
+              newWindow.windowScene != nil else { return false }
+        if window !== newWindow {
+            containerView.removeFromSuperview()
+            window = newWindow
+        }
+        attach()
+        return true
+    }
+
     public func detach() {
         containerView.removeFromSuperview()
         ownedWindow?.isHidden = true

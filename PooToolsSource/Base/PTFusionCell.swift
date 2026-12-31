@@ -25,6 +25,34 @@ fileprivate extension UIView {
     }
 }
 
+private struct PTFusionRenderSignature: Equatable {
+    let layout: PTFusionLayoutConfig
+    let geometry: String
+    let text: String
+    let images: String
+    let accessory: String
+}
+
+private func ptFusionValueToken<T>(_ value: T) -> String {
+    String(describing: value)
+}
+
+private func ptFusionSourceToken(_ value: Any?) -> String {
+    guard let value else { return "nil" }
+    if let image = value as? UIImage {
+        let identifier = ptFusionValueToken(ObjectIdentifier(image))
+        let width = ptFusionValueToken(image.size.width)
+        let height = ptFusionValueToken(image.size.height)
+        return "image:" + identifier + ":" + width + "x" + height
+    }
+    if let url = value as? URL { return "url:\(url.absoluteString)" }
+    if let string = value as? String { return "string:\(string)" }
+    if let data = value as? Data {
+        return "data:" + ptFusionValueToken(data.count) + ":" + ptFusionValueToken(data.hashValue)
+    }
+    return String(reflecting: value)
+}
+
 public final class PTFusionContentView: UIView {
     
     public var switchValueChangeBlock: PTCellSwitchBlock?
@@ -35,6 +63,7 @@ public final class PTFusionContentView: UIView {
     
     // MARK: - View Pool（一次创建）
     private var cellModel = PTFusionCellModel()
+    private var lastRenderSignature: PTFusionRenderSignature?
     private let leftIcon = UIImageView()
     private let rightIcon = UIImageView()
     private let titleLabel = UILabel()
@@ -218,16 +247,32 @@ private extension PTFusionContentView {
 extension PTFusionContentView {
     
     public func configure(model: PTFusionCellModel) {
+        let nextSignature = makeRenderSignature(model)
+        let previousSignature = lastRenderSignature
         cellModel = model
-        // 模型属性可以在 Cell 复用后变化，布局和内容都必须按最新模型刷新。
-        applyLayout(cellModel: model)
-        applySwitch(model)
-        applyData(model)
+
+        // Keep the model reference current for callbacks even when no visual
+        // field changed. Then only commit the dirty domains for this binding.
+        if previousSignature?.layout != nextSignature.layout ||
+            previousSignature?.geometry != nextSignature.geometry {
+            applyLayout(cellModel: model)
+        }
+        if previousSignature?.accessory != nextSignature.accessory {
+            applySwitch(model)
+        }
+        if previousSignature?.text != nextSignature.text {
+            applyText(model)
+        }
+        if previousSignature?.images != nextSignature.images {
+            applyImages(model)
+        }
+        lastRenderSignature = nextSignature
     }
 
     /// 清理复用状态，但保留事件桥接，避免每次复用重复添加按钮事件。
     func resetForReuse() {
         cellModel = PTFusionCellModel()
+        lastRenderSignature = nil
         titleLabel.attributedText = nil
         contentLabel.attributedText = nil
 
@@ -413,7 +458,7 @@ extension PTFusionContentView {
         bottomImaginaryLineView.lineColor = cellModel.bottomLineColor
     }
     
-    private func applyData(_ model: PTFusionCellModel) {
+    private func applyText(_ model: PTFusionCellModel) {
         titleLabel.pt_apply(
             richText: model.cachedTitleAttr,
             actionRegistry: textActionRegistry,
@@ -425,7 +470,9 @@ extension PTFusionContentView {
             actionRegistry: textActionRegistry,
             interactionMode: textInteractionMode
         )
-        
+    }
+
+    private func applyImages(_ model: PTFusionCellModel) {
         leftIcon.contentMode = .scaleAspectFit
         applyImage(model.leftImage, to: leftIcon, iCloudDocumentName: model.iCloudDocument)
         
@@ -434,6 +481,72 @@ extension PTFusionContentView {
         
         disclosure.contentMode = .scaleAspectFit
         applyImage(model.disclosureIndicatorImage, to: disclosure, iCloudDocumentName: model.iCloudDocument)
+    }
+
+    private func makeRenderSignature(_ model: PTFusionCellModel) -> PTFusionRenderSignature {
+        let title = model.cachedTitleAttr
+        let content = model.cachedContentAttr
+        let geometryComponents: [String] = [
+            ptFusionValueToken(model.imageTopOffset),
+            ptFusionValueToken(model.imageBottomOffset),
+            ptFusionValueToken(model.rightSpace),
+            ptFusionValueToken(model.contentRightSpace),
+            ptFusionValueToken(model.contentToRightImageSpacing),
+            ptFusionValueToken(model.leftSpace),
+            ptFusionValueToken(model.contentLeftSpace),
+            ptFusionValueToken(model.cellCorner),
+            ptFusionValueToken(model.topLineHeight),
+            ptFusionValueToken(model.bottomLineHeight),
+            ptFusionValueToken(model.switchControlWidth),
+            ptFusionValueToken(model.moreString),
+            ptFusionValueToken(model.moreColor),
+            ptFusionValueToken(model.moreFont),
+            ptFusionValueToken(model.moreDisclosureIndicatorSpace),
+            ptFusionValueToken(model.moreDisclosureIndicatorSize.width),
+            ptFusionValueToken(model.moreDisclosureIndicatorSize.height),
+            ptFusionValueToken(model.moreLayoutStyle.rawValue),
+            ptFusionValueToken(model.iCloudDocument),
+            ptFusionValueToken(model.haveLine.rawValue),
+            ptFusionValueToken(model.haveTopLine.rawValue),
+            ptFusionValueToken(model.topLineColor),
+            ptFusionValueToken(model.bottomLineColor),
+            ptFusionValueToken(model.switchOnTinColor),
+            ptFusionValueToken(model.switchThumbTintColor),
+            ptFusionValueToken(model.switchTintColor),
+            ptFusionValueToken(model.switchBackgroundColor)
+        ]
+        let geometry = geometryComponents.joined(separator: "|")
+
+        let textComponents: [String] = [
+            title.contentHash,
+            content.contentHash,
+            ptFusionValueToken(model.contentNumberOfLines),
+            ptFusionValueToken(model.contentLineBreakMode.rawValue)
+        ]
+        let text = textComponents.joined(separator: "|")
+
+        let imageComponents: [String] = [
+            ptFusionSourceToken(model.leftImage),
+            ptFusionSourceToken(model.contentIcon),
+            ptFusionSourceToken(model.disclosureIndicatorImage)
+        ]
+        let images = imageComponents.joined(separator: "|")
+
+        let accessoryComponents: [String] = [
+            ptFusionValueToken(model.accessoryType),
+            ptFusionValueToken(model.switchControlWidth),
+            ptFusionValueToken(model.switchOnTinColor),
+            ptFusionValueToken(model.switchThumbTintColor),
+            ptFusionValueToken(model.switchTintColor),
+            ptFusionValueToken(model.switchBackgroundColor)
+        ]
+        let accessory = accessoryComponents.joined(separator: "|")
+
+        return PTFusionRenderSignature(layout: model.layoutState,
+                                       geometry: geometry,
+                                       text: text,
+                                       images: images,
+                                       accessory: accessory)
     }
 
     private func applyImage(_ value: Any?, to imageView: UIImageView, iCloudDocumentName: String) {

@@ -200,7 +200,7 @@ public extension UIImageView {
         
         self.loopCount = loopCount
         self.gifImage = gifImage
-        animationManager = manager
+        animationManager = manager_new
         syncFactor = 0
         displayOrderIndex = 0
         let frameCache = NSCache<AnyObject, AnyObject>()
@@ -244,7 +244,7 @@ public extension UIImageView {
         let loadToken = UUID()
         gifDownloadToken = loadToken
 
-        if let data =  manager_new.remoteCache[url] {
+        if let data = manager_new.cachedRemoteData(for: url) {
             self.parseDownloadedGif(url: url,
                     data: data,
                     error: nil,
@@ -307,10 +307,16 @@ public extension UIImageView {
             gifDownloadToken = nil
             return
         }
+        guard data.count <= PTLoadImageFunction.maximumImageDataBytes else {
+            report(url: url, error: PTImageLoadingError.resourceTooLarge)
+            gifDownloadTask = nil
+            gifDownloadToken = nil
+            return
+        }
         
         do {
             let image = try UIImage(gifData: data, levelOfIntegrity: levelOfIntegrity)
-            manager.remoteCache[url] = data
+            manager.cacheRemoteData(data, for: url)
             setGifImage(image, manager: manager, loopCount: loopCount)
             startAnimatingGif()
             gifURLDidFinish?(self)

@@ -95,6 +95,17 @@ public final class PTRichTextInteractionController: NSObject, UIGestureRecognize
     private lazy var longPressGesture = UILongPressGestureRecognizer(target: self, action: #selector(handleLongPress(_:)))
     private var highlightedRange: NSRange?
     private var savedHighlightBackground: [(range: NSRange, value: Any)] = []
+    private struct LabelTextKitCache {
+        let contentHash: String
+        let bounds: CGRect
+        let textRect: CGRect
+        let numberOfLines: Int
+        let lineBreakMode: NSLineBreakMode
+        let storage: NSTextStorage
+        let layoutManager: NSLayoutManager
+        let container: NSTextContainer
+    }
+    private var labelTextKitCache: LabelTextKitCache?
 
     public init(richText: PTRichText,
                 label: UILabel,
@@ -154,6 +165,7 @@ public final class PTRichTextInteractionController: NSObject, UIGestureRecognize
         self.richText = richText
         highlightedRange = nil
         savedHighlightBackground.removeAll(keepingCapacity: false)
+        labelTextKitCache = nil
     }
 
     fileprivate func install(on view: UIView) {
@@ -176,6 +188,7 @@ public final class PTRichTextInteractionController: NSObject, UIGestureRecognize
             textView.removeGestureRecognizer(tapGesture)
             textView.removeGestureRecognizer(longPressGesture)
         }
+        labelTextKitCache = nil
     }
 
     @objc private func handleTap(_ gesture: UITapGestureRecognizer) {
@@ -274,18 +287,47 @@ public final class PTRichTextInteractionController: NSObject, UIGestureRecognize
 
     private func characterIndex(at point: CGPoint,
                                 attributedText: NSAttributedString) -> Int? {
-        let storage = NSTextStorage(attributedString: attributedText)
-        let layoutManager = NSLayoutManager()
-        let container: NSTextContainer
-        let textPoint: CGPoint
-
         if let label {
             let textRect = label.textRect(forBounds: label.bounds,
                                           limitedToNumberOfLines: label.numberOfLines)
-            container = NSTextContainer(size: textRect.size)
-            container.maximumNumberOfLines = label.numberOfLines
-            container.lineBreakMode = label.lineBreakMode
-            textPoint = CGPoint(x: point.x - textRect.minX, y: point.y - textRect.minY)
+            let contentHash = ptRichTextContentHash(attributedText)
+            let cached: LabelTextKitCache
+            if let existing = labelTextKitCache,
+               existing.contentHash == contentHash,
+               existing.bounds == label.bounds,
+               existing.textRect == textRect,
+               existing.numberOfLines == label.numberOfLines,
+               existing.lineBreakMode == label.lineBreakMode {
+                cached = existing
+            } else {
+                let storage = NSTextStorage(attributedString: attributedText)
+                let layoutManager = NSLayoutManager()
+                let container = NSTextContainer(size: textRect.size)
+                container.lineFragmentPadding = 0
+                container.maximumNumberOfLines = label.numberOfLines
+                container.lineBreakMode = label.lineBreakMode
+                layoutManager.addTextContainer(container)
+                storage.addLayoutManager(layoutManager)
+                layoutManager.ensureLayout(for: container)
+                let newCache = LabelTextKitCache(contentHash: contentHash,
+                                                 bounds: label.bounds,
+                                                 textRect: textRect,
+                                                 numberOfLines: label.numberOfLines,
+                                                 lineBreakMode: label.lineBreakMode,
+                                                 storage: storage,
+                                                 layoutManager: layoutManager,
+                                                 container: container)
+                labelTextKitCache = newCache
+                cached = newCache
+            }
+            let textPoint = CGPoint(x: point.x - cached.textRect.minX,
+                                    y: point.y - cached.textRect.minY)
+            var fraction: CGFloat = 0
+            let index = cached.layoutManager.characterIndex(
+                for: textPoint,
+                in: cached.container,
+                fractionOfDistanceBetweenInsertionPoints: &fraction)
+            return index < attributedText.length ? index : nil
         } else if let textView {
             // UITextView already owns its text container/layout manager. Reparenting
             // it into a temporary NSLayoutManager corrupts live text layout.
@@ -302,17 +344,6 @@ public final class PTRichTextInteractionController: NSObject, UIGestureRecognize
         } else {
             return nil
         }
-
-        container.lineFragmentPadding = 0
-        layoutManager.addTextContainer(container)
-        storage.addLayoutManager(layoutManager)
-        layoutManager.ensureLayout(for: container)
-        var fraction: CGFloat = 0
-        let index = layoutManager.characterIndex(for: textPoint,
-                                                 in: container,
-                                                 fractionOfDistanceBetweenInsertionPoints: &fraction)
-        guard index < attributedText.length else { return nil }
-        return index
     }
 
     private func applyTemporaryHighlight(_ range: NSRange) {
@@ -388,7 +419,11 @@ private final class PTRichTextRemoteImageController: NSObject {
     private weak var textView: UITextView?
     private let richText: PTRichText
     private let coordinator: PTTextAttachmentCoordinator
+    private let ownerID = UUID().uuidString
     private var resolvedImages: [String: UIImage] = [:]
+    private var ownedRequestIDs: Set<String> = []
+    private var pendingIdentifiers: Set<String> = []
+    private var renderTask: Task<Void, Never>?
 
     init(richText: PTRichText,
          label: UILabel? = nil,
@@ -402,6 +437,7 @@ private final class PTRichTextRemoteImageController: NSObject {
     }
 
     func start() {
+        cancel()
         var identifiers = Set<String>()
         richText.value.enumerateAttribute(.attachment,
                                           in: NSRange(location: 0, length: richText.value.length),
@@ -411,24 +447,44 @@ private final class PTRichTextRemoteImageController: NSObject {
                 return
             }
 
-            let descriptor = PTTextAttachmentDescriptor(id: attachment.identifier,
+            let attachmentID = attachment.identifier
+            let requestID = "\(ownerID):\(attachmentID)"
+            ownedRequestIDs.insert(requestID)
+            let descriptor = PTTextAttachmentDescriptor(id: requestID,
                                                         kind: .remote(attachment.remoteURL),
                                                         size: attachment.attachmentSize)
             coordinator.loadRemote(descriptor) { [weak self] result in
-                guard let self else { return }
                 guard case .success(let image) = result else { return }
-                self.apply(image, for: attachment.identifier)
+                guard let self else { return }
+                self.resolvedImages[attachmentID] = image
+                self.pendingIdentifiers.insert(attachmentID)
+                self.scheduleRender()
             }
         }
     }
 
     func cancel() {
-        coordinator.cancelAll()
+        renderTask?.cancel()
+        renderTask = nil
+        ownedRequestIDs.forEach { coordinator.cancel(id: $0) }
+        ownedRequestIDs.removeAll(keepingCapacity: false)
+        pendingIdentifiers.removeAll(keepingCapacity: false)
         resolvedImages.removeAll(keepingCapacity: false)
     }
 
-    private func apply(_ image: UIImage, for identifier: String) {
-        resolvedImages[identifier] = image
+    private func scheduleRender() {
+        guard renderTask == nil else { return }
+        renderTask = Task { @MainActor [weak self] in
+            await Task.yield()
+            guard let self, !Task.isCancelled else { return }
+            self.renderTask = nil
+            self.applyResolvedAttachments()
+        }
+    }
+
+    private func applyResolvedAttachments() {
+        guard !pendingIdentifiers.isEmpty else { return }
+        pendingIdentifiers.removeAll(keepingCapacity: true)
         let updated = NSMutableAttributedString(attributedString: richText.value)
         let range = NSRange(location: 0, length: updated.length)
         updated.enumerateAttribute(.attachment, in: range, options: []) { value, subrange, _ in

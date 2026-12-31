@@ -29,6 +29,13 @@ open class PTNavTitleContainer: UIView {
 
 @MainActor
 open class PTNavigationBarContainer: UIView {
+
+    struct PTContentEdgeLayoutSignature: Equatable {
+        let leading: CGFloat
+        let trailing: CGFloat
+        let leftWidth: CGFloat
+        let rightWidth: CGFloat
+    }
     
     private var fromStyle: PTNavigationBarStyle?
     private var toStyle: PTNavigationBarStyle?
@@ -57,6 +64,7 @@ open class PTNavigationBarContainer: UIView {
     // 中文：保存场景局部的左右边距，让按钮和标题共用一条安全的横向内容行。
     var contentRowLeadingInset: CGFloat = 0
     var contentRowTrailingInset: CGFloat = 0
+    private(set) var contentEdgeLayoutSignature: PTContentEdgeLayoutSignature?
     
     // ✅ 新增三块区域
     public lazy var leftContainer:UIStackView = {
@@ -390,13 +398,26 @@ extension PTNavigationBarContainer {
     // Español: Actualiza la fila horizontal segura compartida sin cambiar la API pública de la barra de navegación.
     // 中文：在不改变公开导航栏 API 的前提下，更新共享的横向安全内容行。
     @discardableResult
-    func applyContentRowEdgeInsets(leading: CGFloat, trailing: CGFloat) -> Bool {
+    func applyContentRowEdgeInsets(leading: CGFloat,
+                                   trailing: CGFloat,
+                                   leftWidth: CGFloat? = nil,
+                                   rightWidth: CGFloat? = nil) -> Bool {
         let normalizedLeading = leading.isFinite ? max(0, leading) : 0
         let normalizedTrailing = trailing.isFinite ? max(0, trailing) : 0
+        let requestedLeftWidth = leftWidth ?? leftContainerWidth
+        let requestedRightWidth = rightWidth ?? rightContainerWidth
+        let normalizedLeftWidth = requestedLeftWidth.isFinite ? max(0, requestedLeftWidth) : 0
+        let normalizedRightWidth = requestedRightWidth.isFinite ? max(0, requestedRightWidth) : 0
+        let nextSignature = PTContentEdgeLayoutSignature(leading: normalizedLeading,
+                                                         trailing: normalizedTrailing,
+                                                         leftWidth: normalizedLeftWidth,
+                                                         rightWidth: normalizedRightWidth)
         let changed = contentRowLeadingInset != normalizedLeading ||
-            contentRowTrailingInset != normalizedTrailing
+            contentRowTrailingInset != normalizedTrailing ||
+            contentEdgeLayoutSignature != nextSignature
         contentRowLeadingInset = normalizedLeading
         contentRowTrailingInset = normalizedTrailing
+        contentEdgeLayoutSignature = nextSignature
         return changed
     }
 

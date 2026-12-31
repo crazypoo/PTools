@@ -13,6 +13,7 @@ internal final class PTControlLoadingCoordinator {
     private let setInteractionEnabled: @MainActor (Bool) -> Void
     private let beginPresentation: @MainActor () -> Void
     private let endPresentation: @MainActor () -> Void
+    private let shouldDisableInteraction: @MainActor () -> Bool
     private var task: Task<Void, Never>?
     private var previousInteractionEnabled = true
 
@@ -21,11 +22,13 @@ internal final class PTControlLoadingCoordinator {
     init(isInteractionEnabled: @escaping @MainActor () -> Bool,
          setInteractionEnabled: @escaping @MainActor (Bool) -> Void,
          beginPresentation: @escaping @MainActor () -> Void,
-         endPresentation: @escaping @MainActor () -> Void) {
+         endPresentation: @escaping @MainActor () -> Void,
+         shouldDisableInteraction: @escaping @MainActor () -> Bool = { true }) {
         self.isInteractionEnabled = isInteractionEnabled
         self.setInteractionEnabled = setInteractionEnabled
         self.beginPresentation = beginPresentation
         self.endPresentation = endPresentation
+        self.shouldDisableInteraction = shouldDisableInteraction
     }
 
     @discardableResult
@@ -33,7 +36,9 @@ internal final class PTControlLoadingCoordinator {
         guard !isLoading else { return false }
         previousInteractionEnabled = isInteractionEnabled()
         isLoading = true
-        setInteractionEnabled(false)
+        if shouldDisableInteraction() {
+            setInteractionEnabled(false)
+        }
         beginPresentation()
         return true
     }

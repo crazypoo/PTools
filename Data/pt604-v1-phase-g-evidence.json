@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "phase": "G",
+  "tasks": "PT604-V1-063..072",
+  "status": "DONE",
+  "static": "PASS",
+  "unit": "PASS",
+  "externalValidation": "PENDING_JAX",
+  "candidateVersion": "6.0.4",
+  "checks": [
+    "TabBar presentation input signature skips unchanged layout/renderer work",
+    "TabBar item preview and adaptive policy ignore duplicate visual admissions",
+    "Banner refresh admits and restores a stable logical identifier",
+    "SegmentedView reuses the current diffable snapshot for same-ID content refresh",
+    "PageContainer/PTPaging/NestedScrollCoordinator bound layout and callback churn",
+    "All custom PageControl variants bound page count and progress/layout updates",
+    "synthetic tabbar/banner/segment/page fixture and contract tests added"
+  ],
+  "validationCommands": [
+    "python3 -m unittest discover -s Tests/CI -p 'test_*.py'",
+    "python3 Scripts/CI/validate_pt604_v1_release_gate.py --phase G",
+    "git diff --check",
+    "swiftc -frontend -parse <phase-G Swift files>"
+  ]
+}

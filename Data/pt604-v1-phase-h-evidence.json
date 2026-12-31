@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "phase": "H",
+  "tasks": "PT604-V1-073..080",
+  "status": "DONE",
+  "static": "PASS",
+  "unit": "PASS",
+  "externalValidation": "PENDING_JAX",
+  "candidateVersion": "6.0.4",
+  "checks": [
+    "SPM public product and source ownership audit completed without a duplicate active ptools product",
+    "PTLayoutButton class/file/Xcode reference/construction sites are retired while PTLayoutButtonStyle remains public from PTActionLayoutButton.swift",
+    "Demo, production consumer and fixture matrix contains real repository paths and separate host/device disposition",
+    "Active PTools/PooTools CocoaPods declarations and lock entries are absent; Demo third-party Podfile entries remain historical host dependencies",
+    "README, ROADMAP, CHANGELOG, RELEASE and migration/handoff documents describe the 6.0.4 breaking change and current gate",
+    "A/B runbook binds immutable 6.0.3 to a real 6.0.4 candidate and explicitly forbids synthetic measurements",
+    "Focused PT604 contract tests, JSON parsing, source gate and diff check are intended release evidence"
+  ],
+  "validationCommands": [
+    "python3 -m unittest discover -s Tests/CI -p 'test_pt604_v1_*.py'",
+    "python3 Scripts/CI/validate_pt604_v1_release_gate.py --phase H --require-complete",
+    "python3 Scripts/CI/pt604_v1_ab_harness.py --working-tree --write-manifest /tmp/pt604-v1-static-manifest.json",
+    "python3 Scripts/CI/pt604_v1_ab_harness.py --working-tree --validate-manifest /tmp/pt604-v1-static-manifest.json",
+    "git diff --check"
+  ],
+  "externalChecks": {
+    "xcodeHostCompile": "PENDING_JAX",
+    "realDeviceCompileAndUI": "PENDING_JAX",
+    "accessibilityLocalizationVisual": "PENDING_JAX",
+    "sameDeviceABPerformance": "PENDING_JAX",
+    "releaseArchiveAndSigning": "PENDING_JAX",
+    "formalTag": "PENDING_JAX"
+  },
+  "historicalTestNote": "The broad repository test discovery still contains an unrelated PT603 V4 fixture-hash mismatch from an earlier dirty fixture change; it is not converted into PT604 evidence and no PT603 historical path is modified by H."
+}

@@ -361,6 +361,16 @@ open class PTSegmentedView: UIView, UICollectionViewDelegateFlowLayout, UIScroll
     private struct SnapshotID: Hashable, Sendable {
         let value: Int
     }
+    private struct IndicatorFrameSignature: Equatable {
+        let id: AnyHashable
+        let itemFrame: CGRect
+        let contentFrame: CGRect
+    }
+    private struct IndicatorLayoutSignature: Equatable {
+        let bounds: CGRect
+        let selectedID: AnyHashable?
+        let frames: [IndicatorFrameSignature]
+    }
 
     public let collectionView: UICollectionView
     public var style = PTSegmentStyle() {
@@ -406,6 +416,8 @@ open class PTSegmentedView: UIView, UICollectionViewDelegateFlowLayout, UIScroll
     private var scrollIntent = PTSegmentScrollIntent.idle
     private var selectionAnimator: UIViewPropertyAnimator?
     private var cachedResolvedSpacing: CGFloat?
+    private var lastLayoutBounds: CGRect?
+    private var lastIndicatorLayoutSignature: IndicatorLayoutSignature?
 
     public override init(frame: CGRect) {
         let layout = UICollectionViewFlowLayout()
@@ -473,10 +485,13 @@ open class PTSegmentedView: UIView, UICollectionViewDelegateFlowLayout, UIScroll
 
     open override func layoutSubviews() {
         super.layoutSubviews()
-        indicatorHost.frame = bounds
-        collectionView.frame = bounds
-        updateFlowLayoutSpacing()
-        collectionView.collectionViewLayout.invalidateLayout()
+        if indicatorHost.frame != bounds { indicatorHost.frame = bounds }
+        if collectionView.frame != bounds { collectionView.frame = bounds }
+        if lastLayoutBounds != bounds {
+            lastLayoutBounds = bounds
+            updateFlowLayoutSpacing()
+            collectionView.collectionViewLayout.invalidateLayout()
+        }
         updateIndicatorContext()
     }
 
@@ -517,6 +532,29 @@ open class PTSegmentedView: UIView, UICollectionViewDelegateFlowLayout, UIScroll
             let identifier = snapshotID(for: item.id)
             snapshotItems[identifier] = item
             return identifier
+        }
+        // Same stable IDs still need visible cells refreshed when titles,
+        // images or badges changed, but they do not need a second diffable
+        // transaction. This keeps the logical selection owner intact while
+        // avoiding churn during repeated data callbacks.
+        let currentSnapshot = dataSource.snapshot()
+        if !isApplyingSnapshot,
+           currentSnapshot.sectionIdentifiers == [.main],
+           currentSnapshot.itemIdentifiers == snapshotIDs {
+            collectionView.collectionViewLayout.invalidateLayout()
+            cachedResolvedSpacing = nil
+            updateFlowLayoutSpacing()
+            updateVisibleCells()
+            updateIndicatorContext()
+            if oldSelection.selectedID != selectionState.selectedID,
+               let selectedID = selectionState.selectedID {
+                emitSelectionChange(from: oldSelection,
+                                    to: selectionState,
+                                    origin: .restoration)
+                scrollTo(id: selectedID, animated: false)
+            }
+            completion?()
+            return
         }
         var snapshot = NSDiffableDataSourceSnapshot<Section, SnapshotID>()
         snapshot.appendSections([.main])
@@ -754,6 +792,7 @@ open class PTSegmentedView: UIView, UICollectionViewDelegateFlowLayout, UIScroll
     }
 
     private func rebuildIndicators() {
+        lastIndicatorLayoutSignature = nil
         indicatorHost.subviews.forEach { $0.removeFromSuperview() }
         indicators.forEach { indicatorHost.addSubview($0.view) }
         setNeedsLayout()
@@ -781,6 +820,17 @@ open class PTSegmentedView: UIView, UICollectionViewDelegateFlowLayout, UIScroll
                                            height: itemFrame.height)
             }
         }
+        let frameSignature = items.compactMap { item -> IndicatorFrameSignature? in
+            guard let itemFrame = itemFrames[item.id] else { return nil }
+            return IndicatorFrameSignature(id: item.id,
+                                           itemFrame: itemFrame,
+                                           contentFrame: contentFrames[item.id] ?? itemFrame)
+        }
+        let signature = IndicatorLayoutSignature(bounds: indicatorHost.bounds,
+                                                 selectedID: selectionState.selectedID,
+                                                 frames: frameSignature)
+        guard signature != lastIndicatorLayoutSignature else { return }
+        lastIndicatorLayoutSignature = signature
         let context = PTSegmentIndicatorContext(bounds: indicatorHost.bounds,
                                                  itemFrames: itemFrames,
                                                  selectedID: selectionState.selectedID,

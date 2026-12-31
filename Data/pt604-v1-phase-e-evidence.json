@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "phase": "E",
+  "tasks": "PT604-V1-043..052",
+  "status": "STATIC_PASS",
+  "externalValidation": "PENDING_JAX",
+  "changes": [
+    {"task": "PT604-V1-043", "file": "PooToolsSource/Base/PTBaseViewController+Navigation.swift", "result": "Navigation content-edge reconciliation now compares the complete layout signature before remaking constraints; navigation and overlay ownership remain scene-scoped."},
+    {"task": "PT604-V1-044", "file": "PooToolsSource/Hud/PTProgressHUD.swift", "result": "HUD instances record their presentation scene and clean timers/animations on teardown or window detachment."},
+    {"task": "PT604-V1-045", "file": "PooToolsSource/Overlay/PTOverlayModalRoute.swift", "result": "Modal route presentations and dismissals are generation-fenced so stale animation completions cannot mutate a newer route."},
+    {"task": "PT604-V1-046", "file": "PooToolsSource/Popover/PTPopover.swift", "result": "Popover records admit one active ID, track scene lifecycle, and rebind only when the anchor window moves within the same scene."},
+    {"task": "PT604-V1-047", "file": "PooToolsSource/Base/PTNavigationBarManager.swift", "result": "Transition completion and interaction callbacks verify coordinator ownership before finishing or stopping a transition."},
+    {"task": "PT604-V1-048", "file": "PooToolsSource/Base/PTNavigationBarManager+Components.swift", "result": "Navigation callbacks are guarded against stale transition coordinators and late interaction updates."},
+    {"task": "PT604-V1-049", "file": "PooToolsSource/Popover/PTPopover.swift", "result": "Popover geometry is cached by anchor, bounds, keyboard, placement and content signatures and invalidated on content/window changes."},
+    {"task": "PT604-V1-050", "file": "Data/pt604-v1-navigation-overlay-fixtures.json", "result": "Added navigation, overlay, popover, banner and HUD regression fixture coverage with a static contract test."},
+    {"task": "PT604-V1-051", "file": "PooToolsSource/PToolsCore/PTFeedbackCenter.swift", "result": "Opt-in feedback throttling coalesces repeated navigation and selection events without changing ordinary event emission."},
+    {"task": "PT604-V1-052", "file": "Data/pt604-v1-handoff.md", "result": "Release handoff now records the navigation/overlay owner boundaries, stale-completion protections and external validation boundary."}
+  ],
+  "checks": [
+    "python3 -m unittest Tests/CI/test_validate_pt604_v1_release_gate.py Tests/CI/test_pt604_v1_ab_harness.py Tests/CI/test_pt604_v1_image_contract.py Tests/CI/test_pt604_v1_button_cell_richtext_contract.py Tests/CI/test_pt604_v1_navigation_overlay_contract.py",
+    "python3 Scripts/CI/validate_pt604_v1_release_gate.py --phase E",
+    "swiftc -frontend -parse on 15 phase-E Swift files",
+    "python3 -m json.tool on phase-E data and fixture files",
+    "git diff --check"
+  ],
+  "notes": "Xcode host build, real-device navigation/overlay/HUD behavior, visual regression, performance, Archive and signing remain PENDING_JAX. SwiftPM host build remains environment-blocked by sandbox access to the temporary module cache; this phase uses frontend parsing and static contracts rather than claiming a full build."
+}

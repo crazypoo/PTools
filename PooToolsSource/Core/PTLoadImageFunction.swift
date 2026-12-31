@@ -62,14 +62,52 @@ public enum PTMediaResourceDescriptor: Sendable {
     case photoAsset(identifier: String)
 }
 
+/// Stable, payload-free identity for one image request. The key is shared by
+/// the loader and cache adapters so a reused cell cannot accidentally commit a
+/// result decoded for a different size or animation mode.
+public struct PTImageRequestKey: Hashable, Sendable {
+    public let source: String
+    public let pixelWidth: Int
+    public let pixelHeight: Int
+    public let scaleMilli: Int
+    public let animated: Bool
+
+    public init(url: URL,
+                targetSize: CGSize? = nil,
+                displayScale: CGFloat = 1,
+                animated: Bool = false) {
+        let scale = displayScale.isFinite && displayScale > 0
+            ? min(displayScale, 1_000)
+            : 1
+        let maximumPixelSize = CGFloat(PTImageDownsampler.defaultMaximumPixelSize)
+        func pixelComponent(_ value: CGFloat?) -> Int {
+            guard let value, value.isFinite, value > 0 else { return 0 }
+            let scaledValue = min(value * scale, maximumPixelSize)
+            guard scaledValue.isFinite, scaledValue > 0 else { return 0 }
+            return max(0, Int(scaledValue.rounded(.up)))
+        }
+        self.source = url.absoluteString
+        self.pixelWidth = pixelComponent(targetSize?.width)
+        self.pixelHeight = pixelComponent(targetSize?.height)
+        self.scaleMilli = max(1, Int((scale * 1000).rounded(.up)))
+        self.animated = animated
+    }
+
+    public var cacheKey: String {
+        "pt-image|\(source)|\(pixelWidth)x\(pixelHeight)|s\(scaleMilli)|animated-\(animated ? 1 : 0)"
+    }
+}
+
 public enum PTImageLoadingError: Error, LocalizedError, Sendable {
     case unsupportedSource
     case invalidResponse
+    case resourceTooLarge
 
     public var errorDescription: String? {
         switch self {
         case .unsupportedSource: return "不支持的图片来源"
         case .invalidResponse: return "图片响应无效"
+        case .resourceTooLarge: return "图片资源过大"
         }
     }
 }
@@ -87,20 +125,27 @@ public protocol PTImageLoading: Sendable {
 public struct PTURLSessionImageLoader: PTImageLoading {
     public init() {}
 
+    private func checkedData(_ data: Data) throws -> Data {
+        guard data.count <= PTLoadImageFunction.maximumImageDataBytes else {
+            throw PTImageLoadingError.resourceTooLarge
+        }
+        return data
+    }
+
     public func load(_ source: PTImageSourceDescriptor) async throws -> Data {
         switch source {
         case .data(let data):
-            return data
+            return try checkedData(data)
         case .url(let url):
             if url.isFileURL {
-                return try Data(contentsOf: url, options: .mappedIfSafe)
+                return try checkedData(Data(contentsOf: url, options: .mappedIfSafe))
             }
             let (data, response) = try await URLSession.shared.data(from: url)
             guard let httpResponse = response as? HTTPURLResponse,
                   (200..<400).contains(httpResponse.statusCode) else {
                 throw PTImageLoadingError.invalidResponse
             }
-            return data
+            return try checkedData(data)
         case .named, .photoAsset:
             throw PTImageLoadingError.unsupportedSource
         }
@@ -238,6 +283,10 @@ private struct PTLoadImageRequestState: Sendable {
 @MainActor
 @objcMembers
 public class PTLoadImageFunction: NSObject {
+
+    /// Hard upper bound before any image decoder is allowed to materialize
+    /// bytes. The bound is intentionally independent from the view size.
+    public nonisolated static let maximumImageDataBytes = 64 * 1024 * 1024
 
     nonisolated private static func detectImageType(from data: Data) -> PTImageType {
         let imageType = data.detectImageType()
@@ -452,15 +501,23 @@ public class PTLoadImageFunction: NSObject {
     private static func loadImageFromData(_ data: Data,
                                           targetSize: CGSize? = nil,
                                           displayScale: CGFloat = 1) async -> PTLoadImageResult {
+        guard data.count <= maximumImageDataBytes else {
+            return emptyResult()
+        }
         let imageType = detectImageType(from: data)
         let maximumPixelSize = maximumPixelSize(for: targetSize, displayScale: displayScale)
 
         if imageType == .gif {
-            let gifResult = await Task.detached(priority: .userInitiated) {
+            let decodeTask = Task.detached(priority: .userInitiated) {
                 PTLoadImageFunction.decodeGIF(data: data,
                                               maximumPixelSize: maximumPixelSize,
                                               displayScale: displayScale)
-            }.value
+            }
+            let gifResult = await withTaskCancellationHandler(operation: {
+                await decodeTask.value
+            }, onCancel: {
+                decodeTask.cancel()
+            })
             guard let gifResult, !gifResult.images.isEmpty else {
                 return emptyResult(imageType: .gif)
             }
@@ -470,12 +527,17 @@ public class PTLoadImageFunction: NSObject {
                                      imageType: .gif)
         }
 
-        let image = await Task.detached(priority: .userInitiated) {
+        let decodeTask = Task.detached(priority: .userInitiated) {
             PTLoadImageFunction.decodeImage(data: data,
                                             targetSize: targetSize,
                                             maximumPixelSize: maximumPixelSize,
                                             displayScale: displayScale)
-        }.value
+        }
+        let image = await withTaskCancellationHandler(operation: {
+            await decodeTask.value
+        }, onCancel: {
+            decodeTask.cancel()
+        })
         guard let image else { return emptyResult(imageType: .unknown) }
         return imageResult(image, imageType: imageType)
     }
@@ -484,14 +546,30 @@ public class PTLoadImageFunction: NSObject {
                                                targetSize: CGSize? = nil,
                                                displayScale: CGFloat = 1) async -> PTLoadImageResult {
         let maximumPixelSize = maximumPixelSize(for: targetSize, displayScale: displayScale)
-        let image = await Task.detached(priority: .userInitiated) {
-            guard maximumPixelSize != nil else {
-                return UIImage(contentsOfFile: path)
+        let maximumDataBytes = maximumImageDataBytes
+        let decodeTask = Task.detached(priority: .userInitiated) {
+            guard !Task.isCancelled,
+                  let attributes = try? FileManager.default.attributesOfItem(atPath: path),
+                  let fileSize = attributes[.size] as? NSNumber,
+                  fileSize.int64Value >= 0,
+                  fileSize.int64Value <= Int64(maximumDataBytes) else {
+                return nil as UIImage?
             }
-            return PTImageDownsampler.decode(url: URL(fileURLWithPath: path),
-                                             targetSize: targetSize,
-                                             scale: displayScale)
-        }.value
+            let image: UIImage?
+            if maximumPixelSize != nil {
+                image = PTImageDownsampler.decode(url: URL(fileURLWithPath: path),
+                                                  targetSize: targetSize,
+                                                  scale: displayScale)
+            } else {
+                image = UIImage(contentsOfFile: path)
+            }
+            return Task.isCancelled ? nil : image
+        }
+        let image = await withTaskCancellationHandler(operation: {
+            await decodeTask.value
+        }, onCancel: {
+            decodeTask.cancel()
+        })
         return image.map { imageResult($0) } ?? emptyResult()
     }
 
@@ -588,22 +666,34 @@ public class PTLoadImageFunction: NSObject {
         return imageResult(image)
     }
     
-    public static func cachedImage(from url:URL, options:KingfisherOptionsInfo = []) async -> PTLoadImageResult? {
-        let cacheKey = url.cacheKey
-        let cacheOptions = isGIFURL(url) ? options + [.preloadAllAnimationData] : options
-        do {
-            let result = try await ImageCache.default.retrieveImage(forKey: cacheKey, options: cacheOptions)
-            guard let image = result.image else { return nil }
-            if let frames = image.images, !frames.isEmpty {
-                return PTLoadImageResult(allImages: frames,
-                                         firstImage: frames.first,
-                                         loadTime: image.duration,
-                                         imageType: .gif)
+    public static func cachedImage(from url: URL,
+                                   options: KingfisherOptionsInfo = [],
+                                   targetSize: CGSize? = nil,
+                                   displayScale: CGFloat = 1) async -> PTLoadImageResult? {
+        let animated = isGIFURL(url)
+        let requestKey = PTImageRequestKey(url: url,
+                                           targetSize: targetSize,
+                                           displayScale: displayScale,
+                                           animated: animated)
+        let cacheKey = requestKey.cacheKey
+        let cacheOptions = animated ? options + [.preloadAllAnimationData] : options
+        let keys = targetSize == nil ? [cacheKey, url.cacheKey] : [cacheKey]
+        for key in keys {
+            do {
+                let result = try await ImageCache.default.retrieveImage(forKey: key, options: cacheOptions)
+                guard let image = result.image else { continue }
+                if let frames = image.images, !frames.isEmpty {
+                    return PTLoadImageResult(allImages: frames,
+                                             firstImage: frames.first,
+                                             loadTime: image.duration,
+                                             imageType: .gif)
+                }
+                return imageResult(image)
+            } catch {
+                continue
             }
-            return imageResult(image)
-        } catch {
-            return nil
         }
+        return nil
     }
 
     public static func downloadImage(from url: URL,
@@ -664,11 +754,17 @@ public class PTLoadImageFunction: NSObject {
             return nil
         }
 
-        guard let gifResult = await Task.detached(priority: .userInitiated, operation: {
+        let decodeTask = Task.detached(priority: .userInitiated, operation: {
             PTLoadImageFunction.decodeGIF(data: data,
                                           maximumPixelSize: maximumPixelSize,
                                           displayScale: displayScale)
-        }).value,
+        })
+        let gifResult = await withTaskCancellationHandler(operation: {
+            await decodeTask.value
+        }, onCancel: {
+            decodeTask.cancel()
+        })
+        guard let gifResult,
               !gifResult.images.isEmpty else {
             return nil
         }
@@ -696,8 +792,13 @@ public class PTLoadImageFunction: NSObject {
             options.append(.processor(DownsamplingImageProcessor(size: validSize)))
             options.append(.cacheOriginalImage)
         }
+        let resource = KF.ImageResource(downloadURL: url,
+                                     cacheKey: PTImageRequestKey(url: url,
+                                                                  targetSize: targetSize,
+                                                                  displayScale: displayScale,
+                                                                  animated: preloadAnimation).cacheKey)
         return try await KingfisherManager.shared.retrieveImage(
-            with: url,
+            with: resource,
             options: options,
             progressBlock: { receivedSize, totalSize in
                 Task { @MainActor in
@@ -741,6 +842,7 @@ public class PTLoadImageFunction: NSObject {
 
         let options = imageDecodeOptions(maximumPixelSize: maximumPixelSize)
         for i in 0..<count {
+            guard !Task.isCancelled else { return nil }
             autoreleasepool {
                 guard let cgImage = CGImageSourceCreateImageAtIndex(source, i, options) else {
                     decodeFailed = true
@@ -778,7 +880,8 @@ public class PTLoadImageFunction: NSObject {
     /// Crea opciones de ImageIO para decodificación diferida y memoria máxima de píxeles.
     /// 创建 ImageIO 选项，延迟解码并限制峰值像素内存。
     private nonisolated static func imageDecodeOptions(maximumPixelSize: Int?) -> CFDictionary? {
-        guard let maximumPixelSize, maximumPixelSize > 0 else { return nil }
+        let maximumPixelSize = maximumPixelSize ?? PTImageDownsampler.defaultMaximumPixelSize
+        guard maximumPixelSize > 0 else { return nil }
         return [
             kCGImageSourceCreateThumbnailFromImageAlways as String: true,
             kCGImageSourceCreateThumbnailWithTransform as String: true,
@@ -836,7 +939,9 @@ public class PTLoadImageFunction: NSObject {
     }
 
     private nonisolated static func maximumPixelSize(for size: CGSize?, displayScale: CGFloat = 1) -> Int? {
-        guard let size = size, let validSize = validatedTargetSize(size) else { return nil }
+        guard let size = size, let validSize = validatedTargetSize(size) else {
+            return PTImageDownsampler.defaultMaximumPixelSize
+        }
         let dimension = max(validSize.width, validSize.height)
         let pixelSize = dimension * normalizedDisplayScale(displayScale)
         guard pixelSize.isFinite, pixelSize > 0 else { return nil }

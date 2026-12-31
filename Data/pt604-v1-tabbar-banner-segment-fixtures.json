@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "phase": "G",
+  "tasks": "PT604-V1-063..072",
+  "fixturePolicy": "synthetic-deterministic-no-user-payload",
+  "scenarios": [
+    {
+      "id": "tabbar-selection-transaction",
+      "owner": "PTTabBarView",
+      "checks": ["stable item IDs", "visual-only preview", "commit/veto", "stale presentation input ignored"],
+      "fixture": "synthetic"
+    },
+    {
+      "id": "tabbar-drag-physics",
+      "owner": "PTTabBarSelectionCoordinator",
+      "checks": ["display-link stops while stationary", "magnetic snap", "Water/Viscous reuse one surface", "cancel does not commit"],
+      "fixture": "synthetic"
+    },
+    {
+      "id": "banner-logical-refresh",
+      "owner": "PTBannerView",
+      "checks": ["stable logical identifier", "reload restores admitted page", "manual drag pauses auto scroll", "stale reload completion ignored"],
+      "fixture": "synthetic"
+    },
+    {
+      "id": "segment-bounded-update",
+      "owner": "PTSegmentedView",
+      "checks": ["duplicate IDs drop later", "same stable IDs refresh visible cells without diffable churn", "indicator context signature", "selection owner remains segment view"],
+      "fixture": "synthetic"
+    },
+    {
+      "id": "page-container-nested-scroll",
+      "owner": "PTPageContainer/PTPagingView/PTNestedScrollCoordinator",
+      "checks": ["lazy page cache", "scroll delegate proxy reuse", "header measurement cache", "collapse callback deduplication"],
+      "fixture": "synthetic"
+    },
+    {
+      "id": "page-control-rendering",
+      "owner": "PTBasePageControl and subclasses",
+      "checks": ["bounded page count", "same count does not rebuild", "local progress updates", "zero-page safety"],
+      "fixture": "synthetic"
+    }
+  ]
+}

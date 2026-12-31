@@ -54,7 +54,7 @@ public class PTTakePictureReviewer:UIView {
         return view
     }()
     
-    private lazy var feedback:PTLayoutButton = {
+    private lazy var feedback:PTActionLayoutButton = {
         let view = self.viewLayoutBtnSet(title: "编辑", image: UIImage(.slider.horizontal_3))
         view.addActionHandlers { sender in
             self.actionHandle?(.Edit,self.shareImageView.image!)
@@ -131,8 +131,8 @@ public class PTTakePictureReviewer:UIView {
         }
     }
     
-    func viewLayoutBtnSet(title:String,image:Any) -> PTLayoutButton {
-        let view = PTLayoutButton()
+    func viewLayoutBtnSet(title:String,image:Any) -> PTActionLayoutButton {
+        let view = PTActionLayoutButton()
         view.layoutStyle = .leftImageRightTitle
         view.midSpacing = 5
         view.imageSize = CGSize(width: 15, height: 15)

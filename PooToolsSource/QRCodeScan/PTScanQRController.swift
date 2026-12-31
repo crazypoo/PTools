@@ -257,7 +257,7 @@ public class PTScanQRController: PTBaseViewController {
     }()
     
     //MARK: 按鈕
-    lazy var backBtn : PTLayoutButton = {
+    lazy var backBtn : PTActionLayoutButton = {
         let view = createButton(normalImage: self.viewConfig.backImage) { sender in
             self.removeTimer()
             self.returnFrontVC()
@@ -265,14 +265,14 @@ public class PTScanQRController: PTBaseViewController {
         return view
     }()
     
-    lazy var photosButton : PTLayoutButton = {
+    lazy var photosButton : PTActionLayoutButton = {
         let view = createButton(normalImage: self.viewConfig.photoImage) { sender in
             self.photosAction()
         }
         return view
     }()
     
-    lazy var flashButton : PTLayoutButton = {
+    lazy var flashButton : PTActionLayoutButton = {
         let view = createButton(normalImage: self.viewConfig.flashImage, selectedImage: self.viewConfig.flashImageSelected) { sender in
             self.torchOn.toggle()
             if self.device.hasTorch {
@@ -405,8 +405,8 @@ public class PTScanQRController: PTBaseViewController {
         navigationController?.setNavigationBarHidden(hidden, animated: false)
     }
     
-    func createButton(normalImage:UIImage,selectedImage:UIImage? = nil,action:@escaping TouchedBlock) -> PTLayoutButton {
-        let view = PTLayoutButton()
+    func createButton(normalImage:UIImage,selectedImage:UIImage? = nil,action:@escaping PTControlTouchedBlock) -> PTActionLayoutButton {
+        let view = PTActionLayoutButton()
         view.imageSize = CGSize(width: 24, height: 24)
         view.midSpacing = 0
         view.normalTitle = ""

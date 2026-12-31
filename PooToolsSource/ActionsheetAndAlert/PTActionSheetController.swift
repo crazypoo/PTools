@@ -185,11 +185,19 @@ public class PTActionSheetController: PTAlertController {
     private let sheetConfig: PTActionSheetViewConfigSnapshot
     private var titleItem: PTActionSheetTitleItem?
     private var canTapBackground: Bool
+    private var didCommitAction = false
+
+    private func claimAction() -> Bool {
+        guard !didCommitAction else { return false }
+        didCommitAction = true
+        return true
+    }
 
     private lazy var cancelBtn : PTActionCell = {
         let cell = createActionCell(for: cancelSheetItem, withCorner: true) { [weak self] in
             PTGCDManager.shared.runOnMain {
-                self?.dismissSelf { [weak self] in
+                guard let self, self.claimAction() else { return }
+                self.dismissSelf { [weak self] in
                     guard let self else { return }
                     PTGCDManager.shared.runOnMain {
                         self.actionSheetCancelSelectBlock?(self)
@@ -227,6 +235,7 @@ public class PTActionSheetController: PTAlertController {
         if canTapBackground {
             let tap = UITapGestureRecognizer { _ in
                 PTGCDManager.shared.runOnMain {
+                    guard self.claimAction() else { return }
                     self.dismissSelf { [weak self = self] in
                         guard let self else { return }
                         PTGCDManager.shared.runOnMain {
@@ -259,6 +268,7 @@ public class PTActionSheetController: PTAlertController {
     
     public override func viewDidLoad() {
         super.viewDidLoad()
+        didCommitAction = false
         
         view.addSubviews([alertContent])
         alertContent.snp.makeConstraints { make in
@@ -294,7 +304,8 @@ public class PTActionSheetController: PTAlertController {
             let destructiveTitle = destructiveItem.title
             let destructiveView = createActionCell(for: destructiveItem,withCorner: true) { [weak self] in
                 PTGCDManager.shared.runOnMain {
-                    self?.dismissSelf { [weak self] in
+                    guard let self, self.claimAction() else { return }
+                    self.dismissSelf { [weak self] in
                         guard let self else { return }
                         PTGCDManager.shared.runOnMain {
                             PTFeedbackCenter.shared.emit(.destructive)
@@ -438,6 +449,7 @@ public class PTActionSheetController: PTAlertController {
     }
 
     func dismissAndCallback(index:Int,title:String) {
+        guard claimAction() else { return }
         self.dismissSelf { [weak self] in
             guard let self else { return }
             PTGCDManager.shared.runOnMain {

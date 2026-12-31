@@ -695,9 +695,19 @@ public actor PTFormEngine {
         }
         do {
             try await operation(values)
+            guard !Task.isCancelled else {
+                submission = .failed("Cancelled")
+                throw PTFormError.cancelled
+            }
+            guard revision == snapshot.revision else {
+                submission = .failed("Validation invalidated")
+                throw PTFormError.validationInvalidated
+            }
             submission = .succeeded
         } catch is CancellationError {
             submission = .failed("Cancelled"); throw PTFormError.cancelled
+        } catch let formError as PTFormError {
+            throw formError
         } catch {
             submission = .failed(error.localizedDescription); throw error
         }
@@ -1135,6 +1145,10 @@ final class PTFormFieldCell: UICollectionViewCell {
     func focusField() {
         if let textField = renderedView as? UITextField { textField.becomeFirstResponder() }
         else if let textView = renderedView as? UITextView { textView.becomeFirstResponder() }
+    }
+
+    var isEditingField: Bool {
+        renderedView?.isFirstResponder ?? false
     }
 
     // English: Remove arranged views from both the stack and its hierarchy before reusing them.

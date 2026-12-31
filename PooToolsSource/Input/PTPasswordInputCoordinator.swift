@@ -31,6 +31,8 @@ public final class PTPasswordInputCoordinator: NSObject {
 
     private let validate: @MainActor @Sendable (String) -> Bool
     private var lastReadyState = false
+    private var lastPasswordText = ""
+    private var lastConfirmationText = ""
 
     /// 当前表单是否满足提交条件
     public var isReady: Bool {
@@ -52,6 +54,8 @@ public final class PTPasswordInputCoordinator: NSObject {
 
         super.init()
 
+        lastPasswordText = passwordField.text ?? ""
+        lastConfirmationText = self.confirmationField?.text ?? ""
         lastReadyState = isReady
 
         NotificationCenter.default.addObserver(self, selector: #selector(handleTextDidChange(_:)), name: UITextField.textDidChangeNotification, object: passwordField)
@@ -76,8 +80,21 @@ public final class PTPasswordInputCoordinator: NSObject {
 
     private func commitChange(_ role: FieldRole, field: UITextField) {
         let ready = isReady
+        let text = field.text ?? ""
+        let shouldEmitTextChange: Bool
 
-        onCommittedChange?(role, field.text ?? "", ready)
+        switch role {
+        case .password:
+            shouldEmitTextChange = lastPasswordText != text
+            lastPasswordText = text
+        case .confirmation:
+            shouldEmitTextChange = lastConfirmationText != text
+            lastConfirmationText = text
+        }
+
+        if shouldEmitTextChange {
+            onCommittedChange?(role, text, ready)
+        }
 
         publishReadyIfNeeded()
     }

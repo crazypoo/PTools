@@ -97,6 +97,7 @@ final public class PTTabBarItemView: UIControl {
     // Español: Las rails verticales conservan el título para accesibilidad y muestran el icono como visual compacto.
     // 中文：垂直 Rail 保留标题供无障碍使用，视觉上只突出图标。
     func setAdaptiveAxis(_ axis: PTAdaptiveBarAxis) {
+        guard currentAdaptiveAxis != axis else { return }
         currentAdaptiveAxis = axis
         updateAdaptiveTitleAndSpacing()
         accessibilityLabel = titleLabel.text
@@ -110,8 +111,15 @@ final public class PTTabBarItemView: UIControl {
                                  progress: CGFloat,
                                  isActive: Bool,
                                  visualSelected: Bool? = nil) {
+        let resolvedProgress = progress.isFinite ? min(1, max(0, progress)) : 0
+        if presentationIconTitlePolicy == policy,
+           presentationProgress == resolvedProgress,
+           presentationPolicyActive == isActive,
+           presentationSelectionOverride == visualSelected {
+            return
+        }
         presentationIconTitlePolicy = policy
-        presentationProgress = progress.isFinite ? min(1, max(0, progress)) : 0
+        presentationProgress = resolvedProgress
         presentationPolicyActive = isActive
         presentationSelectionOverride = visualSelected
         updateAdaptiveTitleAndSpacing()
@@ -226,6 +234,8 @@ final public class PTTabBarItemView: UIControl {
     /// A false value intentionally suppresses the committed visual state while
     /// another item is being previewed; nil clears the override.
     func setSelectionDragPreview(_ preview: Bool?, showFallbackSurface: Bool) {
+        let fallbackAlreadyMatches = preview != true || dragPreviewSurface.isHidden == !showFallbackSurface
+        guard selectionPreview != preview || !fallbackAlreadyMatches else { return }
         selectionPreview = preview
         isSelectionDragPreview = preview != nil
         let visualSelected = preview ?? isSelectedItem

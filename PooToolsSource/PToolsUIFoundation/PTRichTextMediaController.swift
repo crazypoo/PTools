@@ -22,6 +22,8 @@ final class PTRichTextMediaController: NSObject {
     private var tokens: [UUID: PTRichTextMediaLoadToken] = [:]
     private var generations: [UUID: UInt64] = [:]
     private var resolvedImages: [UUID: (image: UIImage, size: CGSize)] = [:]
+    private var pendingMediaIDs: Set<UUID> = []
+    private var renderTask: Task<Void, Never>?
 
     init(richText: PTRichText,
          label: UILabel? = nil,
@@ -52,6 +54,9 @@ final class PTRichTextMediaController: NSObject {
         tokens.values.forEach { $0.cancel() }
         tokens.removeAll(keepingCapacity: false)
         generations.removeAll(keepingCapacity: false)
+        renderTask?.cancel()
+        renderTask = nil
+        pendingMediaIDs.removeAll(keepingCapacity: false)
         resolvedImages.removeAll(keepingCapacity: false)
     }
 
@@ -105,10 +110,12 @@ final class PTRichTextMediaController: NSObject {
                 media.metadata = result.metadata
                 media.loadState = .loaded
                 tokens[media.id] = nil
-                apply(result.image,
-                      to: media,
-                      size: media.displayConfiguration.resolvedSize(for: result.image,
-                                                                     naturalSize: result.metadata.naturalSize))
+                resolvedImages[media.id] = (
+                    result.image,
+                    media.displayConfiguration.resolvedSize(for: result.image,
+                                                            naturalSize: result.metadata.naturalSize))
+                pendingMediaIDs.insert(media.id)
+                scheduleRender()
             } catch is CancellationError {
                 guard generations[media.id] == generation else { return }
                 media.loadState = .cancelled
@@ -120,18 +127,29 @@ final class PTRichTextMediaController: NSObject {
                 let failureImage = media.failureImage
                     ?? PTRichTextMediaPlaceholder.image(size: media.displayConfiguration.placeholderSize(),
                                                         video: media.kind == .video)
-                apply(failureImage,
-                      to: media,
-                      size: media.displayConfiguration.resolvedSize(for: failureImage))
+                resolvedImages[media.id] = (
+                    failureImage,
+                    media.displayConfiguration.resolvedSize(for: failureImage))
+                pendingMediaIDs.insert(media.id)
+                scheduleRender()
             }
         }
         tokens[media.id] = PTRichTextMediaLoadToken(task: task)
     }
 
-    private func apply(_ image: UIImage,
-                       to media: PTRichTextMediaAttachment,
-                       size: CGSize) {
-        resolvedImages[media.id] = (image, size)
+    private func scheduleRender() {
+        guard renderTask == nil else { return }
+        renderTask = Task { @MainActor [weak self] in
+            await Task.yield()
+            guard let self, !Task.isCancelled else { return }
+            self.renderTask = nil
+            self.applyResolvedAttachments()
+        }
+    }
+
+    private func applyResolvedAttachments() {
+        guard !pendingMediaIDs.isEmpty else { return }
+        pendingMediaIDs.removeAll(keepingCapacity: true)
         let updated = NSMutableAttributedString(attributedString: richText.value)
         updated.enumerateAttribute(.attachment,
                                    in: NSRange(location: 0, length: updated.length),

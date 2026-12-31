@@ -1842,7 +1842,12 @@ public extension UIView {
         let placeholder = emptyImage ?? PTAppBaseConfig.share.defaultEmptyImage
         let resolvedDisplayScale = displayScale ?? window?.screen.scale ?? PTSceneContext.activeWindow()?.screen.scale ?? 1
         let validBounds = bounds.width > 0 && bounds.height > 0
-        let requestTargetSize = targetSize ?? (validBounds ? bounds.size : nil)
+        let validRequestedTarget = targetSize.flatMap { value -> CGSize? in
+            guard value.width.isFinite, value.height.isFinite,
+                  value.width > 0, value.height > 0 else { return nil }
+            return value
+        }
+        let requestTargetSize = validRequestedTarget ?? (validBounds ? bounds.size : nil)
 
         // 取消旧任务
         cancelImageLoad()
@@ -1871,32 +1876,37 @@ public extension UIView {
         // 中文：等待真实布局尺寸，避免零尺寸视图先解码整张大图。
         if requestTargetSize == nil {
             ptLoadTask = Task { @MainActor [weak self] in
-                await Task.yield()
-                guard let self,
-                      !Task.isCancelled,
-                      self.bounds.width > 0,
-                      self.bounds.height > 0 else { return }
-                self.pt_loadCoreImage(contentData: contentData,
-                                      iCloudDocumentName: iCloudDocumentName,
-                                      radius: radius,
-                                      topLeft: topLeft,
-                                      topRight: topRight,
-                                      bottomLeft: bottomLeft,
-                                      bottomRight: bottomRight,
-                                      corner: corner,
-                                      capsule: capsule,
-                                      borderWidth: borderWidth,
-                                      borderColor: borderColor,
-                                      showValueLabel: showValueLabel,
-                                      valueLabelFont: valueLabelFont,
-                                      valueLabelColor: valueLabelColor,
-                                      uniCount: uniCount,
-                                      emptyImage: emptyImage,
-                                      targetSize: self.bounds.size,
-                                      displayScale: resolvedDisplayScale,
-                                      progressHandle: progressHandle,
-                                      setImageBlock: setImageBlock,
-                                      loadFinish: loadFinish)
+                // A cell may be measured several run-loop turns after the
+                // request is admitted. Keep the request pending for a bounded
+                // window instead of silently returning after one yield.
+                for _ in 0..<90 {
+                    guard let self, !Task.isCancelled else { return }
+                    if self.bounds.width > 0, self.bounds.height > 0 {
+                        self.pt_loadCoreImage(contentData: contentData,
+                                              iCloudDocumentName: iCloudDocumentName,
+                                              radius: radius,
+                                              topLeft: topLeft,
+                                              topRight: topRight,
+                                              bottomLeft: bottomLeft,
+                                              bottomRight: bottomRight,
+                                              corner: corner,
+                                              capsule: capsule,
+                                              borderWidth: borderWidth,
+                                              borderColor: borderColor,
+                                              showValueLabel: showValueLabel,
+                                              valueLabelFont: valueLabelFont,
+                                              valueLabelColor: valueLabelColor,
+                                              uniCount: uniCount,
+                                              emptyImage: emptyImage,
+                                              targetSize: self.bounds.size,
+                                              displayScale: resolvedDisplayScale,
+                                              progressHandle: progressHandle,
+                                              setImageBlock: setImageBlock,
+                                              loadFinish: loadFinish)
+                        return
+                    }
+                    try? await Task.sleep(nanoseconds: 16_000_000)
+                }
             }
             return
         }

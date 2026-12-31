@@ -33,6 +33,16 @@ extension PTNavigationBarManager {
                                                forKey: navigationController)
     }
 
+    // English: A completion from an older transition must not mutate the
+    // renderer after UIKit starts a newer transition on the same stack.
+    // Español: Un completion antiguo no debe mutar el renderer tras iniciar
+    // otra transición en la misma pila.
+    // 中文：同一导航栈开始新转场后，旧转场 completion 不得回写渲染状态。
+    func ownsTransition(_ coordinator: UIViewControllerTransitionCoordinator,
+                        for navigationController: UINavigationController) -> Bool {
+        transitionStates.object(forKey: navigationController)?.coordinator === coordinator
+    }
+
     // English: Remove only the completed stack transition and stop the shared display link when no stack remains.
     // Español: Elimina solo la transición completada y detiene el display link compartido cuando no queda ninguna pila.
     // 中文：只移除已完成导航栈的转场，所有转场结束后才停止共享 display link。

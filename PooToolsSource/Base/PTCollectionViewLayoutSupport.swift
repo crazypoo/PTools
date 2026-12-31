@@ -34,18 +34,30 @@ struct PTCollectionWaterfallCacheKey: Hashable {
     let version: Int
     let layoutRevision: UInt64
     let signature: UInt64
+    let traitSignature: UInt64
+    let displayScale: CGFloat
+    let layoutDirection: Int
+    let measurementStrategyVersion: UInt64
 
     init(section: Int,
          width: CGFloat,
          version: Int,
          layoutRevision: UInt64 = 0,
-         signature: UInt64 = 0) {
+         signature: UInt64 = 0,
+         traitSignature: UInt64 = 0,
+         displayScale: CGFloat = 1,
+         layoutDirection: Int = 0,
+         measurementStrategyVersion: UInt64 = 0) {
         self.section = section
         self.sectionIdentifier = nil
         self.width = width
         self.version = version
         self.layoutRevision = layoutRevision
         self.signature = signature
+        self.traitSignature = traitSignature
+        self.displayScale = displayScale
+        self.layoutDirection = layoutDirection
+        self.measurementStrategyVersion = measurementStrategyVersion
     }
 
     init(section: Int,
@@ -53,13 +65,21 @@ struct PTCollectionWaterfallCacheKey: Hashable {
          width: CGFloat,
          version: Int,
          layoutRevision: UInt64 = 0,
-         signature: UInt64 = 0) {
+         signature: UInt64 = 0,
+         traitSignature: UInt64 = 0,
+         displayScale: CGFloat = 1,
+         layoutDirection: Int = 0,
+         measurementStrategyVersion: UInt64 = 0) {
         self.section = section
         self.sectionIdentifier = sectionIdentifier
         self.width = width
         self.version = version
         self.layoutRevision = layoutRevision
         self.signature = signature
+        self.traitSignature = traitSignature
+        self.displayScale = displayScale
+        self.layoutDirection = layoutDirection
+        self.measurementStrategyVersion = measurementStrategyVersion
     }
 }
 

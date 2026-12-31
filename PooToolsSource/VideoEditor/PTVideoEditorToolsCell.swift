@@ -17,8 +17,8 @@ class PTVideoEditorToolsCell: PTBaseNormalCell {
     // MARK: Private Properties
     static let ID = "PTVideoEditorToolsCell"
     
-    lazy var buttonView : PTLayoutButton = {
-        let view = PTLayoutButton()
+    lazy var buttonView : PTActionLayoutButton = {
+        let view = PTActionLayoutButton()
         view.layoutStyle = .upImageDownTitle
         view.midSpacing = 10
         view.imageSize = CGSizeMake(30, 30)

@@ -14,6 +14,7 @@ open class PTSwitch: UIControl {
     
     public var isOn = false {
         didSet {
+            guard oldValue != isOn else { return }
             updateSwitchState(animated: animation)
         }
     }

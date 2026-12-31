@@ -49,6 +49,7 @@ final class PTCollectionPhotoPrefetchCoordinator {
     // callback, so the path is conservatively shielded instead of allowing a
     // duplicate/late callback to release a newer lease.
     private var ambiguousIndexPaths = Set<IndexPath>()
+    private var ambiguousIndexPathOrder: [IndexPath] = []
 
     // Each UIKit prefetch callback owns one lease per index path. Resolving the
     // asset again during cancellation is unsafe because a Diffable snapshot may
@@ -108,6 +109,7 @@ final class PTCollectionPhotoPrefetchCoordinator {
             indexPathByLeaseID[leaseID] = entry.indexPath
         }
         pruneRetiredLeasesIfNeeded()
+        pruneRetiredPathMappings()
         guard !assetsToStart.isEmpty else { return }
         imageManager.startCachingImages(for: assetsToStart,
                                         targetSize: normalizedSize,
@@ -155,6 +157,7 @@ final class PTCollectionPhotoPrefetchCoordinator {
             release(assetIdentifiers: lease.assetIdentifiers, targetSize: lease.targetSize)
         }
         pruneRetiredLeasesIfNeeded()
+        pruneRetiredPathMappings()
     }
 
     func removeAll() {
@@ -175,6 +178,7 @@ final class PTCollectionPhotoPrefetchCoordinator {
         leaseIDsByIndexPath.removeAll(keepingCapacity: false)
         indexPathByLeaseID.removeAll(keepingCapacity: false)
         ambiguousIndexPaths.removeAll(keepingCapacity: false)
+        ambiguousIndexPathOrder.removeAll(keepingCapacity: false)
         activeGeneration = nil
     }
 
@@ -185,8 +189,12 @@ final class PTCollectionPhotoPrefetchCoordinator {
             release(assetIdentifiers: lease.assetIdentifiers, targetSize: lease.targetSize)
             lease.isReleased = true
             leases[leaseID] = lease
+            if let indexPath = indexPathByLeaseID[leaseID] {
+                shieldAmbiguousPath(indexPath, leaseIDs: leaseIDsByIndexPath[indexPath] ?? [])
+            }
         }
         pruneRetiredLeasesIfNeeded()
+        pruneRetiredPathMappings()
     }
 
     private func releaseCachedAssets() {
@@ -206,8 +214,12 @@ final class PTCollectionPhotoPrefetchCoordinator {
             guard var lease = leases[leaseID], !lease.isReleased else { continue }
             lease.isReleased = true
             leases[leaseID] = lease
+            if let indexPath = indexPathByLeaseID[leaseID] {
+                shieldAmbiguousPath(indexPath, leaseIDs: leaseIDsByIndexPath[indexPath] ?? [])
+            }
         }
         pruneRetiredLeasesIfNeeded()
+        pruneRetiredPathMappings()
     }
 
     private func release(assetIdentifiers: [String], targetSize: CGSize) {
@@ -236,8 +248,12 @@ final class PTCollectionPhotoPrefetchCoordinator {
         return nextLeaseID
     }
 
-    private func pruneRetiredLeasesIfNeeded() {
-        let overflow = leases.count - maximumRetainedLeases
+    private func pruneRetiredLeasesIfNeeded(reserving additionalLeaseCount: Int = 0) {
+        // Reserve the slot before inserting the next lease. At exactly the
+        // retention cap the old implementation calculated zero overflow and
+        // rejected every subsequent prefetch forever.
+        let target = max(0, maximumRetainedLeases - max(0, additionalLeaseCount))
+        let overflow = leases.count - target
         guard overflow > 0 else { return }
         let retired = leases
             .filter { $0.value.isReleased }
@@ -259,21 +275,35 @@ final class PTCollectionPhotoPrefetchCoordinator {
     }
 
     private func canRetainLease(for indexPath: IndexPath) -> Bool {
-        if leases.count >= maximumRetainedLeases {
-            pruneRetiredLeasesIfNeeded()
-        }
+        pruneRetiredLeasesIfNeeded(reserving: 1)
+        pruneRetiredPathMappings(reserving: 1)
         if leases.count >= maximumRetainedLeases { return false }
+        if let IDs = leaseIDsByIndexPath[indexPath],
+           IDs.contains(where: { leases[$0]?.isReleased == true }) {
+            shieldAmbiguousPath(indexPath, leaseIDs: IDs)
+            compactLeaseMappings(removingReleasedForAmbiguousPaths: true)
+        }
+        let activePathCount = leaseIDsByIndexPath.values.reduce(into: 0) { count, IDs in
+            if IDs.contains(where: { leases[$0]?.isReleased == false }) {
+                count += 1
+            }
+        }
         if leaseIDsByIndexPath[indexPath] == nil,
-           leaseIDsByIndexPath.count >= maximumRetainedIndexPaths {
+           activePathCount >= maximumRetainedIndexPaths {
             return false
         }
         return true
     }
 
-    private func compactLeaseMappings() {
+    private func compactLeaseMappings(removingReleasedForAmbiguousPaths: Bool = false) {
         for indexPath in Array(leaseIDsByIndexPath.keys) {
             guard var IDs = leaseIDsByIndexPath[indexPath] else { continue }
-            IDs.removeAll { leases[$0] == nil }
+            IDs.removeAll {
+                guard let lease = leases[$0] else { return true }
+                return removingReleasedForAmbiguousPaths
+                    && ambiguousIndexPaths.contains(indexPath)
+                    && lease.isReleased
+            }
             if IDs.isEmpty {
                 leaseIDsByIndexPath.removeValue(forKey: indexPath)
             } else {
@@ -282,15 +312,49 @@ final class PTCollectionPhotoPrefetchCoordinator {
         }
     }
 
-    private func shieldAmbiguousPath(_ indexPath: IndexPath, leaseIDs: [UInt64]) {
-        guard ambiguousIndexPaths.count < maximumAmbiguousIndexPaths || ambiguousIndexPaths.contains(indexPath) else {
-            return
+    private func pruneRetiredPathMappings(reserving additionalPathCount: Int = 0) {
+        compactLeaseMappings(removingReleasedForAmbiguousPaths: true)
+        let target = max(0, maximumRetainedIndexPaths - max(0, additionalPathCount))
+        guard leaseIDsByIndexPath.count > target else { return }
+
+        let retiredPaths = leaseIDsByIndexPath.keys.filter { indexPath in
+            !(leaseIDsByIndexPath[indexPath] ?? []).contains {
+                leases[$0]?.isReleased == false
+            }
         }
-        ambiguousIndexPaths.insert(indexPath)
-        // Retain the queue and active leases. A later cancellation for this
-        // path is ignored conservatively, so removing the queue here would
-        // make a subsequent callback free the newer lease by accident.
-        // Retired entries are still bounded by `pruneRetiredLeasesIfNeeded`.
+        for indexPath in retiredPaths {
+            guard leaseIDsByIndexPath.count > target else { break }
+            let IDs = leaseIDsByIndexPath[indexPath] ?? []
+            shieldAmbiguousPath(indexPath, leaseIDs: IDs)
+            leaseIDsByIndexPath.removeValue(forKey: indexPath)
+            for leaseID in IDs {
+                indexPathByLeaseID.removeValue(forKey: leaseID)
+            }
+        }
+    }
+
+    private func shieldAmbiguousPath(_ indexPath: IndexPath, leaseIDs: [UInt64]) {
+        if !ambiguousIndexPaths.contains(indexPath) {
+            guard ambiguousIndexPaths.count < maximumAmbiguousIndexPaths else { return }
+            ambiguousIndexPaths.insert(indexPath)
+            ambiguousIndexPathOrder.append(indexPath)
+        }
+        while ambiguousIndexPathOrder.count > maximumAmbiguousIndexPaths {
+            guard let removableIndex = ambiguousIndexPathOrder.firstIndex(where: { candidate in
+                let IDs = leaseIDsByIndexPath[candidate] ?? []
+                return !IDs.contains { leases[$0]?.isReleased == false }
+            }) else { break }
+            let removed = ambiguousIndexPathOrder.remove(at: removableIndex)
+            ambiguousIndexPaths.remove(removed)
+            if let IDs = leaseIDsByIndexPath.removeValue(forKey: removed) {
+                for leaseID in IDs {
+                    indexPathByLeaseID.removeValue(forKey: leaseID)
+                }
+            }
+        }
+        // Retain the queue and active leases while the path is shielded. A
+        // later cancellation for this path is ignored conservatively, so
+        // removing the queue before this point could free a newer lease.
         _ = leaseIDs
     }
 

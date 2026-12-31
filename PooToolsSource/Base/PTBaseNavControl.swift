@@ -136,7 +136,7 @@ open class PTBaseNavControl: UINavigationController {
     open override func pushViewController(_ viewController: UIViewController, animated: Bool) {
         topViewController?.addSubStatusBar(for: viewController)
         super.pushViewController(viewController, animated: animated)
-        PTFeedbackCenter.shared.emit(.navigation)
+        PTFeedbackCenter.shared.emitThrottled(.navigation)
     }
     
     open override func present(_ viewControllerToPresent: UIViewController, animated flag: Bool, completion: (() -> Void)? = nil) {
@@ -152,10 +152,10 @@ open class PTBaseNavControl: UINavigationController {
     
     @objc public func back() {
         if viewControllers.count > 1 {
-            PTFeedbackCenter.shared.emit(.navigation)
+            PTFeedbackCenter.shared.emitThrottled(.navigation)
             popViewController(animated: true)
         } else if self.presentingViewController != nil {
-            PTFeedbackCenter.shared.emit(.navigation)
+            PTFeedbackCenter.shared.emitThrottled(.navigation)
             self.dismiss(animated: true, completion: nil)
         }
     }

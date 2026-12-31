@@ -220,6 +220,7 @@ public final class PTPopoverCenter {
         var parentController: UIViewController?
         var keyboardFrame: CGRect?
         var geometry: PTOverlayGeometry?
+        var geometrySignature: PTPopoverGeometrySignature?
         var displayLink: CADisplayLink?
         var dragStartFrame: CGRect = .zero
 
@@ -248,6 +249,19 @@ public final class PTPopoverCenter {
 
     private var records: [PTOverlayID: Record] = [:]
 
+    private struct PTPopoverGeometrySignature: Equatable {
+        let anchor: CGRect
+        let available: CGRect
+        let contentSize: CGSize
+        let keyboardFrame: CGRect?
+        let placement: String
+        let alignment: String
+        let attachment: String
+        let anchorVisibility: String
+        let arrowVisible: Bool
+        let arrowSize: CGSize
+    }
+
     private init() {}
 
     @discardableResult
@@ -255,6 +269,11 @@ public final class PTPopoverCenter {
                         from anchor: PTAnchor,
                         context: PTOverlayPresentationContext = .automatic) -> PTPopoverHandle? {
         guard let resolved = resolve(anchor, context: context) else { return nil }
+        // An ID is the admission key. Replace the old record, but keep its
+        // completion fenced by record identity so it cannot remove the new one.
+        if records[popover.id] != nil {
+            dismiss(id: popover.id, reason: .replaced)
+        }
         if let groupID = popover.groupID {
             records.values.filter { $0.popover.groupID == groupID }.forEach { dismiss(id: $0.popover.id, reason: .replaced) }
         }
@@ -286,7 +305,12 @@ public final class PTPopoverCenter {
             return nil
         }
         let lifecycle = PTOverlayLifecycle(scene: scene) { [weak self] event in
-            if event == .didDisconnect {
+            switch event {
+            case .didEnterBackground:
+                self?.pauseTracking(id: popover.id)
+            case .didBecomeActive:
+                self?.resumeTracking(id: popover.id)
+            case .didDisconnect:
                 self?.dismiss(id: popover.id, reason: .sceneDisconnected)
             }
         }
@@ -340,6 +364,7 @@ public final class PTPopoverCenter {
         let animator = PTOverlayAnimator()
         animator.dismiss(view: record.surface, transition: record.popover.configuration.transition) { [weak self, weak record] in
             guard let self, let record else { return }
+            guard self.records[id] === record else { return }
             record.host.removeOverlayView(record.surface)
             record.host.containerView.customHitTest = nil
             record.host.detach()
@@ -364,6 +389,7 @@ public final class PTPopoverCenter {
         guard let record = records[id] else { return }
         removeContentController(from: record)
         record.popover.content = content
+        record.geometrySignature = nil
         guard installContent(for: record) else {
             dismiss(id: id)
             return
@@ -381,6 +407,15 @@ public final class PTPopoverCenter {
                                                 businessID: record.anchorBusinessID) else {
             dismiss(id: id, reason: .anchorLost)
             return
+        }
+        if let currentWindow = record.host.window,
+           currentWindow !== resolved.window {
+            guard currentWindow.windowScene === resolved.window.windowScene,
+                  record.host.rebindAttachedWindow(resolved.window) else {
+                dismiss(id: id, reason: .anchorLost)
+                return
+            }
+            record.geometrySignature = nil
         }
         guard let geometry = geometry(for: record, resolved: resolved) else { return }
         record.geometry = geometry
@@ -477,14 +512,30 @@ public final class PTPopoverCenter {
                                 availableBounds: available)
         guard size.width > 0, size.height > 0 else { return nil }
         let anchor = anchorRect.inset(by: configuration.anchorInsets)
-        return PTPopoverPositioningEngine.resolve(anchorRect: anchor,
-                                                  contentSize: size,
-                                                  availableBounds: available,
-                                                  preferredPlacement: configuration.placement,
-                                                  alignment: configuration.alignment,
-                                                  attachment: configuration.attachment,
-                                                  arrow: configuration.appearance.arrow,
-                                                  minimumSize: CGSize(width: 44, height: 32))
+        let signature = PTPopoverGeometrySignature(anchor: anchor,
+                                                   available: available,
+                                                   contentSize: size,
+                                                   keyboardFrame: record.keyboardFrame,
+                                                   placement: String(describing: configuration.placement),
+                                                   alignment: String(describing: configuration.alignment),
+                                                   attachment: String(describing: configuration.attachment),
+                                                   anchorVisibility: String(describing: configuration.anchorVisibility),
+                                                   arrowVisible: configuration.appearance.arrow.isVisible,
+                                                   arrowSize: configuration.appearance.arrow.size)
+        if record.geometrySignature == signature,
+           let cached = record.geometry {
+            return cached
+        }
+        let geometry = PTPopoverPositioningEngine.resolve(anchorRect: anchor,
+                                                          contentSize: size,
+                                                          availableBounds: available,
+                                                          preferredPlacement: configuration.placement,
+                                                          alignment: configuration.alignment,
+                                                          attachment: configuration.attachment,
+                                                          arrow: configuration.appearance.arrow,
+                                                          minimumSize: CGSize(width: 44, height: 32))
+        record.geometrySignature = signature
+        return geometry
     }
 
     private func measuredSize(for surface: PTPopoverSurfaceView,
@@ -663,6 +714,20 @@ public final class PTPopoverCenter {
         }, selector: #selector(DisplayLinkProxy.fire))
         displayLink.add(to: .main, forMode: .common)
         record.displayLink = displayLink
+    }
+
+    private func pauseTracking(id: PTOverlayID) {
+        guard let record = records[id] else { return }
+        record.displayLink?.invalidate()
+        record.displayLink = nil
+        record.surface.layer.removeAllAnimations()
+    }
+
+    private func resumeTracking(id: PTOverlayID) {
+        guard let record = records[id],
+              record.overlayHandle.state == .visible else { return }
+        reposition(id: id, animated: false)
+        startTracking(record)
     }
 }
 

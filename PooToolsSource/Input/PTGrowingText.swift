@@ -196,10 +196,9 @@ open class PTGrowingTextView: UITextView {
     }
 
     // MARK: - Draw Placeholder
-    // MARK: - Draw Placeholder
     open override func draw(_ rect: CGRect) {
         super.draw(rect)
-        guard !(text ?? "").isEmpty else { return }
+        guard (text ?? "").isEmpty else { return }
 
         let font = self.font ?? .systemFont(ofSize: 16)
         

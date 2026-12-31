@@ -4520,7 +4520,9 @@ private final class PTTabBarPresentationGalleryViewController: PTBaseViewControl
             self.updateStatus()
         }
         bar.didTapCenter = { [weak self] in
-            self?.statusLabel.text = "center action · independent from selected visual ID"
+            PTGCDManager.shared.runOnMain {
+                self?.statusLabel.text = "center action · independent from selected visual ID"
+            }
         }
     }
 

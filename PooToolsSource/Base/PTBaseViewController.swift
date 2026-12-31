@@ -811,7 +811,7 @@ fileprivate class PTBaseScreenShotAlert:UIView {
         return view
     }()
     
-    private lazy var feedback:PTLayoutButton = {
+    private lazy var feedback:PTActionLayoutButton = {
         let view = self.viewLayoutBtnSet(title: "PT Screen feedback".localized(), image: PTAppBaseConfig.share.screenShotFeedback)
         view.addActionHandlers { sender in
             if let image = self.shareImageView.image {
@@ -822,7 +822,7 @@ fileprivate class PTBaseScreenShotAlert:UIView {
         return view
     }()
     
-    private lazy var share:PTLayoutButton = {
+    private lazy var share:PTActionLayoutButton = {
         let view = self.viewLayoutBtnSet(title: "PT Screen share".localized(), image: PTAppBaseConfig.share.screenShotShare)
         view.addActionHandlers { _ in
             if let image = self.shareImageView.image {
@@ -918,8 +918,8 @@ fileprivate class PTBaseScreenShotAlert:UIView {
         }
     }
     
-    func viewLayoutBtnSet(title:String,image:Any) -> PTLayoutButton {
-        let view = PTLayoutButton()
+    func viewLayoutBtnSet(title:String,image:Any) -> PTActionLayoutButton {
+        let view = PTActionLayoutButton()
         view.layoutStyle = .leftImageRightTitle
         view.midSpacing = 5
         view.imageSize = CGSize(width: 15, height: 15)

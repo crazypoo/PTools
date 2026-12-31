@@ -341,8 +341,8 @@ class PTMediaLibCell: PTBaseNormalCell {
         return view
     }()
 
-    lazy var selectButton: PTLayoutButton = {
-        let view = PTLayoutButton()
+    lazy var selectButton: PTActionLayoutButton = {
+        let view = PTActionLayoutButton()
         view.normalTitleFont = PTMediaLibUIConfig.share.cellSelectedIndexFont
         view.normalTitleColor = .clear
         view.selectedTitleColor = .white

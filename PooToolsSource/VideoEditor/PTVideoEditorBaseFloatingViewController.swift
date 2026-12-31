@@ -20,8 +20,8 @@ open class PTVideoEditorBaseFloatingViewController: PTBaseViewController {
         return view
     }()
 
-    lazy var titleStack:PTLayoutButton = {
-        let view = PTLayoutButton()
+    lazy var titleStack:PTActionLayoutButton = {
+        let view = PTActionLayoutButton()
         view.layoutStyle = .leftImageRightTitle
         view.midSpacing = 10
         view.normalTitleColor = .foreground

@@ -45,6 +45,8 @@ open class PTBasePageControl: UIControl {
                 return
             }
 
+            guard oldValue != pageCount else { return }
+
             stopProgressAnimation()
             if pageCount == 0 {
                 setProgressStorage(0)
@@ -65,6 +67,7 @@ open class PTBasePageControl: UIControl {
                 return
             }
             guard !isUpdatingProgressStorage else { return }
+            guard oldValue != progress || abs(visualProgress - safeProgress) >= CGFloat.ulpOfOne else { return }
             stopProgressAnimation()
             applyVisualProgress(safeProgress)
         }
@@ -116,6 +119,7 @@ open class PTBasePageControl: UIControl {
     private var displayLink: CADisplayLink?
     private var displayLinkProxy: PTPageControlDisplayLinkProxy?
     private var isUpdatingProgressStorage = false
+    private var lastLayoutBounds: CGRect?
 
     /// English: Shared progress animation and lifecycle boundary for every custom page control.
     /// Español: Límite compartido de animación y ciclo de vida para cada control de páginas personalizado.
@@ -147,6 +151,8 @@ open class PTBasePageControl: UIControl {
     
     open override func layoutSubviews() {
         super.layoutSubviews()
+        guard lastLayoutBounds != bounds else { return }
+        lastLayoutBounds = bounds
         updateLayout()
     }
 

@@ -11,7 +11,13 @@ PooTools 是面向 iOS 应用的 UIKit、Foundation、媒体、网络、权限�
 基础边界，其他功能按需安装。
 
 PTools 支持中文、粤语、英文和西班牙语资源。当前代码基线为 iOS 17+ / Swift 6+，版本事实
-以 `VERSION` 和正式 Git tag 为准；当前候选版本为 `6.0.3`，PTCollectionView 专项的真机/宿主回归与发布证据仍由 Jax 验收。
+以 `VERSION` 和正式 Git tag 为准；当前候选版本为 `6.0.4`，高频 UIKit/Collection V1 的真机、宿主回归与发布证据仍由 Jax 验收。
+
+### 6.0.4 PT604-V1 高频 UIKit、Collection 与发布闭环
+
+PT604-V1-001～080 已完成源码与静态收口。范围包括 Collection 延期项、图片/GIF、PTActionLayoutButton（PTLayoutButton 已正式退役）、导航/Overlay/HUD、输入/Picker、TabBar/Banner/Segment/PageControl，以及最终 SPM/API 所有权、Demo/消费者矩阵、A/B runbook 和发布 handoff。当前门禁为 `Scripts/CI/validate_pt604_v1_release_gate.py`，任务与状态见 `Data/pt604-v1-task-ledger.json`。
+
+6.0.4 仅使用 Swift Package Manager 的 PTools 入口；Demo 的 CocoaPods 依赖仅服务第三方宿主能力，不包含 PTools/PooTools pod 声明。`PTLayoutButton` 是明确的 breaking change，复杂图文按钮请迁移到 `PTActionLayoutButton`，共享 `PTLayoutButtonStyle` 仍保留在 `PooToolsSource/Button/PTActionLayoutButton.swift`。Xcode、宿主、真机、性能、Accessibility/本地化视觉和 Archive 证据保持 `PENDING_JAX`，本轮不自动创建 tag 或推送。
 
 ### 6.0.3 PTCollectionView 性能专项 release boundary
 

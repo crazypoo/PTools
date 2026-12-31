@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "plan": "PTools_6.0.4_V1_Final_High_Frequency_UIKit_Collection_Closure_Master_Plan.md",
+  "version": "6.0.4",
+  "baseline": {
+    "commit": "25ebb9be427adf60d0a67eb6cb4f5cfdb831e4c6",
+    "tree": "824c3d2a0d3eceac61083cb409bb056900657ba7",
+    "tag": "6.0.3"
+  },
+  "scope": {
+    "allowedSourcePatterns": [
+      "PooToolsSource/Core/**",
+      "PooToolsSource/PToolsCore/**",
+      "PooToolsSource/Base/**",
+      "PooToolsSource/Button/**",
+      "PooToolsSource/Cell/**",
+      "PooToolsSource/PToolsUIFoundation/**",
+      "PooToolsSource/ActionsheetAndAlert/**",
+      "PooToolsSource/PhotoPicker/**",
+      "PooToolsSource/ScrollBanner/**",
+      "PooToolsSource/PageControl/**",
+      "PooToolsSource/Search/**",
+      "PooToolsSource/SearchBar/**",
+      "PooToolsSource/SegmentControl/**",
+      "PooToolsSource/Segmented/**",
+      "PooToolsSource/Stepper/**",
+      "PooToolsSource/PToolsForm/**",
+      "PooToolsSource/Input/**",
+      "PooToolsSource/Picker/**",
+      "PooToolsSource/Switch/**",
+      "PooToolsSource/Badge/**",
+      "PooToolsSource/QRCodeScan/**",
+      "PooToolsSource/DarkMode/**",
+      "PooToolsSource/C7Collector/**",
+      "PooToolsSource/VideoEditor/**",
+      "PooToolsSource/WhatsNewsKit/**",
+      "PooToolsSource/Category/**",
+      "PooToolsSource/Debug/**",
+      "PooToolsSource/DebugPerformance/**",
+      "PooToolsSource/DebugNetwork/**",
+      "PooToolsSource/Overlay/**",
+      "PooToolsSource/Popover/**",
+      "PooToolsSource/Banner/**",
+      "PooToolsSource/Hud/**",
+      "PooToolsSource/Loading/**",
+      "PooToolsSource/PToolsConstraintLayout/**"
+      ,"PooTools/PTFuncDetailViewController.swift"
+      ,"PooTools/PTFuncNameViewController.swift"
+      ,"PooTools/PTSwiftViewController.swift"
+    ],
+    "allowedSupportPatterns": [
+      "VERSION",
+      "PooTools.xcodeproj/project.pbxproj",
+      "Data/pt604-v1-*.json",
+      "Data/pt604-v1-*.md",
+      "README.md",
+      "ROADMAP.md",
+      "CHANGELOG.md",
+      "RELEASE.md",
+      "Scripts/CI/validate_pt604_v1_*.py",
+      "Scripts/CI/pt604_v1_*.py",
+      "Tests/CI/test_validate_pt604_v1_*.py",
+      "Tests/CI/test_pt604_v1_*.py",
+      "Tests/Fixtures/PT603CollectionAB/**",
+      ".github/workflows/pt604-v1-*.yml"
+    ],
+    "protectedHistoricalPaths": [
+      "PooToolsSource/Debug/",
+      "PooToolsSource/DebugCrash/",
+      "PooToolsSource/DebugFile/",
+      "PooToolsSource/DebugLibs/",
+      "PooToolsSource/DebugUserDefault/"
+    ]
+  },
+  "consumerInventory": {
+    "productionHighFrequencyOwners": [
+      "PooToolsSource/Button/PTActionLayoutButton.swift",
+      "PooToolsSource/Base/PTCollectionView.swift",
+      "PooToolsSource/Base/PTCollectionPrefetchCoordinator.swift",
+      "PooToolsSource/Core/PTLoadImageFunction.swift",
+      "PooToolsSource/Core/PTGifManager.swift",
+      "PooToolsSource/ScrollBanner/PTBannerView.swift",
+      "PooToolsSource/Base/PTTabBarView.swift",
+      "PooToolsSource/Segmented/PTSegmentView.swift",
+      "PooToolsSource/SearchBar/PTSearchBar.swift"
+    ],
+    "demoConsumers": [
+      "PooTools/PTCollectionLayoutSwitchLabViewController.swift",
+      "PooTools/PTImageListViewController.swift",
+      "PooTools/PTFuncDetailViewController.swift",
+      "PooTools/PTFuncNameViewController.swift",
+      "PooTools/PTSwiftViewController.swift",
+      "PooTools/PTTabBarTestOneViewController.swift",
+      "PooTools/PTTestTabbarViewController.swift"
+    ],
+    "relatedTests": [
+      "Tests/PToolsListTests",
+      "Tests/PToolsMediaTests",
+      "Tests/PToolsScrollBannerTests",
+      "Tests/PToolsBannerTests",
+      "Tests/PToolsUIFoundationTests",
+      "Tests/Fixtures/PT603CollectionAB"
+    ]
+  },
+  "ownership": {
+    "renderReceipt": "PTUIRenderReceipt is value-semantic and carries no UIKit or user payload.",
+    "collectionState": "PTCollectionView remains MainActor-owned; asynchronous admissions require generation and token proof.",
+    "photoKit": "PhotoKit leases remain MainActor-owned; bounded tombstones are quarantine evidence only.",
+    "imageAndGIF": "Image/GIF work must validate owner receipt before UI commit.",
+    "externalValidation": "PENDING_JAX"
+  }
+}

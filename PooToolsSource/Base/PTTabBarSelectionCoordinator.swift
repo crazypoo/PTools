@@ -1324,7 +1324,7 @@ extension PTTabBarView {
                configuration.allowsHapticFeedback,
                configuration.allowsMagneticHapticFeedback,
                now - selectionLastMagneticHapticTime >= minimumInterval {
-                PTFeedbackCenter.shared.emit(.selectionChanged)
+                PTFeedbackCenter.shared.emitThrottled(.selectionChanged)
                 selectionLastMagneticHapticTime = now
             }
             selectionMagneticCapturedIndex = magneticResolution.index
@@ -1733,7 +1733,7 @@ extension PTTabBarView {
             guard isCurrentRequest() else { return }
             didSelectInsideIndex?(index)
             refreshPresentationSnapshot()
-            if userInitiated && selectionAnimationConfiguration.allowsHapticFeedback { PTFeedbackCenter.shared.emit(.selectionChanged) }
+            if userInitiated && selectionAnimationConfiguration.allowsHapticFeedback { PTFeedbackCenter.shared.emitThrottled(.selectionChanged) }
             return
         }
 
@@ -1774,7 +1774,7 @@ extension PTTabBarView {
         guard isCurrentRequest() else { return }
         didSelectInsideIndex?(index)
         refreshPresentationSnapshot()
-        if userInitiated && selectionAnimationConfiguration.allowsHapticFeedback { PTFeedbackCenter.shared.emit(.selectionChanged) }
+        if userInitiated && selectionAnimationConfiguration.allowsHapticFeedback { PTFeedbackCenter.shared.emitThrottled(.selectionChanged) }
     }
     
     // TAB-006: resolve the existing shared mask against a rendered slot, not the hidden item.

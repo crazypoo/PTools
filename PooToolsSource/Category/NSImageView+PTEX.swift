@@ -106,7 +106,7 @@ public extension NSImageView {
                        showLoader: Bool = true,
                        customLoader: NSView? = nil) -> URLSessionDataTask? {
         
-        if let data =  manager.remoteCache[url] {
+        if let data = manager.cachedRemoteData(for: url) {
             self.parseDownloadedGif(url: url,
                     data: data,
                     error: nil,
@@ -164,10 +164,14 @@ public extension NSImageView {
             report(url: url, error: error)
             return
         }
+        guard data.count <= PTLoadImageFunction.maximumImageDataBytes else {
+            report(url: url, error: PTImageLoadingError.resourceTooLarge)
+            return
+        }
         
         do {
             let image = try NSImage(gifData: data, levelOfIntegrity: levelOfIntegrity)
-            manager.remoteCache[url] = data
+            manager.cacheRemoteData(data, for: url)
             setGifImage(image, manager: manager, loopCount: loopCount)
             startAnimatingGif()
             gifURLDidFinish?(self)
