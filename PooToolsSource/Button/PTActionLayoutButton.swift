@@ -243,6 +243,14 @@ public class PTActionLayoutButton: UIControl {
     private var imageLoadState: ImageLoadState = .idle
     private var imageLoadGeneration: UInt64 = 0
     private var forceImageReconcile = false
+    private var imageSourceBindingRevision: UInt64 = 0
+    private struct ImageSourceTokenCache {
+        let revision: UInt64
+        let bindingSlot: UInt
+        let targetSize: CGSize?
+        let token: String
+    }
+    private var imageSourceTokenCache: ImageSourceTokenCache?
     private var renderContentRevision: UInt64 = 0
     private var renderStyleRevision: UInt64 = 0
     private var renderLayoutRevision: UInt64 = 0
@@ -279,6 +287,10 @@ public class PTActionLayoutButton: UIControl {
     )
 
     public var isLoading: Bool { loadingCoordinator.isLoading }
+
+    private var isActionInteractionAllowed: Bool {
+        isUserInteractionEnabled && isEnabled && (!isLoading || loadingCanTap)
+    }
 
     public override var isUserInteractionEnabled: Bool {
         get { super.isUserInteractionEnabled }
@@ -326,6 +338,7 @@ public class PTActionLayoutButton: UIControl {
     private struct ContentRenderKey: Equatable {
         let title: String
         let attributedHash: String
+        let titleColor: ColorSignature
         let font: FontSignature
         let alignment: Int
         let lineSpacing: CGFloat
@@ -661,9 +674,6 @@ public class PTActionLayoutButton: UIControl {
         guard currentImage != nil else { return }
         imageLoadGeneration &+= 1
         imageView.cancelImageLoad()
-        if case .failed = imageLoadState {
-            imageView.image = nil
-        }
         imageLoadState = .idle
         forceImageReconcile = true
         updateAppearance()
@@ -904,16 +914,32 @@ public class PTActionLayoutButton: UIControl {
     }
     
     public var normalImage: Any? {
-        didSet { updateAppearance() }
+        didSet {
+            imageSourceBindingRevision &+= 1
+            imageSourceTokenCache = nil
+            updateAppearance()
+        }
     }
     public var highlightedImage: Any? {
-        didSet { updateAppearance() }
+        didSet {
+            imageSourceBindingRevision &+= 1
+            imageSourceTokenCache = nil
+            updateAppearance()
+        }
     }
     public var disabledImage: Any? {
-        didSet { updateAppearance() }
+        didSet {
+            imageSourceBindingRevision &+= 1
+            imageSourceTokenCache = nil
+            updateAppearance()
+        }
     }
     public var selectedImage: Any? {
-        didSet { updateAppearance() }
+        didSet {
+            imageSourceBindingRevision &+= 1
+            imageSourceTokenCache = nil
+            updateAppearance()
+        }
     }
 
     public var hightlightImage: Any? {
@@ -1068,7 +1094,8 @@ public class PTActionLayoutButton: UIControl {
         }
 
         let imageToken = imageSourceToken(currentImage,
-                                          targetSize: resolvedImageTargetSize())
+                                          targetSize: resolvedImageTargetSize(),
+                                          bindingSlot: currentState.rawValue)
         let renderSignature = makeRenderSignature(for: controlState, imageToken: imageToken)
         let previousSignature = lastRenderSignature
         let signatureChanged = previousSignature != renderSignature
@@ -1137,15 +1164,13 @@ public class PTActionLayoutButton: UIControl {
         }
 
         if let currentImage {
-            let shouldPreserveCurrentImage: Bool
-            switch imageLoadState {
-            case .loaded:
-                shouldPreserveCurrentImage = forceImageReconcile
-                    && renderedImageToken == imageToken
-                    && imageView.image != nil
-            default:
-                shouldPreserveCurrentImage = false
-            }
+            // An explicit retry may start a new request while the last
+            // successful image is still visible. Keep that image when the
+            // binding did not change; only a new binding is allowed to clear
+            // the presentation immediately.
+            let shouldPreserveCurrentImage = forceImageReconcile
+                && renderedImageToken == imageToken
+                && imageView.image != nil
             let shouldStartImageLoad: Bool
             if forceImageReconcile {
                 shouldStartImageLoad = true
@@ -1212,6 +1237,9 @@ public class PTActionLayoutButton: UIControl {
         let content = ContentRenderKey(
             title: currentString,
             attributedHash: currentAtt?.contentHash ?? "",
+            titleColor: currentAtt == nil
+                ? colorSignature(currentTitleColor)
+                : ColorSignature(token: "custom-attributed-title"),
             font: fontSignature(currentFont),
             alignment: resolvedTitleAlignment.rawValue,
             lineSpacing: labelLineSpace,
@@ -1308,8 +1336,17 @@ public class PTActionLayoutButton: UIControl {
         return boundsSize
     }
 
-    private func imageSourceToken(_ source: Any?, targetSize: CGSize?) -> String {
+    private func imageSourceToken(_ source: Any?,
+                                  targetSize: CGSize?,
+                                  bindingSlot: UInt) -> String {
         guard let source else { return "none" }
+        if let cache = imageSourceTokenCache,
+           cache.revision == imageSourceBindingRevision,
+           cache.bindingSlot == bindingSlot,
+           cache.targetSize == targetSize {
+            return cache.token
+        }
+
         let sizeToken: String
         if let targetSize {
             let widthToken = renderValueToken(targetSize.width)
@@ -1323,23 +1360,27 @@ public class PTActionLayoutButton: UIControl {
         // not become part of the image resource identity and should never
         // cancel/restart a network request.
         let prefix = encodedRenderToken(["size", sizeToken])
+        let token: String
         if let image = source as? UIImage {
             let imageIdentifier = String(describing: ObjectIdentifier(image))
             let imageWidth = renderValueToken(image.size.width)
             let imageHeight = renderValueToken(image.size.height)
-            return encodedRenderToken([prefix, "image", imageIdentifier, imageWidth, imageHeight])
-        }
-        if let url = source as? URL {
-            return encodedRenderToken([prefix, "url", url.absoluteString])
-        }
-        if let string = source as? String {
-            return encodedRenderToken([prefix, "string", string])
-        }
-        if let data = source as? Data {
+            token = encodedRenderToken([prefix, "image", imageIdentifier, imageWidth, imageHeight])
+        } else if let url = source as? URL {
+            token = encodedRenderToken([prefix, "url", url.absoluteString])
+        } else if let string = source as? String {
+            token = encodedRenderToken([prefix, "string", string])
+        } else if let data = source as? Data {
             let dataCount = renderValueToken(data.count)
-            return encodedRenderToken([prefix, "data", dataCount, stableDataToken(data)])
+            token = encodedRenderToken([prefix, "data", dataCount, stableDataToken(data)])
+        } else {
+            token = encodedRenderToken([prefix, "other", String(reflecting: source)])
         }
-        return encodedRenderToken([prefix, "other", String(reflecting: source)])
+        imageSourceTokenCache = ImageSourceTokenCache(revision: imageSourceBindingRevision,
+                                                      bindingSlot: bindingSlot,
+                                                      targetSize: targetSize,
+                                                      token: token)
+        return token
     }
 
     private func encodedRenderToken(_ components: [String]) -> String {
@@ -1372,12 +1413,12 @@ public class PTActionLayoutButton: UIControl {
     }
     
     @objc private func handleLabelTap() {
-        guard isEnabled, (!isLoading || loadingCanTap) else { return }
+        guard isActionInteractionAllowed else { return }
         self.sendActions(for: .touchUpInside)
     }
 
     public override func accessibilityActivate() -> Bool {
-        guard isEnabled, (!isLoading || loadingCanTap) else { return false }
+        guard isActionInteractionAllowed else { return false }
         sendActions(for: .touchUpInside)
         return true
     }

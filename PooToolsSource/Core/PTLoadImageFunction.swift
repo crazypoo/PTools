@@ -369,6 +369,25 @@ public class PTLoadImageFunction: NSObject {
     private nonisolated static let maximumDecodedPixelCount: Int64 = 16_777_216
     private static var imageInFlightLeases: [String: PTImageInFlightLease] = [:]
 
+    private enum PTImageCacheFormat: Equatable {
+        case staticImage
+        case gif
+    }
+
+    private struct PTImageCacheMetadata {
+        let format: PTImageCacheFormat
+        let frameCount: Int
+        let pixelWidth: Int
+        let pixelHeight: Int
+    }
+
+    // Metadata is deliberately bounded and only accelerates validation. A
+    // cache entry without metadata still has to pass the same image budget
+    // checks before it can be returned.
+    private static let maximumImageCacheMetadataEntries = 512
+    private static var imageCacheMetadata: [String: PTImageCacheMetadata] = [:]
+    private static var imageCacheMetadataOrder: [String] = []
+
     nonisolated private static func detectImageType(from data: Data) -> PTImageType {
         let imageType = data.detectImageType()
         switch imageType {
@@ -377,6 +396,65 @@ public class PTLoadImageFunction: NSObject {
         case .JPEG: return .jpeg
         default: return .other
         }
+    }
+
+    private static func rememberImageCacheMetadata(for key: String,
+                                                   image: UIImage,
+                                                   format: PTImageCacheFormat? = nil) {
+        guard let cgImage = image.cgImage else { return }
+        let resolvedFormat = format ?? imageCacheFormat(for: image)
+        let frameCount = max(1, image.images?.count ?? image.kf.imageFrameCount ?? 1)
+        imageCacheMetadata[key] = PTImageCacheMetadata(format: resolvedFormat,
+                                                       frameCount: frameCount,
+                                                       pixelWidth: cgImage.width,
+                                                       pixelHeight: cgImage.height)
+        imageCacheMetadataOrder.removeAll { $0 == key }
+        imageCacheMetadataOrder.append(key)
+        let overflow = imageCacheMetadataOrder.count - maximumImageCacheMetadataEntries
+        guard overflow > 0 else { return }
+        for evictedKey in imageCacheMetadataOrder.prefix(overflow) {
+            imageCacheMetadata.removeValue(forKey: evictedKey)
+        }
+        imageCacheMetadataOrder.removeFirst(overflow)
+    }
+
+    private static func imageCacheFormat(for key: String, image: UIImage) -> PTImageCacheFormat {
+        if imageCacheMetadata[key]?.format == .gif {
+            return .gif
+        }
+        return imageCacheFormat(for: image)
+    }
+
+    private static func imageCacheFormat(for image: UIImage) -> PTImageCacheFormat {
+        if let data = image.kf.gifRepresentation(),
+           detectImageType(from: data) == .gif {
+            return .gif
+        }
+        if (image.images?.count ?? 0) > 1 || (image.kf.imageFrameCount ?? 0) > 1 {
+            return .gif
+        }
+        return .staticImage
+    }
+
+    private static func imageCacheKeys(for url: URL,
+                                      targetSize: CGSize?,
+                                      displayScale: CGFloat) -> [String] {
+        let keys = [
+            PTImageRequestKey(url: url,
+                              targetSize: targetSize,
+                              displayScale: displayScale,
+                              animated: false).cacheKey,
+            PTImageRequestKey(url: url,
+                              targetSize: targetSize,
+                              displayScale: displayScale,
+                              animated: true).cacheKey
+        ] + (targetSize == nil ? [url.cacheKey] : [])
+        var uniqueKeys: [String] = []
+        uniqueKeys.reserveCapacity(keys.count)
+        for key in keys where !uniqueKeys.contains(key) {
+            uniqueKeys.append(key)
+        }
+        return uniqueKeys
     }
 
     private static func imageResult(_ image: UIImage,
@@ -401,7 +479,7 @@ public class PTLoadImageFunction: NSObject {
         let requestKey = PTImageRequestKey(url: url,
                                            targetSize: targetSize,
                                            displayScale: displayScale,
-                                           animated: isGIFURL(url))
+                                           animated: false)
         let fields = [requestKey.cacheKey, iCloudDocumentName]
         return fields.reduce(into: "pt-image-inflight-v1") { key, field in
             key.append(":")
@@ -674,11 +752,13 @@ public class PTLoadImageFunction: NSObject {
         }
         let imageType = detectImageType(from: data)
         let maximumPixelSize = maximumPixelSize(for: targetSize, displayScale: displayScale)
+        let maximumPixelBounds = pixelTargetSize(targetSize, scale: displayScale)
 
         if imageType == .gif {
             let decodeTask = Task.detached(priority: .userInitiated) {
                 PTLoadImageFunction.decodeGIF(data: data,
                                               maximumPixelSize: maximumPixelSize,
+                                              maximumPixelBounds: maximumPixelBounds,
                                               displayScale: displayScale)
             }
             let gifResult = await withTaskCancellationHandler(operation: {
@@ -699,6 +779,7 @@ public class PTLoadImageFunction: NSObject {
             PTLoadImageFunction.decodeImage(data: data,
                                             targetSize: targetSize,
                                             maximumPixelSize: maximumPixelSize,
+                                            maximumPixelBounds: maximumPixelBounds,
                                             displayScale: displayScale)
         }
         let image = await withTaskCancellationHandler(operation: {
@@ -714,6 +795,7 @@ public class PTLoadImageFunction: NSObject {
                                                targetSize: CGSize? = nil,
                                                displayScale: CGFloat = 1) async -> PTLoadImageResult {
         let maximumPixelSize = maximumPixelSize(for: targetSize, displayScale: displayScale)
+        let maximumPixelBounds = pixelTargetSize(targetSize, scale: displayScale)
         let maximumDataBytes = maximumImageDataBytes
         let decodeTask = Task.detached(priority: .userInitiated) {
             guard !Task.isCancelled,
@@ -735,7 +817,12 @@ public class PTLoadImageFunction: NSObject {
             } else {
                 image = UIImage(contentsOfFile: path)
             }
-            return Task.isCancelled ? nil : image
+            guard !Task.isCancelled,
+                  let image,
+                  imageFitsPixelBudget(image, maximumPixelBounds: maximumPixelBounds) else {
+                return nil
+            }
+            return image
         }
         let image = await withTaskCancellationHandler(operation: {
             await decodeTask.value
@@ -846,53 +933,40 @@ public class PTLoadImageFunction: NSObject {
                                    options: KingfisherOptionsInfo = [],
                                    targetSize: CGSize? = nil,
                                    displayScale: CGFloat = 1) async -> PTLoadImageResult? {
-        let animated = isGIFURL(url)
-        let requestKey = PTImageRequestKey(url: url,
-                                           targetSize: targetSize,
-                                           displayScale: displayScale,
-                                           animated: animated)
-        let cacheKey = requestKey.cacheKey
         // Do not ask Kingfisher to materialize every animation frame before
         // the shared ImageIO budget has inspected the original payload.
         let cacheOptions = options.filter {
             if case .preloadAllAnimationData = $0 { return false }
             return true
         }
-        let alternateKey = PTImageRequestKey(url: url,
-                                             targetSize: targetSize,
-                                             displayScale: displayScale,
-                                             animated: !animated).cacheKey
-        var keys = [cacheKey, alternateKey]
-        if targetSize == nil {
-            keys.append(url.cacheKey)
-        }
-        var uniqueKeys: [String] = []
-        uniqueKeys.reserveCapacity(keys.count)
-        for key in keys where !uniqueKeys.contains(key) {
-            uniqueKeys.append(key)
-        }
-        keys = uniqueKeys
-        for key in keys {
+        let maximumPixelBounds = pixelTargetSize(targetSize, scale: displayScale)
+        for key in imageCacheKeys(for: url,
+                                  targetSize: targetSize,
+                                  displayScale: displayScale) {
             do {
                 let result = try await ImageCache.default.retrieveImage(forKey: key, options: cacheOptions)
-                if let animatedResult = await animatedResult(from: result,
-                                                             allowDataFallback: true,
-                                                             maximumPixelSize: maximumPixelSize(for: targetSize,
-                                                                                                displayScale: displayScale),
-                                                             displayScale: displayScale) {
-                    return animatedResult
-                }
-                // A known GIF must never fall back to a cached first frame.
-                // That would silently turn an animation into a still image,
-                // especially when an older cache entry used the legacy key.
-                if animated {
-                    continue
-                }
                 guard let image = result.image else { continue }
-                if image.images?.count ?? 0 > 1 {
-                    continue
+                switch imageCacheFormat(for: key, image: image) {
+                case .gif:
+                    guard let animatedResult = await animatedResult(
+                        from: result,
+                        allowDataFallback: true,
+                        maximumPixelSize: maximumPixelSize(for: targetSize,
+                                                          displayScale: displayScale),
+                        maximumPixelBounds: maximumPixelBounds,
+                        cacheFormat: .gif,
+                        displayScale: displayScale) else {
+                        continue
+                    }
+                    return animatedResult
+                case .staticImage:
+                    guard imageFitsPixelBudget(image,
+                                               maximumPixelBounds: maximumPixelBounds) else {
+                        continue
+                    }
+                    rememberImageCacheMetadata(for: key, image: image, format: .staticImage)
+                    return imageResult(image)
                 }
-                return imageResult(image)
             } catch {
                 continue
             }
@@ -939,7 +1013,7 @@ public class PTLoadImageFunction: NSObject {
                 let cacheImage: UIImage
                 if animated,
                    let frames = result.allImages,
-                   frames.count > 1,
+                   !frames.isEmpty,
                    let animatedImage = UIImage.animatedImage(with: frames,
                                                              duration: result.loadTime) {
                     // Store the animation payload, not only its first frame.
@@ -951,6 +1025,9 @@ public class PTLoadImageFunction: NSObject {
                     try await ImageCache.default.store(cacheImage,
                                                        original: data,
                                                        forKey: cacheKey)
+                    rememberImageCacheMetadata(for: cacheKey,
+                                               image: cacheImage,
+                                               format: animated ? .gif : .staticImage)
                 } catch {
                     // A cache write failure must not discard a valid decoded
                     // result or turn a successful network request into an
@@ -969,12 +1046,16 @@ public class PTLoadImageFunction: NSObject {
     private static func animatedResult(from value: ImageCacheResult,
                                        allowDataFallback: Bool,
                                        maximumPixelSize: Int? = nil,
+                                       maximumPixelBounds: CGSize? = nil,
+                                       cacheFormat: PTImageCacheFormat? = nil,
                                        displayScale: CGFloat = 1) async -> PTLoadImageResult? {
         guard let image = value.image else { return nil }
+        guard (cacheFormat ?? imageCacheFormat(for: image)) == .gif else { return nil }
 
         if let frames = image.images, !frames.isEmpty {
             guard frames.count <= maximumGIFFrameCount,
-                  animatedFramesFitPixelBudget(frames) else {
+                  animatedFramesFitPixelBudget(frames,
+                                               maximumPixelBounds: maximumPixelBounds) else {
                 return nil
             }
             return PTLoadImageResult(allImages: frames,
@@ -1006,7 +1087,9 @@ public class PTLoadImageFunction: NSObject {
             decodeTask.cancel()
         })
         guard let gifResult,
-              !gifResult.images.isEmpty else {
+              !gifResult.images.isEmpty,
+              animatedFramesFitPixelBudget(gifResult.images,
+                                           maximumPixelBounds: maximumPixelBounds) else {
             return nil
         }
 
@@ -1014,10 +1097,6 @@ public class PTLoadImageFunction: NSObject {
                                  firstImage: gifResult.images.first,
                                  loadTime: gifResult.duration,
                                  imageType: .gif)
-    }
-
-    private nonisolated static func isGIFURL(_ url: URL) -> Bool {
-        url.pathExtension.caseInsensitiveCompare("gif") == .orderedSame
     }
 
     fileprivate nonisolated static func downloadData(from url: URL,
@@ -1098,6 +1177,7 @@ public class PTLoadImageFunction: NSObject {
     /// 解码 GIF 帧，可选按目标像素降采样，并在每帧结束后释放临时对象。
     private nonisolated static func decodeGIF(data: Data,
                                               maximumPixelSize: Int?,
+                                              maximumPixelBounds: CGSize? = nil,
                                               displayScale: CGFloat = 1) -> (images: [UIImage], duration: TimeInterval)? {
         guard data.count <= maximumImageDataBytes else {
             return nil
@@ -1143,7 +1223,12 @@ public class PTLoadImageFunction: NSObject {
             }
         }
 
-        guard !decodeFailed, images.count == count else { return nil }
+        guard !decodeFailed,
+              images.count == count,
+              animatedFramesFitPixelBudget(images,
+                                           maximumPixelBounds: maximumPixelBounds) else {
+            return nil
+        }
         return (images, totalDuration)
     }
 
@@ -1239,6 +1324,7 @@ public class PTLoadImageFunction: NSObject {
     private nonisolated static func decodeImage(data: Data,
                                                 targetSize: CGSize?,
                                                 maximumPixelSize: Int?,
+                                                maximumPixelBounds: CGSize? = nil,
                                                 displayScale: CGFloat) -> UIImage? {
         guard canDecodeImage(data: data, maximumPixelSize: maximumPixelSize) else {
             return nil
@@ -1247,7 +1333,8 @@ public class PTLoadImageFunction: NSObject {
            let image = PTImageDownsampler.decode(data: data,
                                                  targetSize: targetSize,
                                                  scale: displayScale) {
-            return imageFitsPixelBudget(image) ? image : nil
+            return imageFitsPixelBudget(image,
+                                       maximumPixelBounds: maximumPixelBounds) ? image : nil
         }
         guard let source = CGImageSourceCreateWithData(data as CFData, nil),
               let cgImage = CGImageSourceCreateThumbnailAtIndex(source, 0,
@@ -1257,21 +1344,33 @@ public class PTLoadImageFunction: NSObject {
         let image = UIImage(cgImage: cgImage,
                             scale: normalizedDisplayScale(displayScale),
                             orientation: .up)
-        return imageFitsPixelBudget(image) ? image : nil
+        return imageFitsPixelBudget(image,
+                                   maximumPixelBounds: maximumPixelBounds) ? image : nil
     }
 
-    private nonisolated static func imageFitsPixelBudget(_ image: UIImage) -> Bool {
+    private nonisolated static func imageFitsPixelBudget(_ image: UIImage,
+                                                         maximumPixelBounds: CGSize? = nil) -> Bool {
         guard let cgImage = image.cgImage else { return false }
         let pixels = cgImage.width.multipliedReportingOverflow(by: cgImage.height)
-        return !pixels.overflow && Int64(pixels.partialValue) <= maximumDecodedPixelCount
+        guard !pixels.overflow,
+              Int64(pixels.partialValue) <= maximumDecodedPixelCount else {
+            return false
+        }
+        return imageFitsPixelBounds(cgImage,
+                                    maximumPixelBounds: maximumPixelBounds)
     }
 
-    private nonisolated static func animatedFramesFitPixelBudget(_ frames: [UIImage]) -> Bool {
+    private nonisolated static func animatedFramesFitPixelBudget(_ frames: [UIImage],
+                                                                 maximumPixelBounds: CGSize? = nil) -> Bool {
         guard !frames.isEmpty,
               frames.count <= maximumGIFFrameCount else { return false }
         var totalPixels: Int64 = 0
         for frame in frames {
             guard let cgImage = frame.cgImage else { return false }
+            guard imageFitsPixelBounds(cgImage,
+                                       maximumPixelBounds: maximumPixelBounds) else {
+                return false
+            }
             let pixels = cgImage.width.multipliedReportingOverflow(by: cgImage.height)
             guard !pixels.overflow else { return false }
             let nextTotal = totalPixels.addingReportingOverflow(Int64(pixels.partialValue))
@@ -1282,6 +1381,15 @@ public class PTLoadImageFunction: NSObject {
             totalPixels = nextTotal.partialValue
         }
         return true
+    }
+
+    private nonisolated static func imageFitsPixelBounds(_ image: CGImage,
+                                                         maximumPixelBounds: CGSize?) -> Bool {
+        guard let maximumPixelBounds else { return true }
+        let widthLimit = Int(ceil(maximumPixelBounds.width))
+        let heightLimit = Int(ceil(maximumPixelBounds.height))
+        guard widthLimit > 0, heightLimit > 0 else { return false }
+        return image.width <= widthLimit && image.height <= heightLimit
     }
 
     private nonisolated static func validatedTargetSize(_ size: CGSize) -> CGSize? {

@@ -56,6 +56,10 @@ final class PTCollectionPhotoPrefetchCoordinator {
     private var leases: [UInt64: Lease] = [:]
     private var leaseIDsByIndexPath: [IndexPath: [UInt64]] = [:]
     private var indexPathByLeaseID: [UInt64: IndexPath] = [:]
+    // Logical path recency is independent from physical asset recency. A
+    // collection can reuse many index paths while still sharing a small set
+    // of PhotoKit assets, so one limit must not evict the other blindly.
+    private var lastUseTickByIndexPath: [IndexPath: UInt64] = [:]
     // A released lease at the head of a path queue means UIKit is cancelling
     // an older callback. There is no generation in UICollectionView's cancel
     // callback, so the path is conservatively shielded instead of allowing a
@@ -98,10 +102,12 @@ final class PTCollectionPhotoPrefetchCoordinator {
         var assetsToStart: [PHAsset] = []
         var assetsStarted = Set<String>()
         let hotAssetIdentifiers = Set(uniqueEntries.map { $0.asset.localIdentifier })
+        let hotIndexPaths = Set(uniqueEntries.map(\.indexPath))
         for entry in uniqueEntries {
             let identifier = entry.asset.localIdentifier
             accessTick &+= 1
             if accessTick == 0 { accessTick = 1 }
+            lastUseTickByIndexPath[entry.indexPath] = accessTick
             if hasActiveLease(for: entry.indexPath,
                               assetIdentifier: identifier,
                               generation: generation,
@@ -110,7 +116,10 @@ final class PTCollectionPhotoPrefetchCoordinator {
                 removeQuarantine(for: entry.indexPath)
                 continue
             }
-            ensureAssetCapacity(protecting: hotAssetIdentifiers)
+            if cachedAssets[identifier] == nil {
+                ensureAssetCapacity(protecting: hotAssetIdentifiers)
+            }
+            ensureLogicalCapacity(protecting: hotIndexPaths)
             // An ambiguous path is still allowed to acquire a new lease. Its
             // cancel callback is shielded, but prefetch must not be disabled
             // for the remainder of the view lifetime.
@@ -262,6 +271,7 @@ final class PTCollectionPhotoPrefetchCoordinator {
         leases.removeAll(keepingCapacity: false)
         leaseIDsByIndexPath.removeAll(keepingCapacity: false)
         indexPathByLeaseID.removeAll(keepingCapacity: false)
+        lastUseTickByIndexPath.removeAll(keepingCapacity: false)
         ambiguousIndexPaths.removeAll(keepingCapacity: false)
         ambiguousIndexPathOrder.removeAll(keepingCapacity: false)
         quarantinedEntries.removeAll(keepingCapacity: false)
@@ -436,6 +446,7 @@ final class PTCollectionPhotoPrefetchCoordinator {
                 removeQuarantine(for: indexPath)
                 continue
             }
+            ensureLogicalCapacity(protecting: [indexPath])
             guard canRetainLease(for: indexPath) else {
                 cursor += 1
                 continue
@@ -444,19 +455,23 @@ final class PTCollectionPhotoPrefetchCoordinator {
             let identifier = entry.asset.localIdentifier
             accessTick &+= 1
             if accessTick == 0 { accessTick = 1 }
+            lastUseTickByIndexPath[indexPath] = accessTick
             var acquiredIdentifiers: [String] = []
             if var cachedAsset = cachedAssets[identifier] {
                 cachedAsset.leaseCount += 1
                 cachedAsset.lastUseTick = accessTick
                 cachedAssets[identifier] = cachedAsset
                 acquiredIdentifiers.append(identifier)
-            } else if cachedAssets.count < maximumCachedAssets {
-                cachedAssets[identifier] = CachedAsset(asset: entry.asset,
-                                                       leaseCount: 1,
-                                                       lastUseTick: accessTick)
-                acquiredIdentifiers.append(identifier)
-                if assetsStarted.insert(identifier).inserted {
-                    assetsToStart.append(entry.asset)
+            } else {
+                ensureAssetCapacity(protecting: [identifier])
+                if cachedAssets.count < maximumCachedAssets {
+                    cachedAssets[identifier] = CachedAsset(asset: entry.asset,
+                                                           leaseCount: 1,
+                                                           lastUseTick: accessTick)
+                    acquiredIdentifiers.append(identifier)
+                    if assetsStarted.insert(identifier).inserted {
+                        assetsToStart.append(entry.asset)
+                    }
                 }
             }
             guard !acquiredIdentifiers.isEmpty else {
@@ -514,6 +529,54 @@ final class PTCollectionPhotoPrefetchCoordinator {
         compactLeaseMappings()
     }
 
+    private func activeLogicalPathCount() -> Int {
+        leaseIDsByIndexPath.values.reduce(into: 0) { count, IDs in
+            if IDs.contains(where: { leases[$0]?.isReleased == false }) {
+                count += 1
+            }
+        }
+    }
+
+    /// Reclaims only cold logical paths after the cancellation shield has
+    /// entered fail-closed mode. Before that point an old UIKit cancellation
+    /// still has no identity, so reusing a path could let it consume a newer
+    /// lease. Once all later cancels are ignored, removing a cold path is safe
+    /// and lets a large prefetch window continue making progress.
+    private func ensureLogicalCapacity(protecting hotIndexPaths: Set<IndexPath>) {
+        pruneRetiredLeasesIfNeeded(reserving: 1)
+        pruneRetiredPathMappings(reserving: 1)
+        guard cancellationQuarantineActive else { return }
+
+        while leases.count >= maximumRetainedLeases
+                || activeLogicalPathCount() >= maximumRetainedIndexPaths {
+            guard let candidate = leaseIDsByIndexPath.keys
+                .filter({ indexPath in
+                    !hotIndexPaths.contains(indexPath)
+                        && !ambiguousIndexPaths.contains(indexPath)
+                        && (leaseIDsByIndexPath[indexPath] ?? []).contains {
+                            leases[$0]?.isReleased == false
+                        }
+                })
+                .min(by: { (lastUseTickByIndexPath[$0] ?? 0) < (lastUseTickByIndexPath[$1] ?? 0) }) else {
+                return
+            }
+            retireLogicalPath(candidate)
+        }
+    }
+
+    private func retireLogicalPath(_ indexPath: IndexPath) {
+        let leaseIDs = leaseIDsByIndexPath.removeValue(forKey: indexPath) ?? []
+        lastUseTickByIndexPath.removeValue(forKey: indexPath)
+        removeQuarantine(for: indexPath)
+        for leaseID in leaseIDs {
+            guard let lease = leases.removeValue(forKey: leaseID) else { continue }
+            indexPathByLeaseID.removeValue(forKey: leaseID)
+            guard !lease.isReleased else { continue }
+            release(assetIdentifiers: lease.assetIdentifiers,
+                    targetSize: lease.targetSize)
+        }
+    }
+
     private func canRetainLease(for indexPath: IndexPath) -> Bool {
         pruneRetiredLeasesIfNeeded(reserving: 1)
         pruneRetiredPathMappings(reserving: 1)
@@ -523,11 +586,7 @@ final class PTCollectionPhotoPrefetchCoordinator {
             shieldAmbiguousPath(indexPath, leaseIDs: IDs)
             compactLeaseMappings(removingReleasedForAmbiguousPaths: true)
         }
-        let activePathCount = leaseIDsByIndexPath.values.reduce(into: 0) { count, IDs in
-            if IDs.contains(where: { leases[$0]?.isReleased == false }) {
-                count += 1
-            }
-        }
+        let activePathCount = activeLogicalPathCount()
         if leaseIDsByIndexPath[indexPath] == nil,
            activePathCount >= maximumRetainedIndexPaths {
             return false
@@ -567,6 +626,7 @@ final class PTCollectionPhotoPrefetchCoordinator {
             let IDs = leaseIDsByIndexPath[indexPath] ?? []
             shieldAmbiguousPath(indexPath, leaseIDs: IDs)
             leaseIDsByIndexPath.removeValue(forKey: indexPath)
+            lastUseTickByIndexPath.removeValue(forKey: indexPath)
             for leaseID in IDs {
                 indexPathByLeaseID.removeValue(forKey: leaseID)
             }

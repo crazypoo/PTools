@@ -303,17 +303,22 @@ public struct PTFormMutationLease: Sendable, Hashable {
     public let fieldIncarnation: UInt64
     public let fieldGeneration: UInt64
     public let revision: UInt64
+    /// Non-nil for an action lease. Value leases remain nil so the actor can
+    /// safely replace a transient value approval with a newer value request.
+    public let actionID: PTFormActionID?
 
     public init(id: UUID = UUID(),
                 fieldID: PTFormFieldID,
                 fieldIncarnation: UInt64 = 0,
                 fieldGeneration: UInt64,
-                revision: UInt64) {
+                revision: UInt64,
+                actionID: PTFormActionID? = nil) {
         self.id = id
         self.fieldID = fieldID
         self.fieldIncarnation = fieldIncarnation
         self.fieldGeneration = fieldGeneration
         self.revision = revision
+        self.actionID = actionID
     }
 }
 
@@ -433,10 +438,13 @@ public actor PTFormEngine {
         guard field.actionID == nil,
               field.isEnabled,
               !field.isReadOnly,
-              !field.isLoading else {
+              !hostLoadingFields.contains(id),
+              fieldMutationLeases[id]?.actionID == nil else {
             throw PTFormError.mutationInvalidated
         }
-        return beginMutation(for: id)
+        // A newer value request intentionally replaces an older transient
+        // value lease, even while its loading presentation is still visible.
+        return beginMutation(for: id, actionID: nil)
     }
 
     /// Starts an action mutation only when the actor still owns the same
@@ -448,25 +456,36 @@ public actor PTFormEngine {
         guard field.actionID == actionID,
               field.isEnabled,
               !field.isReadOnly,
-              !field.isLoading,
+              !hostLoadingFields.contains(id),
+              fieldMutationLeases[id] == nil,
+              transientLoadingLeases[id] == nil,
               (fieldIncarnation == nil || fieldIncarnations[id] == fieldIncarnation) else {
             throw PTFormError.mutationInvalidated
         }
-        return beginMutation(for: id)
+        return beginMutation(for: id, actionID: actionID)
     }
 
     public func actionDescriptor(for id: PTFormFieldID) -> (actionID: PTFormActionID, fieldIncarnation: UInt64)? {
-        guard let actionID = fields[id]?.actionID,
+        guard let field = fields[id],
+              let actionID = field.actionID,
+              field.isEnabled,
+              !field.isReadOnly,
+              !field.isLoading,
+              !hostLoadingFields.contains(id),
+              fieldMutationLeases[id] == nil,
+              transientLoadingLeases[id] == nil,
               let fieldIncarnation = fieldIncarnations[id] else { return nil }
         return (actionID, fieldIncarnation)
     }
 
-    private func beginMutation(for id: PTFormFieldID) -> PTFormMutationLease {
+    private func beginMutation(for id: PTFormFieldID,
+                               actionID: PTFormActionID?) -> PTFormMutationLease {
         invalidateFieldMutation(for: id)
         let lease = PTFormMutationLease(fieldID: id,
                                         fieldIncarnation: fieldIncarnations[id, default: 0],
                                         fieldGeneration: generations[id, default: 0],
-                                        revision: revision)
+                                        revision: revision,
+                                        actionID: actionID)
         fieldMutationLeases[id] = lease
         committedFieldMutationLeases.removeValue(forKey: id)
         return lease
@@ -474,12 +493,18 @@ public actor PTFormEngine {
 
     private func validateFieldMutation(_ lease: PTFormMutationLease,
                                        allowsCommittedPhase: Bool = true) throws {
+        guard let field = fields[lease.fieldID],
+              field.isEnabled,
+              !field.isReadOnly,
+              !hostLoadingFields.contains(lease.fieldID),
+              field.actionID == lease.actionID else {
+            throw PTFormError.mutationInvalidated
+        }
         let generation = generations[lease.fieldID, default: 0]
         let isBeforeCommit = generation == lease.fieldGeneration
         let isAfterCommit = committedFieldMutationLeases[lease.fieldID] == lease
             && generation == lease.fieldGeneration &+ 1
-        guard fields[lease.fieldID] != nil,
-              fieldIncarnations[lease.fieldID] == lease.fieldIncarnation,
+        guard fieldIncarnations[lease.fieldID] == lease.fieldIncarnation,
               fieldMutationLeases[lease.fieldID] == lease,
               isBeforeCommit || (allowsCommittedPhase && isAfterCommit) else {
             throw PTFormError.mutationInvalidated
@@ -491,7 +516,7 @@ public actor PTFormEngine {
     public func setValue(_ value: PTFormValue,
                          for id: PTFormFieldID,
                          using lease: PTFormMutationLease) throws {
-        guard lease.fieldID == id else { throw PTFormError.mutationInvalidated }
+        guard lease.fieldID == id, lease.actionID == nil else { throw PTFormError.mutationInvalidated }
         // A value lease is a one-shot approval. The committed phase is only
         // valid for owner cleanup, never for a second value commit.
         try validateFieldMutation(lease, allowsCommittedPhase: false)
@@ -575,14 +600,27 @@ public actor PTFormEngine {
     public func setFieldLoading(_ loading: Bool, for id: PTFormFieldID) throws {
         guard fields[id] != nil else { throw PTFormError.missingField(id) }
         let previousHostLoading = hostLoadingFields.contains(id)
+        guard previousHostLoading != loading else { return }
         invalidateFieldMutation(for: id)
         if loading {
             hostLoadingFields.insert(id)
         } else {
             hostLoadingFields.remove(id)
         }
-        guard previousHostLoading != loading else { return }
         setEffectiveLoading(for: id)
+    }
+
+    /// Validates the exact actor-owned action lease after an await boundary.
+    /// The descriptor alone is not sufficient because a newer value/action
+    /// lease may have replaced it while the operation was suspended.
+    public func isCurrentActionMutation(_ lease: PTFormMutationLease) -> Bool {
+        guard lease.actionID != nil else { return false }
+        do {
+            try validateFieldMutation(lease)
+            return true
+        } catch {
+            return false
+        }
     }
 
     /// Changes loading presentation without invalidating the value mutation
@@ -646,6 +684,7 @@ public actor PTFormEngine {
         initialValues.removeValue(forKey: id)
         hostLoadingFields.remove(id)
         fieldIncarnations.removeValue(forKey: id)
+        generations.removeValue(forKey: id)
         validationTasks[id]?.cancel()
         validationTasks.removeValue(forKey: id)
         validationOperationIDs.removeValue(forKey: id)
@@ -1233,6 +1272,8 @@ final class PTFormFieldCell: UICollectionViewCell {
     private var renderToken = UUID()
     private var currentTitlePlacement: PTFormTitlePlacement?
     private var onReturn: (@MainActor @Sendable () -> Void)?
+    private var onEditingStateChanged: (@MainActor @Sendable (PTFormFieldID, Bool, UUID) -> Void)?
+    private var returnAction: UIAction?
 
     override init(frame: CGRect) {
         super.init(frame: frame)
@@ -1271,8 +1312,16 @@ final class PTFormFieldCell: UICollectionViewCell {
 
     override func prepareForReuse() {
         super.prepareForReuse()
-        renderedView?.removeFromSuperview()
+        if let activeFieldID, isEditingField {
+            onEditingStateChanged?(activeFieldID, false, editingSessionToken)
+        }
+        if let textField = trackedEditingView as? UITextField,
+           let returnAction {
+            textField.removeAction(returnAction, for: .editingDidEndOnExit)
+        }
+        returnAction = nil
         editingObserverStore.removeAll()
+        renderedView?.removeFromSuperview()
         trackedEditingView = nil
         renderedView = nil
         activeFieldID = nil
@@ -1280,6 +1329,7 @@ final class PTFormFieldCell: UICollectionViewCell {
         renderToken = UUID()
         currentTitlePlacement = nil
         onReturn = nil
+        onEditingStateChanged = nil
         subtitleLabel.text = nil
         issueLabel.text = nil
     }
@@ -1295,12 +1345,18 @@ final class PTFormFieldCell: UICollectionViewCell {
                    hasNext: Bool,
                    editSessionToken: UUID? = nil,
                    onChange: @escaping @MainActor @Sendable (PTFormValue) -> Void,
+                   onEditingStateChanged: @escaping @MainActor @Sendable (PTFormFieldID, Bool, UUID) -> Void,
                    onPrevious: @escaping @MainActor @Sendable () -> Void,
                    onNext: @escaping @MainActor @Sendable () -> Void,
                    onDone: @escaping @MainActor @Sendable () -> Void) {
         // Keep the active text editor attached during diffable reconfiguration.
         // Recreating a focused UITextField/UITextView would dismiss the keyboard.
         let isEditing = activeFieldID == field.id && (renderedView?.isFirstResponder ?? false)
+        if activeFieldID != field.id,
+           isEditingField,
+           let previousFieldID = activeFieldID {
+            onEditingStateChanged(previousFieldID, false, editingSessionToken)
+        }
         if !isEditing {
             renderToken = UUID()
         }
@@ -1308,11 +1364,20 @@ final class PTFormFieldCell: UICollectionViewCell {
             editingSessionToken = editSessionToken ?? UUID()
         }
         let configurationToken = renderToken
+        self.onEditingStateChanged = onEditingStateChanged
+        if !isEditing,
+           let textField = trackedEditingView as? UITextField,
+           let returnAction {
+            textField.removeAction(returnAction, for: .editingDidEndOnExit)
+            self.returnAction = nil
+        }
         renderer.apply(theme: themeAdapter)
         let view: UIView
         if isEditing, let current = renderedView {
             view = current
         } else {
+            editingObserverStore.removeAll()
+            trackedEditingView = nil
             renderedView?.removeFromSuperview()
             let context = PTFormFieldRenderContext(field: field,
                                                    sectionID: sectionID,
@@ -1320,7 +1385,7 @@ final class PTFormFieldCell: UICollectionViewCell {
                                                    validationIssue: issue.map { PTFormValidationIssue(fieldID: field.id, message: $0) },
                                                    environment: environment)
             view = renderer.makeView(context: context, onChange: { [weak self] value in
-                guard let self, self.renderToken == configurationToken else { return }
+                guard let self, self.renderToken == configurationToken else { return };
                 onChange(value)
             })
             renderedView = view
@@ -1367,7 +1432,9 @@ final class PTFormFieldCell: UICollectionViewCell {
         self.onReturn = hasNext ? onNext : onDone
         if let textField = view as? UITextField, !isEditing {
             textField.returnKeyType = hasNext ? .next : .done
-            textField.addAction(UIAction { [weak self] _ in self?.onReturn?() }, for: .editingDidEndOnExit)
+            let action = UIAction { [weak self] _ in self?.onReturn?() }
+            textField.addAction(action, for: .editingDidEndOnExit)
+            returnAction = action
             keyboardCoordinator.attach(to: textField,
                                        previous: onPrevious,
                                        next: onNext,
@@ -1403,26 +1470,68 @@ final class PTFormFieldCell: UICollectionViewCell {
 
     var editSessionToken: UUID { editingSessionToken }
 
+    var boundFieldID: PTFormFieldID? { activeFieldID }
+
     private func installEditingSessionTracking(for view: UIView) {
         guard trackedEditingView !== view else { return }
         editingObserverStore.removeAll()
         trackedEditingView = view
 
         if let textField = view as? UITextField {
-            textField.addAction(UIAction { [weak self] _ in
-                self?.editingSessionToken = UUID()
-            }, for: .editingDidBegin)
-        } else if let textView = view as? UITextView {
-            let observer = NotificationCenter.default.addObserver(
-                forName: UITextView.textDidBeginEditingNotification,
-                object: textView,
-                queue: .main) { [weak self] _ in
-                    Task { @MainActor [weak self] in
-                        self?.editingSessionToken = UUID()
+            let beginObserver = NotificationCenter.default.addObserver(
+                forName: UITextField.textDidBeginEditingNotification,
+                object: textField,
+                queue: .main) { [weak self, weak textField] _ in
+                    Task { @MainActor [weak self, weak textField] in
+                        guard let self, let textField,
+                              self.trackedEditingView === textField else { return }
+                        self.handleEditingStateChange(isEditing: true)
                     }
                 }
-            editingObserverStore.append(observer)
+            editingObserverStore.append(beginObserver)
+            let endObserver = NotificationCenter.default.addObserver(
+                forName: UITextField.textDidEndEditingNotification,
+                object: textField,
+                queue: .main) { [weak self, weak textField] _ in
+                    Task { @MainActor [weak self, weak textField] in
+                        guard let self, let textField,
+                              self.trackedEditingView === textField else { return }
+                        self.handleEditingStateChange(isEditing: false)
+                    }
+                }
+            editingObserverStore.append(endObserver)
+        } else if let textView = view as? UITextView {
+            let beginObserver = NotificationCenter.default.addObserver(
+                forName: UITextView.textDidBeginEditingNotification,
+                object: textView,
+                queue: .main) { [weak self, weak textView] _ in
+                    Task { @MainActor [weak self, weak textView] in
+                        guard let self, let textView,
+                              self.trackedEditingView === textView else { return }
+                        self.handleEditingStateChange(isEditing: true)
+                    }
+                }
+            editingObserverStore.append(beginObserver)
+            let endObserver = NotificationCenter.default.addObserver(
+                forName: UITextView.textDidEndEditingNotification,
+                object: textView,
+                queue: .main) { [weak self, weak textView] _ in
+                    Task { @MainActor [weak self, weak textView] in
+                        guard let self, let textView,
+                              self.trackedEditingView === textView else { return }
+                        self.handleEditingStateChange(isEditing: false)
+                    }
+                }
+            editingObserverStore.append(endObserver)
         }
+    }
+
+    private func handleEditingStateChange(isEditing: Bool) {
+        if isEditing {
+            editingSessionToken = UUID()
+        }
+        guard let activeFieldID else { return }
+        onEditingStateChanged?(activeFieldID, isEditing, editingSessionToken)
     }
 
     // English: Remove arranged views from both the stack and its hierarchy before reusing them.

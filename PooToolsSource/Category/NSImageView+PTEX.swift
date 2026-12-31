@@ -40,6 +40,7 @@ public extension NSImageView {
         if let _ = image.imageData {
             setGifImage(image, manager: manager, loopCount: loopCount)
         } else {
+            gifPlaybackGeneration &+= 1
             animationManager?.deleteImageView(self)
             stopAnimatingGif()
             gifImage?.clear()
@@ -78,6 +79,7 @@ public extension NSImageView {
     /// - Parameter manager: The manager to handle the gif display
     /// - Parameter loopCount: The number of loops we want for this gif. -1 means infinite.
     func setGifImage(_ gifImage: NSImage, manager: PTGifManager = .defaultManager, loopCount: Int = -1) {
+        gifPlaybackGeneration &+= 1
         animationManager?.deleteImageView(self)
         stopAnimatingGif()
         if let imageData = gifImage.imageData, (gifImage.imageCount ?? 0) < 1 {
@@ -103,8 +105,9 @@ public extension NSImageView {
         
         if let source = gifImage.imageSource, let cgImage = boundedGIFFrame(source: source, at: 0) {
             currentImage = NSImage(cgImage: cgImage, size: .zero)
+            image = currentImage
             
-            if manager.addImageView(self) {
+            if self.loopCount != 0, manager.addImageView(self) {
                 startDisplay()
                 startAnimatingGif()
             }
@@ -145,16 +148,23 @@ public extension NSImageView {
                        customLoader: NSView? = nil) -> URLSessionDataTask? {
         cancelGifDownload()
         let loadToken = UUID()
+        let ownerID = UUID()
         gifDownloadToken = loadToken
+        gifDownloadOwnerID = ownerID
         
         if let data = manager.cachedRemoteData(for: url) {
+            guard finishGifDownloadOwnership(loadToken: loadToken,
+                                             ownerID: ownerID,
+                                             loaderOwner: nil) else {
+                return nil
+            }
             self.parseDownloadedGif(url: url,
                     data: data,
                     error: nil,
                     manager: manager,
                     loopCount: loopCount,
                     levelOfIntegrity: levelOfIntegrity,
-                    loadToken: loadToken)
+                    loadToken: nil)
             return nil
         }
         
@@ -168,19 +178,18 @@ public extension NSImageView {
             maximumBytes: PTLoadImageFunction.maximumImageDataBytes) { [weak self] data, failure in
                 PTGCDManager.shared.runOnMain {
                     guard let self else { return }
-                    loaderOwner.remove()
-                    guard self.gifDownloadToken == loadToken else { return }
-                    self.gifDownloadLoader = nil
+                    guard self.finishGifDownloadOwnership(loadToken: loadToken,
+                                                          ownerID: ownerID,
+                                                          loaderOwner: loaderOwner) else {
+                        return
+                    }
                     self.parseDownloadedGif(url: url,
                                             data: data,
                                             error: failure,
                                             manager: manager,
                                             loopCount: loopCount,
                                             levelOfIntegrity: levelOfIntegrity,
-                                            loadToken: loadToken)
-                    self.gifDownloadTask = nil
-                    self.gifDownloadSession = nil
-                    self.gifDownloadDelegate = nil
+                                            loadToken: nil)
                 }
             }
         gifDownloadDelegate = delegate
@@ -223,12 +232,10 @@ public extension NSImageView {
         if let loadToken, gifDownloadToken != loadToken { return }
         guard let data = data else {
             report(url: url, error: error)
-            gifDownloadToken = nil
             return
         }
         guard data.count <= PTLoadImageFunction.maximumImageDataBytes else {
             report(url: url, error: PTImageLoadingError.resourceTooLarge)
-            gifDownloadToken = nil
             return
         }
         
@@ -241,7 +248,24 @@ public extension NSImageView {
         } catch {
             report(url: url, error: error)
         }
+    }
+
+    @discardableResult
+    private func finishGifDownloadOwnership(loadToken: UUID,
+                                            ownerID: UUID,
+                                            loaderOwner: PTGIFLoaderOwner?) -> Bool {
+        guard gifDownloadToken == loadToken,
+              gifDownloadOwnerID == ownerID else {
+            return false
+        }
+        loaderOwner?.remove()
+        gifDownloadLoader = nil
+        gifDownloadOwnerID = nil
         gifDownloadToken = nil
+        gifDownloadTask = nil
+        gifDownloadSession = nil
+        gifDownloadDelegate = nil
+        return true
     }
     
     private func report(url: URL, error: Error?) {
@@ -254,6 +278,7 @@ public extension NSImageView {
         gifDownloadTask = nil
         gifDownloadSession = nil
         gifDownloadDelegate = nil
+        gifDownloadOwnerID = nil
         gifDownloadLoader?.removeFromSuperview()
         gifDownloadLoader = nil
         gifDownloadToken = nil
@@ -280,6 +305,11 @@ public extension NSImageView {
     
     /// Start displaying the gif for this NSImageView.
     func startAnimatingGif() {
+        guard loopCount != 0 else {
+            if isPlaying { isPlaying = false }
+            stopDisplay()
+            return
+        }
         if !isPlaying {
             isPlaying = true
         }
@@ -367,6 +397,7 @@ public extension NSImageView {
             stopDisplay()
             return false
         }
+        let playbackGeneration = gifPlaybackGeneration
         guard lastFrameTimestamp > 0 else {
             lastFrameTimestamp = currentTimestamp
             return false
@@ -382,21 +413,27 @@ public extension NSImageView {
             elapsed -= duration
             advanceCount += 1
             guard advanceFrame() else {
-                updateFrame()
+                guard gifPlaybackGeneration == playbackGeneration else { return false }
+                updateFrame(expectedGeneration: playbackGeneration)
                 lastFrameTimestamp = currentTimestamp
                 return true
             }
+            guard gifPlaybackGeneration == playbackGeneration else { return false }
             advanced = true
         }
         lastFrameTimestamp = currentTimestamp - elapsed
         if advanced {
-            updateFrame()
+            updateFrame(expectedGeneration: playbackGeneration)
         }
         return advanced
     }
     
     /// Force update frame
-    private func updateFrame() {
+    private func updateFrame(expectedGeneration: UInt64? = nil) {
+        if let expectedGeneration,
+           expectedGeneration != gifPlaybackGeneration {
+            return
+        }
         if haveCache, let image = cache?.object(forKey: displayOrderIndex as AnyObject) as? NSImage {
             currentImage = image
         } else {
@@ -462,6 +499,7 @@ public extension NSImageView {
     }
     
     func clear() {
+        gifPlaybackGeneration &+= 1
         animationManager?.deleteImageView(self)
         stopAnimatingGif()
         cancelGifDownload()
@@ -579,10 +617,12 @@ public extension NSImageView {
         static var NSImageViewGIFFrameDurationsKey = malloc(4)
         static var NSImageViewGIFLastFrameTimestampKey = malloc(4)
         static var NSImageViewGIFDownloadTokenKey = malloc(4)
+        static var NSImageViewGIFDownloadOwnerIDKey = malloc(4)
         static var NSImageViewGIFDownloadTaskKey = malloc(4)
         static var NSImageViewGIFDownloadLoaderKey = malloc(4)
         static var NSImageViewGIFDownloadSessionKey = malloc(4)
         static var NSImageViewGIFDownloadDelegateKey = malloc(4)
+        static var NSImageViewGIFPlaybackGenerationKey = malloc(4)
     }
 
     var gifImage: NSImage? {
@@ -613,6 +653,11 @@ public extension NSImageView {
     private var lastFrameTimestamp: TimeInterval {
         get { return (objc_getAssociatedObject(self, AssociatedKeys.NSImageViewGIFLastFrameTimestampKey!) as? NSNumber)?.doubleValue ?? 0 }
         set { objc_setAssociatedObject(self, AssociatedKeys.NSImageViewGIFLastFrameTimestampKey!, NSNumber(value: newValue), .OBJC_ASSOCIATION_RETAIN_NONATOMIC) }
+    }
+
+    private var gifPlaybackGeneration: UInt64 {
+        get { return (objc_getAssociatedObject(self, AssociatedKeys.NSImageViewGIFPlaybackGenerationKey!) as? NSNumber)?.uint64Value ?? 0 }
+        set { objc_setAssociatedObject(self, AssociatedKeys.NSImageViewGIFPlaybackGenerationKey!, NSNumber(value: newValue), .OBJC_ASSOCIATION_RETAIN_NONATOMIC) }
     }
     
     var loopCount: Int {
@@ -683,6 +728,11 @@ public extension NSImageView {
     private var gifDownloadToken: UUID? {
         get { return objc_getAssociatedObject(self, AssociatedKeys.NSImageViewGIFDownloadTokenKey!) as? UUID }
         set { objc_setAssociatedObject(self, AssociatedKeys.NSImageViewGIFDownloadTokenKey!, newValue, .OBJC_ASSOCIATION_RETAIN_NONATOMIC) }
+    }
+
+    private var gifDownloadOwnerID: UUID? {
+        get { return objc_getAssociatedObject(self, AssociatedKeys.NSImageViewGIFDownloadOwnerIDKey!) as? UUID }
+        set { objc_setAssociatedObject(self, AssociatedKeys.NSImageViewGIFDownloadOwnerIDKey!, newValue, .OBJC_ASSOCIATION_RETAIN_NONATOMIC) }
     }
 
     private var gifDownloadTask: URLSessionDataTask? {
