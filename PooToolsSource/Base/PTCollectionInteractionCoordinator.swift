@@ -43,12 +43,15 @@ extension PTCollectionView:UICollectionViewDelegate,UIScrollViewDelegate {
     }
     
     public func collectionView(_ collectionView: UICollectionView, didEndDisplaying cell: UICollectionViewCell, forItemAt indexPath: IndexPath) {
-        releaseCellBinding(cell)
+        let isCurrentBinding = hasCurrentCellBinding(cell, at: indexPath)
+        releaseCellBinding(cell, at: indexPath)
+        guard isCurrentBinding else { return }
         guard let itemSec = getSafeSectionModel(at: indexPath.section) else { return }
         collectionDidEndDisplay?(collectionView, cell, itemSec, indexPath)
     }
     
     public func collectionView(_ collectionView: UICollectionView, willDisplay cell: UICollectionViewCell, forItemAt indexPath: IndexPath) {
+        guard hasCurrentCellBinding(cell, at: indexPath) else { return }
         guard let itemSec = getSafeSectionModel(at: indexPath.section) else { return }
         
         // 1. 抛出原有的正常展示回调
@@ -65,9 +68,15 @@ extension PTCollectionView:UICollectionViewDelegate,UIScrollViewDelegate {
             if let currentItem = diffableDataSource.itemIdentifier(for: indexPath),
                let currentIndex = snapshot.indexOfItem(currentItem) {
                 if (totalItems - 1) - currentIndex <= threshold {
+                    guard !smartPrefetchNoMoreData else { return }
+                    let generation = smartPrefetchGeneration
+                    // UIKit may call willDisplay for several of the last
+                    // cells in one pass. Treat the logical dataset/page
+                    // generation as the request identity and admit only one
+                    // request until a page or query transition commits.
+                    guard smartPrefetchInFlightGeneration != generation else { return }
+                    smartPrefetchInFlightGeneration = generation
                     let modelRevision = modelStore.revision
-                    guard lastPrefetchRowID != currentItem
-                            || lastPrefetchModelRevision != modelRevision else { return }
                     lastPrefetchRowID = currentItem
                     lastPrefetchModelRevision = modelRevision
                     performanceDiagnostics.increment(.prefetchRequest)
@@ -266,7 +275,8 @@ extension PTCollectionView: UICollectionViewDragDelegate, UICollectionViewDropDe
 
         dragCoordinator.begin(sourceRowIDs: [rowID],
                               sourceIndexPaths: [indexPath],
-                              isLocalSession: true) { [weak self] phase, outcome, proposed, final in
+                              isLocalSession: true,
+                              modelGeneration: modelStore.revision) { [weak self] phase, outcome, proposed, final in
             self?.emitDragLifecycle(phase: phase, outcome: outcome, proposed: proposed, final: final)
         }
         
@@ -302,6 +312,23 @@ extension PTCollectionView: UICollectionViewDragDelegate, UICollectionViewDropDe
         let admissionSnapshot = diffableDataSource.snapshot()
         guard let physicalSourceID = diffableDataSource.itemIdentifier(for: sourceIndexPath) else { return }
         let sourceRowID = logicalRowIdentifier(for: physicalSourceID)
+        if dragCoordinator.sessionID != nil,
+           !dragCoordinator.isCurrent(modelGeneration: modelStore.revision) {
+            emitDragLifecycle(phase: .dropRejected,
+                              outcome: .rejected,
+                              proposed: coordinator.destinationIndexPath,
+                              final: nil)
+            dragCoordinator.end(phase: .ended,
+                                outcome: .rejected,
+                                proposed: coordinator.destinationIndexPath,
+                                emit: { [weak self] phase, outcome, proposed, final in
+                self?.emitDragLifecycle(phase: phase,
+                                        outcome: outcome,
+                                        proposed: proposed,
+                                        final: final)
+            })
+            return
+        }
         let admittedDestinationSectionID: PTSectionIdentifier? = {
             guard admissionSnapshot.sectionIdentifiers.indices.contains(requestedDestinationIndexPath.section) else {
                 return nil

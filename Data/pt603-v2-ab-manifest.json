@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "schema": "PT603-V2-Collection-AB-Manifest/1",
+  "version": "6.0.3",
+  "status": "READY_STATIC",
+  "externalValidation": "PENDING_JAX",
+  "baseline": {"tag": "6.0.2", "commit": "fd851d48b5be252cc1c2a5b67bf33c4ac257a1d6", "tree": "03b6b83b36e49626f9cbdfde87e79b09ed37cfba"},
+  "candidate": {"commit": "SUPPLIED_BY_HARNESS", "tree": "SUPPLIED_BY_HARNESS"},
+  "fixture": {"source": "Tests/Fixtures/PT603CollectionAB/PT603CollectionABHost.swift", "hash": "SUPPLIED_BY_HARNESS", "publicAPIOnly": true, "privateDependencies": false},
+  "schemes": [
+    {"id": "PT603-AB-6.0.2", "revision": "6.0.2", "configuration": "Release"},
+    {"id": "PT603-AB-6.0.3-candidate", "revision": "candidate-input", "configuration": "Release"}
+  ],
+  "workloads": [
+    {"id": "fixed-normal-10k-first-screen", "entryPoint": "loadFixedNormal10K", "rows": 10000, "coldStarts": 5, "warmSamples": 10},
+    {"id": "public-single-row-update", "entryPoint": "updatePublicSingleRow", "rows": 10000, "coldStarts": 0, "warmSamples": 10},
+    {"id": "item-snap-drag-deceleration", "entryPoint": "enableItemSnap", "rows": 10000, "coldStarts": 0, "warmSamples": 10}
+  ],
+  "sampleRules": {"sameDevice": true, "sameOSBuild": true, "sameHost": true, "noSyntheticMeasurements": true, "missingEvidence": "PENDING_JAX"}
+}

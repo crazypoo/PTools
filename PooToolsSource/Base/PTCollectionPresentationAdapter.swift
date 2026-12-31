@@ -25,10 +25,15 @@ final class PTCollectionPresentationAdapter {
     private(set) var isRebinding = false
     private(set) var projectionUsesThreeCopies = false
     private(set) var lastError: PTCollectionScrollError?
+    private(set) var projectionGeneration: UInt64 = 0
+    private var pendingRebindPage: Int?
+    private var pendingRebindGeneration: UInt64?
 
     var logicalPageCount: Int { logicalRows.count }
 
     func reset() {
+        projectionGeneration &+= 1
+        if projectionGeneration == 0 { projectionGeneration = 1 }
         isActive = false
         sectionID = nil
         logicalRows = []
@@ -43,6 +48,8 @@ final class PTCollectionPresentationAdapter {
         isRebinding = false
         projectionUsesThreeCopies = false
         lastError = nil
+        pendingRebindPage = nil
+        pendingRebindGeneration = nil
     }
 
     func configure(sections: [PTSection],
@@ -177,7 +184,42 @@ final class PTCollectionPresentationAdapter {
         return true
     }
 
+    /// Admit a rebind intent without changing the physical-to-logical mapping.
+    /// The mapping is committed only by `commitPendingRebind` inside the
+    /// collection update queue, so UIKit never observes a half-applied slot
+    /// projection.
+    func requestRebind(around logicalPage: Int) -> Bool {
+        guard isActive, !isRebinding, !logicalRows.isEmpty else { return false }
+        let page = ((logicalPage % logicalRows.count) + logicalRows.count) % logicalRows.count
+        isRebinding = true
+        pendingRebindPage = page
+        pendingRebindGeneration = projectionGeneration
+        return true
+    }
+
+    func commitPendingRebind(configuration: PTCollectionScrollConfiguration) -> Bool {
+        guard let page = pendingRebindPage,
+              pendingRebindGeneration == projectionGeneration,
+              isActive,
+              !logicalRows.isEmpty else {
+            cancelPendingRebind()
+            return false
+        }
+        buildProjection(around: page, configuration: configuration)
+        pendingRebindPage = nil
+        pendingRebindGeneration = nil
+        return true
+    }
+
+    func cancelPendingRebind() {
+        pendingRebindPage = nil
+        pendingRebindGeneration = nil
+        isRebinding = false
+    }
+
     func finishRebind() {
+        pendingRebindPage = nil
+        pendingRebindGeneration = nil
         isRebinding = false
     }
 
@@ -210,6 +252,8 @@ final class PTCollectionPresentationAdapter {
         initialPhysicalIndex = projectionUsesThreeCopies ? logicalRows.count + logicalPage : 3
         currentLogicalPage = logicalPage
         currentPhysicalIndex = initialPhysicalIndex
+        projectionGeneration &+= 1
+        if projectionGeneration == 0 { projectionGeneration = 1 }
     }
 }
 

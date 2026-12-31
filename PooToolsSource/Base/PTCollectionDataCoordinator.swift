@@ -144,9 +144,11 @@ extension PTCollectionView {
                 cell = configuredCell
             } else if let configuredCell = self.cellInCollection?(collectionView, sectionModel, indexPath) {
                 cell = configuredCell
-            } else if let cellClass = currentRowModel.cellClass,
-                      !currentRowModel.reuseID.isEmpty {
-                self.registerCellIfNeeded(cellClass, reuseID: currentRowModel.reuseID)
+            } else if !currentRowModel.reuseID.isEmpty,
+                      currentRowModel.cellClass != nil || !currentRowModel.nibName.isEmpty {
+                self.registerCellIfNeeded(currentRowModel.cellClass,
+                                          nibName: currentRowModel.nibName,
+                                          reuseID: currentRowModel.reuseID)
                 cell = collectionView.dequeueReusableCell(withReuseIdentifier: currentRowModel.reuseID, for: indexPath)
 
                 if let fusionCell = cell as? PTFusionCellProtocol,
@@ -209,10 +211,13 @@ extension PTCollectionView {
         diffableDataSource.apply(initialSnapshot, animatingDifferences: false)
     }
 
-    private func configureSwipeCell(_ cell: UICollectionViewCell,
-                                    collectionView: UICollectionView,
-                                    sectionModel: PTSection,
-                                    indexPath: IndexPath) {
+    // Keep this helper internal because PTCollectionView's visible-cell
+    // reconfiguration path also shares the exact same swipe configuration.
+    // `private` would restrict the extension member to this source file.
+    func configureSwipeCell(_ cell: UICollectionViewCell,
+                            collectionView: UICollectionView,
+                            sectionModel: PTSection,
+                            indexPath: IndexPath) {
         guard let swipeCell = cell as? PTBaseSwipeCell else { return }
 
         let canSwipe = indexPathSwipe?(sectionModel, indexPath) ?? false
@@ -241,22 +246,35 @@ extension PTCollectionView  {
                 registerSupplementaryIfNeeded(footerClass, reuseID: section.footerReuseID)
             }
             section.rows?.forEach { row in
-                if let cellClass = row.cellClass, !row.reuseID.isEmpty {
-                    registerCellIfNeeded(cellClass, reuseID: row.reuseID)
+                if !row.reuseID.isEmpty,
+                   row.cellClass != nil || !row.nibName.isEmpty {
+                    registerCellIfNeeded(row.cellClass,
+                                         nibName: row.nibName,
+                                         reuseID: row.reuseID)
                 }
             }
         }
     }
     
-    private func registerCellIfNeeded(_ cellClass: UICollectionViewCell.Type, reuseID: String) {
+    private func registerCellIfNeeded(_ cellClass: UICollectionViewCell.Type?,
+                                      nibName: String = "",
+                                      reuseID: String) {
         guard !reuseID.isEmpty else { return }
-        let classID = ObjectIdentifier(cellClass)
-        if registeredCells[reuseID] == classID { return }
+        let classSignature = cellClass.map { String(reflecting: $0) } ?? ""
+        let registrationSignature = "class=\(classSignature)|nib=\(nibName)"
+        if registeredCells[reuseID] == registrationSignature { return }
         if registeredCells[reuseID] != nil, performanceDiagnostics.isEnabled {
-            PTNSLogConsole("[PTCollection] cell registration class conflict for reuse ID (reuseID)")
+            PTNSLogConsole("[PTCollection] cell registration signature conflict for reuse ID \(reuseID)")
         }
-        collectionView.register(cellClass, forCellWithReuseIdentifier: reuseID)
-        registeredCells[reuseID] = classID
+        if !nibName.isEmpty {
+            collectionView.register(UINib(nibName: nibName, bundle: nil),
+                                    forCellWithReuseIdentifier: reuseID)
+        } else if let cellClass {
+            collectionView.register(cellClass, forCellWithReuseIdentifier: reuseID)
+        } else {
+            return
+        }
+        registeredCells[reuseID] = registrationSignature
     }
     
     // English: Register the section's effective identifier so custom header and footer IDs can be dequeued safely.
@@ -268,14 +286,14 @@ extension PTCollectionView  {
         let registrationKey = "\(viewClass.kind)|\(resolvedReuseID)"
         guard !resolvedReuseID.isEmpty,
               let reusableViewClass = viewClass as? UICollectionReusableView.Type else { return }
-        let classID = ObjectIdentifier(reusableViewClass)
-        if registeredSupplementary[registrationKey] == classID { return }
+        let classSignature = String(reflecting: reusableViewClass)
+        if registeredSupplementary[registrationKey] == classSignature { return }
         if registeredSupplementary[registrationKey] != nil, performanceDiagnostics.isEnabled {
             PTNSLogConsole("[PTCollection] supplementary registration class conflict for reuse ID \(registrationKey)")
         }
         collectionView.register(reusableViewClass,
                                 forSupplementaryViewOfKind: viewClass.kind,
                                 withReuseIdentifier: resolvedReuseID)
-        registeredSupplementary[registrationKey] = classID
+        registeredSupplementary[registrationKey] = classSignature
     }
 }

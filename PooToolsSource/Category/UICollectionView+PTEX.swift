@@ -44,11 +44,11 @@ enum PTCollectionLayoutGeometry {
         let safeWidth = dimension(width)
         let safeItemHeight = dimension(itemHeight)
         let safeColumnCount = max(1, columnCount)
-        let itemX = finite(itemOriginalX)
-        let horizontalSpace = finite(itemLeadingSpace)
-        let verticalSpace = finite(itemTrailingSpace)
-        let topSpace = finite(topContentSpace)
-        let bottomSpace = finite(bottomContentSpace)
+        let itemX = max(0, finite(itemOriginalX))
+        let horizontalSpace = max(0, finite(itemLeadingSpace))
+        let verticalSpace = max(0, finite(itemTrailingSpace))
+        let topSpace = max(0, finite(topContentSpace))
+        let bottomSpace = max(0, finite(bottomContentSpace))
         let itemWidth = dimension((safeWidth - itemX * 2 - CGFloat(safeColumnCount - 1) * horizontalSpace) / CGFloat(safeColumnCount))
         let safeCount = max(0, itemCount)
         var frames: [CGRect] = []
@@ -88,11 +88,11 @@ enum PTCollectionLayoutGeometry {
 
         // 列数超过数据量时没有必要继续分配空列，避免异常参数造成过大的数组。
         let safeRowCount = min(max(1, rowCount), safeCount)
-        let itemX = finite(itemOriginalX)
-        let horizontalSpace = finite(itemSpace)
-        let verticalSpace = finite(itemTrailingSpace)
-        let topSpace = finite(topContentSpace)
-        let bottomSpace = finite(bottomContentSpace)
+        let itemX = max(0, finite(itemOriginalX))
+        let horizontalSpace = max(0, finite(itemSpace))
+        let verticalSpace = max(0, finite(itemTrailingSpace))
+        let topSpace = max(0, finite(topContentSpace))
+        let bottomSpace = max(0, finite(bottomContentSpace))
         let cellWidth = dimension((safeWidth - itemX * 2 - CGFloat(safeRowCount - 1) * horizontalSpace) / CGFloat(safeRowCount))
 
         var columnHeights = Array(repeating: topSpace, count: safeRowCount)
@@ -142,16 +142,19 @@ enum PTCollectionLayoutGeometry {
         guard startIndex == previousFrames.count,
               startIndex >= 0,
               startIndex <= data.count,
-              !previousColumnHeights.isEmpty else { return nil }
+              !previousColumnHeights.isEmpty,
+              previousFrames.allSatisfy({ $0.origin.x.isFinite && $0.origin.y.isFinite &&
+                                          $0.size.width.isFinite && $0.size.height.isFinite }),
+              previousColumnHeights.allSatisfy(\.isFinite) else { return nil }
 
         let safeWidth = dimension(width)
         let safeRowCount = min(max(1, rowCount), max(1, data.count))
         guard previousColumnHeights.count == safeRowCount else { return nil }
-        let itemX = finite(itemOriginalX)
-        let horizontalSpace = finite(itemSpace)
-        let verticalSpace = finite(itemTrailingSpace)
-        let topSpace = finite(topContentSpace)
-        let bottomSpace = finite(bottomContentSpace)
+        let itemX = max(0, finite(itemOriginalX))
+        let horizontalSpace = max(0, finite(itemSpace))
+        let verticalSpace = max(0, finite(itemTrailingSpace))
+        let topSpace = max(0, finite(topContentSpace))
+        let bottomSpace = max(0, finite(bottomContentSpace))
         let cellWidth = dimension((safeWidth - itemX * 2 - CGFloat(safeRowCount - 1) * horizontalSpace) / CGFloat(safeRowCount))
 
         var frames = previousFrames
@@ -185,14 +188,16 @@ enum PTCollectionLayoutGeometry {
                                        topContentSpace: CGFloat,
                                        itemSpace: CGFloat,
                                        itemTrailingSpace: CGFloat) -> [CGFloat] {
-        guard !frames.isEmpty else { return [] }
+        guard !frames.isEmpty,
+              frames.allSatisfy({ $0.origin.x.isFinite && $0.origin.y.isFinite &&
+                                  $0.size.width.isFinite && $0.size.height.isFinite }) else { return [] }
         let safeWidth = dimension(width)
         let columns = min(max(1, rowCount), frames.count)
-        let inset = finite(itemOriginalX)
-        let horizontalSpace = finite(itemSpace)
-        let verticalSpace = finite(itemTrailingSpace)
+        let inset = max(0, finite(itemOriginalX))
+        let horizontalSpace = max(0, finite(itemSpace))
+        let verticalSpace = max(0, finite(itemTrailingSpace))
         let itemWidth = dimension((safeWidth - inset * 2 - CGFloat(columns - 1) * horizontalSpace) / CGFloat(columns))
-        var heights = Array(repeating: finite(topContentSpace), count: columns)
+        var heights = Array(repeating: max(0, finite(topContentSpace)), count: columns)
         for frame in frames {
             let rawColumn = ((frame.minX - inset) / max(minimumDimension, itemWidth + horizontalSpace)).rounded()
             let column = min(max(Int(rawColumn), 0), columns - 1)
@@ -208,12 +213,12 @@ enum PTCollectionLayoutGeometry {
                            topContentSpace: CGFloat,
                            bottomContentSpace: CGFloat,
                            itemLeadingSpace: CGFloat) -> PTCollectionLayoutGeometryResult {
-        let itemX = finite(itemOriginalX)
+        let itemX = max(0, finite(itemOriginalX))
         let safeItemWidth = dimension(itemWidth)
         let safeItemHeight = dimension(itemHeight)
-        let topSpace = finite(topContentSpace)
-        let bottomSpace = finite(bottomContentSpace)
-        let horizontalSpace = finite(itemLeadingSpace)
+        let topSpace = max(0, finite(topContentSpace))
+        let bottomSpace = max(0, finite(bottomContentSpace))
+        let horizontalSpace = max(0, finite(itemLeadingSpace))
         let safeCount = max(0, itemCount)
         var frames: [CGRect] = []
         frames.reserveCapacity(safeCount)
@@ -245,12 +250,12 @@ enum PTCollectionLayoutGeometry {
                        itemLeadingSpace: CGFloat,
                        itemTrailingSpace: CGFloat) -> PTCollectionLayoutGeometryResult {
         let safeWidth = dimension(width)
-        let itemX = finite(itemOriginalX)
+        let itemX = max(0, finite(itemOriginalX))
         let safeItemHeight = dimension(itemHeight)
-        let topSpace = finite(topContentSpace)
-        let bottomSpace = finite(bottomContentSpace)
-        let horizontalSpace = finite(itemLeadingSpace)
-        let verticalSpace = finite(itemTrailingSpace)
+        let topSpace = max(0, finite(topContentSpace))
+        let bottomSpace = max(0, finite(bottomContentSpace))
+        let horizontalSpace = max(0, finite(itemLeadingSpace))
+        let verticalSpace = max(0, finite(itemTrailingSpace))
         let safeColumnCount = max(1, columnCount)
         let safeRowCount = max(1, rowCount)
         let safeCount = max(0, itemCount)

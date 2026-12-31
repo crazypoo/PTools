@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "schema": "PT603-V2-Collection-Task-Ledger/1",
+  "plan": "PTools_6.0.3_V2_PTCollectionView_Transaction_Projection_Layout_Performance_Closure_Plan.md",
+  "version": "6.0.3",
+  "baseline": {
+    "commit": "fd851d48b5be252cc1c2a5b67bf33c4ac257a1d6",
+    "tree": "03b6b83b36e49626f9cbdfde87e79b09ed37cfba",
+    "tag": "6.0.2"
+  },
+  "candidateBinding": {
+    "mode": "EXPLICIT_GATE_INPUT",
+    "commit": "SUPPLIED_BY_GATE",
+    "tree": "SUPPLIED_BY_GATE",
+    "workingTreeMode": true
+  },
+  "statusPolicy": ["PLANNED", "IN_PROGRESS", "DONE", "NO_CHANGE_VERIFIED", "BLOCKED"],
+  "externalValidation": "PENDING_JAX",
+  "phases": [
+    {"id": "A", "tasks": "PT603-V2-001..007", "status": "DONE", "source": "PASS", "static": "PASS", "unit": "NOT_RUN", "external": "PENDING_JAX"},
+    {"id": "B", "tasks": "PT603-V2-008..012", "status": "DONE", "source": "PASS", "static": "PASS", "unit": "NOT_RUN", "external": "PENDING_JAX"},
+    {"id": "C", "tasks": "PT603-V2-013..016", "status": "DONE", "source": "PASS", "static": "PASS", "unit": "NOT_RUN", "external": "PENDING_JAX"},
+    {"id": "D", "tasks": "PT603-V2-017..019", "status": "DONE", "source": "PASS", "static": "PASS", "unit": "NOT_RUN", "external": "PENDING_JAX"},
+    {"id": "E", "tasks": "PT603-V2-020..022", "status": "DONE", "source": "PASS", "static": "PASS", "unit": "NOT_RUN", "external": "PENDING_JAX"}
+  ],
+  "tasks": [
+    {"id": "PT603-V2-001", "phase": "A", "priority": "P0", "title": "执行时过滤 stale logical/physical IDs", "status": "DONE", "codeStatus": "DONE", "staticStatus": "PASS", "unitStatus": "NOT_RUN", "sourceFiles": ["PooToolsSource/Base/PTCollectionView.swift", "Tests/PToolsListTests/PTCollectionTransactionTests.swift"], "notes": "执行阶段按当前 committed snapshot 解析逻辑 ID，失效 ID 被忽略。"},
+    {"id": "PT603-V2-002", "phase": "A", "priority": "P0", "title": "收敛 command 合并与 completion", "status": "DONE", "codeStatus": "DONE", "staticStatus": "PASS", "unitStatus": "NOT_RUN", "sourceFiles": ["PooToolsSource/Base/PTCollectionUpdateCoordinator.swift", "Tests/PToolsListTests/PTCollectionTransactionTests.swift"], "notes": "positional/stable content command 不再互相吞并，cancel 和 completion 有 drain guard。"},
+    {"id": "PT603-V2-003", "phase": "A", "priority": "P0", "title": "结构事务单 owner 与完整验证", "status": "DONE", "codeStatus": "DONE", "staticStatus": "PASS", "unitStatus": "NOT_RUN", "sourceFiles": ["PooToolsSource/Base/PTCollectionModelStore.swift", "PooToolsSource/Base/PTCollectionView.swift", "Tests/PToolsListTests/PTCollectionTransactionTests.swift"], "notes": "ModelStore 批量唯一性和 section/row receipt 校验已收口。"},
+    {"id": "PT603-V2-004", "phase": "A", "priority": "P0", "title": "reuse class/nib 变更与真实 fast binding", "status": "DONE", "codeStatus": "DONE", "staticStatus": "PASS", "unitStatus": "NOT_RUN", "sourceFiles": ["PooToolsSource/Base/PTCollectionDataCoordinator.swift", "PooToolsSource/Base/PTCollectionView.swift", "Tests/PToolsListTests/PTCollectionTransactionTests.swift"], "notes": "registration 和 cell receipt 均记录 class/nib/reuse signature；fast path 统一配置回调。"},
+    {"id": "PT603-V2-005", "phase": "A", "priority": "P0", "title": "真实提交 receipt 与 changed-only no-op", "status": "DONE", "codeStatus": "DONE", "staticStatus": "PASS", "unitStatus": "NOT_RUN", "sourceFiles": ["PooToolsSource/Base/PTCollectionModelStore.swift", "PooToolsSource/Base/PTCollectionView.swift", "Tests/PToolsListTests/PTCollectionTransactionTests.swift"], "notes": "receipt 在 Diffable completion 后提交，等价模型跳过 apply。"},
+    {"id": "PT603-V2-006", "phase": "A", "priority": "P1", "title": "剩余全表开销的局部索引", "status": "DONE", "codeStatus": "DONE", "staticStatus": "PASS", "unitStatus": "NOT_RUN", "sourceFiles": ["PooToolsSource/Base/PTCollectionModelStore.swift", "PooToolsSource/Base/PTCollectionDataCoordinator.swift", "PooToolsSource/Base/PTCollectionView.swift"], "notes": "section 分组更新、flat global index 和稳定 provider 查找已落地。"},
+    {"id": "PT603-V2-007", "phase": "A", "priority": "P0", "title": "事务及绑定回归入口", "status": "DONE", "codeStatus": "DONE", "staticStatus": "PASS", "unitStatus": "NOT_RUN", "sourceFiles": ["Tests/PToolsListTests/PTCollectionTransactionTests.swift", "Tests/Fixtures/PT603CollectionAB/PT603CollectionABHost.swift"], "notes": "内部事务用例和同 public API facade fixture 已保留；Xcode/真机由 Jax 验证。"},
+
+    {"id": "PT603-V2-008", "phase": "B", "priority": "P0", "title": "Native Normal/Grid 像素兼容边界", "status": "DONE", "codeStatus": "DONE", "staticStatus": "PASS", "unitStatus": "NOT_RUN", "sourceFiles": ["PooToolsSource/Base/PTCollectionView.swift", "Tests/PToolsListTests/PTCollectionTransactionTests.swift"], "notes": "native group 的 section spacing 和可用宽度计算已统一。"},
+    {"id": "PT603-V2-009", "phase": "B", "priority": "P0", "title": "Horizontal/Tag/Custom 边界与几何对齐", "status": "DONE", "codeStatus": "DONE", "staticStatus": "PASS", "unitStatus": "NOT_RUN", "sourceFiles": ["PooToolsSource/Base/PTCollectionView.swift", "Tests/PToolsListTests/PTCollectionTransactionTests.swift"], "notes": "Tag 不再 compactMap 丢几何条目，布局宽度/insets 使用同一 contract。"},
+    {"id": "PT603-V2-010", "phase": "B", "priority": "P0", "title": "Waterfall 前缀证明与数值安全", "status": "DONE", "codeStatus": "DONE", "staticStatus": "PASS", "unitStatus": "NOT_RUN", "sourceFiles": ["PooToolsSource/Base/PTCollectionView.swift", "PooToolsSource/Category/UICollectionView+PTEX.swift", "Tests/PToolsListTests/PTCollectionTransactionTests.swift"], "notes": "prefix geometry 重新验证 configuration/height/ID，异常几何走 full path。"},
+    {"id": "PT603-V2-011", "phase": "B", "priority": "P0", "title": "Cache 成本与稳定 layout signature", "status": "DONE", "codeStatus": "DONE", "staticStatus": "PASS", "unitStatus": "NOT_RUN", "sourceFiles": ["PooToolsSource/Base/PTCollectionViewLayoutSupport.swift", "PooToolsSource/Base/PTCollectionView.swift", "Tests/PToolsListTests/PTCollectionTransactionTests.swift"], "notes": "Waterfall cache 使用有界 LRU 和 configuration signature。"},
+    {"id": "PT603-V2-012", "phase": "B", "priority": "P1", "title": "局部 geometry invalidation", "status": "DONE", "codeStatus": "DONE", "staticStatus": "PASS", "unitStatus": "NOT_RUN", "sourceFiles": ["PooToolsSource/Base/PTCollectionView.swift", "PooToolsSource/Base/PTCollectionViewLayoutSupport.swift"], "notes": "内容路径不再无条件清全局 layout/height cache，结构路径保留显式全量失效。"},
+
+    {"id": "PT603-V2-013", "phase": "C", "priority": "P0", "title": "Infinite logical-to-physical projection 原子提交", "status": "DONE", "codeStatus": "DONE", "staticStatus": "PASS", "unitStatus": "NOT_RUN", "sourceFiles": ["PooToolsSource/Base/PTCollectionPresentationAdapter.swift", "PooToolsSource/Base/PTCollectionScrollIntegration.swift", "PooToolsSource/Base/PTCollectionView.swift", "Tests/PToolsListTests/PTCollectionTransactionTests.swift"], "notes": "rebind admission/commit 分离，slot apply 会显式 reconfigure。"},
+    {"id": "PT603-V2-014", "phase": "C", "priority": "P0", "title": "Item Snap 与 orthogonal 代际", "status": "DONE", "codeStatus": "DONE", "staticStatus": "PASS", "unitStatus": "NOT_RUN", "sourceFiles": ["PooToolsSource/Base/PTCollectionScrollIntegration.swift", "PooToolsSource/Base/PTCollectionView.swift"], "notes": "projection commit 与 page geometry 进入同一 queued structure boundary。"},
+    {"id": "PT603-V2-015", "phase": "C", "priority": "P1", "title": "AutoScroll/Index 生命周期", "status": "DONE", "codeStatus": "DONE", "staticStatus": "PASS", "unitStatus": "NOT_RUN", "sourceFiles": ["PooToolsSource/Base/PTCollectionAutoScrollCoordinator.swift", "PooToolsSource/Base/PTCollectionView.swift"], "notes": "auto-scroll tick 带 task generation，旧任务不能在 restart 后发布。"},
+    {"id": "PT603-V2-016", "phase": "C", "priority": "P0", "title": "Drag/Drop session ownership", "status": "DONE", "codeStatus": "DONE", "staticStatus": "PASS", "unitStatus": "NOT_RUN", "sourceFiles": ["PooToolsSource/Base/PTCollectionDragCoordinator.swift", "PooToolsSource/Base/PTCollectionInteractionCoordinator.swift", "Tests/PToolsListTests/PTCollectionTransactionTests.swift"], "notes": "drag session 捕获 model generation，跨代 drop 明确 reject。"},
+
+    {"id": "PT603-V2-017", "phase": "D", "priority": "P0", "title": "PhotoKit lease/pool/cell receipt", "status": "DONE", "codeStatus": "DONE", "staticStatus": "PASS", "unitStatus": "NOT_RUN", "sourceFiles": ["PooToolsSource/Base/PTCollectionPrefetchCoordinator.swift", "PooToolsSource/Base/PTCollectionView.swift", "PooToolsSource/Base/PTCollectionInteractionCoordinator.swift"], "notes": "按 indexPath 保存代际 lease，池跨批次上限 256；cell binding receipt 在 will/end display 被校验消费。"},
+    {"id": "PT603-V2-018", "phase": "D", "priority": "P0", "title": "Smart Prefetch single-flight", "status": "DONE", "codeStatus": "DONE", "staticStatus": "PASS", "unitStatus": "NOT_RUN", "sourceFiles": ["PooToolsSource/Base/PTCollectionInteractionCoordinator.swift", "PooToolsSource/Base/PTCollectionView.swift"], "notes": "按逻辑 dataset/page generation 单飞，连接 endRefresh/noMore/reset，普通 badge 更新不重开门禁。"},
+    {"id": "PT603-V2-019", "phase": "D", "priority": "P0", "title": "Skeleton token/event/resource lifecycle", "status": "DONE", "codeStatus": "DONE", "staticStatus": "PASS", "unitStatus": "NOT_RUN", "sourceFiles": ["PooToolsSource/Base/PTCollectionSkeletonCoordinator.swift", "PooToolsSource/Base/PTCollectionSkeletonDiagnostics.swift", "PooToolsSource/Base/PTCollectionView.swift"], "notes": "移除未使用 polling；apply completion 捕获入场 token，detach 统一终止任务和 overlay。"},
+
+    {"id": "PT603-V2-020", "phase": "E", "priority": "P1", "title": "同 public API A/B fixture harness", "status": "DONE", "codeStatus": "DONE", "staticStatus": "PASS", "unitStatus": "NOT_RUN", "sourceFiles": ["Tests/Fixtures/PT603CollectionAB/PT603CollectionABHost.swift", "Tests/Fixtures/PT603CollectionAB/README.md", "Data/pt603-v2-ab-manifest.json", "Scripts/CI/pt603_v2_ab_harness.py"], "notes": "提供 10k 首屏、single-row update、Item Snap 三个最小 workload；不生成假样本。"},
+    {"id": "PT603-V2-021", "phase": "E", "priority": "P0", "title": "候选源码绑定 release gate", "status": "DONE", "codeStatus": "DONE", "staticStatus": "PASS", "unitStatus": "NOT_RUN", "sourceFiles": ["Scripts/CI/validate_pt603_v2_release_gate.py", "Tests/CI/test_validate_pt603_v2_release_gate.py", "Data/pt603-v2-scope.json", "Data/pt603-v2-release-contract.json", "Data/pt603-v2-acceptance-matrix.json"], "notes": "门禁区分 working-tree/explicit candidate、parser/static/unit/external 状态，并包含 negative checks。"},
+    {"id": "PT603-V2-022", "phase": "E", "priority": "P0", "title": "V2 handoff 与 6.0.3 tag handoff", "status": "DONE", "codeStatus": "DONE", "staticStatus": "PASS", "unitStatus": "NOT_RUN", "sourceFiles": ["Data/pt603-v2-handoff.md", "README.md", "ROADMAP.md", "CHANGELOG.md", "RELEASE.md"], "notes": "完成 source/static/fixture/unit/device/performance 分流记录；不自动创建 tag。"}
+  ]
+}

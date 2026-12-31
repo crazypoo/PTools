@@ -10,6 +10,15 @@
 - ✅ 最终静态门禁要求 60 项任务完成、27 个直接生产消费者和 7 个 Demo 消费者有矩阵覆盖，并明确拒绝伪造性能数据。
 - ⬜ Xcode consumer、Archive、宿主 runtime、真机、视觉、Instruments 性能证据和正式 `6.0.3` tag 仍由 Jax 验收；未执行项保持 `PENDING_JAX`。
 
+## PTools 6.0.3 PT603-V2-001～022 PTCollectionView 事务/布局/生命周期收口
+
+- ✅ 阶段 A（001～007）：事务 receipt、内容提交、可见 Cell 绑定和 update coordinator 边界已完成。
+- ✅ 阶段 B（008～012）：瀑布流/Tag 几何、宽度与缓存签名、局部失效和 bounded LRU 已完成。
+- ✅ 阶段 C（013～016）：projection rebind、滚动/无限投影、自动滚动代际和拖拽旧代拒绝已完成。
+- ✅ 阶段 D（017～019）：PhotoKit indexPath lease、Smart Prefetch page gate、Skeleton token commit 和生命周期 teardown 已完成。
+- ✅ 阶段 E（020～022）：A/B harness、acceptance matrix、candidate-aware release gate、ledger 和 handoff 文档已完成静态收口。
+- ⬜ Xcode consumer、Archive、宿主 runtime、真机、视觉、Instruments 性能证据和正式 `6.0.3` tag 仍由 Jax 验收；本轮未将 `PENDING_JAX` 计为通过。
+
 当前 6.x 的唯一后续路线入口是 [PT6 V6 Roadmap](docs/PT6/PT6_V6_ROADMAP.md)。本文件后面的 5.x
 章节保留为历史时间线，不代表新的 6.0.0 API 计划。
 

@@ -18,6 +18,7 @@ final class PTCollectionAutoScrollCoordinator {
     private var isInteracting = false
     private var configuration = PTCollectionAutoScrollConfiguration()
     private var tickHandler: (@MainActor () -> Void)?
+    private var taskGeneration: UInt64 = 0
 
     func configure(_ configuration: PTCollectionAutoScrollConfiguration,
                    onTick: (@MainActor () -> Void)?) {
@@ -59,6 +60,8 @@ final class PTCollectionAutoScrollCoordinator {
     }
 
     func stop() {
+        taskGeneration &+= 1
+        if taskGeneration == 0 { taskGeneration = 1 }
         task?.cancel()
         task = nil
     }
@@ -68,6 +71,9 @@ final class PTCollectionAutoScrollCoordinator {
     }
 
     private func restartIfNeeded() {
+        taskGeneration &+= 1
+        if taskGeneration == 0 { taskGeneration = 1 }
+        let generation = taskGeneration
         task?.cancel()
         task = nil
         guard canRun else { return }
@@ -80,7 +86,9 @@ final class PTCollectionAutoScrollCoordinator {
                 } catch {
                     return
                 }
-                guard let self, !Task.isCancelled else { return }
+                guard let self,
+                      !Task.isCancelled,
+                      self.taskGeneration == generation else { return }
                 guard self.configuration.isEnabled,
                       !self.isPaused,
                       (!self.configuration.pausesWhenNotVisible || self.isVisible),

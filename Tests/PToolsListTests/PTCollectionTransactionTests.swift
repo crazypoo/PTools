@@ -71,6 +71,25 @@ final class PTCollectionTransactionTests: XCTestCase {
         adapter.finishRebind()
     }
 
+    func testInfiniteProjectionRebindCommitsMappingOnlyAtQueueBoundary() throws {
+        let rows = (0..<4).map { PTRows(title: "row-\($0)", diffId: "atomic-projection-\($0)") }
+        let section = PTSection(identifier: "atomic-projection-section", rows: rows)
+        let adapter = PTCollectionPresentationAdapter()
+        let configuration = PTCollectionScrollConfiguration(
+            style: .horizontalInfinite,
+            infinite: PTCollectionInfiniteConfiguration(maxProjectedItems: 12)
+        )
+        _ = try adapter.configure(sections: [section], configuration: configuration).get()
+        let physicalID = try XCTUnwrap(adapter.physicalRows.first)
+        let before = adapter.logicalID(for: physicalID)
+
+        XCTAssertTrue(adapter.requestRebind(around: 2))
+        XCTAssertEqual(adapter.logicalID(for: physicalID), before)
+        XCTAssertTrue(adapter.commitPendingRebind(configuration: configuration))
+        XCTAssertNotEqual(adapter.logicalID(for: physicalID), before)
+        adapter.finishRebind()
+    }
+
     func testRefreshRevisionInvalidatesPrefetchAdmissionWithoutChangingRowIdentity() {
         let row = PTRows(title: "prefetch", diffId: "prefetch-row")
         let store = PTCollectionModelStore()
@@ -101,6 +120,89 @@ final class PTCollectionTransactionTests: XCTestCase {
 
         diagnostics.setEnabled(false)
         XCTAssertEqual(diagnostics.snapshot(), PTCollectionPerformanceSnapshot())
+    }
+
+    func testModelStoreRejectsDuplicateInsertBatchAtomically() {
+        let existing = PTRows(title: "existing", diffId: "atomic-existing")
+        let section = PTSection(identifier: "atomic-section", rows: [existing])
+        let store = PTCollectionModelStore()
+        XCTAssertTrue(store.replace([section]))
+        let revision = store.revision
+
+        let first = PTRows(title: "first", diffId: "atomic-first")
+        let duplicate = PTRows(title: "duplicate", diffId: "atomic-first")
+        XCTAssertFalse(store.insert(rows: [first, duplicate],
+                                    in: PTSectionIdentifier("atomic-section"),
+                                    at: nil))
+        XCTAssertEqual(store.revision, revision)
+        XCTAssertNil(store.resolvedRow("atomic-first"))
+        XCTAssertEqual(store.rowIdentifiers(in: "atomic-section"),
+                       [PTRowIdentifier("atomic-existing")])
+    }
+
+    func testModelReceiptMatchesLogicalGeometryAndContentSignature() {
+        let row = PTRows(title: "receipt", ID: "ReceiptCell", diffId: "receipt-signature", diffHash: 1)
+        let section = PTSection(identifier: "receipt-signature-section",
+                                headerTitle: "Header",
+                                headerID: "HeaderID",
+                                rows: [row])
+        let store = PTCollectionModelStore()
+        XCTAssertTrue(store.replace([section]))
+        let receipt = store.makeReceipt()
+
+        XCTAssertTrue(receipt.matches([section]))
+        row.diffHash = 2
+        XCTAssertFalse(receipt.matches([section]))
+    }
+
+    func testStableAndPositionalContentCommandsDoNotMerge() async {
+        let diagnostics = PTCollectionUpdateDiagnostics { (sections: 0, items: 0) }
+        let coordinator = PTCollectionUpdateCoordinator(diagnostics: diagnostics)
+        var releaseStructure: (() -> Void)?
+        let structureExpectation = expectation(description: "structure finished")
+        let bodyExpectation = expectation(description: "both content bodies")
+        bodyExpectation.expectedFulfillmentCount = 2
+        let completionExpectation = expectation(description: "both content completions")
+        completionExpectation.expectedFulfillmentCount = 2
+
+        coordinator.enqueue(name: "hold") { finish in
+            releaseStructure = {
+                finish()
+                structureExpectation.fulfill()
+            }
+        }
+        coordinator.enqueueContent(name: "positional", body: { _, _, _, finish in
+            bodyExpectation.fulfill()
+            finish()
+        }, completion: {
+            completionExpectation.fulfill()
+        })
+        coordinator.enqueueContentByID(name: "stable",
+                                       rowIDs: ["stable-row"],
+                                       body: { _, rowIDs, _, finish in
+            XCTAssertEqual(rowIDs, ["stable-row"])
+            bodyExpectation.fulfill()
+            finish()
+        }, completion: {
+            completionExpectation.fulfill()
+        })
+
+        releaseStructure?()
+        await fulfillment(of: [structureExpectation, bodyExpectation, completionExpectation], timeout: 2)
+        XCTAssertEqual(coordinator.pendingOperationCount, 0)
+    }
+
+    func testDragSessionRejectsAStaleModelGeneration() {
+        let coordinator = PTCollectionDragCoordinator()
+        coordinator.begin(sourceRowIDs: ["drag-row"],
+                          sourceIndexPaths: [IndexPath(item: 0, section: 0)],
+                          isLocalSession: true,
+                          modelGeneration: 4) { _, _, _, _ in }
+        XCTAssertTrue(coordinator.isCurrent(modelGeneration: 4))
+        XCTAssertFalse(coordinator.isCurrent(modelGeneration: 5))
+        coordinator.end(phase: .cancelled, outcome: .cancelled) { _, _, _, _ in }
+        XCTAssertNil(coordinator.sessionID)
+        XCTAssertNil(coordinator.modelGeneration)
     }
 
     func testStableContentQueueKeepsLogicalIDsAcrossAQueuedStructureBarrier() async {
@@ -193,5 +295,38 @@ final class PTCollectionTransactionTests: XCTestCase {
         XCTAssertEqual(result.frames.count, 3)
         XCTAssertTrue(result.frames.allSatisfy { $0.width.isFinite && $0.height.isFinite })
         XCTAssertTrue(result.contentHeight.isFinite)
+    }
+
+    func testGeometryClampsNegativeSpacingWithoutNegativeFrames() {
+        let result = PTCollectionLayoutGeometry.grid(itemCount: 4,
+                                                     width: 320,
+                                                     itemHeight: 44,
+                                                     columnCount: 2,
+                                                     itemOriginalX: -12,
+                                                     topContentSpace: -8,
+                                                     bottomContentSpace: -4,
+                                                     itemLeadingSpace: -6,
+                                                     itemTrailingSpace: -3)
+        XCTAssertTrue(result.frames.allSatisfy {
+            $0.minX >= 0 && $0.minY >= 0 && $0.width > 0 && $0.height > 0
+        })
+        XCTAssertGreaterThanOrEqual(result.contentHeight, 0)
+    }
+
+    func testWaterfallCacheEvictsLeastRecentlyUsedEntry() {
+        let cache = PTCollectionWaterfallCacheStore(limit: 2)
+        let first = PTCollectionWaterfallCacheKey(section: 0, width: 320, version: 1)
+        let second = PTCollectionWaterfallCacheKey(section: 1, width: 320, version: 1)
+        let third = PTCollectionWaterfallCacheKey(section: 2, width: 320, version: 1)
+        let value = PTCollectionWaterfallCache()
+
+        cache.set(value, for: first)
+        cache.set(value, for: second)
+        XCTAssertNotNil(cache.value(for: first))
+        cache.set(value, for: third)
+
+        XCTAssertNotNil(cache.value(for: first))
+        XCTAssertNil(cache.value(for: second))
+        XCTAssertNotNil(cache.value(for: third))
     }
 }

@@ -17,6 +17,10 @@ PTools 支持中文、粤语、英文和西班牙语资源。当前代码基线�
 
 6.0.3 已完成 PT603-V1-001～060 的源码和静态收口，范围锁定在 PTCollectionView、直接关联的布局/滚动/Banner/Prefetch/Skeleton/Cell 协作者、Demo/测试和发布合同。稳定 ID、事务更新、增量 geometry、Banner projection、资源生命周期、Performance Lab、consumer acceptance matrix、A/B 模板和 candidate-aware release gate 由 `Data/pt603-v1-task-ledger.json` 跟踪；基准脚本不伪造耗时，Xcode、宿主、Archive、真机、视觉和 Instruments 证据保持 `PENDING_JAX`。6.0.2 tag 与历史 Debug 代码不被改写，正式 `6.0.3` tag 由 Jax 在外部验收后决定。
 
+### 6.0.3 PTCollectionView V2 transaction/layout closure boundary
+
+PT603-V2-001～022 已完成源码和静态收口，继续围绕事务投影、瀑布流/Tag 几何、滚动与拖拽代际、PhotoKit/Skeleton 生命周期、A/B harness 和发布门禁补齐 V1 的运行时边界。任务、范围、验收矩阵和交接记录分别见 `Data/pt603-v2-task-ledger.json`、`Data/pt603-v2-scope.json`、`Data/pt603-v2-acceptance-matrix.json` 和 `Data/pt603-v2-handoff.md`；Swift/Xcode、宿主、真机、Archive、视觉和 Instruments 证据保持 `PENDING_JAX`，正式 `6.0.3` tag 由 Jax 外部验收后决定。
+
 ### 6.0.2 Debug 专项 release boundary
 
 6.0.2 本轮范围锁定在 Debug 产品（PT602-V1-001～100、PT602-V2-001～027、PT602-V3-001～014、PT602-V4-001～008、PT602-V5-001～007），包括 Debug Dashboard、Inspector/Studio 诊断边界、性能/日志/Crash/Network 诊断和诊断包安全。业务模块、TabBar、Media、Auth、Database、YD1688 与 NeonOcean 不在本轮范围内。PT602-V5-001～007 的源码和静态门禁已完成；当前发行入口为 `Scripts/CI/validate_pt602_release_gate.py`，正式 `6.0.2` tag 需等待宿主工程、Archive、真机和性能验收后由 Jax 决定。

@@ -471,7 +471,7 @@ extension PTCollectionView {
         }
 
         if presentationAdapter.shouldRebind(physicalIndex: physicalIndex),
-           presentationAdapter.rebind(around: logicalPage, configuration: requestedScrollConfiguration) {
+           presentationAdapter.requestRebind(around: logicalPage) {
             // English: Rebinding changes only the physical projection. Submit
             // its Diffable snapshot through the same serial owner as all other
             // collection mutations, so a user update cannot race this apply.
@@ -481,8 +481,19 @@ extension PTCollectionView {
                     finish()
                     return
                 }
+                guard self.presentationAdapter.commitPendingRebind(configuration: self.requestedScrollConfiguration) else {
+                    finish()
+                    return
+                }
                 let sections = self.modelStore.resolvedSections(self.modelStore.sectionIdentifiers())
-                let snapshot = self.presentationAdapter.snapshot(for: sections)
+                var snapshot = self.presentationAdapter.snapshot(for: sections)
+                // Physical slot identities stay bounded across a rebind; the
+                // slot-to-logical mapping changed, so every slot must be
+                // reconfigured even though Diffable sees the same IDs.
+                let physicalIDs = snapshot.itemIdentifiers
+                if !physicalIDs.isEmpty {
+                    snapshot.reconfigureItemIdentifiers(physicalIDs)
+                }
                 self.didSetInitialPage = false
                 self.applySnapshot(snapshot, animatingDifferences: false) { [weak self] in
                     guard let self else {

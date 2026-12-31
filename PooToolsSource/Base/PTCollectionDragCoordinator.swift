@@ -15,16 +15,23 @@ final class PTCollectionDragCoordinator {
     private(set) var sourceRowIDs: [PTRowIdentifier] = []
     private(set) var sourceIndexPaths: [IndexPath] = []
     private(set) var isLocalSession = false
+    private(set) var modelGeneration: UInt64?
 
     func begin(sourceRowIDs: [PTRowIdentifier],
                sourceIndexPaths: [IndexPath],
                isLocalSession: Bool,
+               modelGeneration: UInt64,
                emit: (PTCollectionDragPhase, PTCollectionDragOutcome, IndexPath?, IndexPath?) -> Void) {
         sessionID = UUID().uuidString
         self.sourceRowIDs = sourceRowIDs
         self.sourceIndexPaths = sourceIndexPaths
         self.isLocalSession = isLocalSession
+        self.modelGeneration = modelGeneration
         emit(.began, .pending, nil, nil)
+    }
+
+    func isCurrent(modelGeneration: UInt64) -> Bool {
+        self.modelGeneration == modelGeneration
     }
 
     func update(phase: PTCollectionDragPhase,
@@ -47,6 +54,7 @@ final class PTCollectionDragCoordinator {
         sourceRowIDs = []
         sourceIndexPaths = []
         isLocalSession = false
+        modelGeneration = nil
     }
 }
 

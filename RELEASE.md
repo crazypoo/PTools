@@ -11,6 +11,12 @@
 - [x] PT603-V1-053～060（阶段 F）已完成 Performance Lab/压力入口、consumer acceptance matrix、真机 A/B 模板、release contract、candidate-aware final gate 和 60 项 ledger 收口。
 - [ ] Xcode consumer、Archive、宿主、真机、视觉、Instruments 性能证据和正式 `6.0.3` tag 仍由 Jax 验收；不以静态准备冒充性能收益，本轮不自动创建 tag。
 
+## 6.0.3 PTCollectionView V2
+
+- [x] PT603-V2-001～022 的 5 个阶段已完成源码与静态收口：事务/receipt、布局几何与缓存、projection/滚动/拖拽代际、PhotoKit/Skeleton 生命周期、A/B harness 和 candidate-aware gate。
+- [x] `Data/pt603-v2-task-ledger.json`、`Data/pt603-v2-scope.json`、`Data/pt603-v2-acceptance-matrix.json`、`Data/pt603-v2-release-contract.json` 和 `Data/pt603-v2-handoff.md` 已形成可追溯交接证据；A/B 脚本在没有真实同设备样本时保持 `PENDING_JAX`，不伪造通过。
+- [ ] Xcode consumer、Archive、宿主 runtime、真机、视觉、Instruments 性能证据和正式 `6.0.3` tag 仍由 Jax 验收；本轮不自动创建 tag、不推送远端。
+
 ## 6.0.1
 
 - [x] `VERSION`、README、ROADMAP、CHANGELOG 和 PT601-V1 状态/追踪文档已同步到 `6.0.1`。

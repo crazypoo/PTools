@@ -21,7 +21,6 @@ private final class PTCollectionSkeletonArbiterState {
     var baselineSnapshotItemCount = 0
     var observedSnapshotApplyCount = 0
     var observedSnapshotItemCount = 0
-    var snapshotMonitorTask: Task<Void, Never>?
     var auxiliaryViewWasHidden: Bool?
     var auxiliaryViewWasInteractive: Bool?
 
@@ -58,41 +57,6 @@ private extension PTCollectionView {
                 snapshot?.numberOfItems ?? 0)
     }
 
-    func cancelSkeletonSnapshotMonitor() {
-        skeletonArbiterState.snapshotMonitorTask?.cancel()
-        skeletonArbiterState.snapshotMonitorTask = nil
-    }
-
-    func beginSkeletonSnapshotMonitor(for token: PTCollectionSkeletonRequestToken) {
-        cancelSkeletonSnapshotMonitor()
-        let baseline = skeletonArbiterState.baselineSnapshotApplyCount
-        skeletonArbiterState.snapshotMonitorTask = Task { @MainActor [weak self] in
-            while !Task.isCancelled {
-                guard let self,
-                      self.skeletonArbiterState.activeToken == token,
-                      self.presentationCoordinator.skeletonRequested else { return }
-
-                // One monitor per active session; back off while detached so a
-                // hidden Lab/list does not consume a foreground task budget.
-                let interval: Duration = self.window == nil ? .milliseconds(250) : .milliseconds(32)
-                try? await Task.sleep(for: interval)
-                guard !Task.isCancelled,
-                      self.skeletonArbiterState.activeToken == token,
-                      self.presentationCoordinator.skeletonRequested else { return }
-
-                let metrics = self.skeletonSnapshotMetrics()
-                self.skeletonArbiterState.observedSnapshotApplyCount = metrics.applyCount
-                self.skeletonArbiterState.observedSnapshotItemCount = metrics.itemCount
-
-                // A cached snapshot that existed before show must not dismiss a
-                // new session. Only a real post-show apply with content commits.
-                if metrics.applyCount > baseline, metrics.itemCount > 0 {
-                    _ = self.commitSkeleton(requestToken: token)
-                    return
-                }
-            }
-        }
-    }
 }
 
 @MainActor
@@ -110,6 +74,27 @@ extension PTCollectionView {
                 state.observedSnapshotApplyCount,
                 state.baselineSnapshotItemCount,
                 state.observedSnapshotItemCount)
+    }
+
+    // Snapshot completion captures this token at apply admission. A later
+    // skeleton request therefore cannot be dismissed by an older apply.
+    func skeletonRequestTokenForSnapshotApply() -> PTCollectionSkeletonRequestToken? {
+        guard presentationCoordinator.skeletonRequested else { return nil }
+        return skeletonArbiterState.activeToken
+    }
+
+    @discardableResult
+    func commitSkeletonForSnapshotApply(requestToken: PTCollectionSkeletonRequestToken?,
+                                        itemCount: Int) -> Bool {
+        guard let requestToken,
+              itemCount > 0,
+              skeletonArbiterState.activeToken == requestToken,
+              presentationCoordinator.skeletonRequested else { return false }
+        let state = skeletonArbiterState
+        let metrics = skeletonSnapshotMetrics()
+        state.observedSnapshotApplyCount = metrics.applyCount
+        state.observedSnapshotItemCount = itemCount
+        return commitSkeleton(requestToken: requestToken)
     }
 }
 
@@ -149,7 +134,6 @@ extension PTCollectionView {
 
         skeletonShowTask?.cancel()
         skeletonMinimumVisibleTask?.cancel()
-        cancelSkeletonSnapshotMonitor()
         activeSkeletonConfiguration = configuration
         activeSkeletonItemCount = itemCount.map { min(max($0, 1), 50) }
         state.activeToken = token
@@ -212,6 +196,12 @@ extension PTCollectionView {
 
         if configuration.showDelay > 0 {
             skeletonShowTask = Task { @MainActor [weak self] in
+                defer {
+                    if let self,
+                       self.skeletonArbiterState.activeToken == token {
+                        self.skeletonShowTask = nil
+                    }
+                }
                 do {
                     try await Task.sleep(for: .seconds(configuration.showDelay))
                     guard !Task.isCancelled else { return }
@@ -220,9 +210,9 @@ extension PTCollectionView {
                     // Cancellation is expected when a fast request finishes
                     // before the delayed overlay becomes visible.
                 }
-                self?.skeletonShowTask = nil
             }
         } else {
+            skeletonShowTask = nil
             show()
         }
 
@@ -254,7 +244,9 @@ extension PTCollectionView {
 
         skeletonShowTask?.cancel()
         skeletonShowTask = nil
-        cancelSkeletonSnapshotMonitor()
+        skeletonMinimumVisibleTask?.cancel()
+        skeletonMinimumVisibleTask = nil
+        skeletonMinimumVisibleGeneration = nil
         let configuration = activeSkeletonConfiguration
         let token = presentationCoordinator.endSkeleton()
         state.lastToken = state.activeToken ?? state.lastToken
@@ -278,8 +270,15 @@ extension PTCollectionView {
             return
         }
 
-        skeletonMinimumVisibleTask?.cancel()
+        skeletonMinimumVisibleGeneration = token
         skeletonMinimumVisibleTask = Task { @MainActor [weak self] in
+            defer {
+                if let self,
+                   self.skeletonMinimumVisibleGeneration == token {
+                    self.skeletonMinimumVisibleTask = nil
+                    self.skeletonMinimumVisibleGeneration = nil
+                }
+            }
             do {
                 try await Task.sleep(for: .seconds(remaining))
                 guard !Task.isCancelled else { return }
@@ -288,6 +287,54 @@ extension PTCollectionView {
                 // A newer generation owns the overlay after cancellation.
             }
         }
+    }
+
+    // Lifecycle teardown must not leave a delayed show/minimum-duration task
+    // owning the view after it leaves the window. This path intentionally
+    // aborts immediately; unlike a user-requested hide it does not animate or
+    // wait for anti-flicker timing.
+    func abortSkeletonSessionForLifecycle() {
+        let state = skeletonArbiterState
+        skeletonShowTask?.cancel()
+        skeletonShowTask = nil
+        skeletonMinimumVisibleTask?.cancel()
+        skeletonMinimumVisibleTask = nil
+        skeletonMinimumVisibleGeneration = nil
+
+        if presentationCoordinator.skeletonRequested {
+            _ = presentationCoordinator.endSkeleton()
+        } else {
+            presentationCoordinator.invalidate()
+        }
+        state.activeToken = nil
+        state.activePresentationGeneration = nil
+        skeletonIsPending = false
+        isSkeletonVisible = false
+        activeSkeletonItemCount = nil
+        activeSkeletonConfiguration = nil
+        skeletonVisibleSince = nil
+
+        guard skeletonUnderlyingCollectionAlpha != nil || !skeletonOverlayView.isHidden else {
+            autoScrollCoordinator.resume()
+            return
+        }
+        skeletonOverlayView.stopShimmer()
+        skeletonOverlayView.isHidden = true
+        skeletonOverlayView.alpha = 1
+        skeletonOverlayView.interactionPolicy = .passthrough
+        skeletonOverlayView.isUserInteractionEnabled = false
+        skeletonOverlayView.isAccessibilityElement = false
+        collectionView.alpha = skeletonUnderlyingCollectionAlpha ?? 1
+        skeletonUnderlyingCollectionAlpha = nil
+        if let wasHidden = state.auxiliaryViewWasHidden {
+            indexContainerView.isHidden = wasHidden
+        }
+        if let wasInteractive = state.auxiliaryViewWasInteractive {
+            indexContainerView.isUserInteractionEnabled = wasInteractive
+        }
+        state.auxiliaryViewWasHidden = nil
+        state.auxiliaryViewWasInteractive = nil
+        autoScrollCoordinator.resume()
     }
 
     /// Commits the current real snapshot and dismisses the overlay. This is
@@ -360,6 +407,7 @@ extension PTCollectionView {
         activeSkeletonConfiguration = nil
         skeletonVisibleSince = nil
         skeletonMinimumVisibleTask = nil
+        skeletonMinimumVisibleGeneration = nil
         let duration = configuration?.transition.duration ?? 0
         let hide = { @MainActor [weak self] in
             guard let self else { return }

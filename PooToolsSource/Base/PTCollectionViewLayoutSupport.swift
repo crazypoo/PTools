@@ -28,24 +28,88 @@ struct PTCollectionWaterfallCacheKey: Hashable {
     let width: CGFloat
     let version: Int
     let layoutRevision: UInt64
+    let signature: UInt64
 
-    init(section: Int, width: CGFloat, version: Int, layoutRevision: UInt64 = 0) {
+    init(section: Int,
+         width: CGFloat,
+         version: Int,
+         layoutRevision: UInt64 = 0,
+         signature: UInt64 = 0) {
         self.section = section
         self.sectionIdentifier = nil
         self.width = width
         self.version = version
         self.layoutRevision = layoutRevision
+        self.signature = signature
     }
 
     init(section: Int,
          sectionIdentifier: PTSectionIdentifier,
          width: CGFloat,
          version: Int,
-         layoutRevision: UInt64 = 0) {
+         layoutRevision: UInt64 = 0,
+         signature: UInt64 = 0) {
         self.section = section
         self.sectionIdentifier = sectionIdentifier
         self.width = width
         self.version = version
         self.layoutRevision = layoutRevision
+        self.signature = signature
+    }
+}
+
+// English: Waterfall geometry is more expensive than a normal section layout,
+// so keep a real access-ordered cache instead of evicting an arbitrary
+// Dictionary key. The cache remains MainActor-owned with the collection view.
+// 中文：瀑布流几何比普通 Section 更昂贵，使用真正的访问顺序缓存，避免随机淘汰字典键。
+@MainActor
+final class PTCollectionWaterfallCacheStore {
+    private let limit: Int
+    private var values: [PTCollectionWaterfallCacheKey: PTCollectionWaterfallCache] = [:]
+    private var accessOrder: [PTCollectionWaterfallCacheKey] = []
+
+    init(limit: Int = 50) {
+        self.limit = max(1, limit)
+    }
+
+    var count: Int { values.count }
+
+    func value(for key: PTCollectionWaterfallCacheKey) -> PTCollectionWaterfallCache? {
+        guard let value = values[key] else { return nil }
+        touch(key)
+        return value
+    }
+
+    func entries() -> [(key: PTCollectionWaterfallCacheKey, value: PTCollectionWaterfallCache)] {
+        values.map { (key: $0.key, value: $0.value) }
+    }
+
+    func set(_ value: PTCollectionWaterfallCache, for key: PTCollectionWaterfallCacheKey) {
+        values[key] = value
+        touch(key)
+        while values.count > limit, let oldest = accessOrder.first {
+            accessOrder.removeFirst()
+            values.removeValue(forKey: oldest)
+        }
+    }
+
+    func remove(for key: PTCollectionWaterfallCacheKey) {
+        values.removeValue(forKey: key)
+        accessOrder.removeAll { $0 == key }
+    }
+
+    func removeAll() {
+        values.removeAll(keepingCapacity: true)
+        accessOrder.removeAll(keepingCapacity: true)
+    }
+
+    func removeAll(where shouldRemove: (PTCollectionWaterfallCacheKey) -> Bool) {
+        let keys = values.keys.filter(shouldRemove)
+        for key in keys { remove(for: key) }
+    }
+
+    private func touch(_ key: PTCollectionWaterfallCacheKey) {
+        accessOrder.removeAll { $0 == key }
+        accessOrder.append(key)
     }
 }

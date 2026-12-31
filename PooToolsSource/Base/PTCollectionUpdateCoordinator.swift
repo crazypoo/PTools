@@ -28,13 +28,29 @@ final class PTCollectionUpdateCoordinator {
     typealias StableContentBody = @MainActor (Set<PTSectionIdentifier>, Set<PTRowIdentifier>, Bool, @escaping Completion) -> Void
     typealias ModelMutation = @MainActor () -> Void
 
+    private enum ContentCommandMode: Equatable {
+        case positional
+        case stable
+    }
+
+    private enum ContentCommand {
+        case positional(ContentBody)
+        case stable(StableContentBody)
+
+        var mode: ContentCommandMode {
+            switch self {
+            case .positional: return .positional
+            case .stable: return .stable
+            }
+        }
+    }
+
     private final class PendingOperation {
         let id: UInt64
         let name: String
         let kind: PTCollectionUpdateKind
         var body: OperationBody?
-        var contentBody: ContentBody?
-        var stableContentBody: StableContentBody?
+        var contentCommand: ContentCommand?
         var sections: Set<Int>
         var items: Set<IndexPath>
         var sectionIDs: Set<PTSectionIdentifier>
@@ -47,8 +63,7 @@ final class PTCollectionUpdateCoordinator {
              name: String,
              kind: PTCollectionUpdateKind,
              body: OperationBody? = nil,
-             contentBody: ContentBody? = nil,
-             stableContentBody: StableContentBody? = nil,
+             contentCommand: ContentCommand? = nil,
              sections: Set<Int> = [],
              items: Set<IndexPath> = [],
              sectionIDs: Set<PTSectionIdentifier> = [],
@@ -58,8 +73,7 @@ final class PTCollectionUpdateCoordinator {
             self.name = name
             self.kind = kind
             self.body = body
-            self.contentBody = contentBody
-            self.stableContentBody = stableContentBody
+            self.contentCommand = contentCommand
             self.sections = sections
             self.items = items
             self.sectionIDs = sectionIDs
@@ -76,6 +90,7 @@ final class PTCollectionUpdateCoordinator {
     private var pendingHead = 0
     private var nextOperationID: UInt64 = 0
     private var isExecuting = false
+    private var isDrainingCompletions = false
     private let diagnostics: PTCollectionUpdateDiagnostics
 
     private(set) var activeOperationID: UInt64?
@@ -95,15 +110,27 @@ final class PTCollectionUpdateCoordinator {
     // actualización UIKit ya iniciada termina mediante su puerta de finalización.
     // 中文：列表释放时丢弃尚未执行的更新；已经开始的 UIKit 更新仍通过完成门正常收口。
     func cancelPending() {
-        pendingOperations.dropFirst(pendingHead).forEach { operation in
-            operation.body = nil
-            operation.contentBody = nil
-            operation.stableContentBody = nil
-            operation.modelMutations.removeAll()
-            operation.completions.removeAll()
-        }
+        let queuedOperations = Array(pendingOperations.dropFirst(pendingHead))
         pendingOperations.removeAll()
         pendingHead = 0
+        guard !queuedOperations.isEmpty else { return }
+
+        isDrainingCompletions = true
+        for operation in queuedOperations {
+            diagnostics.record(operationID: operation.id,
+                               operation: operation.name,
+                               kind: operation.kind,
+                               state: "cancel",
+                               pendingCount: pendingOperationCount)
+            let completions = operation.completions
+            operation.body = nil
+            operation.contentCommand = nil
+            operation.modelMutations.removeAll()
+            operation.completions.removeAll()
+            completions.forEach { $0() }
+        }
+        isDrainingCompletions = false
+        processNextIfNeeded()
     }
 
     func enqueue(name: String,
@@ -143,7 +170,8 @@ final class PTCollectionUpdateCoordinator {
         let sectionSet = Set(sections)
         let itemSet = Set(items)
         if let pendingIndex = lastPendingIndex,
-           pendingOperations[pendingIndex].kind == .content {
+           pendingOperations[pendingIndex].kind == .content,
+           pendingOperations[pendingIndex].contentCommand?.mode == .positional {
             let operation = pendingOperations[pendingIndex]
             operation.sections.formUnion(sectionSet)
             operation.items.formUnion(itemSet)
@@ -151,9 +179,6 @@ final class PTCollectionUpdateCoordinator {
             // English: All content APIs share the same stable-ID batch body; keep the first body when merging.
             // Español: Todas las API de contenido comparten el mismo cuerpo por IDs; conserva el primero al combinar.
             // 中文：所有内容 API 共用稳定 ID 批处理逻辑，合并时保留第一个 body。
-            if operation.contentBody == nil {
-                operation.contentBody = body
-            }
             if let completion { operation.completions.append(completion) }
             diagnostics.record(operationID: operation.id,
                                operation: operation.name,
@@ -170,7 +195,7 @@ final class PTCollectionUpdateCoordinator {
         let operation = PendingOperation(id: nextOperationID,
                                          name: name,
                                          kind: .content,
-                                         contentBody: body,
+                                         contentCommand: .positional(body),
                                          sections: sectionSet,
                                          items: itemSet,
                                          invalidatesLayout: invalidateLayout)
@@ -199,14 +224,12 @@ final class PTCollectionUpdateCoordinator {
                             body: @escaping StableContentBody,
                             completion: Completion? = nil) {
         if let pendingIndex = lastPendingIndex,
-           pendingOperations[pendingIndex].kind == .content {
+           pendingOperations[pendingIndex].kind == .content,
+           pendingOperations[pendingIndex].contentCommand?.mode == .stable {
             let operation = pendingOperations[pendingIndex]
             operation.sectionIDs.formUnion(sectionIDs)
             operation.rowIDs.formUnion(rowIDs)
             operation.invalidatesLayout = operation.invalidatesLayout || invalidateLayout
-            if operation.stableContentBody == nil {
-                operation.stableContentBody = body
-            }
             if let modelUpdate { operation.modelMutations.append(modelUpdate) }
             if let completion { operation.completions.append(completion) }
             diagnostics.record(operationID: operation.id,
@@ -222,7 +245,7 @@ final class PTCollectionUpdateCoordinator {
         let operation = PendingOperation(id: nextOperationID,
                                          name: name,
                                          kind: .content,
-                                         stableContentBody: body,
+                                         contentCommand: .stable(body),
                                          sectionIDs: sectionIDs,
                                          rowIDs: rowIDs,
                                          invalidatesLayout: invalidateLayout)
@@ -238,7 +261,7 @@ final class PTCollectionUpdateCoordinator {
     }
 
     private func processNextIfNeeded() {
-        guard !isExecuting, pendingHead < pendingOperations.count else { return }
+        guard !isExecuting, !isDrainingCompletions, pendingHead < pendingOperations.count else { return }
         let operation = pendingOperations[pendingHead]
         pendingHead += 1
         compactQueueIfNeeded()
@@ -264,15 +287,20 @@ final class PTCollectionUpdateCoordinator {
                                     kind: operation.kind,
                                     state: "finish",
                                     pendingCount: self.pendingOperationCount)
-            operation.completions.forEach { $0() }
+            let completions = operation.completions
+            operation.completions.removeAll()
+            self.isDrainingCompletions = true
+            completions.forEach { $0() }
+            self.isDrainingCompletions = false
             self.processNextIfNeeded()
         }
         operation.modelMutations.forEach { $0() }
-        if let stableContentBody = operation.stableContentBody {
-            stableContentBody(operation.sectionIDs, operation.rowIDs, operation.invalidatesLayout, finish)
-        } else if let contentBody = operation.contentBody {
-            contentBody(operation.sections, operation.items, operation.invalidatesLayout, finish)
-        } else {
+        switch operation.contentCommand {
+        case .stable(let body):
+            body(operation.sectionIDs, operation.rowIDs, operation.invalidatesLayout, finish)
+        case .positional(let body):
+            body(operation.sections, operation.items, operation.invalidatesLayout, finish)
+        case nil:
             operation.body?(finish)
         }
     }

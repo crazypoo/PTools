@@ -15,7 +15,28 @@ struct PTCollectionRowReceipt: Sendable, Equatable {
     let contentRevision: UInt64
     let diffHash: Int
     let reuseID: String
+    let cellClassSignature: String
+    let nibName: String
 }
+
+/// Immutable geometry and supplementary metadata for one committed section.
+/// Keeping this separate from the mutable PTSection prevents a receipt from
+/// retaining any business object while still making no-op and reuse decisions
+/// deterministic.
+struct PTCollectionSectionReceipt: Sendable, Equatable {
+    let layoutVersion: Int
+    let headerTitle: String?
+    let headerID: String?
+    let footerID: String?
+    let headerReuseID: String?
+    let footerReuseID: String?
+    let headerClassSignature: String?
+    let footerClassSignature: String?
+    let headerHeight: Double?
+    let footerHeight: Double?
+    let rowIdentifiers: [PTRowIdentifier]
+}
+
 /// Immutable metadata for one committed logical collection state.
 struct PTCollectionModelReceipt: Sendable, Equatable {
     let revision: UInt64
@@ -23,6 +44,61 @@ struct PTCollectionModelReceipt: Sendable, Equatable {
     let rowIdentifiers: [PTRowIdentifier]
     let rowMetadata: [PTRowIdentifier: PTCollectionRowReceipt]
     let sectionLayoutVersions: [PTSectionIdentifier: Int]
+    let sectionMetadata: [PTSectionIdentifier: PTCollectionSectionReceipt]
+
+    /// Compare a prospective model against the committed logical state. The
+    /// revision is deliberately ignored: a caller may rebuild equivalent model
+    /// instances without forcing a Diffable transaction.
+    @MainActor
+    func matches(_ models: [PTSection]) -> Bool {
+        let nextSectionIDs = models.map { PTSectionIdentifier($0.identifier) }
+        guard nextSectionIDs == sectionIdentifiers else { return false }
+
+        let nextRowIDs = models.flatMap { ($0.rows ?? []).map { PTRowIdentifier($0.diffId) } }
+        guard nextRowIDs == rowIdentifiers else { return false }
+
+        for section in models {
+            let sectionID = PTSectionIdentifier(section.identifier)
+            guard let previous = sectionMetadata[sectionID] else { return false }
+            let next = PTCollectionModelReceipt.sectionReceipt(for: section)
+            guard previous == next else { return false }
+
+            for row in section.rows ?? [] {
+                let rowID = PTRowIdentifier(row.diffId)
+                guard let previousRow = rowMetadata[rowID] else { return false }
+                guard previousRow.diffHash == row.diffHash,
+                      previousRow.reuseID == row.reuseID,
+                      previousRow.cellClassSignature == PTCollectionModelReceipt.cellClassSignature(for: row),
+                      previousRow.nibName == row.nibName else {
+                    return false
+                }
+            }
+        }
+        return true
+    }
+
+    @MainActor
+    static func cellClassSignature(for row: PTRows) -> String {
+        guard let cellClass = row.cellClass else { return "" }
+        return String(reflecting: cellClass)
+    }
+
+    @MainActor
+    static func sectionReceipt(for section: PTSection) -> PTCollectionSectionReceipt {
+        PTCollectionSectionReceipt(
+            layoutVersion: section.layoutVersion,
+            headerTitle: section.headerTitle,
+            headerID: section.headerID,
+            footerID: section.footerID,
+            headerReuseID: section.headerReuseID,
+            footerReuseID: section.footerReuseID,
+            headerClassSignature: section.headerClass.map { String(reflecting: $0) },
+            footerClassSignature: section.footerClass.map { String(reflecting: $0) },
+            headerHeight: section.headerHeight.map(Double.init),
+            footerHeight: section.footerHeight.map(Double.init),
+            rowIdentifiers: (section.rows ?? []).map { PTRowIdentifier($0.diffId) }
+        )
+    }
 }
 
 // English: The MainActor store is the single mutable content source for PTCollectionView.
@@ -50,7 +126,9 @@ final class PTCollectionModelStore {
     private var sectionRevisions: [PTSectionIdentifier: UInt64] = [:]
     private(set) var revision: UInt64 = 0
 
-    func replace(_ models: [PTSection]) {
+    @discardableResult
+    func replace(_ models: [PTSection]) -> Bool {
+        guard validate(models) else { return false }
         bumpRevision()
         sectionOrder.removeAll(keepingCapacity: true)
         sectionPositions.removeAll(keepingCapacity: true)
@@ -85,30 +163,53 @@ final class PTCollectionModelStore {
             section.rows = acceptedRows
         }
         rebuildSectionPositions()
+        return true
     }
 
     // English: Replace mutable row values while preserving section order and stable identities.
     // Español: Reemplaza los valores mutables de las filas y conserva el orden de las secciones y sus identidades estables.
     // 中文：更新可变 Row 内容，同时保留 Section 顺序和稳定身份。
-    func update(rows updatedRows: [PTRows]) {
-        guard !updatedRows.isEmpty else { return }
-        bumpRevision()
+    @discardableResult
+    func update(rows updatedRows: [PTRows]) -> Bool {
+        guard !updatedRows.isEmpty else { return false }
+
+        // Group by section first. This keeps each section's value-type payload
+        // copied at most once instead of once per row in a batch update.
+        var updatesBySection: [PTSectionIdentifier: [(position: Int, rowID: PTRowIdentifier, row: PTRows)]] = [:]
+        var incomingIDs = Set<PTRowIdentifier>()
         for row in updatedRows {
             let rowID = PTRowIdentifier(row.diffId)
-            guard let location = rowLocations[rowID] else { continue }
-            rows[rowID] = row
-            rowRevisions[rowID] = revision
-            replaceRowInSection(row, rowID: rowID, location: location)
+            guard incomingIDs.insert(rowID).inserted,
+                  let location = rowLocations[rowID] else { return false }
+            updatesBySection[location.section, default: []].append((location.position, rowID, row))
         }
+        guard !updatesBySection.isEmpty else { return false }
+
+        bumpRevision()
+        for (sectionID, updates) in updatesBySection {
+            guard let section = sections[sectionID], var values = section.rows else { continue }
+            for update in updates where values.indices.contains(update.position) {
+                guard PTRowIdentifier(values[update.position].diffId) == update.rowID else { continue }
+                values[update.position] = update.row
+                rows[update.rowID] = update.row
+                rowRevisions[update.rowID] = revision
+            }
+            section.rows = values
+        }
+        return true
     }
 
-    func update(row: PTRows) {
+    @discardableResult
+    func update(row: PTRows) -> Bool {
         update(rows: [row])
     }
 
-    func update(section: PTSection) {
+    @discardableResult
+    func update(section: PTSection) -> Bool {
         let sectionID = PTSectionIdentifier(section.identifier)
-        guard !sectionID.rawValue.isEmpty else { return }
+        let incomingRows = section.rows ?? []
+        guard !sectionID.rawValue.isEmpty,
+              validateRows(incomingRows, allowingExistingRowsOwnedBy: sectionID) else { return false }
         bumpRevision()
 
         if sections[sectionID] == nil {
@@ -118,8 +219,9 @@ final class PTCollectionModelStore {
         }
         sections[sectionID] = section
         sectionRevisions[sectionID] = revision
-        installRows(section.rows ?? [], in: sectionID)
+        installRows(incomingRows, in: sectionID)
         rebuildSectionPositions()
+        return true
     }
 
     func updateItemContent(at indexPath: IndexPath, using row: PTRows) {
@@ -128,43 +230,43 @@ final class PTCollectionModelStore {
         update(row: row)
     }
 
-    func insert(rows insertedRows: [PTRows], in sectionID: PTSectionIdentifier, at index: Int?) {
-        guard sections[sectionID] != nil, !insertedRows.isEmpty else { return }
-        let uniqueRows = insertedRows.filter { row in
-            let rowID = PTRowIdentifier(row.diffId)
-            return !rowID.rawValue.isEmpty && rows[rowID] == nil
-        }
-        guard !uniqueRows.isEmpty else { return }
+    @discardableResult
+    func insert(rows insertedRows: [PTRows], in sectionID: PTSectionIdentifier, at index: Int?) -> Bool {
+        guard sections[sectionID] != nil,
+              !insertedRows.isEmpty,
+              validateRows(insertedRows, allowingExistingRowsOwnedBy: nil) else { return false }
         bumpRevision()
 
-        let newIDs = uniqueRows.map { PTRowIdentifier($0.diffId) }
+        let newIDs = insertedRows.map { PTRowIdentifier($0.diffId) }
         var current = rowOrder[sectionID] ?? []
         let insertionIndex = min(max(index ?? current.count, 0), current.count)
         current.insert(contentsOf: newIDs, at: insertionIndex)
         rowOrder[sectionID] = current
-        for row in uniqueRows {
+        for row in insertedRows {
             let rowID = PTRowIdentifier(row.diffId)
             rows[rowID] = row
             rowRevisions[rowID] = revision
         }
         rebuildRowsAndLocations(for: sectionID)
         rebuildSectionPositions()
+        return true
     }
 
-    func insert(sections insertedSections: [PTSection], at index: Int?) {
-        guard !insertedSections.isEmpty else { return }
+    @discardableResult
+    func insert(sections insertedSections: [PTSection], at index: Int?) -> Bool {
+        guard !insertedSections.isEmpty,
+              validateInsertedSections(insertedSections) else { return false }
         let insertionIndex = min(max(index ?? sectionOrder.count, 0), sectionOrder.count)
-        var offset = 0
-        for section in insertedSections {
+        bumpRevision()
+        for (offset, section) in insertedSections.enumerated() {
             let sectionID = PTSectionIdentifier(section.identifier)
-            guard !sectionID.rawValue.isEmpty, sections[sectionID] == nil else { continue }
-            update(section: section)
-            guard let appendedIndex = sectionOrder.firstIndex(of: sectionID) else { continue }
-            sectionOrder.remove(at: appendedIndex)
             sectionOrder.insert(sectionID, at: min(insertionIndex + offset, sectionOrder.count))
-            offset += 1
+            sections[sectionID] = section
+            sectionRevisions[sectionID] = revision
+            installRows(section.rows ?? [], in: sectionID)
         }
         rebuildSectionPositions()
+        return true
     }
 
     func remove(rows removedRows: [PTRowIdentifier], from sectionID: PTSectionIdentifier) {
@@ -323,22 +425,74 @@ final class PTCollectionModelStore {
             guard let row = rows[rowID] else { continue }
             metadata[rowID] = PTCollectionRowReceipt(contentRevision: rowRevisions[rowID] ?? 0,
                                                      diffHash: row.diffHash,
-                                                     reuseID: row.reuseID)
+                                                     reuseID: row.reuseID,
+                                                     cellClassSignature: PTCollectionModelReceipt.cellClassSignature(for: row),
+                                                     nibName: row.nibName)
         }
         let layoutVersions = Dictionary<PTSectionIdentifier, Int>(uniqueKeysWithValues: sectionOrder.compactMap { sectionID in
             guard let section = sections[sectionID] else { return nil }
             return (sectionID, section.layoutVersion)
         })
+        let sectionMetadata = Dictionary<PTSectionIdentifier, PTCollectionSectionReceipt>(uniqueKeysWithValues: sectionOrder.compactMap { sectionID in
+            guard let section = sections[sectionID] else { return nil }
+            return (sectionID, PTCollectionModelReceipt.sectionReceipt(for: section))
+        })
         return PTCollectionModelReceipt(revision: revision,
                                         sectionIdentifiers: sectionOrder,
                                         rowIdentifiers: rowOrder.flatMap(\.value),
                                         rowMetadata: metadata,
-                                        sectionLayoutVersions: layoutVersions)
+                                        sectionLayoutVersions: layoutVersions,
+                                        sectionMetadata: sectionMetadata)
     }
 
     private func bumpRevision() {
         revision &+= 1
         if revision == 0 { revision = 1 }
+    }
+
+    private func validate(_ models: [PTSection]) -> Bool {
+        var sectionIDs = Set<PTSectionIdentifier>()
+        var rowIDs = Set<PTRowIdentifier>()
+        for section in models {
+            let sectionID = PTSectionIdentifier(section.identifier)
+            guard !sectionID.rawValue.isEmpty, sectionIDs.insert(sectionID).inserted else { return false }
+            for row in section.rows ?? [] {
+                let rowID = PTRowIdentifier(row.diffId)
+                guard !rowID.rawValue.isEmpty, rowIDs.insert(rowID).inserted else { return false }
+            }
+        }
+        return true
+    }
+
+    private func validateRows(_ values: [PTRows],
+                              allowingExistingRowsOwnedBy owner: PTSectionIdentifier?) -> Bool {
+        var incoming = Set<PTRowIdentifier>()
+        for row in values {
+            let rowID = PTRowIdentifier(row.diffId)
+            guard !rowID.rawValue.isEmpty, incoming.insert(rowID).inserted else { return false }
+            if let existingLocation = rowLocations[rowID] {
+                guard let owner, existingLocation.section == owner else { return false }
+            }
+        }
+        return true
+    }
+
+    private func validateInsertedSections(_ values: [PTSection]) -> Bool {
+        var incomingSections = Set<PTSectionIdentifier>()
+        var incomingRows = Set<PTRowIdentifier>()
+        for section in values {
+            let sectionID = PTSectionIdentifier(section.identifier)
+            guard !sectionID.rawValue.isEmpty,
+                  incomingSections.insert(sectionID).inserted,
+                  sections[sectionID] == nil else { return false }
+            for row in section.rows ?? [] {
+                let rowID = PTRowIdentifier(row.diffId)
+                guard !rowID.rawValue.isEmpty,
+                      incomingRows.insert(rowID).inserted,
+                      rows[rowID] == nil else { return false }
+            }
+        }
+        return true
     }
 
     private func installRows(_ values: [PTRows], in sectionID: PTSectionIdentifier) {

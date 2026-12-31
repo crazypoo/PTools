@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "schema": "PT603-V2-Collection-Scope/1",
+  "plan": "PTools_6.0.3_V2_PTCollectionView_Transaction_Projection_Layout_Performance_Closure_Plan.md",
+  "version": "6.0.3",
+  "baseline": {
+    "commit": "fd851d48b5be252cc1c2a5b67bf33c4ac257a1d6",
+    "tree": "03b6b83b36e49626f9cbdfde87e79b09ed37cfba",
+    "tag": "6.0.2"
+  },
+  "allowedChangedPrefixes": [
+    "PooToolsSource/Base/PTCollection",
+    "PooToolsSource/Category/UICollectionView+PTEX.swift",
+    "Tests/PToolsListTests/",
+    "Tests/Fixtures/PT603CollectionAB/",
+    "Tests/CI/test_validate_pt603_v2_release_gate.py",
+    "Scripts/CI/pt603_v2_",
+    "Scripts/CI/validate_pt603_v2_",
+    "Data/pt603-v2-"
+  ],
+  "allowedDocumentation": ["README.md", "ROADMAP.md", "CHANGELOG.md", "RELEASE.md"],
+  "protectedPrefixes": [
+    "PooToolsSource/Debug/",
+    "PooToolsSource/DebugCrash/",
+    "PooToolsSource/DebugFile/",
+    "PooToolsSource/DebugLibs/",
+    "PooToolsSource/DebugNetwork/",
+    "PooToolsSource/DebugPerformance/",
+    "PooToolsSource/DebugUserDefault/"
+  ],
+  "v1ResidualCrosswalk": [
+    {"v1": "001..008", "v2": "020..022", "reason": "静态 fixture/门禁需要真实 A/B 入口和 candidate 绑定"},
+    {"v1": "009..020", "v2": "001..007", "reason": "事务 owner、stale ID、binding receipt 和 changed-only correctness"},
+    {"v1": "021..032", "v2": "008..012", "reason": "native geometry、Waterfall prefix 和局部 cache invalidation"},
+    {"v1": "033..042", "v2": "013..016", "reason": "projection、snap、auto-scroll 和 drag session"},
+    {"v1": "043..052", "v2": "017..019", "reason": "PhotoKit lease、pagination single-flight、Skeleton lifecycle"},
+    {"v1": "053..060", "v2": "020..022", "reason": "运行 harness、release gate 和 handoff"}
+  ],
+  "directProductionConsumers": {"source": "Data/pt603-v1-scope.json", "count": 27},
+  "demoConsumers": {"source": "Data/pt603-v1-scope.json", "count": 7},
+  "externalValidation": "PENDING_JAX"
+}
