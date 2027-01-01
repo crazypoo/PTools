@@ -41,6 +41,16 @@ public final class PTFormView: UIView {
         let bindingToken: UUID
     }
 
+    private struct PendingFocus {
+        let requestID: UUID
+        let fieldID: PTFormFieldID
+        let fieldIncarnation: UInt64
+        let indexPath: IndexPath
+        let expectedBindingToken: UUID?
+        let expectedEditSessionToken: UUID?
+        let originFieldID: PTFormFieldID?
+    }
+
     public let form: PTFormEngine
     public let listView: PTCollectionView
     public let rendererRegistry: PTFormFieldRendererRegistry
@@ -57,7 +67,11 @@ public final class PTFormView: UIView {
     private let keyboardCoordinator = PTFormKeyboardCoordinator()
     private let collectionAdapter: PTFormCollectionAdapter
     private var cachedFields: [PTFormFieldID: PTFormField] = [:]
+    // The latest build is used only while configuring cell accessory state.
+    // Focus resolution itself is always gated by the applied snapshot below.
     private var latestLocations: [PTFormFieldLocation] = []
+    private var appliedLocations: [PTFormFieldLocation] = []
+    private var appliedFieldIncarnations: [PTFormFieldID: UInt64] = [:]
     private var validationIssues: [PTFormFieldID: String] = [:]
     private var announcedIssueIDs: Set<PTFormFieldID> = []
     private var refreshTask: Task<Void, Never>?
@@ -79,6 +93,7 @@ public final class PTFormView: UIView {
     private var deferredCompositionRefreshPending = false
     private var deferredCompositionRefresh: DeferredCompositionRefresh?
     private var focusRequestID = UUID()
+    private var pendingFocus: PendingFocus?
     private var submitReceipt: UUID?
     // The UI renders one immutable form snapshot at a time.  Validation issues
     // from a different engine revision are kept out of that snapshot even if a
@@ -191,8 +206,8 @@ public final class PTFormView: UIView {
                            themeAdapter: self.formTheme,
                            environment: self.formEnvironment(),
                            keyboardCoordinator: self.keyboardCoordinator,
-                           hasPrevious: self.focusableLocation(for: field.id, step: -1) != nil,
-                           hasNext: self.focusableLocation(for: field.id, step: 1) != nil,
+                           hasPrevious: self.renderFocusableLocation(for: field.id, step: -1) != nil,
+                           hasNext: self.renderFocusableLocation(for: field.id, step: 1) != nil,
                            fieldIncarnation: fieldIncarnation,
                            editSessionToken: self.expectedEditSessionTokens[field.id],
                            onChange: { [weak self] value, bindingToken in
@@ -231,6 +246,13 @@ public final class PTFormView: UIView {
     }
 
     public func refresh() async {
+        // A focus receipt is tied to the currently applied snapshot. A new
+        // build supersedes it; otherwise a delayed cell lookup could focus a
+        // location from the previous presentation after the model changes.
+        if pendingFocus != nil {
+            focusRequestID = UUID()
+            pendingFocus = nil
+        }
         refreshTicket &+= 1
         let ticket = refreshTicket
         let focusIntent = currentFocusIntent()
@@ -306,6 +328,8 @@ public final class PTFormView: UIView {
                                                        configuration: configuration,
                                                        themeAdapter: formTheme,
                                                        validationIssues: snapshotIssues)
+        let snapshotLocations = collectionAdapter.locations(for: snapshot)
+        let snapshotFieldIncarnations = snapshot.fieldIncarnations
         // Diffable may still be holding the old cell immediately after this
         // call. Restore focus only from the latest apply completion and only
         // when the same field still represents the user's editing intent.
@@ -314,10 +338,13 @@ public final class PTFormView: UIView {
                                       finishTask: { [weak self, focusIntent, ticket] _ in
             guard let self,
                   ticket == self.refreshTicket else { return }
+            self.appliedLocations = snapshotLocations
+            self.appliedFieldIncarnations = snapshotFieldIncarnations
             // A deferred refresh is consumed only from the current
             // presentation completion. A cancelled/superseded build above
             // leaves the pending owner untouched for the next refresh.
-            if self.deferredCompositionRefreshPending {
+            let deferredTicket = self.deferredCompositionRefresh?.refreshTicket ?? ticket
+            if self.deferredCompositionRefreshPending, deferredTicket <= ticket {
                 self.deferredCompositionRefreshPending = false
                 self.deferredCompositionRefresh = nil
                 self.deferredCompositionRefreshTask?.cancel()
@@ -450,9 +477,7 @@ public final class PTFormView: UIView {
                 try? await self.form.setFieldLoading(false, for: id, using: lease)
                 await self.form.releaseFieldMutation(lease)
             }
-            guard self.isCurrentActionOwner(for: id, receipt: receipt, leaseID: lease?.id) else {
-                return false
-            }
+            guard self.isCurrentActionOwner(for: id, receipt: receipt) else { return false }
             self.invalidateAction(for: id, receipt: receipt)
             return true
         }
@@ -485,7 +510,7 @@ public final class PTFormView: UIView {
             }
             if await cleanup() { await refresh() }
         } catch {
-            let wasCurrent = isCurrentActionOwner(for: id, receipt: receipt, leaseID: lease?.id)
+            let wasCurrent = isCurrentActionOwner(for: id, receipt: receipt)
             if await cleanup() { await refresh() }
             if wasCurrent, !isMutationInvalidated(error), !isCancellation(error) {
                 PTFeedbackCenter.shared.emit(.error)
@@ -601,9 +626,11 @@ public final class PTFormView: UIView {
                     }
                     await self.form.releaseFieldMutation(lease)
                 }
-                guard self.isCurrentFieldMutationOwner(for: id,
-                                                       receipt: receipt,
-                                                       leaseID: lease?.id) else { return false }
+                // The allocated lease may still be absent from the UI owner
+                // when admission loses its cell binding. The receipt itself
+                // is the ownership gate for cleanup; a newer receipt must
+                // never be touched after the actor await above.
+                guard self.isCurrentFieldMutationOwner(for: id, receipt: receipt) else { return false }
                 self.fieldMutationReceipts[id] = nil
                 self.fieldMutationOwnersByReceipt.removeValue(forKey: receipt)
                 self.fieldMutationTasks[id] = nil
@@ -773,13 +800,13 @@ public final class PTFormView: UIView {
 
     public func focusField(_ id: PTFormFieldID) {
         guard let location = appliedLocation(for: id,
-                                            fieldIncarnation: renderedFieldIncarnations[id]) else { return }
+                                            fieldIncarnation: appliedFieldIncarnations[id]) else { return }
         focus(location: location)
     }
 
     public func scrollToField(_ id: PTFormFieldID, animated: Bool = true) {
         guard let location = appliedLocation(for: id,
-                                            fieldIncarnation: renderedFieldIncarnations[id]) else { return }
+                                            fieldIncarnation: appliedFieldIncarnations[id]) else { return }
         listView.contentCollectionView.scrollToItem(at: IndexPath(item: location.itemIndex,
                                                                   section: location.sectionIndex),
                                                     at: .centeredVertically,
@@ -788,54 +815,108 @@ public final class PTFormView: UIView {
 
     private func focus(location: PTFormFieldLocation) {
         focus(location: location,
-              expectedFieldIncarnation: renderedFieldIncarnations[location.fieldID])
+              expectedFieldIncarnation: appliedFieldIncarnations[location.fieldID])
     }
 
     private func focus(location: PTFormFieldLocation,
                        expectedFieldIncarnation: UInt64?,
                        expectedBindingToken: UUID? = nil,
                        expectedEditSessionToken: UUID? = nil) {
+        guard let expectedFieldIncarnation,
+              appliedFieldIncarnations[location.fieldID] == expectedFieldIncarnation else { return }
         let requestID = UUID()
         focusRequestID = requestID
         let originFieldID = currentlyFocusedFieldID()
+        let indexPath = IndexPath(item: location.itemIndex, section: location.sectionIndex)
+        pendingFocus = PendingFocus(requestID: requestID,
+                                    fieldID: location.fieldID,
+                                    fieldIncarnation: expectedFieldIncarnation,
+                                    indexPath: indexPath,
+                                    expectedBindingToken: expectedBindingToken,
+                                    expectedEditSessionToken: expectedEditSessionToken,
+                                    originFieldID: originFieldID)
         Task { @MainActor [weak self] in
             await Task.yield()
-            guard let self,
-                  self.focusRequestID == requestID,
-                  let currentIncarnation = self.renderedFieldIncarnations[location.fieldID],
-                  currentIncarnation == expectedFieldIncarnation,
-                  let resolvedLocation = self.appliedLocation(for: location.fieldID,
-                                                              fieldIncarnation: currentIncarnation) else { return }
-            if let currentFieldID = self.currentlyFocusedFieldID(),
-               currentFieldID != location.fieldID,
-               currentFieldID != originFieldID {
+            await self?.resolvePendingFocus(requestID)
+        }
+    }
+
+    private func resolvePendingFocus(_ requestID: UUID) async {
+        guard isCurrentPendingFocus(requestID),
+              let pending = pendingFocus,
+              let location = appliedLocation(for: pending.fieldID,
+                                             fieldIncarnation: pending.fieldIncarnation),
+              IndexPath(item: location.itemIndex, section: location.sectionIndex) == pending.indexPath,
+              isFocusOwnerStillValid(pending) else {
+            finishPendingFocus(requestID)
+            return
+        }
+
+        let collectionView = listView.contentCollectionView
+        // There is exactly one scroll request for this focus receipt. UIKit may
+        // create the cell only after the animated scroll has laid out; the
+        // bounded retry below waits for that cell without issuing another
+        // scroll that could fight a newer user gesture.
+        collectionView.scrollToItem(at: pending.indexPath,
+                                     at: .centeredVertically,
+                                     animated: true)
+
+        for attempt in 0..<24 {
+            if attempt > 0 {
+                try? await Task.sleep(nanoseconds: 16_000_000)
+            }
+            guard isCurrentPendingFocus(requestID),
+                  let pending = pendingFocus,
+                  let location = appliedLocation(for: pending.fieldID,
+                                                 fieldIncarnation: pending.fieldIncarnation),
+                  IndexPath(item: location.itemIndex, section: location.sectionIndex) == pending.indexPath,
+                  isFocusOwnerStillValid(pending) else {
+                finishPendingFocus(requestID)
                 return
             }
-            if let expectedEditSessionToken {
-                guard self.expectedEditSessionTokens[location.fieldID] == expectedEditSessionToken,
-                      !self.dismissedEditSessions.contains(expectedEditSessionToken) else { return }
+
+            collectionView.layoutIfNeeded()
+            guard let cell = collectionView.cellForItem(at: pending.indexPath) as? PTFormFieldCell,
+                  cell.boundFieldID == pending.fieldID,
+                  cell.boundFieldIncarnation == pending.fieldIncarnation,
+                  pending.expectedBindingToken == nil || cell.renderBindingToken == pending.expectedBindingToken,
+                  pending.expectedEditSessionToken == nil || cell.editSessionToken == pending.expectedEditSessionToken else {
+                continue
             }
-            let resolvedIndexPath = IndexPath(item: resolvedLocation.itemIndex,
-                                              section: resolvedLocation.sectionIndex)
-            self.listView.contentCollectionView.scrollToItem(at: resolvedIndexPath,
-                                                              at: .centeredVertically,
-                                                              animated: true)
-            self.listView.contentCollectionView.layoutIfNeeded()
-            guard self.focusRequestID == requestID,
-                  let currentCell = self.listView.contentCollectionView.cellForItem(at: resolvedIndexPath) as? PTFormFieldCell,
-                  currentCell.boundFieldID == location.fieldID,
-                  currentCell.boundFieldIncarnation == currentIncarnation,
-                  expectedBindingToken == nil || currentCell.renderBindingToken == expectedBindingToken,
-                  expectedEditSessionToken == nil || currentCell.editSessionToken == expectedEditSessionToken else { return }
-            currentCell.focusField()
+            finishPendingFocus(requestID)
+            cell.focusField()
+            return
         }
+        finishPendingFocus(requestID)
+    }
+
+    private func isCurrentPendingFocus(_ requestID: UUID) -> Bool {
+        focusRequestID == requestID && pendingFocus?.requestID == requestID
+    }
+
+    private func isFocusOwnerStillValid(_ pending: PendingFocus) -> Bool {
+        if let currentFieldID = currentlyFocusedFieldID(),
+           currentFieldID != pending.fieldID,
+           currentFieldID != pending.originFieldID {
+            return false
+        }
+        if let expectedEditSessionToken = pending.expectedEditSessionToken {
+            guard expectedEditSessionTokens[pending.fieldID] == expectedEditSessionToken,
+                  !dismissedEditSessions.contains(expectedEditSessionToken) else { return false }
+        }
+        return true
+    }
+
+    private func finishPendingFocus(_ requestID: UUID) {
+        guard pendingFocus?.requestID == requestID else { return }
+        pendingFocus = nil
     }
 
     private func appliedLocation(for id: PTFormFieldID,
                                 fieldIncarnation: UInt64?) -> PTFormFieldLocation? {
         guard let fieldIncarnation,
-              renderedFieldIncarnations[id] == fieldIncarnation,
-              let location = latestLocations.first(where: { $0.fieldID == id }) else { return nil }
+              appliedFieldIncarnations[id] == fieldIncarnation,
+              let location = appliedLocations.first(where: { $0.fieldID == id }) else { return nil }
         let collectionView = listView.contentCollectionView
         guard location.sectionIndex >= 0,
               location.sectionIndex < collectionView.numberOfSections,
@@ -857,7 +938,7 @@ public final class PTFormView: UIView {
             guard cell.isEditingField,
                   let fieldID = cell.boundFieldID,
                   let fieldIncarnation = cell.boundFieldIncarnation,
-                  renderedFieldIncarnations[fieldID] == fieldIncarnation else { continue }
+                  appliedFieldIncarnations[fieldID] == fieldIncarnation else { continue }
             return FocusIntent(fieldID: fieldID,
                                wasEditing: true,
                                hadMarkedText: cell.hasMarkedText,
@@ -868,8 +949,8 @@ public final class PTFormView: UIView {
     }
 
     private func shouldRestoreFocus(_ intent: FocusIntent) -> Bool {
-        guard let location = appliedLocation(for: intent.fieldID,
-                                            fieldIncarnation: intent.fieldIncarnation) else { return false }
+        guard appliedLocation(for: intent.fieldID,
+                              fieldIncarnation: intent.fieldIncarnation) != nil else { return false }
         // If the user explicitly hid the keyboard while an async refresh was
         // pending, do not resurrect it. A still-first-responder cell is already
         // the authoritative editing owner and needs no second focus call.
@@ -877,16 +958,12 @@ public final class PTFormView: UIView {
         if currentlyFocusedFieldID() != nil { return false }
         if dismissedEditSessions.contains(intent.editSessionToken) { return false }
         guard !intent.hadMarkedText else { return false }
-        guard let cell = listView.contentCollectionView.cellForItem(at: IndexPath(item: location.itemIndex,
-                                                                                    section: location.sectionIndex)) as? PTFormFieldCell,
-              cell.boundFieldID == intent.fieldID,
-              cell.boundFieldIncarnation == intent.fieldIncarnation,
-              cell.editSessionToken == intent.editSessionToken else { return false }
-        return true
+        return expectedEditSessionTokens[intent.fieldID] == intent.editSessionToken
     }
 
     private func dismissUserEditing() {
         focusRequestID = UUID()
+        pendingFocus = nil
         if let intent = currentFocusIntent() {
             rememberDismissedEditSession(intent.editSessionToken)
             expectedEditSessionTokens[intent.fieldID] = nil
@@ -903,6 +980,10 @@ public final class PTFormView: UIView {
                   .first(where: { $0.boundFieldID == focusIntent.fieldID
                       && $0.boundFieldIncarnation == focusIntent.fieldIncarnation
                       && $0.isEditingField })?.renderBindingToken else {
+            return
+        }
+        if let current = deferredCompositionRefresh,
+           current.refreshTicket > ticket {
             return
         }
         deferredCompositionRefreshPending = true
@@ -965,12 +1046,14 @@ public final class PTFormView: UIView {
               renderedFieldBindings[fieldID] == bindingToken else { return }
         if isEditing {
             focusRequestID = UUID()
+            pendingFocus = nil
             expectedEditSessionTokens[fieldID] = token
             dismissedEditSessions.remove(token)
             dismissedEditSessionOrder.removeAll { $0 == token }
             return
         }
         rememberDismissedEditSession(token)
+        pendingFocus = nil
         if expectedEditSessionTokens[fieldID] == token {
             expectedEditSessionTokens.removeValue(forKey: fieldID)
         }
@@ -1014,8 +1097,8 @@ public final class PTFormView: UIView {
         guard deferredCompositionRefreshPending,
               window != nil,
               !isHidden,
-              currentFocusIntent()?.hadMarkedText != true else { return }
-        deferredCompositionRefreshTask?.cancel()
+              currentFocusIntent()?.hadMarkedText != true,
+              deferredCompositionRefreshTask == nil else { return }
         let taskToken = UUID()
         deferredCompositionRefreshTaskToken = taskToken
         deferredCompositionRefreshTask = Task { @MainActor [weak self] in
@@ -1050,12 +1133,14 @@ public final class PTFormView: UIView {
     private func restoreFocusIfNeeded(for intent: FocusIntent) {
         guard let location = appliedLocation(for: intent.fieldID,
                                             fieldIncarnation: intent.fieldIncarnation) else { return }
-        let indexPath = IndexPath(item: location.itemIndex, section: location.sectionIndex)
-        guard let cell = listView.contentCollectionView.cellForItem(at: indexPath) as? PTFormFieldCell,
-              cell.boundFieldID == intent.fieldID,
-              cell.boundFieldIncarnation == intent.fieldIncarnation,
-              cell.editSessionToken == intent.editSessionToken,
-              !cell.isEditingField else { return }
+        if let cell = listView.contentCollectionView.cellForItem(at: IndexPath(item: location.itemIndex,
+                                                                                section: location.sectionIndex)) as? PTFormFieldCell,
+           cell.boundFieldID == intent.fieldID,
+           cell.boundFieldIncarnation == intent.fieldIncarnation,
+           cell.editSessionToken == intent.editSessionToken,
+           cell.isEditingField {
+            return
+        }
         focus(location: location,
               expectedFieldIncarnation: intent.fieldIncarnation,
               expectedEditSessionToken: intent.editSessionToken)
@@ -1107,8 +1192,25 @@ public final class PTFormView: UIView {
     }
 
     private func focusableLocation(for id: PTFormFieldID, step: Int) -> PTFormFieldLocation? {
-        let locations = latestLocations.filter { location in
-            guard renderedFieldIncarnations[location.fieldID] != nil,
+        focusableLocation(for: id,
+                          step: step,
+                          locations: appliedLocations,
+                          fieldIncarnations: appliedFieldIncarnations)
+    }
+
+    private func renderFocusableLocation(for id: PTFormFieldID, step: Int) -> PTFormFieldLocation? {
+        focusableLocation(for: id,
+                          step: step,
+                          locations: latestLocations,
+                          fieldIncarnations: renderedFieldIncarnations)
+    }
+
+    private func focusableLocation(for id: PTFormFieldID,
+                                   step: Int,
+                                   locations candidateLocations: [PTFormFieldLocation],
+                                   fieldIncarnations: [PTFormFieldID: UInt64]) -> PTFormFieldLocation? {
+        let locations = candidateLocations.filter { location in
+            guard fieldIncarnations[location.fieldID] != nil,
                   location.sectionIndex >= 0,
                   location.sectionIndex < listView.contentCollectionView.numberOfSections,
                   location.itemIndex >= 0,

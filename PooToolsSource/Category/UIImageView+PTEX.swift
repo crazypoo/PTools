@@ -492,11 +492,17 @@ public extension UIImageView {
             isPlaying = true
         }
         let expectedGeneration = wasPlaying ? generationBefore : generationBefore &+ 1
+        guard gifPlaybackGeneration == expectedGeneration,
+              gifBindingID == bindingBefore,
+              isPlaying,
+              loopCount != 0 else { return }
         if loopCount != 0 && isDisplayedInScreen(self) {
             startDisplay()
         }
         guard gifPlaybackGeneration == expectedGeneration,
-              gifBindingID == bindingBefore else { return }
+              gifBindingID == bindingBefore,
+              isPlaying,
+              loopCount != 0 else { return }
         animationManager?.startTimerIfNeeded()
     }
     

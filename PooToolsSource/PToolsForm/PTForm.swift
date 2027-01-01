@@ -544,11 +544,8 @@ public actor PTFormEngine {
     private func validateFieldMutation(_ lease: PTFormMutationLease,
                                        allowsCommittedPhase: Bool = true) throws {
         guard let field = fields[lease.fieldID],
-              field.isEnabled,
-              !field.isReadOnly,
               !hostLoadingFields.contains(lease.fieldID),
-              field.actionID == lease.actionID,
-              (!lease.requiresVisibleField || isVisibleInCurrentSnapshot(lease.fieldID)) else {
+              field.actionID == lease.actionID else {
             throw PTFormError.mutationInvalidated
         }
         let generation = generations[lease.fieldID, default: 0]
@@ -559,6 +556,17 @@ public actor PTFormEngine {
               fieldMutationLeases[lease.fieldID] == lease,
               isBeforeCommit || (allowsCommittedPhase && isAfterCommit) else {
             throw PTFormError.mutationInvalidated
+        }
+        // Visibility and editability admit the pre-commit operation. Once
+        // this exact lease has committed, a value may legitimately hide its
+        // own field/section; cleanup and the committed receipt must still be
+        // allowed to finish without treating that success as invalidation.
+        if isBeforeCommit {
+            guard field.isEnabled,
+                  !field.isReadOnly,
+                  (!lease.requiresVisibleField || isVisibleInCurrentSnapshot(lease.fieldID)) else {
+                throw PTFormError.mutationInvalidated
+            }
         }
     }
 

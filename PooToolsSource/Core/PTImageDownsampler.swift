@@ -147,7 +147,12 @@ public enum PTImageDownsampler {
         let sourceEdge = max(sourceWidth, sourceHeight)
         guard sourceEdge.isFinite, sourceEdge > 0 else { return nil }
 
-        let allowedEdge = min(Double(budget.maximumPixelSize),
+        // ImageIO's thumbnail option is a maximum, not an instruction to
+        // enlarge a small source.  Include the source edge explicitly so the
+        // preflight budget cannot turn a 64x64 image into a fictitious 4096x4096
+        // allocation when no target size was supplied.
+        let allowedEdge = min(sourceEdge,
+                              Double(budget.maximumPixelSize),
                               Double(widthLimit) * sourceEdge / sourceWidth,
                               Double(heightLimit) * sourceEdge / sourceHeight)
         guard allowedEdge.isFinite, allowedEdge > 0 else { return nil }

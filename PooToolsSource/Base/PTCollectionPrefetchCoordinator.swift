@@ -188,7 +188,8 @@ final class PTCollectionPhotoPrefetchCoordinator {
             // request, so only an explicit removeAll may perform that cleanup.
             return
         }
-        setAuthoritativeWindow(authoritativeEntries)
+        setAuthoritativeWindow(authoritativeEntriesForCancellation(authoritativeEntries,
+                                                                   cancelledIndexPaths: Set(indexPaths)))
         var seenIndexPaths = Set<IndexPath>()
         for indexPath in indexPaths where seenIndexPaths.insert(indexPath).inserted {
             if cancellationQuarantineActive {
@@ -225,6 +226,24 @@ final class PTCollectionPhotoPrefetchCoordinator {
             }
             guard var leaseIDs = leaseIDsByIndexPath[indexPath],
                   !leaseIDs.isEmpty else { continue }
+            // A visible/current-window path still has a live demand even when
+            // UIKit emits a cancellation for an older prefetch callback. The
+            // callback has no request identity, so never release the current
+            // owner merely because the path is still hot.
+            if authoritativeHotIndexPaths.contains(indexPath) {
+                continue
+            }
+            let activeLeaseIDs = leaseIDs.filter { leaseID in
+                guard let lease = leases[leaseID] else { return false }
+                return !lease.isReleased
+            }
+            // More than one queued lease (or a released tombstone beside an
+            // active lease) is not attributable to this identity-free cancel.
+            // Preserve the queue and fail closed for this path.
+            guard activeLeaseIDs.count == 1, leaseIDs.count == 1 else {
+                shieldAmbiguousPath(indexPath, leaseIDs: leaseIDs)
+                continue
+            }
             let leaseID = leaseIDs[0]
             guard let lease = leases[leaseID] else {
                 // The mapping is stale but the callback is still ambiguous;
@@ -478,11 +497,15 @@ final class PTCollectionPhotoPrefetchCoordinator {
               cachedTargetSize != .zero,
               !quarantineOrder.isEmpty else { return }
 
-        var cursor = 0
-        while cursor < quarantineOrder.count {
-            let indexPath = quarantineOrder[cursor]
+        let orderedQuarantine = quarantineOrder.sorted { lhs, rhs in
+            let lhsHot = protectingIndexPaths.contains(lhs)
+            let rhsHot = protectingIndexPaths.contains(rhs)
+            if lhsHot != rhsHot { return lhsHot && !rhsHot }
+            return (lastUseTickByIndexPath[lhs] ?? 0) > (lastUseTickByIndexPath[rhs] ?? 0)
+        }
+        for indexPath in orderedQuarantine {
             guard let entry = quarantinedEntries[indexPath] else {
-                quarantineOrder.remove(at: cursor)
+                quarantineOrder.removeAll { $0 == indexPath }
                 continue
             }
             guard entry.generation == generation, entry.targetSize == cachedTargetSize else {
@@ -491,7 +514,6 @@ final class PTCollectionPhotoPrefetchCoordinator {
             }
             ensureLogicalCapacity(protecting: protectingIndexPaths.union([indexPath]))
             guard canRetainLease(for: indexPath) else {
-                cursor += 1
                 continue
             }
 
@@ -516,7 +538,6 @@ final class PTCollectionPhotoPrefetchCoordinator {
                 }
             }
             guard !acquiredIdentifiers.isEmpty else {
-                cursor += 1
                 continue
             }
 
@@ -572,6 +593,39 @@ final class PTCollectionPhotoPrefetchCoordinator {
         lastUseTickByIndexPath = lastUseTickByIndexPath.filter {
             activePaths.contains($0.key)
         }
+    }
+
+    /// Cancellation callbacks do not carry the request identity. Keep the
+    /// supplied visible window first, then retain only still-active,
+    /// non-cancelled logical paths in recent-use order. This preserves a
+    /// nearby prefetch lease without restoring the unbounded historical union
+    /// that V7 removed.
+    private func authoritativeEntriesForCancellation(
+        _ visibleEntries: [(indexPath: IndexPath, asset: PHAsset)],
+        cancelledIndexPaths: Set<IndexPath>
+    ) -> [(indexPath: IndexPath, asset: PHAsset)] {
+        var result: [(indexPath: IndexPath, asset: PHAsset)] = []
+        var seen = Set<IndexPath>()
+        for entry in visibleEntries where seen.insert(entry.indexPath).inserted {
+            result.append(entry)
+        }
+
+        let recentActivePaths = leaseIDsByIndexPath.keys
+            .filter { !cancelledIndexPaths.contains($0) && !seen.contains($0) && pathHasActiveLease($0) }
+            .sorted { (lastUseTickByIndexPath[$0] ?? 0) > (lastUseTickByIndexPath[$1] ?? 0) }
+
+        for indexPath in recentActivePaths.prefix(max(0, maximumRetainedIndexPaths - result.count)) {
+            guard let leaseID = (leaseIDsByIndexPath[indexPath] ?? []).first(where: {
+                guard let lease = leases[$0] else { return false }
+                return !lease.isReleased
+            }),
+                  let lease = leases[leaseID],
+                  let identifier = lease.assetIdentifiers.first,
+                  let asset = cachedAssets[identifier]?.asset,
+                  seen.insert(indexPath).inserted else { continue }
+            result.append((indexPath: indexPath, asset: asset))
+        }
+        return result
     }
 
     private func setAuthoritativeWindow(_ entries: [(indexPath: IndexPath, asset: PHAsset)]) {
@@ -664,22 +718,20 @@ final class PTCollectionPhotoPrefetchCoordinator {
         }
     }
 
-    /// Reclaims only cold logical paths after the cancellation shield has
-    /// entered fail-closed mode. Before that point an old UIKit cancellation
-    /// still has no identity, so reusing a path could let it consume a newer
-    /// lease. Once all later cancels are ignored, removing a cold path is safe
-    /// and lets a large prefetch window continue making progress.
+    /// Reclaims cold logical paths whenever there is safe local cancellation
+    /// evidence. A path is shielded before retirement so an old identity-free
+    /// callback cannot consume the next occupant. Once the bounded shield is
+    /// full, the coordinator enters global fail-closed mode and may retire any
+    /// non-hot cold path because later cancels are ignored for the session.
     private func ensureLogicalCapacity(protecting hotIndexPaths: Set<IndexPath>) {
         pruneRetiredLeasesIfNeeded(reserving: 1)
         pruneRetiredPathMappings(reserving: 1)
-        guard cancellationQuarantineActive else { return }
 
         while leases.count >= maximumRetainedLeases
                 || activeLogicalPathCount() >= maximumRetainedIndexPaths {
             guard let candidate = leaseIDsByIndexPath.keys
                 .filter({ indexPath in
                     !hotIndexPaths.contains(indexPath)
-                        && (cancellationQuarantineActive || !ambiguousIndexPaths.contains(indexPath))
                         && (leaseIDsByIndexPath[indexPath] ?? []).contains {
                             leases[$0]?.isReleased == false
                         }
@@ -687,8 +739,29 @@ final class PTCollectionPhotoPrefetchCoordinator {
                 .min(by: { (lastUseTickByIndexPath[$0] ?? 0) < (lastUseTickByIndexPath[$1] ?? 0) }) else {
                 return
             }
-            retireLogicalPath(candidate)
+            guard retireColdLogicalPath(candidate) else { return }
         }
+    }
+
+    private func retireColdLogicalPath(_ indexPath: IndexPath) -> Bool {
+        guard !cancellationQuarantineActive else {
+            retireLogicalPath(indexPath)
+            return true
+        }
+        if !ambiguousIndexPaths.contains(indexPath) {
+            let before = ambiguousIndexPaths.count
+            shieldAmbiguousPath(indexPath,
+                                leaseIDs: leaseIDsByIndexPath[indexPath] ?? [])
+            if !cancellationQuarantineActive,
+               !ambiguousIndexPaths.contains(indexPath),
+               ambiguousIndexPaths.count == before {
+                // The local shield could not represent this path yet; do not
+                // reuse its IndexPath while an old cancel remains ambiguous.
+                return false
+            }
+        }
+        retireLogicalPath(indexPath)
+        return true
     }
 
     private func retireLogicalPath(_ indexPath: IndexPath) {
