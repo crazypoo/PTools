@@ -21,6 +21,26 @@ public final class PTFormView: UIView {
         let fieldIncarnation: UInt64
     }
 
+    /// A UI receipt is admitted by a cell binding once, then remains owned by
+    /// the field incarnation/actor lease rather than by that particular cell
+    /// instance.  Loading reconfiguration and ordinary scrolling are therefore
+    /// allowed to replace the cell without cancelling a valid operation.
+    private struct MutationOwner {
+        let receipt: UUID
+        let fieldID: PTFormFieldID
+        var fieldIncarnation: UInt64?
+        var leaseID: UUID?
+        var isAdmitted = false
+    }
+
+    private struct DeferredCompositionRefresh {
+        let refreshTicket: UInt64
+        let fieldID: PTFormFieldID
+        let fieldIncarnation: UInt64
+        let editSessionToken: UUID
+        let bindingToken: UUID
+    }
+
     public let form: PTFormEngine
     public let listView: PTCollectionView
     public let rendererRegistry: PTFormFieldRendererRegistry
@@ -44,8 +64,10 @@ public final class PTFormView: UIView {
     private var refreshTicket: UInt64 = 0
     private var pendingFieldIDs: Set<PTFormFieldID> = []
     private var actionReceipts: [PTFormFieldID: UUID] = [:]
+    private var actionOwnersByReceipt: [UUID: MutationOwner] = [:]
     private var fieldMutationTasks: [PTFormFieldID: Task<Void, Never>] = [:]
     private var fieldMutationReceipts: [PTFormFieldID: UUID] = [:]
+    private var fieldMutationOwnersByReceipt: [UUID: MutationOwner] = [:]
     private var renderedFieldIncarnations: [PTFormFieldID: UInt64] = [:]
     private var renderedFieldBindings: [PTFormFieldID: UUID] = [:]
     private var dismissedEditSessions = Set<UUID>()
@@ -53,7 +75,10 @@ public final class PTFormView: UIView {
     private let maximumDismissedEditSessions = 64
     private var expectedEditSessionTokens: [PTFormFieldID: UUID] = [:]
     private var deferredCompositionRefreshTask: Task<Void, Never>?
+    private var deferredCompositionRefreshTaskToken: UUID?
     private var deferredCompositionRefreshPending = false
+    private var deferredCompositionRefresh: DeferredCompositionRefresh?
+    private var focusRequestID = UUID()
     private var submitReceipt: UUID?
     // The UI renders one immutable form snapshot at a time.  Validation issues
     // from a different engine revision are kept out of that snapshot even if a
@@ -157,7 +182,7 @@ public final class PTFormView: UIView {
                   let cell = collectionView.dequeueReusableCell(withReuseIdentifier: PTFormFieldCell.reuseID,
                                                                  for: indexPath) as? PTFormFieldCell else { return nil }
             let field = self.renderField(box.field)
-            let fieldIncarnation = self.renderedFieldIncarnations[box.field.id]
+            let fieldIncarnation = box.fieldIncarnation
             cell.configure(field: field,
                            sectionID: section.identifier,
                            renderer: self.rendererRegistry.renderer(for: field.rendererIdentifier,
@@ -183,6 +208,13 @@ public final class PTFormView: UIView {
                                                fieldIncarnation: fieldIncarnation,
                                                bindingToken: bindingToken)
            },
+                           onCompositionStateChanged: { [weak self] fieldID, fieldIncarnation, token, bindingToken, hasMarkedText in
+                self?.handleCompositionStateChange(fieldID: fieldID,
+                                                   fieldIncarnation: fieldIncarnation,
+                                                   token: token,
+                                                   bindingToken: bindingToken,
+                                                   hasMarkedText: hasMarkedText)
+           },
                            onPrevious: { [weak self] in self?.focusPrevious(after: field.id) },
                            onNext: { [weak self] in self?.focusNext(after: field.id) },
                            onDone: { [weak self] in self?.dismissUserEditing() })
@@ -190,8 +222,8 @@ public final class PTFormView: UIView {
             return cell
         }
         listView.collectionDidSelect = { [weak self] _, section, indexPath in
-            guard let field = (section.rows?[safe: indexPath.item]?.dataModel as? PTFormFieldBox)?.field else { return }
-            self?.dispatchAction(for: field)
+            guard let box = section.rows?[safe: indexPath.item]?.dataModel as? PTFormFieldBox else { return }
+            self?.dispatchAction(for: box.field, fieldIncarnation: box.fieldIncarnation)
         }
         refreshTask = Task { @MainActor [weak self] in
             await self?.refresh()
@@ -203,18 +235,16 @@ public final class PTFormView: UIView {
         let ticket = refreshTicket
         let focusIntent = currentFocusIntent()
         if focusIntent?.hadMarkedText == true {
-            deferredCompositionRefreshPending = true
+            markDeferredCompositionRefresh(ticket: ticket, focusIntent: focusIntent)
             deferRefreshUntilCompositionEnds()
             return
-        }
-        if deferredCompositionRefreshPending {
-            deferredCompositionRefreshPending = false
         }
         let snapshot = await form.makeSnapshot()
         guard ticket == refreshTicket,
               !Task.isCancelled else { return }
         if currentFocusIntent()?.hadMarkedText == true {
-            deferredCompositionRefreshPending = true
+            markDeferredCompositionRefresh(ticket: ticket,
+                                           focusIntent: currentFocusIntent())
             deferRefreshUntilCompositionEnds()
             return
         }
@@ -245,8 +275,26 @@ public final class PTFormView: UIView {
         for id in Array(actionReceipts.keys) {
             guard let field = cachedFields[id],
                   field.actionID != nil,
-                  snapshot.fieldIncarnations[id] != nil else {
+                  let snapshotIncarnation = snapshot.fieldIncarnations[id],
+                  let receipt = actionReceipts[id],
+                  let owner = actionOwnersByReceipt[receipt],
+                  owner.fieldIncarnation == nil || owner.fieldIncarnation == snapshotIncarnation else {
                 invalidateAction(for: id)
+                continue
+            }
+        }
+        for id in Array(fieldMutationReceipts.keys) {
+            guard let receipt = fieldMutationReceipts[id],
+                  let owner = fieldMutationOwnersByReceipt[receipt],
+                  let snapshotIncarnation = snapshot.fieldIncarnations[id],
+                  owner.fieldIncarnation == nil || owner.fieldIncarnation == snapshotIncarnation else {
+                let staleReceipt = fieldMutationReceipts[id]
+                fieldMutationTasks[id]?.cancel()
+                fieldMutationReceipts[id] = nil
+                if let staleReceipt {
+                    fieldMutationOwnersByReceipt.removeValue(forKey: staleReceipt)
+                }
+                pendingFieldIDs.remove(id)
                 continue
             }
         }
@@ -265,8 +313,18 @@ public final class PTFormView: UIView {
                                       animated: false,
                                       finishTask: { [weak self, focusIntent, ticket] _ in
             guard let self,
-                  ticket == self.refreshTicket,
-                  let focusIntent,
+                  ticket == self.refreshTicket else { return }
+            // A deferred refresh is consumed only from the current
+            // presentation completion. A cancelled/superseded build above
+            // leaves the pending owner untouched for the next refresh.
+            if self.deferredCompositionRefreshPending {
+                self.deferredCompositionRefreshPending = false
+                self.deferredCompositionRefresh = nil
+                self.deferredCompositionRefreshTask?.cancel()
+                self.deferredCompositionRefreshTask = nil
+                self.deferredCompositionRefreshTaskToken = nil
+            }
+            guard let focusIntent,
                   focusIntent.wasEditing,
                   self.shouldRestoreFocus(focusIntent) else { return }
             self.restoreFocusIfNeeded(for: focusIntent)
@@ -276,10 +334,51 @@ public final class PTFormView: UIView {
     private func invalidateAction(for id: PTFormFieldID, receipt: UUID? = nil) {
         guard let current = actionReceipts[id], receipt == nil || current == receipt else { return }
         actionReceipts[id] = nil
+        actionOwnersByReceipt.removeValue(forKey: current)
         pendingFieldIDs.remove(id)
     }
 
-    private func dispatchAction(for field: PTFormField) {
+    private func isCurrentActionOwner(for id: PTFormFieldID,
+                                      receipt: UUID,
+                                      leaseID: UUID? = nil) -> Bool {
+        guard actionReceipts[id] == receipt,
+              let owner = actionOwnersByReceipt[receipt],
+              owner.fieldID == id else { return false }
+        return leaseID == nil || owner.leaseID == leaseID
+    }
+
+    @discardableResult
+    private func admitActionLease(_ lease: PTFormMutationLease,
+                                  for id: PTFormFieldID,
+                                  receipt: UUID) -> Bool {
+        guard isCurrentActionOwner(for: id, receipt: receipt),
+              var owner = actionOwnersByReceipt[receipt],
+              owner.fieldIncarnation == nil || owner.fieldIncarnation == lease.fieldIncarnation else {
+            return false
+        }
+        owner.fieldIncarnation = lease.fieldIncarnation
+        owner.leaseID = lease.id
+        owner.isAdmitted = true
+        actionOwnersByReceipt[receipt] = owner
+        return true
+    }
+
+    @discardableResult
+    private func setActionIncarnation(_ fieldIncarnation: UInt64,
+                                      for id: PTFormFieldID,
+                                      receipt: UUID) -> Bool {
+        guard isCurrentActionOwner(for: id, receipt: receipt),
+              var owner = actionOwnersByReceipt[receipt],
+              owner.fieldIncarnation == nil || owner.fieldIncarnation == fieldIncarnation else {
+            return false
+        }
+        owner.fieldIncarnation = fieldIncarnation
+        actionOwnersByReceipt[receipt] = owner
+        return true
+    }
+
+    private func dispatchAction(for field: PTFormField,
+                                fieldIncarnation: UInt64? = nil) {
         guard field.isEnabled, !field.isReadOnly, !field.isLoading,
               !pendingFieldIDs.contains(field.id), let actionID = field.actionID else { return }
         guard let operation = onActionRequest else {
@@ -289,8 +388,10 @@ public final class PTFormView: UIView {
         // Reserve synchronously so two taps cannot queue overlapping async operations.
         let receipt = UUID()
         actionReceipts[field.id] = receipt
+        actionOwnersByReceipt[receipt] = MutationOwner(receipt: receipt,
+                                                       fieldID: field.id,
+                                                       fieldIncarnation: fieldIncarnation ?? renderedFieldIncarnations[field.id])
         pendingFieldIDs.insert(field.id)
-        let fieldIncarnation = renderedFieldIncarnations[field.id]
         onEvent?(.action(actionID))
         Task { @MainActor [weak self] in
             do {
@@ -313,10 +414,17 @@ public final class PTFormView: UIView {
         guard !pendingFieldIDs.contains(id) else { return }
         let receipt = UUID()
         actionReceipts[id] = receipt
+        actionOwnersByReceipt[receipt] = MutationOwner(receipt: receipt,
+                                                       fieldID: id,
+                                                       fieldIncarnation: nil)
         pendingFieldIDs.insert(id)
         guard let descriptor = await form.actionDescriptor(for: id,
                                                            requiresVisibleField: true),
               actionReceipts[id] == receipt else {
+            invalidateAction(for: id, receipt: receipt)
+            throw PTFormError.mutationInvalidated
+        }
+        guard setActionIncarnation(descriptor.fieldIncarnation, for: id, receipt: receipt) else {
             invalidateAction(for: id, receipt: receipt)
             throw PTFormError.mutationInvalidated
         }
@@ -332,50 +440,53 @@ public final class PTFormView: UIView {
                                actionID: PTFormActionID,
                                fieldIncarnation: UInt64?,
                                operation: @escaping @MainActor () async throws -> Void) async throws {
-        guard actionReceipts[id] == receipt else { throw PTFormError.mutationInvalidated }
+        guard isCurrentActionOwner(for: id, receipt: receipt) else {
+            throw PTFormError.mutationInvalidated
+        }
         var lease: PTFormMutationLease?
-        let cleanup: @MainActor () async -> Void = { [weak self] in
-            guard let self else { return }
+        let cleanup: @MainActor () async -> Bool = { [weak self] in
+            guard let self else { return false }
             if let lease {
                 try? await self.form.setFieldLoading(false, for: id, using: lease)
                 await self.form.releaseFieldMutation(lease)
             }
+            guard self.isCurrentActionOwner(for: id, receipt: receipt, leaseID: lease?.id) else {
+                return false
+            }
             self.invalidateAction(for: id, receipt: receipt)
+            return true
         }
         do {
             lease = try await form.beginActionMutation(for: id,
                                                        actionID: actionID,
                                                        fieldIncarnation: fieldIncarnation,
                                                        requiresVisibleField: true)
-            guard actionReceipts[id] == receipt,
+            guard let lease,
+                  admitActionLease(lease, for: id, receipt: receipt),
                   !Task.isCancelled,
-                  let lease else {
-                await cleanup()
+                  isCurrentActionOwner(for: id, receipt: receipt, leaseID: lease.id) else {
+                if await cleanup() { await refresh() }
                 throw PTFormError.mutationInvalidated
             }
             try await form.setFieldLoading(true, for: id, using: lease)
             await refresh()
-            guard actionReceipts[id] == receipt,
+            guard isCurrentActionOwner(for: id, receipt: receipt, leaseID: lease.id),
                   !Task.isCancelled,
                   await form.isCurrentActionMutation(lease) else {
-                await cleanup()
+                if await cleanup() { await refresh() }
                 throw PTFormError.mutationInvalidated
             }
             try await operation()
-            guard actionReceipts[id] == receipt,
+            guard isCurrentActionOwner(for: id, receipt: receipt, leaseID: lease.id),
                   !Task.isCancelled,
                   await form.isCurrentActionMutation(lease) else {
-                await cleanup()
+                if await cleanup() { await refresh() }
                 throw PTFormError.cancelled
             }
-            try await form.setFieldLoading(false, for: id, using: lease)
-            await form.releaseFieldMutation(lease)
-            invalidateAction(for: id, receipt: receipt)
-            await refresh()
+            if await cleanup() { await refresh() }
         } catch {
-            let wasCurrent = actionReceipts[id] == receipt
-            await cleanup()
-            await refresh()
+            let wasCurrent = isCurrentActionOwner(for: id, receipt: receipt, leaseID: lease?.id)
+            if await cleanup() { await refresh() }
             if wasCurrent, !isMutationInvalidated(error), !isCancellation(error) {
                 PTFeedbackCenter.shared.emit(.error)
             }
@@ -387,9 +498,52 @@ public final class PTFormView: UIView {
     public func performUpdates(_ mutations: [PTFormMutation]) async throws {
         let invalidations = try await form.performUpdates(mutations)
         for invalidation in invalidations {
-            invalidateAction(for: invalidation.fieldID)
+            invalidateMutationOwner(invalidation)
         }
         await refresh()
+    }
+
+    private func invalidateMutationOwner(_ invalidation: PTFormMutationInvalidation) {
+        if let receipt = actionReceipts[invalidation.fieldID],
+           let owner = actionOwnersByReceipt[receipt],
+           owner.fieldIncarnation == invalidation.fieldIncarnation,
+           owner.leaseID == invalidation.leaseID {
+            invalidateAction(for: invalidation.fieldID, receipt: receipt)
+        }
+        if let receipt = fieldMutationReceipts[invalidation.fieldID],
+           let owner = fieldMutationOwnersByReceipt[receipt],
+           owner.fieldIncarnation == invalidation.fieldIncarnation,
+           owner.leaseID == invalidation.leaseID {
+            fieldMutationTasks[invalidation.fieldID]?.cancel()
+            fieldMutationReceipts[invalidation.fieldID] = nil
+            fieldMutationOwnersByReceipt.removeValue(forKey: receipt)
+            pendingFieldIDs.remove(invalidation.fieldID)
+        }
+    }
+
+    private func isCurrentFieldMutationOwner(for id: PTFormFieldID,
+                                             receipt: UUID,
+                                             leaseID: UUID? = nil) -> Bool {
+        guard fieldMutationReceipts[id] == receipt,
+              let owner = fieldMutationOwnersByReceipt[receipt],
+              owner.fieldID == id else { return false }
+        return leaseID == nil || owner.leaseID == leaseID
+    }
+
+    @discardableResult
+    private func admitFieldMutationLease(_ lease: PTFormMutationLease,
+                                         for id: PTFormFieldID,
+                                         receipt: UUID) -> Bool {
+        guard isCurrentFieldMutationOwner(for: id, receipt: receipt),
+              var owner = fieldMutationOwnersByReceipt[receipt],
+              owner.fieldIncarnation == nil || owner.fieldIncarnation == lease.fieldIncarnation else {
+            return false
+        }
+        owner.fieldIncarnation = lease.fieldIncarnation
+        owner.leaseID = lease.id
+        owner.isAdmitted = true
+        fieldMutationOwnersByReceipt[receipt] = owner
+        return true
     }
 
     private func setValue(_ value: PTFormValue,
@@ -411,20 +565,33 @@ public final class PTFormView: UIView {
             return
         }
         fieldMutationTasks[id]?.cancel()
+        if let previousReceipt = fieldMutationReceipts[id] {
+            fieldMutationOwnersByReceipt.removeValue(forKey: previousReceipt)
+        }
         let receipt = UUID()
         fieldMutationReceipts[id] = receipt
+        fieldMutationOwnersByReceipt[receipt] = MutationOwner(receipt: receipt,
+                                                              fieldID: id,
+                                                              fieldIncarnation: fieldIncarnation)
         if needsApproval { pendingFieldIDs.insert(id) }
 
         let task = Task { @MainActor [weak self] in
             guard let self else { return }
             var lease: PTFormMutationLease?
-            let isCurrent = { @MainActor [weak self] in
+            let isCurrentAdmission = { @MainActor [weak self] in
                 guard let self else { return false }
                 return !Task.isCancelled
-                    && self.fieldMutationReceipts[id] == receipt
+                    && self.isCurrentFieldMutationOwner(for: id, receipt: receipt)
                     && self.isCurrentRenderedBinding(for: id,
                                                      fieldIncarnation: fieldIncarnation,
                                                      bindingToken: bindingToken)
+            }
+            let isCurrentOperation = { @MainActor [weak self] in
+                guard let self else { return false }
+                return !Task.isCancelled
+                    && self.isCurrentFieldMutationOwner(for: id,
+                                                        receipt: receipt,
+                                                        leaseID: lease?.id)
             }
             let cleanup: @MainActor () async -> Bool = { [weak self] in
                 guard let self else { return false }
@@ -434,42 +601,63 @@ public final class PTFormView: UIView {
                     }
                     await self.form.releaseFieldMutation(lease)
                 }
-                guard self.fieldMutationReceipts[id] == receipt else { return false }
+                guard self.isCurrentFieldMutationOwner(for: id,
+                                                       receipt: receipt,
+                                                       leaseID: lease?.id) else { return false }
                 self.fieldMutationReceipts[id] = nil
+                self.fieldMutationOwnersByReceipt.removeValue(forKey: receipt)
                 self.fieldMutationTasks[id] = nil
                 if needsApproval { self.pendingFieldIDs.remove(id) }
                 return true
             }
+            let cleanupAndRefresh: @MainActor () async -> Void = { [weak self] in
+                guard let self else { return }
+                if await cleanup() { await self.refresh() }
+            }
             do {
-                lease = try await form.beginFieldMutation(for: id,
-                                                          expectedFieldIncarnation: fieldIncarnation,
-                                                          requiresVisibleField: true)
-                guard isCurrent() else {
-                    _ = await cleanup()
+                let allocatedLease = try await form.beginFieldMutation(for: id,
+                                                                        expectedFieldIncarnation: fieldIncarnation,
+                                                                        requiresVisibleField: true)
+                guard isCurrentAdmission(),
+                      admitFieldMutationLease(allocatedLease, for: id, receipt: receipt) else {
+                    lease = allocatedLease
+                    await cleanupAndRefresh()
+                    return
+                }
+                lease = allocatedLease
+                guard isCurrentOperation(),
+                      await form.isCurrentFieldMutation(allocatedLease,
+                                                        allowsCommittedPhase: false) else {
+                    await cleanupAndRefresh()
                     return
                 }
                 if needsApproval {
-                    if let lease {
-                        try await form.setFieldLoading(true, for: id, using: lease)
-                    }
+                    try await form.setFieldLoading(true, for: id, using: allocatedLease)
                     await refresh()
-                    guard isCurrent() else {
-                        _ = await cleanup()
+                    guard isCurrentOperation(),
+                          await form.isCurrentFieldMutation(allocatedLease,
+                                                            allowsCommittedPhase: false) else {
+                        await cleanupAndRefresh()
                         return
                     }
                 }
-                guard isCurrent() else {
-                    _ = await cleanup()
+                guard isCurrentOperation(),
+                      await form.isCurrentFieldMutation(allocatedLease,
+                                                        allowsCommittedPhase: false) else {
+                    await cleanupAndRefresh()
                     return
                 }
                 let committed = try await onValueChangeRequest?(id, value) ?? value
-                guard isCurrent(), let lease else {
-                    _ = await cleanup()
+                guard isCurrentOperation(),
+                      await form.isCurrentFieldMutation(allocatedLease,
+                                                        allowsCommittedPhase: false) else {
+                    await cleanupAndRefresh()
                     return
                 }
-                try await form.setValue(committed, for: id, using: lease)
-                guard isCurrent() else {
-                    _ = await cleanup()
+                try await form.setValue(committed, for: id, using: allocatedLease)
+                guard isCurrentOperation(),
+                      await form.isCurrentFieldMutation(allocatedLease) else {
+                    await cleanupAndRefresh()
                     return
                 }
                 validationIssues[id] = nil
@@ -479,8 +667,9 @@ public final class PTFormView: UIView {
                     let validationStartRevision = await form.revision
                     let result = await form.validateField(id)
                     let validationRevision = await form.revision
-                    guard isCurrent() else {
-                        _ = await cleanup()
+                    guard isCurrentOperation(),
+                          await form.isCurrentFieldMutation(allocatedLease) else {
+                        await cleanupAndRefresh()
                         return
                     }
                     if result.isStale || validationStartRevision != validationRevision {
@@ -495,14 +684,11 @@ public final class PTFormView: UIView {
                 }
             } catch {
                 // Never commit a rejected switch value; a refresh restores the displayed value.
-                if isCurrent(), !isMutationInvalidated(error) {
+                if isCurrentOperation(), !isMutationInvalidated(error) {
                     PTFeedbackCenter.shared.emit(.error)
                 }
             }
-            let didCleanup = await cleanup()
-            if didCleanup {
-                await refresh()
-            }
+            await cleanupAndRefresh()
         }
         fieldMutationTasks[id] = task
     }
@@ -586,12 +772,14 @@ public final class PTFormView: UIView {
     }
 
     public func focusField(_ id: PTFormFieldID) {
-        guard let location = latestLocations.first(where: { $0.fieldID == id }) else { return }
+        guard let location = appliedLocation(for: id,
+                                            fieldIncarnation: renderedFieldIncarnations[id]) else { return }
         focus(location: location)
     }
 
     public func scrollToField(_ id: PTFormFieldID, animated: Bool = true) {
-        guard let location = latestLocations.first(where: { $0.fieldID == id }) else { return }
+        guard let location = appliedLocation(for: id,
+                                            fieldIncarnation: renderedFieldIncarnations[id]) else { return }
         listView.contentCollectionView.scrollToItem(at: IndexPath(item: location.itemIndex,
                                                                   section: location.sectionIndex),
                                                     at: .centeredVertically,
@@ -605,28 +793,57 @@ public final class PTFormView: UIView {
 
     private func focus(location: PTFormFieldLocation,
                        expectedFieldIncarnation: UInt64?,
-                       expectedBindingToken: UUID? = nil) {
-        let initialIndexPath = IndexPath(item: location.itemIndex, section: location.sectionIndex)
-        listView.contentCollectionView.scrollToItem(at: initialIndexPath,
-                                                    at: .centeredVertically,
-                                                    animated: true)
+                       expectedBindingToken: UUID? = nil,
+                       expectedEditSessionToken: UUID? = nil) {
+        let requestID = UUID()
+        focusRequestID = requestID
+        let originFieldID = currentlyFocusedFieldID()
         Task { @MainActor [weak self] in
             await Task.yield()
             guard let self,
+                  self.focusRequestID == requestID,
                   let currentIncarnation = self.renderedFieldIncarnations[location.fieldID],
                   currentIncarnation == expectedFieldIncarnation,
-                  let resolvedLocation = self.latestLocations.first(where: { $0.fieldID == location.fieldID }) else { return }
+                  let resolvedLocation = self.appliedLocation(for: location.fieldID,
+                                                              fieldIncarnation: currentIncarnation) else { return }
+            if let currentFieldID = self.currentlyFocusedFieldID(),
+               currentFieldID != location.fieldID,
+               currentFieldID != originFieldID {
+                return
+            }
+            if let expectedEditSessionToken {
+                guard self.expectedEditSessionTokens[location.fieldID] == expectedEditSessionToken,
+                      !self.dismissedEditSessions.contains(expectedEditSessionToken) else { return }
+            }
             let resolvedIndexPath = IndexPath(item: resolvedLocation.itemIndex,
                                               section: resolvedLocation.sectionIndex)
             self.listView.contentCollectionView.scrollToItem(at: resolvedIndexPath,
                                                               at: .centeredVertically,
-                                                              animated: false)
-            guard let cell = self.listView.contentCollectionView.cellForItem(at: resolvedIndexPath) as? PTFormFieldCell,
-                  cell.boundFieldID == location.fieldID,
-                  cell.boundFieldIncarnation == currentIncarnation,
-                  expectedBindingToken == nil || cell.renderBindingToken == expectedBindingToken else { return }
-            cell.focusField()
+                                                              animated: true)
+            self.listView.contentCollectionView.layoutIfNeeded()
+            guard self.focusRequestID == requestID,
+                  let currentCell = self.listView.contentCollectionView.cellForItem(at: resolvedIndexPath) as? PTFormFieldCell,
+                  currentCell.boundFieldID == location.fieldID,
+                  currentCell.boundFieldIncarnation == currentIncarnation,
+                  expectedBindingToken == nil || currentCell.renderBindingToken == expectedBindingToken,
+                  expectedEditSessionToken == nil || currentCell.editSessionToken == expectedEditSessionToken else { return }
+            currentCell.focusField()
         }
+    }
+
+    private func appliedLocation(for id: PTFormFieldID,
+                                fieldIncarnation: UInt64?) -> PTFormFieldLocation? {
+        guard let fieldIncarnation,
+              renderedFieldIncarnations[id] == fieldIncarnation,
+              let location = latestLocations.first(where: { $0.fieldID == id }) else { return nil }
+        let collectionView = listView.contentCollectionView
+        guard location.sectionIndex >= 0,
+              location.sectionIndex < collectionView.numberOfSections,
+              location.itemIndex >= 0,
+              location.itemIndex < collectionView.numberOfItems(inSection: location.sectionIndex) else {
+            return nil
+        }
+        return location
     }
 
     private func currentlyFocusedFieldID() -> PTFormFieldID? {
@@ -639,7 +856,8 @@ public final class PTFormView: UIView {
         for cell in listView.contentCollectionView.visibleCells.compactMap({ $0 as? PTFormFieldCell }) {
             guard cell.isEditingField,
                   let fieldID = cell.boundFieldID,
-                  let fieldIncarnation = renderedFieldIncarnations[fieldID] else { continue }
+                  let fieldIncarnation = cell.boundFieldIncarnation,
+                  renderedFieldIncarnations[fieldID] == fieldIncarnation else { continue }
             return FocusIntent(fieldID: fieldID,
                                wasEditing: true,
                                hadMarkedText: cell.hasMarkedText,
@@ -650,18 +868,17 @@ public final class PTFormView: UIView {
     }
 
     private func shouldRestoreFocus(_ intent: FocusIntent) -> Bool {
-        guard latestLocations.contains(where: { $0.fieldID == intent.fieldID }) else { return false }
+        guard let location = appliedLocation(for: intent.fieldID,
+                                            fieldIncarnation: intent.fieldIncarnation) else { return false }
         // If the user explicitly hid the keyboard while an async refresh was
         // pending, do not resurrect it. A still-first-responder cell is already
         // the authoritative editing owner and needs no second focus call.
         if currentlyFocusedFieldID() == intent.fieldID { return false }
         if currentlyFocusedFieldID() != nil { return false }
         if dismissedEditSessions.contains(intent.editSessionToken) { return false }
-        guard intent.fieldIncarnation == renderedFieldIncarnations[intent.fieldID] else { return false }
         guard !intent.hadMarkedText else { return false }
-        guard let location = latestLocations.first(where: { $0.fieldID == intent.fieldID }),
-              let cell = listView.contentCollectionView.cellForItem(at: IndexPath(item: location.itemIndex,
-                                                                                     section: location.sectionIndex)) as? PTFormFieldCell,
+        guard let cell = listView.contentCollectionView.cellForItem(at: IndexPath(item: location.itemIndex,
+                                                                                    section: location.sectionIndex)) as? PTFormFieldCell,
               cell.boundFieldID == intent.fieldID,
               cell.boundFieldIncarnation == intent.fieldIncarnation,
               cell.editSessionToken == intent.editSessionToken else { return false }
@@ -669,6 +886,7 @@ public final class PTFormView: UIView {
     }
 
     private func dismissUserEditing() {
+        focusRequestID = UUID()
         if let intent = currentFocusIntent() {
             rememberDismissedEditSession(intent.editSessionToken)
             expectedEditSessionTokens[intent.fieldID] = nil
@@ -676,8 +894,29 @@ public final class PTFormView: UIView {
         endEditing(true)
     }
 
+    private func markDeferredCompositionRefresh(ticket: UInt64,
+                                                focusIntent: FocusIntent?) {
+        guard let focusIntent,
+              focusIntent.wasEditing,
+              let bindingToken = listView.contentCollectionView.visibleCells
+                  .compactMap({ $0 as? PTFormFieldCell })
+                  .first(where: { $0.boundFieldID == focusIntent.fieldID
+                      && $0.boundFieldIncarnation == focusIntent.fieldIncarnation
+                      && $0.isEditingField })?.renderBindingToken else {
+            return
+        }
+        deferredCompositionRefreshPending = true
+        deferredCompositionRefresh = DeferredCompositionRefresh(refreshTicket: ticket,
+                                                                 fieldID: focusIntent.fieldID,
+                                                                 fieldIncarnation: focusIntent.fieldIncarnation,
+                                                                 editSessionToken: focusIntent.editSessionToken,
+                                                                 bindingToken: bindingToken)
+    }
+
     private func deferRefreshUntilCompositionEnds() {
         guard deferredCompositionRefreshTask == nil else { return }
+        let taskToken = UUID()
+        deferredCompositionRefreshTaskToken = taskToken
         deferredCompositionRefreshTask = Task { @MainActor [weak self] in
             var attempts = 0
             while !Task.isCancelled, attempts < 120 {
@@ -685,21 +924,27 @@ public final class PTFormView: UIView {
                 guard let self else { return }
                 attempts += 1
                 guard self.window != nil, !self.isHidden else {
-                    self.deferredCompositionRefreshTask = nil
+                    self.finishDeferredCompositionTask(taskToken)
                     return
                 }
                 guard self.deferredCompositionRefreshPending else {
-                    self.deferredCompositionRefreshTask = nil
+                    self.finishDeferredCompositionTask(taskToken)
                     return
                 }
                 if self.currentFocusIntent()?.hadMarkedText != true {
-                    self.deferredCompositionRefreshTask = nil
+                    self.finishDeferredCompositionTask(taskToken)
                     await self.refresh()
                     return
                 }
             }
-            self?.deferredCompositionRefreshTask = nil
+            self?.finishDeferredCompositionTask(taskToken)
         }
+    }
+
+    private func finishDeferredCompositionTask(_ taskToken: UUID) {
+        guard deferredCompositionRefreshTaskToken == taskToken else { return }
+        deferredCompositionRefreshTask = nil
+        deferredCompositionRefreshTaskToken = nil
     }
 
     private func rememberDismissedEditSession(_ token: UUID) {
@@ -719,6 +964,7 @@ public final class PTFormView: UIView {
               renderedFieldIncarnations[fieldID] == fieldIncarnation,
               renderedFieldBindings[fieldID] == bindingToken else { return }
         if isEditing {
+            focusRequestID = UUID()
             expectedEditSessionTokens[fieldID] = token
             dismissedEditSessions.remove(token)
             dismissedEditSessionOrder.removeAll { $0 == token }
@@ -736,6 +982,47 @@ public final class PTFormView: UIView {
                   self.renderedFieldIncarnations[fieldID] == fieldIncarnation,
                   self.renderedFieldBindings[fieldID] == bindingToken,
                   self.expectedEditSessionTokens[fieldID] == nil else { return }
+            await self.refresh()
+        }
+    }
+
+    private func handleCompositionStateChange(fieldID: PTFormFieldID,
+                                              fieldIncarnation: UInt64?,
+                                              token: UUID,
+                                              bindingToken: UUID,
+                                              hasMarkedText: Bool) {
+        guard deferredCompositionRefreshPending,
+              let fieldIncarnation,
+              let deferredCompositionRefresh,
+              deferredCompositionRefresh.fieldID == fieldID,
+              deferredCompositionRefresh.fieldIncarnation == fieldIncarnation,
+              deferredCompositionRefresh.editSessionToken == token,
+              deferredCompositionRefresh.bindingToken == bindingToken,
+              renderedFieldIncarnations[fieldID] == fieldIncarnation,
+              renderedFieldBindings[fieldID] == bindingToken else { return }
+        guard let intent = currentFocusIntent(),
+              intent.fieldID == fieldID,
+              intent.fieldIncarnation == fieldIncarnation,
+              intent.editSessionToken == token else { return }
+        if hasMarkedText {
+            return
+        }
+        requestDeferredCompositionRefresh()
+    }
+
+    private func requestDeferredCompositionRefresh() {
+        guard deferredCompositionRefreshPending,
+              window != nil,
+              !isHidden,
+              currentFocusIntent()?.hadMarkedText != true else { return }
+        deferredCompositionRefreshTask?.cancel()
+        let taskToken = UUID()
+        deferredCompositionRefreshTaskToken = taskToken
+        deferredCompositionRefreshTask = Task { @MainActor [weak self] in
+            guard let self else { return }
+            defer { self.finishDeferredCompositionTask(taskToken) }
+            guard self.deferredCompositionRefreshPending,
+                  self.currentFocusIntent()?.hadMarkedText != true else { return }
             await self.refresh()
         }
     }
@@ -761,8 +1048,8 @@ public final class PTFormView: UIView {
     }
 
     private func restoreFocusIfNeeded(for intent: FocusIntent) {
-        guard renderedFieldIncarnations[intent.fieldID] == intent.fieldIncarnation,
-              let location = latestLocations.first(where: { $0.fieldID == intent.fieldID }) else { return }
+        guard let location = appliedLocation(for: intent.fieldID,
+                                            fieldIncarnation: intent.fieldIncarnation) else { return }
         let indexPath = IndexPath(item: location.itemIndex, section: location.sectionIndex)
         guard let cell = listView.contentCollectionView.cellForItem(at: indexPath) as? PTFormFieldCell,
               cell.boundFieldID == intent.fieldID,
@@ -770,7 +1057,8 @@ public final class PTFormView: UIView {
               cell.editSessionToken == intent.editSessionToken,
               !cell.isEditingField else { return }
         focus(location: location,
-              expectedFieldIncarnation: intent.fieldIncarnation)
+              expectedFieldIncarnation: intent.fieldIncarnation,
+              expectedEditSessionToken: intent.editSessionToken)
     }
 
     private func isCurrentRenderedBinding(for id: PTFormFieldID,
@@ -791,11 +1079,42 @@ public final class PTFormView: UIView {
     public override func didMoveToWindow() {
         super.didMoveToWindow()
         guard window != nil, !isHidden, deferredCompositionRefreshPending else { return }
-        deferRefreshUntilCompositionEnds()
+        if currentFocusIntent()?.hadMarkedText == true {
+            deferRefreshUntilCompositionEnds()
+        } else {
+            requestDeferredCompositionRefresh()
+        }
+    }
+
+    public override func didMoveToSuperview() {
+        super.didMoveToSuperview()
+        guard window != nil, !isHidden, deferredCompositionRefreshPending else { return }
+        if currentFocusIntent()?.hadMarkedText == true {
+            deferRefreshUntilCompositionEnds()
+        } else {
+            requestDeferredCompositionRefresh()
+        }
+    }
+
+    public override func layoutSubviews() {
+        super.layoutSubviews()
+        guard window != nil, !isHidden, deferredCompositionRefreshPending else { return }
+        if currentFocusIntent()?.hadMarkedText == true {
+            deferRefreshUntilCompositionEnds()
+        } else {
+            requestDeferredCompositionRefresh()
+        }
     }
 
     private func focusableLocation(for id: PTFormFieldID, step: Int) -> PTFormFieldLocation? {
         let locations = latestLocations.filter { location in
+            guard renderedFieldIncarnations[location.fieldID] != nil,
+                  location.sectionIndex >= 0,
+                  location.sectionIndex < listView.contentCollectionView.numberOfSections,
+                  location.itemIndex >= 0,
+                  location.itemIndex < listView.contentCollectionView.numberOfItems(inSection: location.sectionIndex) else {
+                return false
+            }
             guard let field = cachedFields[location.fieldID], field.isEnabled, !field.isReadOnly else { return false }
             return rendererRegistry.renderer(for: field.rendererIdentifier, kind: field.kind).focusBehavior != .notFocusable
         }

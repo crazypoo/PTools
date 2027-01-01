@@ -294,6 +294,11 @@ public extension UIImageView {
                        showLoader: Bool = true,
                        customLoader: UIView? = nil) -> URLSessionDataTask? {
         let manager_new = manager ?? PTGifManager.defaultManager
+        guard session.delegate == nil else {
+            report(url: url, error: PTGIFDownloadFailure.customSessionDelegateUnsupported)
+            return nil
+        }
+        let usesSharedCache = session === URLSession.shared
         cancelGifDownload()
         guard prepareForGIFDownload() else { return nil }
         let loadToken = UUID()
@@ -301,7 +306,7 @@ public extension UIImageView {
         gifDownloadToken = loadToken
         gifDownloadOwnerID = ownerID
 
-        if let data = manager_new.cachedRemoteData(for: url) {
+        if usesSharedCache, let data = manager_new.cachedRemoteData(for: url) {
             guard finishGifDownloadOwnership(loadToken: loadToken,
                                              ownerID: ownerID,
                                              loaderOwner: nil) else {
@@ -313,12 +318,8 @@ public extension UIImageView {
                     manager: manager_new,
                     loopCount: loopCount,
                     levelOfIntegrity: levelOfIntegrity,
-                    loadToken: nil)
-            return nil
-        }
-
-        guard session.delegate == nil else {
-            report(url: url, error: PTGIFDownloadFailure.customSessionDelegateUnsupported)
+                    loadToken: nil,
+                    cacheRemoteData: false)
             return nil
         }
         
@@ -341,7 +342,8 @@ public extension UIImageView {
                                             manager: manager_new,
                                             loopCount: loopCount,
                                             levelOfIntegrity: levelOfIntegrity,
-                                            loadToken: nil)
+                                            loadToken: nil,
+                                            cacheRemoteData: usesSharedCache)
                 }
             }
         gifDownloadDelegate = delegate
@@ -376,7 +378,8 @@ public extension UIImageView {
                                     manager: PTGifManager,
                                     loopCount: Int,
                                     levelOfIntegrity: PTGifLevelOfIntegrity,
-                                    loadToken: UUID?) {
+                                    loadToken: UUID?,
+                                    cacheRemoteData: Bool) {
         if let loadToken, gifDownloadToken != loadToken { return }
         guard let data = data else {
             report(url: url, error: error)
@@ -389,13 +392,15 @@ public extension UIImageView {
         
         do {
             let image = try UIImage(gifData: data, levelOfIntegrity: levelOfIntegrity)
-            manager.cacheRemoteData(data, for: url)
             let bindingID = UUID()
             guard applyGIFImage(image,
                                 manager: manager,
                                 loopCount: loopCount,
                                 bindingID: bindingID) != nil,
                   gifBindingID == bindingID else { return }
+            if cacheRemoteData {
+                manager.cacheRemoteData(data, for: url)
+            }
             gifURLDidFinish?(self)
         } catch {
             report(url: url, error: error)
@@ -474,10 +479,12 @@ public extension UIImageView {
     func startAnimatingGif() {
         let wasPlaying = isPlaying
         let generationBefore = gifPlaybackGeneration
+        let bindingBefore = gifBindingID
         guard loopCount != 0 else {
             isPlaying = false
             let expectedGeneration = wasPlaying ? generationBefore &+ 1 : generationBefore
-            guard gifPlaybackGeneration == expectedGeneration else { return }
+            guard gifPlaybackGeneration == expectedGeneration,
+                  gifBindingID == bindingBefore else { return }
             stopDisplay()
             return
         }
@@ -488,7 +495,8 @@ public extension UIImageView {
         if loopCount != 0 && isDisplayedInScreen(self) {
             startDisplay()
         }
-        guard gifPlaybackGeneration == expectedGeneration else { return }
+        guard gifPlaybackGeneration == expectedGeneration,
+              gifBindingID == bindingBefore else { return }
         animationManager?.startTimerIfNeeded()
     }
     
@@ -496,9 +504,11 @@ public extension UIImageView {
     func stopAnimatingGif() {
         let wasPlaying = isPlaying
         let generationBefore = gifPlaybackGeneration
+        let bindingBefore = gifBindingID
         isPlaying = false
         let expectedGeneration = wasPlaying ? generationBefore &+ 1 : generationBefore
-        guard gifPlaybackGeneration == expectedGeneration else { return }
+        guard gifPlaybackGeneration == expectedGeneration,
+              gifBindingID == bindingBefore else { return }
         stopDisplay()
     }
     
@@ -588,11 +598,14 @@ public extension UIImageView {
             switch advanceFrame() {
             case .terminal:
                 let terminalGeneration = gifPlaybackGeneration
-                updateFrame(expectedGeneration: terminalGeneration)
+                guard commitFrame(expectedGeneration: terminalGeneration,
+                                  bindingID: gifBindingID) else { return false }
                 lastFrameTimestamp = currentTimestamp
-                guard gifPlaybackGeneration == terminalGeneration else { return true }
+                guard gifPlaybackGeneration == terminalGeneration else { return false }
+                let callbackBinding = gifBindingID
                 gifDidStop?(self)
-                return true
+                return gifPlaybackGeneration == terminalGeneration
+                    && gifBindingID == callbackBinding
             case .interrupted:
                 return false
             case .advanced:
@@ -602,7 +615,8 @@ public extension UIImageView {
         }
         lastFrameTimestamp = currentTimestamp - elapsed
         if advanced {
-            updateFrame(expectedGeneration: playbackGeneration)
+            guard commitFrame(expectedGeneration: playbackGeneration,
+                              bindingID: gifBindingID) else { return false }
         }
         return advanced
     }
@@ -627,6 +641,19 @@ public extension UIImageView {
                 }
             }
         }
+    }
+
+    @discardableResult
+    private func commitFrame(expectedGeneration: UInt64,
+                             bindingID: UUID?) -> Bool {
+        guard gifPlaybackGeneration == expectedGeneration,
+              gifBindingID == bindingID else { return false }
+        updateFrame(expectedGeneration: expectedGeneration)
+        guard gifPlaybackGeneration == expectedGeneration,
+              gifBindingID == bindingID,
+              let currentImage else { return false }
+        image = currentImage
+        return gifPlaybackGeneration == expectedGeneration && gifBindingID == bindingID
     }
 
     /// Tears down only this view's playback state. The backing UIImage is

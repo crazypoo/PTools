@@ -679,6 +679,20 @@ public actor PTFormEngine {
         }
     }
 
+    /// Validates a value lease at an await boundary.  The caller can choose
+    /// whether the post-commit owner phase is still acceptable; before the
+    /// value is committed only the pre-commit phase is admitted.
+    public func isCurrentFieldMutation(_ lease: PTFormMutationLease,
+                                       allowsCommittedPhase: Bool = true) -> Bool {
+        guard lease.actionID == nil else { return false }
+        do {
+            try validateFieldMutation(lease, allowsCommittedPhase: allowsCommittedPhase)
+            return true
+        } catch {
+            return false
+        }
+    }
+
     /// Changes loading presentation without invalidating the value mutation
     /// lease that owns it. A stale task cannot clear a newer task's loading UI.
     public func setFieldLoading(_ loading: Bool,
@@ -1344,6 +1358,7 @@ final class PTFormFieldCell: UICollectionViewCell {
     private var currentTitlePlacement: PTFormTitlePlacement?
     private var onReturn: (@MainActor @Sendable () -> Void)?
     private var onEditingStateChanged: (@MainActor @Sendable (PTFormFieldID, Bool, UUID, UInt64?, UUID) -> Void)?
+    private var onCompositionStateChanged: (@MainActor @Sendable (PTFormFieldID, UInt64?, UUID, UUID, Bool) -> Void)?
     private var returnAction: UIAction?
 
     override init(frame: CGRect) {
@@ -1406,6 +1421,7 @@ final class PTFormFieldCell: UICollectionViewCell {
         currentTitlePlacement = nil
         onReturn = nil
         onEditingStateChanged = nil
+        onCompositionStateChanged = nil
         subtitleLabel.text = nil
         issueLabel.text = nil
     }
@@ -1423,6 +1439,7 @@ final class PTFormFieldCell: UICollectionViewCell {
                    editSessionToken: UUID? = nil,
                    onChange: @escaping @MainActor @Sendable (PTFormValue, UUID) -> Void,
                    onEditingStateChanged: @escaping @MainActor @Sendable (PTFormFieldID, Bool, UUID, UInt64?, UUID) -> Void,
+                   onCompositionStateChanged: @escaping @MainActor @Sendable (PTFormFieldID, UInt64?, UUID, UUID, Bool) -> Void,
                    onPrevious: @escaping @MainActor @Sendable () -> Void,
                    onNext: @escaping @MainActor @Sendable () -> Void,
                    onDone: @escaping @MainActor @Sendable () -> Void) {
@@ -1448,6 +1465,7 @@ final class PTFormFieldCell: UICollectionViewCell {
         activeFieldIncarnation = fieldIncarnation
         let configurationToken = renderToken
         self.onEditingStateChanged = onEditingStateChanged
+        self.onCompositionStateChanged = onCompositionStateChanged
         if !isEditing,
            let textField = trackedEditingView as? UITextField,
            let returnAction {
@@ -1604,6 +1622,19 @@ final class PTFormFieldCell: UICollectionViewCell {
                     }
                 }
             editingObserverStore.append(endObserver)
+            let textChangeObserver = NotificationCenter.default.addObserver(
+                forName: UITextField.textDidChangeNotification,
+                object: textField,
+                queue: .main) { [weak self, weak textField] _ in
+                    Task { @MainActor [weak self, weak textField] in
+                        guard let self, let textField else { return }
+                        self.notifyCompositionStateChange(from: textField,
+                                                          fieldID: fieldID,
+                                                          fieldIncarnation: fieldIncarnation,
+                                                          bindingToken: bindingToken)
+                    }
+                }
+            editingObserverStore.append(textChangeObserver)
         } else if let textView = view as? UITextView {
             let beginObserver = NotificationCenter.default.addObserver(
                 forName: UITextView.textDidBeginEditingNotification,
@@ -1641,7 +1672,36 @@ final class PTFormFieldCell: UICollectionViewCell {
                     }
                 }
             editingObserverStore.append(endObserver)
+            let textChangeObserver = NotificationCenter.default.addObserver(
+                forName: UITextView.textDidChangeNotification,
+                object: textView,
+                queue: .main) { [weak self, weak textView] _ in
+                    Task { @MainActor [weak self, weak textView] in
+                        guard let self, let textView else { return }
+                        self.notifyCompositionStateChange(from: textView,
+                                                          fieldID: fieldID,
+                                                          fieldIncarnation: fieldIncarnation,
+                                                          bindingToken: bindingToken)
+                    }
+                }
+            editingObserverStore.append(textChangeObserver)
         }
+    }
+
+    private func notifyCompositionStateChange(from input: UIView,
+                                              fieldID: PTFormFieldID,
+                                              fieldIncarnation: UInt64?,
+                                              bindingToken: UUID) {
+        guard trackedEditingView === input,
+              renderToken == bindingToken,
+              activeFieldID == fieldID,
+              activeFieldIncarnation == fieldIncarnation,
+              isEditingField else { return }
+        onCompositionStateChanged?(fieldID,
+                                   fieldIncarnation,
+                                   editingSessionToken,
+                                   bindingToken,
+                                   hasMarkedText)
     }
 
     private func handleEditingStateChange(isEditing: Bool,

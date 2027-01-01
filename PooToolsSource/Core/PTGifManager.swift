@@ -458,9 +458,7 @@ open class PTGifManager {
         // cache; skipping them entirely leaves `displaying` true forever and
         // creates a large catch-up jump when the cell reappears.
         for imageView in activeViews {
-            if imageView.updateCurrentImage(timestamp: timestamp) {
-                imageView.image = imageView.currentImage
-            }
+            _ = imageView.updateCurrentImage(timestamp: timestamp)
         }
     }
 

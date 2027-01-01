@@ -20,6 +20,15 @@ public struct PTImageMemoryBudget: Sendable {
     public static let `default` = PTImageMemoryBudget()
 }
 
+/// One source-aware ImageIO decode decision.  Keeping the integer edge and
+/// estimated output dimensions together prevents metadata preflight from
+/// rounding a different way than the actual thumbnail decode.
+struct PTImageDecodePlan: Sendable {
+    let maximumPixelSize: Int
+    let pixelWidth: Int
+    let pixelHeight: Int
+}
+
 // English: Decode large still images at the requested pixel budget before UIKit creates a bitmap.
 // Español: Decodifica las imágenes grandes dentro del presupuesto de píxeles antes de crear el bitmap de UIKit.
 // 中文：在 UIKit 创建位图前，先按目标像素预算解码大图，降低峰值内存。
@@ -49,17 +58,19 @@ public enum PTImageDownsampler {
                                            targetSize: CGSize?,
                                            scale: CGFloat,
                                            budget: PTImageMemoryBudget) -> UIImage? {
-        let maximumPixelSize = maximumPixelSize(for: source,
-                                                index: 0,
-                                                targetSize: targetSize,
-                                                scale: scale,
-                                                budget: budget)
+        guard let plan = decodePlan(for: source,
+                                    index: 0,
+                                    targetSize: targetSize,
+                                    scale: scale,
+                                    budget: budget) else {
+            return nil
+        }
         let options: CFDictionary = [
             kCGImageSourceCreateThumbnailFromImageAlways as String: true,
             kCGImageSourceCreateThumbnailWithTransform as String: true,
             kCGImageSourceShouldCache as String: false,
             kCGImageSourceShouldCacheImmediately as String: false,
-            kCGImageSourceThumbnailMaxPixelSize as String: maximumPixelSize
+            kCGImageSourceThumbnailMaxPixelSize as String: plan.maximumPixelSize
         ] as CFDictionary
 
         guard let image = CGImageSourceCreateThumbnailAtIndex(source, 0, options) else {
@@ -94,8 +105,10 @@ public enum PTImageDownsampler {
         }
 
         let ratio = min(1, CGFloat(budget.maximumPixelSize) / max(width, height))
-        return CGSize(width: max(1, width * ratio),
-                      height: max(1, height * ratio))
+        let boundedWidth = max(1, Int((width * ratio).rounded(.down)))
+        let boundedHeight = max(1, Int((height * ratio).rounded(.down)))
+        return CGSize(width: boundedWidth,
+                      height: boundedHeight)
     }
 
     /// Calculates the ImageIO thumbnail edge from the source's oriented pixel
@@ -106,21 +119,78 @@ public enum PTImageDownsampler {
                                                     targetSize: CGSize?,
                                                     scale: CGFloat = 1,
                                                     budget: PTImageMemoryBudget = .default) -> Int {
-        guard let sourceSize = sourcePixelSize(for: source, index: index) else {
-            return budget.maximumPixelSize
+        decodePlan(for: source,
+                   index: index,
+                   targetSize: targetSize,
+                   scale: scale,
+                   budget: budget)?.maximumPixelSize ?? 0
+    }
+
+    nonisolated static func decodePlan(for source: CGImageSource,
+                                       index: Int = 0,
+                                       targetSize: CGSize?,
+                                       scale: CGFloat = 1,
+                                       budget: PTImageMemoryBudget = .default) -> PTImageDecodePlan? {
+        guard let sourceSize = sourcePixelSize(for: source, index: index),
+              sourceSize.width.isFinite,
+              sourceSize.height.isFinite,
+              sourceSize.width > 0,
+              sourceSize.height > 0 else {
+            return nil
         }
 
         let bounds = pixelBounds(for: targetSize, scale: scale, budget: budget)
-        let fitScale = min(1,
-                           bounds.width / sourceSize.width,
-                           bounds.height / sourceSize.height)
-        let outputEdge = max(sourceSize.width, sourceSize.height) * fitScale
-        guard outputEdge.isFinite, outputEdge > 0 else {
-            return budget.maximumPixelSize
+        let widthLimit = max(1, Int(bounds.width))
+        let heightLimit = max(1, Int(bounds.height))
+        let sourceWidth = Double(sourceSize.width)
+        let sourceHeight = Double(sourceSize.height)
+        let sourceEdge = max(sourceWidth, sourceHeight)
+        guard sourceEdge.isFinite, sourceEdge > 0 else { return nil }
+
+        let allowedEdge = min(Double(budget.maximumPixelSize),
+                              Double(widthLimit) * sourceEdge / sourceWidth,
+                              Double(heightLimit) * sourceEdge / sourceHeight)
+        guard allowedEdge.isFinite, allowedEdge > 0 else { return nil }
+
+        var edge = min(budget.maximumPixelSize,
+                       max(1, Int(allowedEdge.rounded(.down))))
+        while edge > 1 {
+            guard let dimensions = estimatedDimensions(sourceWidth: sourceWidth,
+                                                       sourceHeight: sourceHeight,
+                                                       sourceEdge: sourceEdge,
+                                                       edge: edge) else { return nil }
+            if dimensions.width <= widthLimit, dimensions.height <= heightLimit {
+                return PTImageDecodePlan(maximumPixelSize: edge,
+                                         pixelWidth: dimensions.width,
+                                         pixelHeight: dimensions.height)
+            }
+            edge -= 1
         }
 
-        let clampedEdge = min(outputEdge, CGFloat(budget.maximumPixelSize))
-        return max(1, Int(clampedEdge.rounded(.up)))
+        guard let dimensions = estimatedDimensions(sourceWidth: sourceWidth,
+                                                   sourceHeight: sourceHeight,
+                                                   sourceEdge: sourceEdge,
+                                                   edge: 1),
+              dimensions.width <= widthLimit,
+              dimensions.height <= heightLimit else { return nil }
+        return PTImageDecodePlan(maximumPixelSize: 1,
+                                 pixelWidth: dimensions.width,
+                                 pixelHeight: dimensions.height)
+    }
+
+    private nonisolated static func estimatedDimensions(sourceWidth: Double,
+                                                        sourceHeight: Double,
+                                                        sourceEdge: Double,
+                                                        edge: Int) -> (width: Int, height: Int)? {
+        func roundedDimension(_ value: Double) -> Int? {
+            let scaled = value * Double(edge) / sourceEdge
+            guard scaled.isFinite, scaled > 0,
+                  scaled <= Double(Int.max) else { return nil }
+            return max(1, Int(scaled.rounded(.up)))
+        }
+        guard let width = roundedDimension(sourceWidth),
+              let height = roundedDimension(sourceHeight) else { return nil }
+        return (width, height)
     }
 
     /// Returns the source dimensions after applying the EXIF orientation that

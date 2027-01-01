@@ -67,9 +67,14 @@ import ptools
 @MainActor
 final class PTFormFieldBox: NSObject {
     let field: PTFormField
+    /// The incarnation belongs to the immutable snapshot row, not to the
+    /// view's latest global lookup.  Keeping it beside the field prevents a
+    /// reused cell from being rebound to a same-ID replacement.
+    let fieldIncarnation: UInt64
 
-    init(field: PTFormField) {
+    init(field: PTFormField, fieldIncarnation: UInt64) {
         self.field = field
+        self.fieldIncarnation = fieldIncarnation
     }
 }
 
@@ -99,12 +104,16 @@ public final class PTFormCollectionAdapter {
                                    headerTitle: section.title ?? "",
                                    rows: sectionSnapshot.fields.map { field in
                 let issue = validationIssues[field.id]
-                let rowHash = Self.diffHash(for: field, issue: issue)
+                let fieldIncarnation = snapshot.fieldIncarnations[field.id, default: 0]
+                let rowHash = Self.diffHash(for: field,
+                                            fieldIncarnation: fieldIncarnation,
+                                            issue: issue)
                 return PTRows(title: field.title,
                               ID: PTFormFieldCell.reuseID,
                               diffId: field.id.rawValue,
                               diffHash: rowHash,
-                              dataModel: PTFormFieldBox(field: field))
+                              dataModel: PTFormFieldBox(field: field,
+                                                        fieldIncarnation: fieldIncarnation))
             })
 
             let hasHeader = section.header != nil || section.title != nil || section.subtitle != nil
@@ -172,9 +181,12 @@ public final class PTFormCollectionAdapter {
         }
     }
 
-    private static func diffHash(for field: PTFormField, issue: String?) -> Int {
+    private static func diffHash(for field: PTFormField,
+                                 fieldIncarnation: UInt64,
+                                 issue: String?) -> Int {
         var hasher = Hasher()
         hasher.combine(field.id)
+        hasher.combine(fieldIncarnation)
         hasher.combine(field.kind)
         hasher.combine(field.title)
         hasher.combine(field.subtitle)

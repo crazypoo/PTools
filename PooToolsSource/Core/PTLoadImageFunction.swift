@@ -1208,13 +1208,16 @@ public class PTLoadImageFunction: NSObject {
         for i in 0..<count {
             guard !Task.isCancelled else { return nil }
             autoreleasepool {
-                let sourceMaximumPixelSize = PTImageDownsampler.maximumPixelSize(
+                guard let decodePlan = PTImageDownsampler.decodePlan(
                     for: source,
                     index: i,
                     targetSize: targetSize,
-                    scale: displayScale)
-                let frameMaximumPixelSize = min(maximumPixelSize ?? sourceMaximumPixelSize,
-                                                sourceMaximumPixelSize)
+                    scale: displayScale) else {
+                    decodeFailed = true
+                    return
+                }
+                let frameMaximumPixelSize = min(maximumPixelSize ?? decodePlan.maximumPixelSize,
+                                                decodePlan.maximumPixelSize)
                 let options = imageDecodeOptions(maximumPixelSize: frameMaximumPixelSize)
                 guard let cgImage = CGImageSourceCreateThumbnailAtIndex(source, i, options) else {
                     decodeFailed = true
@@ -1272,38 +1275,17 @@ public class PTLoadImageFunction: NSObject {
                                                    targetSize: CGSize?,
                                                    displayScale: CGFloat) -> Bool {
         let safeFrameCount = max(1, frameCount)
-        let bounds = PTImageDownsampler.pixelBounds(for: targetSize,
-                                                    scale: displayScale)
-        let widthLimit = bounds.width.rounded(.up)
-        let heightLimit = bounds.height.rounded(.up)
         let pixelBudget = maximumDecodedPixelCount
         var totalPixels: Int64 = 0
 
         for index in 0..<safeFrameCount {
-            guard let sourceSize = PTImageDownsampler.sourcePixelSize(for: source, index: index) else {
-                return false
-            }
-
-            let maximumPixelSize = PTImageDownsampler.maximumPixelSize(
+            guard let decodePlan = PTImageDownsampler.decodePlan(
                 for: source,
                 index: index,
                 targetSize: targetSize,
-                scale: displayScale)
-            let decodeScale = min(1,
-                                  CGFloat(maximumPixelSize) / max(sourceSize.width,
-                                                                    sourceSize.height))
-            let scaledWidth = (sourceSize.width * decodeScale).rounded(.up)
-            let scaledHeight = (sourceSize.height * decodeScale).rounded(.up)
-            guard scaledWidth.isFinite,
-                  scaledHeight.isFinite,
-                  scaledWidth >= 1,
-                  scaledHeight >= 1,
-                  scaledWidth <= widthLimit,
-                  scaledHeight <= heightLimit else {
-                return false
-            }
-            let width = Int64(scaledWidth)
-            let height = Int64(scaledHeight)
+                scale: displayScale) else { return false }
+            let width = Int64(decodePlan.pixelWidth)
+            let height = Int64(decodePlan.pixelHeight)
             let framePixels = width.multipliedReportingOverflow(by: height)
             guard !framePixels.overflow, framePixels.partialValue > 0 else {
                 return false
@@ -1401,8 +1383,8 @@ public class PTLoadImageFunction: NSObject {
               maximumPixelBounds.height > 0 else {
             return false
         }
-        return CGFloat(image.width) <= maximumPixelBounds.width.rounded(.up)
-            && CGFloat(image.height) <= maximumPixelBounds.height.rounded(.up)
+        return CGFloat(image.width) <= maximumPixelBounds.width
+            && CGFloat(image.height) <= maximumPixelBounds.height
     }
 
     private nonisolated static func validatedTargetSize(_ size: CGSize) -> CGSize? {

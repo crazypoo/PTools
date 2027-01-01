@@ -79,11 +79,14 @@ final class PTCollectionPhotoPrefetchCoordinator {
     // asset that is still held by a recent visible/adjacent lease.
     private var authoritativeHotAssetIdentifiers = Set<String>()
     private var authoritativeHotIndexPaths = Set<IndexPath>()
+    private var authoritativeHotAssetOrder: [String] = []
+    private var authoritativeHotIndexPathOrder: [IndexPath] = []
 
     // Each UIKit prefetch callback owns one lease per index path. Resolving the
     // asset again during cancellation is unsafe because a Diffable snapshot may
     // have replaced the asset at that path in the meantime.
     func prefetch(entries: [(indexPath: IndexPath, asset: PHAsset)],
+                 authoritativeEntries: [(indexPath: IndexPath, asset: PHAsset)],
                  targetSize: CGSize,
                  modelRevision: UInt64,
                  attachmentRevision: UInt64,
@@ -105,10 +108,10 @@ final class PTCollectionPhotoPrefetchCoordinator {
             uniqueEntries.append(entry)
         }
 
-        let hotAssetIdentifiers = Set(uniqueEntries.map { $0.asset.localIdentifier })
-        let hotIndexPaths = Set(uniqueEntries.map(\.indexPath))
-        let protectedAssetIdentifiers = authoritativeHotAssetIdentifiers.union(hotAssetIdentifiers)
-        let protectedIndexPaths = authoritativeHotIndexPaths.union(hotIndexPaths)
+        let windowEntries = authoritativeEntries.isEmpty ? uniqueEntries : authoritativeEntries
+        setAuthoritativeWindow(windowEntries)
+        let protectedAssetIdentifiers = authoritativeHotAssetIdentifiers
+        let protectedIndexPaths = authoritativeHotIndexPaths
         for entry in uniqueEntries {
             let identifier = entry.asset.localIdentifier
             accessTick &+= 1
@@ -168,15 +171,16 @@ final class PTCollectionPhotoPrefetchCoordinator {
         pruneRetiredLeasesIfNeeded()
         pruneRetiredPathMappings()
         pruneLogicalRecency()
-        authoritativeHotIndexPaths.formUnion(hotIndexPaths)
-        authoritativeHotAssetIdentifiers.formUnion(hotAssetIdentifiers)
         refreshAuthoritativeWindow()
         drainQuarantine(protectingAssetIdentifiers: protectedAssetIdentifiers,
                         protectingIndexPaths: protectedIndexPaths)
         settlePhotoKitCache()
     }
 
-    func cancel(indexPaths: [IndexPath], targetSize: CGSize, displayScale: CGFloat) {
+    func cancel(indexPaths: [IndexPath],
+                authoritativeEntries: [(indexPath: IndexPath, asset: PHAsset)],
+                targetSize: CGSize,
+                displayScale: CGFloat) {
         let normalizedSize = normalizedTargetSize(targetSize, displayScale: displayScale)
         guard cachedTargetSize == .zero || cachedTargetSize == normalizedSize else {
             // This is normally a stale callback from a previous image-size
@@ -184,25 +188,33 @@ final class PTCollectionPhotoPrefetchCoordinator {
             // request, so only an explicit removeAll may perform that cleanup.
             return
         }
+        setAuthoritativeWindow(authoritativeEntries)
         var seenIndexPaths = Set<IndexPath>()
         for indexPath in indexPaths where seenIndexPaths.insert(indexPath).inserted {
             if cancellationQuarantineActive {
                 // A callback without an identity cannot be allowed to consume
                 // a newer lease. It may still retire a pending intent because
                 // that intent has not acquired a physical PhotoKit lease yet.
-                removeQuarantine(for: indexPath)
+                if !authoritativeHotIndexPaths.contains(indexPath) {
+                    removeQuarantine(for: indexPath)
+                }
                 continue
             }
             if ambiguousIndexPaths.contains(indexPath) {
-                removeQuarantine(for: indexPath)
+                if !authoritativeHotIndexPaths.contains(indexPath) {
+                    removeQuarantine(for: indexPath)
+                }
                 continue
             }
             if quarantinedEntries[indexPath] != nil {
                 let hasActiveLease = (leaseIDsByIndexPath[indexPath] ?? []).contains {
                     leases[$0]?.isReleased == false
                 }
-                removeQuarantine(for: indexPath)
-                if hasActiveLease {
+                let isCurrentWindow = authoritativeHotIndexPaths.contains(indexPath)
+                if !isCurrentWindow {
+                    removeQuarantine(for: indexPath)
+                }
+                if hasActiveLease && !isCurrentWindow {
                     // There is no identity in UIKit's cancellation callback.
                     // Do not guess whether this cancel belongs to the active
                     // lease or the quarantined request.
@@ -255,6 +267,7 @@ final class PTCollectionPhotoPrefetchCoordinator {
         // and path queues so that callback cannot consume a newer lease.
         quarantinedEntries.removeAll(keepingCapacity: true)
         quarantineOrder.removeAll(keepingCapacity: true)
+        clearAuthoritativeWindow()
         releaseCachedAssets()
         pruneRetiredLeasesIfNeeded()
         pruneLogicalRecency()
@@ -268,6 +281,7 @@ final class PTCollectionPhotoPrefetchCoordinator {
     func detach() {
         quarantinedEntries.removeAll(keepingCapacity: true)
         quarantineOrder.removeAll(keepingCapacity: true)
+        clearAuthoritativeWindow()
         releaseCachedAssets()
         pruneRetiredLeasesIfNeeded()
         pruneRetiredPathMappings()
@@ -291,6 +305,8 @@ final class PTCollectionPhotoPrefetchCoordinator {
         accessTick = 0
         authoritativeHotAssetIdentifiers.removeAll(keepingCapacity: false)
         authoritativeHotIndexPaths.removeAll(keepingCapacity: false)
+        authoritativeHotAssetOrder.removeAll(keepingCapacity: false)
+        authoritativeHotIndexPathOrder.removeAll(keepingCapacity: false)
         activeGeneration = nil
     }
 
@@ -298,6 +314,7 @@ final class PTCollectionPhotoPrefetchCoordinator {
         guard activeGeneration != generation else { return }
         quarantinedEntries.removeAll(keepingCapacity: true)
         quarantineOrder.removeAll(keepingCapacity: true)
+        clearAuthoritativeWindow()
         // A model/size generation change is not proof that UIKit stopped
         // delivering callbacks from the previous generation. Only final
         // teardown may discard the callback shield.
@@ -557,36 +574,60 @@ final class PTCollectionPhotoPrefetchCoordinator {
         }
     }
 
-    /// Keeps the protected near-viewport window derived from active leases,
-    /// rather than from every historical prefetch callback.
-    private func refreshAuthoritativeWindow() {
-        pruneLogicalRecency()
-        authoritativeHotIndexPaths = Set(authoritativeHotIndexPaths.filter {
-            pathHasActiveLease($0)
-        })
-        if authoritativeHotIndexPaths.count > maximumRetainedIndexPaths {
-            let sorted = authoritativeHotIndexPaths.sorted {
-                (lastUseTickByIndexPath[$0] ?? 0) > (lastUseTickByIndexPath[$1] ?? 0)
+    private func setAuthoritativeWindow(_ entries: [(indexPath: IndexPath, asset: PHAsset)]) {
+        var paths: [IndexPath] = []
+        var seenPaths = Set<IndexPath>()
+        var assets: [String] = []
+        var seenAssets = Set<String>()
+        for entry in entries {
+            let identifier = entry.asset.localIdentifier
+            guard !identifier.isEmpty,
+                  seenPaths.insert(entry.indexPath).inserted else { continue }
+            paths.append(entry.indexPath)
+            if seenAssets.insert(identifier).inserted {
+                assets.append(identifier)
             }
-            authoritativeHotIndexPaths = Set(sorted.prefix(maximumRetainedIndexPaths))
+            accessTick &+= 1
+            if accessTick == 0 { accessTick = 1 }
+            lastUseTickByIndexPath[entry.indexPath] = accessTick
         }
 
-        var identifiers = authoritativeHotAssetIdentifiers.filter {
-            cachedAssets[$0] != nil
-        }
-        for indexPath in authoritativeHotIndexPaths {
+        authoritativeHotIndexPathOrder = Array(paths.prefix(maximumRetainedIndexPaths))
+        authoritativeHotIndexPaths = Set(authoritativeHotIndexPathOrder)
+        authoritativeHotAssetOrder = Array(assets.prefix(maximumCachedAssets))
+        authoritativeHotAssetIdentifiers = Set(authoritativeHotAssetOrder)
+        refreshAuthoritativeWindow()
+    }
+
+    private func clearAuthoritativeWindow() {
+        authoritativeHotAssetIdentifiers.removeAll(keepingCapacity: false)
+        authoritativeHotIndexPaths.removeAll(keepingCapacity: false)
+        authoritativeHotAssetOrder.removeAll(keepingCapacity: false)
+        authoritativeHotIndexPathOrder.removeAll(keepingCapacity: false)
+    }
+
+    /// Keeps the protected near-viewport window derived from active leases,
+    /// rather than from every historical prefetch callback.  The caller owns
+    /// the current window; this method only adds the assets held by leases for
+    /// those current paths and keeps both protection lists bounded.
+    private func refreshAuthoritativeWindow() {
+        pruneLogicalRecency()
+        authoritativeHotIndexPathOrder = Array(authoritativeHotIndexPathOrder
+            .filter { authoritativeHotIndexPaths.contains($0) }
+            .prefix(maximumRetainedIndexPaths))
+        authoritativeHotIndexPaths = Set(authoritativeHotIndexPathOrder)
+
+        var assetOrder = authoritativeHotAssetOrder
+        for indexPath in authoritativeHotIndexPathOrder {
             for leaseID in leaseIDsByIndexPath[indexPath] ?? [] {
                 guard let lease = leases[leaseID], !lease.isReleased else { continue }
-                identifiers.formUnion(lease.assetIdentifiers)
+                for identifier in lease.assetIdentifiers where !assetOrder.contains(identifier) {
+                    assetOrder.append(identifier)
+                }
             }
         }
-        if identifiers.count > maximumCachedAssets {
-            let sorted = identifiers.sorted {
-                (cachedAssets[$0]?.lastUseTick ?? 0) > (cachedAssets[$1]?.lastUseTick ?? 0)
-            }
-            identifiers = Set(sorted.prefix(maximumCachedAssets))
-        }
-        authoritativeHotAssetIdentifiers = identifiers
+        authoritativeHotAssetOrder = Array(assetOrder.prefix(maximumCachedAssets))
+        authoritativeHotAssetIdentifiers = Set(authoritativeHotAssetOrder)
     }
 
     private func pruneRetiredLeasesIfNeeded(reserving additionalLeaseCount: Int = 0) {
@@ -638,7 +679,7 @@ final class PTCollectionPhotoPrefetchCoordinator {
             guard let candidate = leaseIDsByIndexPath.keys
                 .filter({ indexPath in
                     !hotIndexPaths.contains(indexPath)
-                        && !ambiguousIndexPaths.contains(indexPath)
+                        && (cancellationQuarantineActive || !ambiguousIndexPaths.contains(indexPath))
                         && (leaseIDsByIndexPath[indexPath] ?? []).contains {
                             leases[$0]?.isReleased == false
                         }
@@ -765,8 +806,10 @@ extension PTCollectionView:UICollectionViewDataSourcePrefetching {
     public func collectionView(_ collectionView: UICollectionView, prefetchItemsAt indexPaths: [IndexPath]) {
         let entries = photoAssetEntries(for: indexPaths)
         if !entries.isEmpty {
+            let authoritativeEntries = photoAssetEntries(for: collectionView.indexPathsForVisibleItems + indexPaths)
             performanceDiagnostics.increment(.prefetchRequest)
             photoPrefetchCoordinator.prefetch(entries: entries,
+                                              authoritativeEntries: authoritativeEntries,
                                               targetSize: viewConfig.previewImageSize,
                                               modelRevision: modelStore.revision,
                                               attachmentRevision: runtimeAttachmentGeneration,
@@ -775,7 +818,9 @@ extension PTCollectionView:UICollectionViewDataSourcePrefetching {
     }
         
     public func collectionView(_ collectionView: UICollectionView, cancelPrefetchingForItemsAt indexPaths: [IndexPath]) {
+        let authoritativeEntries = photoAssetEntries(for: collectionView.indexPathsForVisibleItems)
         photoPrefetchCoordinator.cancel(indexPaths: indexPaths,
+                                        authoritativeEntries: authoritativeEntries,
                                         targetSize: viewConfig.previewImageSize,
                                         displayScale: collectionView.window?.screen.scale ?? UIScreen.main.scale)
     }
